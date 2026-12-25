@@ -1,0 +1,11 @@
+{
+  "review": "example",
+  "scope": "演示记录，无人工签核。 Synthetic fixture without human sign-off.",
+  "locks": {
+    "manifest.json": "fb62b998cd4cdb2c70c4a6684710f87b58925b336461727250c0d5efb6cb324e",
+    "assets.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "tools.json": "8e94f09a65fed07f10aee5183347b72594887db2e2eb210a49df71cfa43b375c",
+    "Build/recipe.json": "dbdaebe93236fe1c815e920c32abe3943ef849100141d460b283706bc301b1d1"
+  },
+  "rgb_sha256": "9dd02b93e3ca939ce394869e244d76daeafe0eceea73fa838f94ea3f94e9104f"
+}

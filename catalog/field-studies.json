@@ -1,0 +1,175 @@
+[
+  {
+    "id": "wave-model-handoff",
+    "kind": "catalog",
+    "type": "documentation",
+    "title": {
+      "en": "From impact to far-field waves",
+      "zh": "撞击与远场波浪 · 如何交接两套模型",
+      "ja": "衝突から遠方の波へ"
+    },
+    "summary": {
+      "en": "Identify what must cross the boundary between near-field computation and far-field wave propagation.",
+      "zh": "从公开论文识别近场计算与远距离传播之间的交接条件。",
+      "ja": "近傍の計算から遠方の波の伝播へ受け渡す情報を整理する。"
+    },
+    "categories": [
+      "simulation",
+      "environments",
+      "pre-production"
+    ],
+    "tags": [
+      "研究",
+      "海啸",
+      "希克苏鲁伯",
+      "撞击",
+      "切换",
+      "模拟",
+      "tsunami",
+      "impact",
+      "study",
+      "GeoClaw"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "AGU Advances",
+        "url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2021AV000627"
+      },
+      {
+        "label": "University of Michigan",
+        "url": "https://deepblue.lib.umich.edu/bitstream/handle/2027.42/174878/aga_2022_rangeetal_chicxulubtsunami.pdf?sequence=1"
+      }
+    ],
+    "related": [
+      "wave-output",
+      "geoclaw"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Study design",
+          "zh": "研究范围",
+          "ja": "研究の構成"
+        },
+        "body": {
+          "en": "In their 2022 study Range and colleagues computed the first ten minutes with a hydrocode and handed the field to shallow-water models for propagation. That timing belongs to this specific study.",
+          "zh": "Range 等人在 2022 年的研究中，先用冲击计算处理接触后的前 10 分钟，再把场传入浅水模型研究远场传播。该时间点属于论文的特定设置。",
+          "ja": "Range らの2022年の研究は、最初の10分間をハイドロコードで計算し、その場のデータを浅水波モデルへ渡して伝播を計算した。この切替時刻は同研究の設定による。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Production check",
+          "zh": "转为制作检查",
+          "ja": "映像制作での確認"
+        },
+        "body": {
+          "en": "Record the shared instant, coordinate frame and source of surface level and velocity. Compare front direction and arrival order at matching locations. Label invented conditions and time compression in the shot plan.",
+          "zh": "跨尺度转场时记录共享时刻、坐标基准、水位和速度的来源，比较同一位置的波前方向与到达顺序。若为故事假设或艺术时间压缩，在镜头表标注。",
+          "ja": "共通の時点、座標系、水位と速度の出典を記録する。対応する地点で波面の向きと到達順を比べる。仮の条件と時間圧縮は撮影計画に明記する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Use",
+          "zh": "用途",
+          "ja": "用途"
+        },
+        "body": {
+          "en": "Use this as a study and planning reference. Results depend on terrain, forcing and solver. This entry makes no hazard predictions.",
+          "zh": "只作研究和制作参考。不同地形、入流和求解器的结果不能直接搬用，不能据此预测灾害。",
+          "ja": "調査と企画の参考資料。結果は地形、外力、ソルバーに左右される。この項目では災害予測を行わない。"
+        }
+      }
+    ],
+    "license": "Read upstream terms for text, figures and data",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "entry-plasma-reference",
+    "kind": "catalog",
+    "type": "documentation",
+    "title": {
+      "en": "Hypersonic entry · shock layers and emission",
+      "zh": "高超声速入气 · 激波层与发光",
+      "ja": "極超音速での大気突入 · 衝撃層と発光"
+    },
+    "summary": {
+      "en": "Compare the heated gas, the solid surface and the wake as separate features.",
+      "zh": "把受热气体、物体表面和背后的尾迹分开观察。",
+      "ja": "高温の気体、固体表面、後流を切り分けて比較する。"
+    },
+    "categories": [
+      "vfx",
+      "simulation",
+      "compositing"
+    ],
+    "tags": [
+      "NASA",
+      "plasma",
+      "激波层",
+      "空气加热",
+      "等离子体",
+      "入气",
+      "参考",
+      "emission"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "NASA NTRS",
+        "url": "https://ntrs.nasa.gov/citations/20190026772"
+      },
+      {
+        "label": "NASA ESM",
+        "url": "https://www.nasa.gov/centers-and-facilities/langley/entry-systems-modeling-esm-uxfmc/"
+      }
+    ],
+    "related": [
+      "atmospheric-scattering"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Read first",
+          "zh": "读什么",
+          "ja": "最初に読む資料"
+        },
+        "body": {
+          "en": "NASA’s planetary entry paper discusses nonequilibrium gas in the shock layer, its radiation and interactions with materials. Mark near-surface effects separately from distant air scattering.",
+          "zh": "NASA 的行星进入等离子体资料讨论了激波层内气体的非平衡状态、辐射和与材料的相互作用。把近物面现象和远处空气散射分开标记。",
+          "ja": "NASA の惑星大気突入に関する論文は、衝撃層の非平衡気体、放射、材料との相互作用を扱う。表面近くの現象と遠方の大気散乱を分けて記す。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Visual pilot",
+          "zh": "如何试拍",
+          "ja": "映像の短い試作"
+        },
+        "body": {
+          "en": "Use an original blunt object and fix motion and exposure. Isolate its leading face, emitting layer and surroundings. Check occlusion, depth order and lighting at a distance.",
+          "zh": "选一件自行建模的钝头物体，固定运动与曝光，分层查看迎风面、外侧发光层和周围介质。检查轮廓前后关系、遮挡及远景照明是否一致。",
+          "ja": "独自の鈍頭形状を使い、動きと露出を固定する。先端面、発光層、周辺を別々に表示する。遠くからの遮蔽、奥行きの順序、照明を確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Limits",
+          "zh": "限制",
+          "ja": "限界"
+        },
+        "body": {
+          "en": "This visual check does not compute temperature, ionization or emission spectra.",
+          "zh": "这个检查只针对视觉叙事，不计算温度、电离度或真实发光颜色。",
+          "ja": "この映像確認では温度、電離、発光スペクトルは計算しない。"
+        }
+      }
+    ],
+    "license": "NASA · review document and figures",
+    "cost": "free",
+    "platforms": []
+  }
+]

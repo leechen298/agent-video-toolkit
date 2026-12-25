@@ -1,0 +1,335 @@
+[
+  {
+    "id": "mineral-peaks",
+    "kind": "showcase",
+    "type": "case-study",
+    "title": {
+      "en": "Mineral Peaks · a landscape in motion",
+      "zh": "《山河初照》· 山水长镜头的分工",
+      "ja": "Mineral Peaks · 動き出す山水画"
+    },
+    "summary": {
+      "en": "Separate scene assembly, flow and Metal rendering to decide which part of a water shot to test first.",
+      "zh": "从公开工程区分 Blender 建景、流体计算和 Metal 绘制，给水景测试排出检查顺序。",
+      "ja": "シーンの組み立て、水流の計算、Metal でのレンダリングを切り分け、水のカットで何から試すか決める。"
+    },
+    "categories": [
+      "rendering",
+      "simulation",
+      "animation"
+    ],
+    "tags": [
+      "山河初照",
+      "水流",
+      "FLIP",
+      "Metal",
+      "瀑布",
+      "Blender",
+      "C++",
+      "terrain"
+    ],
+    "evidence": "community",
+    "links": [
+      {
+        "label": "Project",
+        "url": "https://github.com/violet-go/mineral-peaks"
+      },
+      {
+        "label": "Makefile",
+        "url": "https://github.com/violet-go/mineral-peaks/blob/main/Makefile"
+      }
+    ],
+    "related": [
+      "blender",
+      "openexr"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "What the author documented",
+          "zh": "作者公开的制作路径",
+          "ja": "作者が記録した工程"
+        },
+        "body": {
+          "en": "The violet-go repository documents a mineral-pigment landscape short. It combines Blender, FLIP, additional C++ flow calculations and Metal rendering. Read the overview and Makefile for input and build order.",
+          "zh": "violet-go 在公开仓库介绍了矿彩山水短片的制作。作者把 Blender、FLIP、额外的 C++ 水流计算和 Metal 绘制组合起来。先从工程说明和 Makefile 理清输入与构建顺序。",
+          "ja": "violet-go のリポジトリには、岩絵の具の風合いを生かした山水画の短編の制作記録がある。Blender、FLIP、C++ による追加の水流計算、Metal によるレンダリングを組み合わせている。概要と Makefile を読み、入力とビルドの順序を把握する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "A practical takeaway",
+          "zh": "可以借用的做法",
+          "ja": "制作に生かすには"
+        },
+        "body": {
+          "en": "Isolate the first instant of water meeting rock. Display solid geometry, water surface and contacts. Compare the onset of foam before restoring side light and refraction. This separates detached flow, early spray and weak lighting.",
+          "zh": "选水刚碰到岩壁的短段，先只显示实体、流面与接触点。对照白水出现的位置和时刻，再加入侧光和折射。这样能区分流面脱离、飞沫过早和照明不足。",
+          "ja": "水が岩に初めて触れる瞬間を切り出す。固体の形状、水面、接触点を表示し、側光と屈折を戻す前に泡が出始める位置と時刻を比較する。水流が岩から離れているのか、しぶきが早すぎるのか、照明が弱いのかを見分けられる。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Evidence boundary",
+          "zh": "证据范围",
+          "ja": "確認できる範囲"
+        },
+        "body": {
+          "en": "This is an author report plus a proposed test. No full rebuild or timing was performed for this library. Check code, scene and audio terms separately.",
+          "zh": "这是原作者的发布与独立试验建议。没有在本库重建完整工程，也没有测量其运行成本。代码、工程和音频的使用条件需分别核查。",
+          "ja": "ここで扱うのは作者の報告と、それを基にしたテスト案。このライブラリではプロジェクト全体の再ビルドも処理時間の計測も行っていない。コード、シーン、音声の利用条件を個別に確認する。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sprite-fright-lighting",
+    "kind": "showcase",
+    "type": "case-study",
+    "title": {
+      "en": "Sprite Fright · lighting with set dressing",
+      "zh": "《Sprite Fright》· 布光与布景协作",
+      "ja": "Sprite Fright · セットの飾り込みを生かした照明"
+    },
+    "summary": {
+      "en": "Study how Blender Studio combines lighting layers with off-frame objects to shape highlights and shadows.",
+      "zh": "从 Blender Studio 的公开复盘学习如何用灯光层和场外物体改善反射与阴影。",
+      "ja": "Blender Studio が照明のレイヤーと画面外の物体を組み合わせて、ハイライトや影の形を作る手法を学ぶ。"
+    },
+    "categories": [
+      "rendering",
+      "cinematography",
+      "compositing"
+    ],
+    "tags": [
+      "布景",
+      "灯光",
+      "反光",
+      "高光",
+      "塑料感",
+      "反射",
+      "lighting",
+      "lookdev"
+    ],
+    "evidence": "official",
+    "links": [
+      {
+        "label": "Blender Studio",
+        "url": "https://studio.blender.org/blog/sprite-fright-workflow-lighting-set-dressing/"
+      },
+      {
+        "label": "Lighting master class",
+        "url": "https://studio.blender.org/blog/Sprite-Fright-Master-Class-Lighting-Rendering/"
+      }
+    ],
+    "related": [
+      "blender",
+      "cycles-camera-check"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Published process",
+          "zh": "公开制作拆解",
+          "ja": "公開された制作工程"
+        },
+        "body": {
+          "en": "Blender Studio describes assembling sets and props before working in a separate light collection. Functional light names and sequential reviews help maintain continuity across shots.",
+          "zh": "Blender Studio 介绍了先组装场景与道具，再在独立灯光集合里调整光源的方式。给灯具按作用命名，按镜头顺序比较相邻版本，有助于保持连续。",
+          "ja": "Blender Studio の解説では、セットと小道具を組み上げてから独立したライト用コレクションで照明を調整する。ライトに役割が分かる名前を付け、カットを順番に見直すことで、カット間のつながりを保ちやすくなる。"
+        }
+      },
+      {
+        "heading": {
+          "en": "A small comparison",
+          "zh": "小成本对照",
+          "ja": "小規模な比較テスト"
+        },
+        "body": {
+          "en": "Lock the camera and exposure on a cup and table. Compare base light, an off-camera bounce card and a flag. Scrub the rim highlight, tabletop shadow and temporal transitions.",
+          "zh": "在一个杯子和桌面的简单场景里锁定机位和曝光。先拍基础光，加入画外反光板，再加入挡光板。擦看杯沿高光、桌面投影及运动时的跳变。",
+          "ja": "テーブルにカップを置き、カメラと露出を固定する。基本の照明に対し、画面外にレフ板を置いた場合と遮光板を置いた場合を比較する。タイムラインを前後に動かし、カップの縁のハイライト、卓上の影、時間に伴う変化を見る。"
+        }
+      },
+      {
+        "heading": {
+          "en": "How to judge",
+          "zh": "判断标准",
+          "ja": "判断のポイント"
+        },
+        "body": {
+          "en": "If a shadow terminates abruptly, check intersections with off-frame geometry. This is a suggested exercise derived from the method.",
+          "zh": "如果亮暗边界突然切断，检查场外几何是否与可见物体相交。这个练习来自方法推演，尚未复拍原案例。",
+          "ja": "影が急に途切れる場合は、画面外の形状がほかの物体と交差していないか調べる。この練習は公開された手法から考えた提案。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "blender-shot-assembly",
+    "kind": "showcase",
+    "type": "case-study",
+    "title": {
+      "en": "Blender Studio · assembling a shot",
+      "zh": "Blender Studio · 一个镜头如何组装",
+      "ja": "Blender Studio · ショットの組み立て方"
+    },
+    "summary": {
+      "en": "See how animation, effects and lighting can be edited independently and assembled for a shot.",
+      "zh": "理解为什么动画、特效和灯光可以在各自文件中修改，再由镜头汇合。",
+      "ja": "アニメーション、エフェクト、照明を個別に編集し、1 つのショットにまとめる方法を知る。"
+    },
+    "categories": [
+      "pipeline",
+      "pre-production",
+      "rendering"
+    ],
+    "tags": [
+      "资产管理",
+      "制片",
+      "组装",
+      "链接",
+      "版本",
+      "Kitsu",
+      "pipeline"
+    ],
+    "evidence": "official",
+    "links": [
+      {
+        "label": "Shot assembly",
+        "url": "https://studio.blender.org/tools/pipeline-overview/shot-production/shot-assembly"
+      },
+      {
+        "label": "Lighting",
+        "url": "https://studio.blender.org/tools/pipeline-overview/shot-production/lighting"
+      },
+      {
+        "label": "Build shots",
+        "url": "https://studio.blender.org/tools/pipeline/project-workflow/usage-build-shot"
+      }
+    ],
+    "related": [
+      "blender",
+      "otio"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Interface",
+          "zh": "接口",
+          "ja": "連携の仕組み"
+        },
+        "body": {
+          "en": "Blender Studio documents casting assets to a shot and linking output collections from animation and effects into lighting. Working helpers stay upstream and downstream artists get a defined interface.",
+          "zh": "Blender Studio 文档描述了按镜头关联资产，以及从动画和特效文件链接输出集合到灯光文件的做法。使上游能保留工作辅助物，交给下游的内容有明确范围。",
+          "ja": "Blender Studio の資料では、ショットにアセットを割り当て、アニメーションとエフェクトの出力コレクションを照明用ファイルにリンクする。作業補助用のオブジェクトは前の工程に残し、次の担当者に何を渡すかを明確にする。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Test with one edit",
+          "zh": "用一处改动验收",
+          "ja": "1 か所だけ編集して確認"
+        },
+        "body": {
+          "en": "Create an original prop and two shots. Pin one revision and update the other. Check the exact changes along with material overrides, animation, camera and frame rate.",
+          "zh": "用一个自行创建的道具和两个镜头，分别锁定与更新它的版本。检查两镜头是否只改变了预期内容，材质覆盖、动画、相机和帧率是否保持。",
+          "ja": "小道具を 1 点自作し、2 つのショットに配置する。片方では小道具のバージョンを固定し、もう片方だけ更新する。変更箇所に加え、マテリアルのオーバーライド、アニメーション、カメラ、フレームレートも照合する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Applicability",
+          "zh": "适用范围",
+          "ja": "適用条件"
+        },
+        "body": {
+          "en": "Small crews can express the same dependencies with a manifest. Validate add-ons, servers and permissions in the target setup.",
+          "zh": "小团队也可用目录清单记录这种依赖关系。实际插件、服务端和权限配置需在本机独立验证。",
+          "ja": "小規模なチームなら、同じ依存関係をマニフェストに記録できる。アドオン、サーバー、アクセス権は実際に使う環境で検証する。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "wave-output",
+    "kind": "showcase",
+    "type": "case-study",
+    "title": {
+      "en": "GeoClaw Chile example · maxima and snapshots",
+      "zh": "GeoClaw 智利算例 · 极值图与逐时水面",
+      "ja": "GeoClaw のチリの計算例 · 最大値と時刻別の分布"
+    },
+    "summary": {
+      "en": "Read the official example to identify which outputs can support a time sequence.",
+      "zh": "根据官方算例辨别什么时候可以从模拟结果制作逐帧动画。",
+      "ja": "公式の計算例を読み、どの出力を時系列のアニメーションに使えるかを見分ける。"
+    },
+    "categories": [
+      "simulation",
+      "environments",
+      "quality-control"
+    ],
+    "tags": [
+      "GeoClaw",
+      "海啸",
+      "水位",
+      "科学可视化",
+      "fgout",
+      "fgmax"
+    ],
+    "evidence": "official",
+    "links": [
+      {
+        "label": "Clawpack example",
+        "url": "https://www.clawpack.org/gallery/_static/geoclaw/examples/tsunami/chile2010_fgmax-fgout/README.html"
+      },
+      {
+        "label": "GeoClaw",
+        "url": "https://github.com/clawpack/geoclaw"
+      }
+    ],
+    "related": [
+      "geoclaw",
+      "geo-noaa"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Upstream example",
+          "zh": "上游示例",
+          "ja": "公式のサンプル"
+        },
+        "body": {
+          "en": "The Clawpack example uses fixed grids to capture extrema and fields at selected times during one run. Each output answers a different question.",
+          "zh": "Clawpack 给同一事件配置固定网格，在运行时分别保留峰值信息和指定时间的场。两种输出回答的问题不同。",
+          "ja": "Clawpack の作例では固定格子を使い、1 回の計算で極値と指定時刻ごとの場の分布を記録する。それぞれの出力で分かることは異なる。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Apply the distinction",
+          "zh": "应用",
+          "ja": "用途に応じた使い分け"
+        },
+        "body": {
+          "en": "Plot water level against time at two locations and compare peak arrival. Animate fields at a common timestamp and use maxima only to check extent.",
+          "zh": "从两个位置提取水面随时间的变化，检查峰值到达时刻。动画使用同一时刻的场，极值图留作覆盖范围复核。",
+          "ja": "2 地点の水位の時間変化をグラフにして、ピークに達する時刻を比べる。アニメーションには各地点で時刻をそろえた分布を使い、最大値は水が到達した範囲の確認にだけ使う。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Boundary",
+          "zh": "边界",
+          "ja": "適用範囲"
+        },
+        "body": {
+          "en": "This describes a public example. Terrain or forcing changes require separate checks of input and stability.",
+          "zh": "此处只解读公开算例。更换地形与入流后，需要独立校验输入及稳定性。",
+          "ja": "ここで解説するのは公開されている計算例。地形や外力を変更した場合は、入力と計算の安定性を別途確かめる必要がある。"
+        }
+      }
+    ]
+  }
+]

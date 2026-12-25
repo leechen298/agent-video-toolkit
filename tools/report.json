@@ -1,0 +1,74 @@
+[
+  {
+    "id": "test-report",
+    "kind": "tool",
+    "type": "cli",
+    "title": {
+      "en": "Reproduction report",
+      "zh": "自动生成复测报告",
+      "ja": "再現テストのレポート"
+    },
+    "summary": {
+      "en": "Run controlled examples on your machine and report passes, failures and skipped items separately.",
+      "zh": "用相同的示例检查本机环境，分别列出通过、失败和跳过的项目。",
+      "ja": "条件をそろえたサンプルを手元で実行し、合格、不合格、スキップを分けて報告します。"
+    },
+    "categories": [
+      "pipeline",
+      "quality-control"
+    ],
+    "tags": [
+      "复测",
+      "实测",
+      "自动测试",
+      "reports",
+      "measurements",
+      "fixtures"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "production-report",
+      "asset-ledger",
+      "exr-check",
+      "media-packager",
+      "gltf-inspector"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Basic checks",
+          "zh": "基础复测",
+          "ja": "基本検査"
+        },
+        "body": {
+          "en": "From the repository root, use Python 3.10 or later. The two basic examples check cut timing and asset references. The ledger requires POSIX support.",
+          "zh": "从工具库根目录用 Python 3.10 以上版本运行。两个基础样例检查剪辑时钟与资产引用。资产清单依赖 POSIX 支持。",
+          "ja": "Python 3.10 以上を使い、リポジトリのルートから実行します。二つの基本サンプルでカットのタイミングとアセットの参照を確認します。台帳には POSIX のサポートが必要です。"
+        },
+        "code": "python3 -B scripts/test_report.py --json"
+      },
+      {
+        "heading": {
+          "en": "Extended checks",
+          "zh": "扩展与判断",
+          "ja": "拡張検査"
+        },
+        "body": {
+          "en": "Extended mode also tries glTF, packaging and EXR fixtures. Check scope and summary. Exit code 0 can include skipped tests. The runner invokes fixed examples and prints a local report for review.",
+          "zh": "扩展模式还会尝试 glTF、视频封装和 EXR 小样。先检查 scope 和 summary。退出码 0 可能包含跳过项。只运行固定示例，输出可供复核的本机报告。",
+          "ja": "拡張モードでは glTF、多重化、EXR のサンプルも試します。実行範囲と集計結果を確認してください。終了コードが 0 でも、スキップされたテストが含まれる場合があります。実行プログラムはあらかじめ指定したサンプルを呼び出し、確認用のレポートをローカルに出力します。"
+        },
+        "code": "python3 -B scripts/test_report.py --all --json"
+      }
+    ],
+    "entry": "scripts/test_report.py",
+    "command": "python3 -B scripts/test_report.py --json",
+    "version": "1.0.0",
+    "license": "Apache-2.0",
+    "cost": "free",
+    "platforms": [
+      "macOS"
+    ]
+  }
+]

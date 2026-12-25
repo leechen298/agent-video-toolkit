@@ -1,0 +1,80 @@
+[
+  {
+    "id": "project-recovery-test",
+    "kind": "benchmark",
+    "type": "dependency-test",
+    "title": {
+      "en": "Can the original red kite be rebuilt?",
+      "zh": "定稿后能恢复原先的红风筝吗？",
+      "ja": "元の赤い凧を再現できるか"
+    },
+    "summary": {
+      "en": "The 96-frame digest matched the locked manifest. A new blank project had no demonstration records.",
+      "zh": "96 帧的像素摘要与定稿清单一致。另建的空白工程没有带入演示记录。",
+      "ja": "96 フレームのハッシュ値が確定版のマニフェストと一致しました。新規作成した空のプロジェクトにはデモ用の記録が混入していませんでした。"
+    },
+    "categories": [
+      "pipeline",
+      "quality-control",
+      "2d-animation"
+    ],
+    "tags": [
+      "归档",
+      "重建",
+      "版本",
+      "依赖",
+      "定稿",
+      "模板",
+      "recovery",
+      "snapshot"
+    ],
+    "evidence": "local",
+    "links": [],
+    "related": [
+      "project-starter",
+      "asset-ledger"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Method",
+          "zh": "测试条件",
+          "ja": "検証方法"
+        },
+        "body": {
+          "en": "On macOS arm64 with Python 3.14.7, copy the sample and ledger tool to a temporary checkout. Run the template suite, inspect consumers and rebuild the locked edit. Create and validate a separate blank project. With FFmpeg and FFprobe 9.1, also encode the cut and the draft to separate files. Count decoded frames and retry the same output paths.",
+          "zh": "macOS arm64、Python 3.14.7。在独立临时目录使用示例工程和资产清单工具。运行模板测试，另查使用关系，按已锁定的清单重算，再另建一个空白项目检查。另用 FFmpeg 和 FFprobe 9.1 分别编码定稿和返工，解码计帧后再试写相同路径。",
+          "ja": "macOS arm64 と Python 3.14.7 で、サンプルとアセット台帳ツールを一時的な作業コピーに配置しました。テンプレートのテスト一式を実行し、参照元を調べ、確定済みの編集版を再構築しました。別途、空のプロジェクトを新規作成して検証しました。さらに FFmpeg と FFprobe 9.1 で確定版と作業版を別々にエンコードし、デコードしたフレーム数を数え、同じパスへの再出力を試みました。"
+        },
+        "code": "python3 -B templates/test_template.py -q"
+      },
+      {
+        "heading": {
+          "en": "Observation",
+          "zh": "观测",
+          "ja": "結果"
+        },
+        "body": {
+          "en": "All 19 cases in this run passed. Red paper was linked to both finished shots. Blue paper appeared only in the second working shot. The original 96 frames at 24 fps were reproducible. The new directory passed its initial checks. At 320×180 and 24 fps the MP4 files decoded to 96 and 48 frames. Both repeated writes were refused.",
+          "zh": "本次 19 个用例通过。红纸关联两镜的定稿，蓝纸只关联第二镜的返工。定稿仍按每秒 24 帧还原 96 帧。新建目录内的初始检查也通过。两份 MP4 均为 320×180、24 fps，分别解码得到 96 帧和 48 帧，两次重复写入都被拒绝。",
+          "ja": "今回の 19 ケースはすべて合格しました。赤い紙は確定版の両ショットから参照され、青い紙は作業中の二番目のショットだけで使われていました。元の 24 fps、96 フレームを再現でき、新規ディレクトリの初期検査も通りました。320×180、24 fps の MP4 はそれぞれ 96 フレーム、48 フレームでした。どちらも上書きは拒否されました。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Limits",
+          "zh": "范围",
+          "ja": "検証範囲"
+        },
+        "body": {
+          "en": "Covers this synthetic example and declared dependencies only. No external storage, cross-platform pixel match, large simulation or real production recovery was tested. The reference digest covers raw RGB before encoding. Compressed files can differ.",
+          "zh": "只覆盖此合成示例及登记的依赖。未测试外部素材库、跨平台逐像素重现、大型模拟或实际项目恢复。摘要比对使用编码前的 RGB。压缩文件的字节可能不同。",
+          "ja": "この合成サンプルと台帳に明記した依存関係だけが対象です。外部ストレージ、異なるプラットフォーム間でのピクセルの一致、大規模シミュレーション、実際の制作プロジェクトの復旧は未検証です。ハッシュ値の比較にはエンコード前の RGB を使いました。圧縮したファイルの内容は変わることがあります。"
+        }
+      }
+    ],
+    "date": "2026-12-25",
+    "verdict": "pass",
+    "entry": "templates/test_template.py"
+  }
+]

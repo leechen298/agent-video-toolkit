@@ -1,0 +1,292 @@
+[
+  {
+    "id": "space-ephemeris",
+    "kind": "catalog",
+    "type": "dataset",
+    "title": {
+      "en": "JPL ephemerides and Horizons",
+      "zh": "JPL 星历与 Horizons",
+      "ja": "JPL 天体暦と Horizons"
+    },
+    "summary": {
+      "en": "Check celestial directions by time, observer and reference frame.",
+      "zh": "按时间、观察点和参考系核对天体方向。",
+      "ja": "時刻、観測点、基準座標系を指定し、天体が見える方向を調べる。"
+    },
+    "categories": [
+      "environments",
+      "animation",
+      "cinematography"
+    ],
+    "tags": [
+      "JPL",
+      "星历",
+      "行星",
+      "astronomy",
+      "时间",
+      "天体",
+      "ephemeris"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "JPL",
+        "url": "https://ssd.jpl.nasa.gov/planets/eph_export.html"
+      },
+      {
+        "label": "Horizons",
+        "url": "https://ssd.jpl.nasa.gov/horizons/"
+      }
+    ],
+    "related": [
+      "space-stars",
+      "solar-system-scope"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Reproduce a view",
+          "zh": "复现步骤",
+          "ja": "見え方を再現する"
+        },
+        "body": {
+          "en": "Select target, observer centre, time scale and interval in Horizons. Keep the query and vector headers. Verify two epochs and one known direction.",
+          "zh": "在 Horizons 选择目标、观测中心、时间尺度和步长。保存查询条件和向量表头。一次性核对两个时刻和一条已知方向。",
+          "ja": "Horizons で対象、観測中心、時刻系、間隔を指定する。クエリとベクトル表のヘッダーを残し、二つの時点と既知の方向を一つ照合する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Conversion",
+          "zh": "换算",
+          "ja": "座標変換"
+        },
+        "body": {
+          "en": "Separate geometric positions from apparent positions corrected for light time. Set length units and handedness before mapping to the animation clock.",
+          "zh": "几何位置与带光行时修正的视位置要分开。先固定长度单位和坐标手性，再映射到动画时钟。",
+          "ja": "幾何学的位置と光行時間を補正した見かけの位置を区別する。アニメーションの時間軸に移す前に長さの単位と座標系の左右を決める。"
+        }
+      }
+    ],
+    "license": "JPL · review data and citation notices",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "space-stars",
+    "kind": "catalog",
+    "type": "texture",
+    "title": {
+      "en": "NASA SVS · Deep Star Maps",
+      "zh": "NASA SVS · 深空星图",
+      "ja": "NASA SVS · Deep Star Maps"
+    },
+    "summary": {
+      "en": "Choose a coordinate projection and resolution for a star field.",
+      "zh": "为星空背景选择合适的坐标投影和分辨率。",
+      "ja": "星空の座標投影と解像度を選ぶ。"
+    },
+    "categories": [
+      "environments",
+      "rendering",
+      "compositing"
+    ],
+    "tags": [
+      "星空",
+      "NASA",
+      "SVS",
+      "天球",
+      "贴图",
+      "星空背景",
+      "HDR"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "NASA SVS",
+        "url": "https://science.nasa.gov/svs/deep-star-maps-2020/"
+      },
+      {
+        "label": "Guidelines",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      }
+    ],
+    "related": [
+      "space-ephemeris"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Choosing a map",
+          "zh": "按需取图",
+          "ja": "星図を選ぶ"
+        },
+        "body": {
+          "en": "Read the source projection and credit. Confirm orientation at low resolution and choose the final resolution by field of view and pan speed.",
+          "zh": "读原始页面的投影说明和署名。先用低分辨率版本确认方向，再按成片视角和镜头速度确定精度。",
+          "ja": "投影法とクレジットを確認する。低解像度で向きを合わせ、画角とパン速度から本番の解像度を決める。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Check",
+          "zh": "检查",
+          "ja": "確認"
+        },
+        "body": {
+          "en": "Use three known bright stars to check orientation and mirroring. Pan briefly across the longitude seam and check sparkle. Expose the sky separately.",
+          "zh": "选择三颗已知亮星核对方向和左右镜像。用短横移检查高亮点闪烁及经度接缝，单独控制曝光。",
+          "ja": "既知の明るい星を三つ使って向きと鏡像反転を確認する。経度の継ぎ目を横切る短いパンでちらつきを調べる。星空の露出は個別に設定する。"
+        }
+      }
+    ],
+    "license": "NASA media guidelines · check individual credits",
+    "cost": "free",
+    "platforms": [],
+    "version": "2020"
+  },
+  {
+    "id": "solar-system-scope",
+    "kind": "catalog",
+    "type": "asset-library",
+    "title": {
+      "en": "Solar System Scope · planetary textures",
+      "zh": "Solar System Scope · 行星贴图",
+      "ja": "Solar System Scope · 惑星テクスチャ"
+    },
+    "summary": {
+      "en": "Source planetary surfaces and ring textures together and preserve attribution.",
+      "zh": "从同一来源选取行星表面和环带纹理，按条目保留署名。",
+      "ja": "惑星表面と環のテクスチャをまとめて選び、出典表示を残す。"
+    },
+    "categories": [
+      "environments",
+      "materials",
+      "rendering"
+    ],
+    "tags": [
+      "太阳",
+      "星环",
+      "Saturn",
+      "Mars",
+      "Jupiter",
+      "纹理",
+      "texture",
+      "space"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Textures",
+        "url": "https://www.solarsystemscope.com/textures/"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "related": [
+      "blender",
+      "space-ephemeris"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Use",
+          "zh": "使用",
+          "ja": "使い方"
+        },
+        "body": {
+          "en": "Choose a body and resolution. Map an equirectangular surface onto a sphere and place ring opacity on a separate annulus. Check color spaces separately.",
+          "zh": "从纹理页按目标天体选择版本。将等距柱状表面图映射到球面，使用独立环面承接环带透明图，分别检查颜色空间。",
+          "ja": "天体と解像度を選ぶ。正距円筒図法の地表を球に貼り、環の不透明度を別の円環に割り当てる。色空間は個別に確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Check the render",
+          "zh": "演算检查",
+          "ja": "試し描画"
+        },
+        "body": {
+          "en": "Inspect the meridian seam, polar stretching and ring shadows under grazing light. Record credit, source URL, license and modifications.",
+          "zh": "在斜光下检查经线接缝、极区拉伸与环影。保存创作者、原始 URL、许可和改动。",
+          "ja": "浅い角度の光で経線の継ぎ目、極の伸び、環の影を調べる。クレジット、出典 URL、ライセンス、加工内容を記録する。"
+        }
+      }
+    ],
+    "license": "CC BY 4.0 · texture page",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "geo-fg16",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "FlightGear · F-16 visual model",
+      "zh": "FlightGear · F-16 外观模型",
+      "ja": "FlightGear · F-16 の外観モデル"
+    },
+    "summary": {
+      "en": "Identify the main mesh, attached parts and textures in a simulator project.",
+      "zh": "在模拟器项目里辨认主网格、附属部件和贴图依赖。",
+      "ja": "シミュレーターのプロジェクトから本体メッシュ、付属部品、テクスチャを特定する。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "FlightGear",
+      "飞机",
+      "外观",
+      "aircraft",
+      "机体",
+      "AC3D"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Source",
+        "url": "https://github.com/NikolaiVChr/f16"
+      },
+      {
+        "label": "Mesh",
+        "url": "https://github.com/NikolaiVChr/f16/blob/7c320fd69546998e0ac4077656fb5260d86e158b/Models/f16.ac"
+      }
+    ],
+    "related": [
+      "blender"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Scope",
+          "zh": "取用范围",
+          "ja": "対象範囲"
+        },
+        "body": {
+          "en": "Inspect the source, identify the AC3D importer, texture paths and visible parts. Export only the copies needed for a visual test.",
+          "zh": "查看模型源文件和项目说明，识别 AC3D 转换器、纹理相对路径及视图可见部件。只为视觉测试导出所需副本。",
+          "ja": "元の構成を調べ、AC3D インポーター、テクスチャのパス、画面に映る部品を確認する。外観テストに必要なコピーだけを書き出す。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Review",
+          "zh": "复核",
+          "ja": "確認"
+        },
+        "body": {
+          "en": "Inspect orientation, wheel contact and canopy transparency. Review the repository license and individual asset terms separately.",
+          "zh": "检查机身朝向、轮胎接地和透明舱盖。上游仓库的许可标志和单项素材使用条件应分别核对。",
+          "ja": "向き、車輪の接地、キャノピーの透過を調べる。リポジトリと個別素材のライセンスをそれぞれ確認する。"
+        }
+      }
+    ],
+    "license": "GPL-2.0 repository · check individual files",
+    "cost": "free",
+    "platforms": []
+  }
+]

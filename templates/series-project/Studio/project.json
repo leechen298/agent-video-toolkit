@@ -1,0 +1,26 @@
+{
+  "title": "",
+  "example": false,
+  "units": [
+    {
+      "id": "S01",
+      "path": "Make/S01",
+      "kind": "season"
+    },
+    {
+      "id": "S01_EP001",
+      "path": "Make/S01/EP001",
+      "kind": "episode"
+    },
+    {
+      "id": "S01_EP001_SQ010",
+      "path": "Make/S01/EP001/Sequences/SQ010",
+      "kind": "sequence"
+    },
+    {
+      "id": "S01_EP001_SQ010_SH0010",
+      "path": "Make/S01/EP001/Sequences/SQ010/Shots/SH0010",
+      "kind": "shot"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+[
+  {
+    "id": "gltf-inspector-street-lamp",
+    "kind": "benchmark",
+    "type": "compatibility-test",
+    "title": {
+      "en": "Street lamp GLB compatibility test",
+      "zh": "街灯 GLB 解压与复验",
+      "ja": "街路灯 GLB の互換性テスト"
+    },
+    "summary": {
+      "en": "Two extensions were outside validator coverage. The expanded copy passed with two tangent-space warnings. A repeat write was refused.",
+      "zh": "原包有两项扩展无法验证。展开副本后复验通过，仍有两条切线空间警告。再次写入同一目录被拒绝。",
+      "ja": "二つの拡張機能が検証対象外でした。展開後のコピーは接空間の警告が2件残った状態で検証を通過しました。同じ場所への再書き込みは拒否されました。"
+    },
+    "categories": [
+      "quality-control",
+      "3d-modeling",
+      "materials"
+    ],
+    "tags": [
+      "glTF",
+      "Meshopt",
+      "KTX2",
+      "PNG",
+      "quantization",
+      "街灯",
+      "压缩",
+      "模型",
+      "切线"
+    ],
+    "evidence": "local",
+    "verdict": "conditional",
+    "links": [
+      {
+        "label": "tevy · Street lamp",
+        "url": "https://tevy.dev/models/street-lamp"
+      }
+    ],
+    "related": [
+      "gltf-inspector",
+      "gltf-transform",
+      "gltf-validator",
+      "tevy-street-lamp"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Setup and procedure",
+          "zh": "条件与复现",
+          "ja": "検証環境と手順"
+        },
+        "body": {
+          "en": "macOS 26.7.3 arm64, Python 3.14.7, Node.js 26.0.0, glTF Transform 4.5.1 and Validator 2.0.0-dev.3.10. Install the tool dependencies and supply the original tevy street lamp v1-lod0. The script checks its size and SHA-256 against the catalogue, then validates, expands, revalidates and attempts a second write in a temporary directory.",
+          "zh": "macOS 26.7.3 arm64，Python 3.14.7，Node.js 26.0.0，glTF Transform 4.5.1，Validator 2.0.0-dev.3.10。安装工具依赖后，取 tevy 路灯 v1-lod0 原包，替换下方文件名。脚本按目录记录核对字节数和 SHA-256，在临时目录执行初验、解压、复验和重复写入测试。",
+          "ja": "macOS 26.7.3 arm64、Python 3.14.7、Node.js 26.0.0、glTF Transform 4.5.1、Validator 2.0.0-dev.3.10 を使用しました。ツールの依存パッケージをインストールし、tevy の街路灯モデル v1-lod0 の元ファイルを用意します。スクリプトがサイズと SHA-256 をカタログの記載と照合し、一時ディレクトリで検証、展開、再検証の後、同じ場所への再書き込みを試みます。"
+        },
+        "code": "python3 -B examples/gltf-inspector/verify_lamp.py street-lamp.glb"
+      },
+      {
+        "heading": {
+          "en": "Source and copy",
+          "zh": "原件与副本",
+          "ja": "元ファイルと展開後のコピー"
+        },
+        "body": {
+          "en": "Source size was 806,712 bytes with 0 errors and 8 warnings. EXT_meshopt_compression and KHR_texture_basisu lacked validator coverage, giving exit 1. The tool expanded 6 vertex accessors and decoded the top levels of 3 KTX2 textures to PNG. The copy measured 1,097,036 bytes with 0 errors, 2 warnings and exit 0. Counts stayed at 2 meshes, 3 nodes, 1 material and 3 textures. A second write exited 1 and left source, copy and report unchanged.",
+          "zh": "原件 806,712 字节，0 错误、8 警告。验证器无法验证 EXT_meshopt_compression 和 KHR_texture_basisu，初验退出码 1。展开 6 组顶点属性，将 3 张 KTX2 的最高分辨率层转为 PNG。副本 1,097,036 字节，0 错误、2 警告，退出码 0。前后均有 2 个网格、3 个节点、1 种材质、3 张纹理。重复写入退出码 1，原件、副本及报告内容未变。",
+          "ja": "元ファイルは 806,712 バイトで、エラー 0 件、警告 8 件でした。EXT_meshopt_compression と KHR_texture_basisu が検証対象外のため終了コードは 1 でした。頂点アクセサー 6 個を展開し、3 点の KTX2 テクスチャの最上位ミップレベルを PNG にデコードしました。コピーは 1,097,036 バイト、エラー 0 件、警告 2 件、終了コード 0 でした。メッシュ 2 個、ノード 3 個、マテリアル 1 点、テクスチャ 3 点という構成は変わりません。再書き込みは終了コード 1 で停止し、元ファイル、コピー、レポートはすべて変更されませんでした。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Limits",
+          "zh": "结果边界",
+          "ja": "検証範囲"
+        },
+        "body": {
+          "en": "Two MESH_PRIMITIVE_GENERATED_TANGENT_SPACE warnings indicate the importer may derive its own tangents, affecting normal maps. This checks file compatibility only. No renderer import or visual review was performed. This copy digest records one environment and can vary across builds.",
+          "zh": "两条 MESH_PRIMITIVE_GENERATED_TANGENT_SPACE 提示目标软件可能自行计算切线，影响法线贴图。此次只测文件兼容性，未导入渲染软件，未判断画质。下列副本 SHA-256 来自本次环境，不要求其他环境逐字节一致。",
+          "ja": "2件の MESH_PRIMITIVE_GENERATED_TANGENT_SPACE 警告は、読み込み側で接線を独自に計算し、法線マップに影響する可能性を示します。ファイルの互換性だけを確認しました。レンダラーへの読み込みや目視確認は行っていません。コピーのハッシュ値はこの環境での記録で、ビルドによって変わる場合があります。"
+        },
+        "code": "SHA-256  f9a69163818709c8c6bb433223763dfdd91a8f93e2d5b269f16efa260dab1f32"
+      }
+    ],
+    "entry": "examples/gltf-inspector/verify_lamp.py",
+    "platforms": [
+      "macOS"
+    ],
+    "version": "1.0.0",
+    "date": "2026-12-25"
+  }
+]

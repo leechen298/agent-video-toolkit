@@ -1,0 +1,11 @@
+{
+  "id": "lift",
+  "kind": "shot",
+  "goal": "从画面左下升起。 Lift from the lower left.",
+  "feedback": [],
+  "Processing": [],
+  "Finished": [
+    "v001"
+  ],
+  "selected": "v001"
+}

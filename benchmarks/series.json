@@ -1,0 +1,116 @@
+[
+  {
+    "id": "series-recovery",
+    "kind": "benchmark",
+    "type": "dependency-test",
+    "title": {
+      "en": "Two shots rebuilt from their releases",
+      "zh": "两镜定稿独立重建实测",
+      "ja": "2 カットを確定版だけから復元"
+    },
+    "summary": {
+      "en": "The dusk and night shots both matched their original files after rebuilding without a working directory. Removing one reference kept the shared palette protected.",
+      "zh": "黄昏和夜景两段动画都能脱离在制目录重建，文件与原版完全一致。解除第一镜的引用后，共用调色板仍受保护。",
+      "ja": "夕景と夜景を作業ディレクトリなしで再構築し、両方とも元のファイルと一致しました。最初のカットの参照を外しても共有パレットは保護されました。"
+    },
+    "categories": [
+      "pipeline",
+      "quality-control",
+      "2d-animation"
+    ],
+    "tags": [
+      "series",
+      "template",
+      "release",
+      "recovery",
+      "asset reuse",
+      "apng",
+      "多集",
+      "恢复",
+      "共用素材",
+      "归档",
+      "シリーズ",
+      "復元",
+      "多集动画",
+      "动画模板",
+      "シリーズアニメ",
+      "復元テスト"
+    ],
+    "evidence": "local",
+    "links": [],
+    "related": [
+      "series-project",
+      "asset-ledger"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Run in isolation",
+          "zh": "隔离演练",
+          "ja": "別環境で試す"
+        },
+        "body": {
+          "en": "On macOS arm64 with Python 3.11.16 and 3.14.7, the original sailboat example created two temporary shots. Each release carried locked tools, materials, editable settings and a synthetic review. The rehearsal removed one movie for dusk and the entire output directory for night.",
+          "zh": "在 macOS arm64 上分别用 Python 3.11.16 和 3.14.7 运行原创帆船示例，临时创建两个镜头。每份定稿带有已锁定的工具、素材、可编辑参数与模拟验收记录。黄昏镜头移走成片，夜景镜头移走整个输出目录。",
+          "ja": "macOS arm64 で Python 3.11.16 と 3.14.7 を使い、オリジナルの帆船の例で二つの一時カットを作成しました。ツール、素材、編集可能な設定、練習用の承認記録を固定し、夕景は映像だけ、夜景は出力ディレクトリ全体を取り除きました。"
+        },
+        "code": "python3 -B templates/series_demo.py --json"
+      },
+      {
+        "heading": {
+          "en": "Compare output bytes",
+          "zh": "核对重建文件",
+          "ja": "出力の一致を確認"
+        },
+        "body": {
+          "en": "Each rebuilt APNG contained 48 frames at 480 × 270 with a 1/24 second delay per frame. The local files matched their respective original SHA-256 values. Use a fresh preview directory. Different compressors may encode identical pixels differently.",
+          "zh": "重建的两份 APNG 各 48 帧，480 × 270，每帧 1/24 秒。本机重建文件的 SHA-256 分别与各自原版一致。导出预览需用新目录。不同压缩器即便像素相同，也可能生成不同的文件。",
+          "ja": "復元した APNG は各 48 フレーム、480 × 270、1 フレーム 1/24 秒です。この環境ではそれぞれの SHA-256 が元と一致しました。プレビューには新しいフォルダーを使います。別の圧縮方式では同じ画素でもファイルが異なる場合があります。"
+        },
+        "code": "python3 -B templates/series_demo.py --json --preview ../SailboatPreview"
+      },
+      {
+        "heading": {
+          "en": "Restore after retiring a draft",
+          "zh": "工作版离线后再恢复一次",
+          "ja": "作業版の整理後に再度復元"
+        },
+        "body": {
+          "en": "After adopting the night shot, we took both working folders, the project register, the night shot’s register and its entire output folder offline. We exported only the inputs from Finished and rebuilt in a new location. The output matched the saved digest. The recipe still needs its exact tools and shared originals.",
+          "zh": "采用夜景定稿后，把两个镜头的在制目录、项目总登记、夜景镜头登记和整个成片输出目录都移出测试工程。仅从定稿导出输入，在新目录重建，成片摘要与留存记录一致。恢复仍需要已固定的工具和共用原件。",
+          "ja": "夜景の確定後に両カットの作業フォルダー、作品の登録表、夜景カットの登録表と出力フォルダー全体をテスト用の作品から退避しました。確定版から入力のみを取り出して別の場所で再構築し、保存したハッシュとの一致を確認しました。固定したツールと共有原本は引き続き必要です。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Shared inputs and test limits",
+          "zh": "共用素材与验证范围",
+          "ja": "共有素材と検証範囲"
+        },
+        "body": {
+          "en": "The second draft, its release and then an archive hold each protected the palette and its derivative. Inventory checks only declared dependencies. They cannot discover every path inside an editing application or grant permission to delete. This exercise makes no claim about production footage or other systems.",
+          "zh": "第二镜的在制版、定稿版和最后单独存在的归档保留项，都能保护调色板及其衍生件。盘点只检查已登记的依赖，不能发现剪辑工程内部的所有路径，也不能授权删除。本次演练未验证真实影片或其他操作系统。",
+          "ja": "第 2 カットの作業版、確定版、その後の保管指定だけの状態で、パレットと派生物の保護を確認しました。登録済みの参照を調べるため、編集アプリ内の全パスは検出できず、削除の許可にもなりません。実作品や他の OS は未検証です。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Recorded digests",
+          "zh": "本机记录的摘要",
+          "ja": "検証したハッシュ"
+        },
+        "body": {
+          "en": "The thumbnail shows the first dusk frame. These digests refer to the complete animations in this run.",
+          "zh": "缩略图取自黄昏镜头首帧，以下摘要对应本次演练的两份完整动画。",
+          "ja": "サムネイルは夕景の先頭フレームです。次の値は検証時の各アニメーション全体を対象にしています。"
+        },
+        "code": "6089706162d8d77b32b9293ca13c5c063d2b9851837996a3730df751eba25dde  01-dusk.png\n0989e95893b210d653215123ad5851b6559070df75135fe59ad7d42dfe82df89  02-night.png"
+      }
+    ],
+    "date": "2026-12-25",
+    "verdict": "pass",
+    "entry": "templates/series_demo.py",
+    "thumbnail": "benchmarks/images/series-sailboat.png",
+    "command": "python3 -B templates/series_demo.py --json"
+  }
+]

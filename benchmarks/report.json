@@ -1,0 +1,78 @@
+[
+  {
+    "id": "test-report-macos",
+    "kind": "benchmark",
+    "type": "compatibility-test",
+    "title": {
+      "en": "Five checks in two Python environments",
+      "zh": "五项复测 · 两套 Python 环境",
+      "ja": "二つの Python 環境で5項目を検証"
+    },
+    "summary": {
+      "en": "All five checks passed with dependencies installed. A second interpreter passed four and explicitly skipped EXR.",
+      "zh": "有完整依赖的环境通过五项。缺少 EXR 依赖的环境通过四项，并明确跳过一项。",
+      "ja": "依存パッケージがそろった環境では5項目すべてが合格しました。もう一方では4項目に合格し、EXR はスキップと明記されました。"
+    },
+    "categories": [
+      "quality-control",
+      "pipeline"
+    ],
+    "tags": [
+      "复测",
+      "环境",
+      "Python",
+      "缺包",
+      "验证",
+      "扩展",
+      "tests",
+      "skipped"
+    ],
+    "evidence": "local",
+    "links": [],
+    "related": [
+      "test-report"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Method",
+          "zh": "条件",
+          "ja": "検証方法"
+        },
+        "body": {
+          "en": "On one macOS arm64 system, run the extended fixtures with Python 3.12.13 and 3.14.7. The first has OpenEXR 3.5.5 and NumPy 2.5.5. Both use temporary local examples.",
+          "zh": "在同一台 macOS arm64 机器上分别用 Python 3.12.13 和 3.14.7 运行完整测试。前者有 OpenEXR 3.5.5 和 NumPy 2.5.5。均使用本地临时样例。",
+          "ja": "同じ macOS arm64 マシン上で Python 3.12.13 と 3.14.7 を使い、拡張テストを実行しました。前者には OpenEXR 3.5.5 と NumPy 2.5.5 が入っています。いずれもローカルで生成した一時サンプルを使用しました。"
+        },
+        "code": "python3 -B scripts/test_report.py --all --json"
+      },
+      {
+        "heading": {
+          "en": "Findings",
+          "zh": "结果",
+          "ja": "結果"
+        },
+        "body": {
+          "en": "The complete run checked a 144-frame edit, one duplicate group, a dequantized triangle, a 48-frame clip with two audio and two subtitle tracks, and one intentional invalid EXR value. The other interpreter skipped EXR and passed the other four.",
+          "zh": "完整版核对了 144 帧的剪辑、1 组内容重复、三角形解量化、48 帧双音轨双字幕，以及 EXR 中刻意植入的 1 个异常值。另一套环境跳过 EXR，其余四项一致。",
+          "ja": "依存パッケージがそろった環境では、144 フレームの編集結果、重複ファイル1組、頂点座標を逆量子化した三角形、音声2本と字幕2本を含む 48 フレームの映像、EXR に意図的に入れた不正値1件を確認しました。もう一方の環境では EXR をスキップし、残りの4項目に合格しました。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Scope",
+          "zh": "边界",
+          "ja": "検証範囲"
+        },
+        "body": {
+          "en": "The linked JSON is one run with all dependencies present. Durations include process startup and temporary I/O. Sustained throughput and visual quality were outside the test.",
+          "zh": "附带完整环境的一次 JSON 输出。用时包含进程启动和临时文件操作。没有测高负载吞吐或影片视觉质量。",
+          "ja": "リンク先の JSON は、依存パッケージがすべてそろった環境での一回分の記録です。所要時間にはプロセスの起動と一時ファイルの入出力（I/O）が含まれます。継続的な処理性能と画質は評価していません。"
+        }
+      }
+    ],
+    "verdict": "pass",
+    "date": "2026-12-25",
+    "entry": "benchmarks/runs/reproduction-macos-arm64.json"
+  }
+]

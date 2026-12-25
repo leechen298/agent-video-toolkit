@@ -1,0 +1,87 @@
+[
+  {
+    "id": "multilingual-mp4",
+    "kind": "recipe",
+    "type": "delivery-workflow",
+    "title": {
+      "en": "Deliver multiple languages with one picture stream",
+      "zh": "一份画面，多语言交付",
+      "ja": "一本の映像ストリームで多言語版を納品する"
+    },
+    "summary": {
+      "en": "Combine language versions of the same cut in one MP4. Keep separate audio and subtitle masters, then verify the original video packets.",
+      "zh": "把同剪辑的多语言版本合入一个 MP4，保留独立音频和字幕源。通过数据包对照确认画面未重新编码。",
+      "ja": "同じ編集内容の各言語版を一つの MP4 にまとめます。音声と字幕のマスターは別々に保管し、元の映像パケットが保持されたことを確認します。"
+    },
+    "categories": [
+      "post-production",
+      "audio",
+      "quality-control"
+    ],
+    "tags": [
+      "交付",
+      "多语言",
+      "切换",
+      "字幕",
+      "多音轨",
+      "MP4",
+      "remux",
+      "captions",
+      "SRT"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "FFmpeg stream selection",
+        "url": "https://ffmpeg.org/ffmpeg.html#Stream-selection"
+      }
+    ],
+    "related": [
+      "media-packager",
+      "video-qc"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "1 · Lock the timeline",
+          "zh": "1 统一时间线",
+          "ja": "1 · タイムラインを確定する"
+        },
+        "body": {
+          "en": "Confirm every language uses the same cut and frame rate. Supply a clean MP4 or MOV, a full-length single-track mix per language starting at zero, and plain SRT files. Check the picture start, duration and decode. Localized graphics may need separate picture masters.",
+          "zh": "确认每种语言沿用同一剪辑和帧率。准备无烧录字幕的 MP4 或 MOV、各语言从零开始的单音轨混音，以及纯文本 SRT。先检查主片起点、时长和完整解码。若画面内的字也要翻译，应另行制作对应画面。",
+          "ja": "全言語で編集内容とフレームレートが同じことを確認します。字幕を焼き込んでいない MP4 または MOV、冒頭から全尺を収めた言語別の単一トラックのミックス音声、プレーンテキストの SRT を用意します。映像の開始時刻、尺、デコード結果を確認します。画面内の文字や図版を翻訳する場合は別の映像マスターが必要になることがあります。"
+        },
+        "code": "python3 -B tools/video-qc/video_qc.py picture.mp4 --timestamps --decode --json"
+      },
+      {
+        "heading": {
+          "en": "2 · Preview, then write",
+          "zh": "2 预演再写入",
+          "ja": "2 · プレビュー後に書き出す"
+        },
+        "body": {
+          "en": "This plan selects three audio tracks and one English subtitle. Substitute your files. Review language codes, order and defaults, then append --execute. Check the exit status and written flag. Retain mixes and subtitle sources for later edits.",
+          "zh": "下例用中、英、日三条音轨及一条英文字幕。替换文件名，确认预演的顺序、语言和默认项。确认后追加 --execute。以每个命令的退出状态和 written 字段确认生成，保留原始混音和字幕作为后续修改依据。",
+          "ja": "下の例では音声3本と英語字幕1本を選びます。自分のファイルに置き換え、言語コード、順序、既定トラックを確認してから --execute を追加します。終了コードと written フラグを確認し、後から編集できるようミックス音声と字幕の原本を保管してください。"
+        },
+        "code": "python3 -B tools/media-packager/media_packager.py picture.mp4 --audio zho=zh.wav --audio eng=en.wav --audio jpn=ja.wav --subtitle eng=en.srt --default-audio zho --out release.mp4 --json"
+      },
+      {
+        "heading": {
+          "en": "3 · Verify the delivery",
+          "zh": "3 核对交付件",
+          "ja": "3 · 納品ファイルを検証する"
+        },
+        "body": {
+          "en": "Recheck the final file for a single picture, intended defaults and matching video bytes and timing. Switch each language in the target player, checking dialogue, captions and sync at the start, midpoint and end. A language tag alone cannot detect the wrong mix.",
+          "zh": "在最终文件上重复核对。查看是否只有一路画面，默认轨正确，逐包内容和时间相同。然后用实际播放器切换每个语言，抽查开头、中间和结尾的对白、字幕和同步。仅靠语言标签无法识别放错的混音。",
+          "ja": "最終ファイルでも映像が一本だけか、既定トラックが意図どおりか、映像のバイト列とタイミングが元データに一致するかを再確認します。使用先のプレーヤーで各言語に切り替え、冒頭、中盤、末尾で台詞、字幕、同期を確認してください。言語タグだけではミックス音声の取り違えを検出できません。"
+        },
+        "code": "python3 -B tools/video-qc/video_qc.py release.mp4 --compare picture.mp4 --decode --json"
+      }
+    ],
+    "entry": "examples/media/demo.py",
+    "command": "python3 -B examples/media/demo.py"
+  }
+]

@@ -1,0 +1,504 @@
+[
+  {
+    "id": "import-hatchback",
+    "kind": "benchmark",
+    "type": "model-import",
+    "title": {
+      "en": "Five-door hatchback · import test",
+      "zh": "两厢车 · 转换与试渲",
+      "ja": "5ドアハッチバックの読み込みテスト"
+    },
+    "summary": {
+      "en": "The windows read dark in this light. Wheel contact, steering and rigging were not tested.",
+      "zh": "小样中的车窗偏暗。没有验证轮胎接地、转向或动画绑定。",
+      "ja": "この照明では窓が暗く見えました。車輪の接地、操舵、リギングは未検証です。"
+    },
+    "categories": [
+      "quality-control",
+      "rendering"
+    ],
+    "tags": [
+      "交通",
+      "汽车",
+      "车轮",
+      "玻璃",
+      "car",
+      "glTF",
+      "Blender",
+      "Metal"
+    ],
+    "evidence": "local",
+    "links": [
+      {
+        "label": "tevy",
+        "url": "https://tevy.dev/models/hatchback"
+      }
+    ],
+    "related": [
+      "tevy-hatchback",
+      "gltf-transform",
+      "gltf-validator",
+      "blender",
+      "openexr"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Setup",
+          "zh": "测试条件",
+          "ja": "検証条件"
+        },
+        "body": {
+          "en": "tevy v1-lod0 with glTF Transform 4.5.1. Expand EXT_meshopt_compression, KHR_mesh_quantization, KHR_texture_basisu. Check material values, then import into Blender 5.2.2 LTS. Apple M4 Pro, Cycles Metal, 384 × 384, 12 samples, AgX.",
+          "zh": "tevy v1-lod0，glTF Transform 4.5.1。解开 EXT_meshopt_compression、KHR_mesh_quantization、KHR_texture_basisu。复核材质后导入 Blender 5.2.2 LTS。Apple M4 Pro，Cycles Metal，384 × 384，12 采样，AgX。",
+          "ja": "tevy v1-lod0 を glTF Transform 4.5.1 で処理しました。EXT_meshopt_compression、KHR_mesh_quantization、KHR_texture_basisu を展開し、マテリアルの値を確認してから Blender 5.2.2 LTS に読み込みました。実行環境は Apple M4 Pro、Cycles Metal、384 × 384、12 サンプル、AgX です。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Measurements",
+          "zh": "实测结果",
+          "ja": "測定結果"
+        },
+        "body": {
+          "en": "After conversion, Khronos validator 2.0.0-dev.3.10 reported 0 errors and 2 warning(s). Imported 22 material(s) and 2 texture(s). World-axis bounds in Blender measured 2.030 × 4.099 × 1.465 m. The alpha preview and eight-channel EXR were checked.",
+          "zh": "转换后 Khronos 校验器 2.0.0-dev.3.10 报 0 个错误、2 条警告。读入 22 个材质、2 张纹理。Blender 世界轴包围盒为 2.030 × 4.099 × 1.465 米。已核对透明预览与 8 通道 EXR。",
+          "ja": "変換後に Khronos validator 2.0.0-dev.3.10 で検証したところ、エラーは 0 件、警告は 2 件でした。マテリアル 22 点とテクスチャ 2 点を読み込みました。Blender のワールド座標軸に沿った外接ボックスの寸法は 2.030 × 4.099 × 1.465 m でした。アルファ付きプレビューと8チャンネルの EXR を確認しました。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Limits",
+          "zh": "适用边界",
+          "ja": "検証範囲"
+        },
+        "body": {
+          "en": "The windows read dark in this light. Wheel contact, steering and rigging were not tested.",
+          "zh": "小样中的车窗偏暗。没有验证轮胎接地、转向或动画绑定。",
+          "ja": "この照明では窓が暗く見えました。車輪の接地、操舵、リギングは未検証です。"
+        }
+      }
+    ],
+    "date": "2026-12-25",
+    "verdict": "conditional",
+    "thumbnail": "benchmarks/images/tevy-hatchback.png"
+  },
+  {
+    "id": "import-harbour-crane-v2",
+    "kind": "benchmark",
+    "type": "model-import",
+    "title": {
+      "en": "Harbour container crane · import test",
+      "zh": "集装箱岸吊 · 转换与试渲",
+      "ja": "港湾用コンテナクレーンの読み込みテスト"
+    },
+    "summary": {
+      "en": "Wheel centres span about 18.00 × 30.48 m. A uniform scale cannot fit square supports. Tipping and contact require separate tests.",
+      "zh": "支点跨度约 18.00 × 30.48 米。等比缩放无法同时对齐正方形支座。倒伏和碰撞需另测。",
+      "ja": "車輪中心の間隔は約 18.00 × 30.48 m でした。全軸を同じ倍率で拡大縮小しても正方形の支点配置には合いません。転倒と接触には別途テストが必要です。"
+    },
+    "categories": [
+      "quality-control",
+      "rendering"
+    ],
+    "tags": [
+      "岸吊",
+      "港口",
+      "起重机",
+      "container",
+      "crane",
+      "glTF",
+      "Blender",
+      "Metal"
+    ],
+    "evidence": "local",
+    "links": [
+      {
+        "label": "tevy",
+        "url": "https://tevy.dev/models/harbour-crane"
+      }
+    ],
+    "related": [
+      "tevy-harbour-crane-v2",
+      "gltf-transform",
+      "gltf-validator",
+      "blender",
+      "openexr"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Setup",
+          "zh": "测试条件",
+          "ja": "検証条件"
+        },
+        "body": {
+          "en": "tevy v2-lod0 with glTF Transform 4.5.1. Expand EXT_meshopt_compression, KHR_mesh_quantization, KHR_texture_basisu. Check material values, then import into Blender 5.2.2 LTS. Apple M4 Pro, Cycles Metal, 384 × 384, 12 samples, AgX.",
+          "zh": "tevy v2-lod0，glTF Transform 4.5.1。解开 EXT_meshopt_compression、KHR_mesh_quantization、KHR_texture_basisu。复核材质后导入 Blender 5.2.2 LTS。Apple M4 Pro，Cycles Metal，384 × 384，12 采样，AgX。",
+          "ja": "tevy v2-lod0 を glTF Transform 4.5.1 で処理しました。EXT_meshopt_compression、KHR_mesh_quantization、KHR_texture_basisu を展開し、マテリアルの値を確認してから Blender 5.2.2 LTS に読み込みました。実行環境は Apple M4 Pro、Cycles Metal、384 × 384、12 サンプル、AgX です。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Measurements",
+          "zh": "实测结果",
+          "ja": "測定結果"
+        },
+        "body": {
+          "en": "After conversion, Khronos validator 2.0.0-dev.3.10 reported 0 errors and 8 warning(s). Imported 6 material(s) and 3 texture(s). World-axis bounds in Blender measured 52.000 × 97.090 × 52.845 m. The alpha preview and eight-channel EXR were checked.",
+          "zh": "转换后 Khronos 校验器 2.0.0-dev.3.10 报 0 个错误、8 条警告。读入 6 个材质、3 张纹理。Blender 世界轴包围盒为 52.000 × 97.090 × 52.845 米。已核对透明预览与 8 通道 EXR。",
+          "ja": "変換後に Khronos validator 2.0.0-dev.3.10 で検証したところ、エラーは 0 件、警告は 8 件でした。マテリアル 6 点とテクスチャ 3 点を読み込みました。Blender のワールド座標軸に沿った外接ボックスの寸法は 52.000 × 97.090 × 52.845 m でした。アルファ付きプレビューと8チャンネルの EXR を確認しました。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Limits",
+          "zh": "适用边界",
+          "ja": "検証範囲"
+        },
+        "body": {
+          "en": "Wheel centres span about 18.00 × 30.48 m. A uniform scale cannot fit square supports. Tipping and contact require separate tests.",
+          "zh": "支点跨度约 18.00 × 30.48 米。等比缩放无法同时对齐正方形支座。倒伏和碰撞需另测。",
+          "ja": "車輪中心の間隔は約 18.00 × 30.48 m でした。全軸を同じ倍率で拡大縮小しても正方形の支点配置には合いません。転倒と接触には別途テストが必要です。"
+        }
+      }
+    ],
+    "date": "2026-12-25",
+    "verdict": "conditional",
+    "thumbnail": "benchmarks/images/tevy-harbour-crane-v2.png"
+  },
+  {
+    "id": "import-shipping-container-40ft",
+    "kind": "benchmark",
+    "type": "model-import",
+    "title": {
+      "en": "40 ft shipping container · import test",
+      "zh": "40 英尺集装箱 · 转换与试渲",
+      "ja": "40 ft 海上コンテナの読み込みテスト"
+    },
+    "summary": {
+      "en": "Measured length was about 12.25 m. A 20 ft proxy needs new collision bounds and pivot points.",
+      "zh": "实测长约 12.25 米。如从 20 英尺代理换用此箱，应重建碰撞体和旋转中心。",
+      "ja": "実測した長さは約 12.25 m でした。20 ft 用の簡略モデルを流用する場合は、衝突判定範囲と回転中心の再設定が必要です。"
+    },
+    "categories": [
+      "quality-control",
+      "rendering"
+    ],
+    "tags": [
+      "集装箱",
+      "港区",
+      "物流",
+      "运输",
+      "cargo",
+      "glTF",
+      "Blender",
+      "Metal"
+    ],
+    "evidence": "local",
+    "links": [
+      {
+        "label": "tevy",
+        "url": "https://tevy.dev/models/shipping-container-40ft"
+      }
+    ],
+    "related": [
+      "tevy-shipping-container-40ft",
+      "gltf-transform",
+      "gltf-validator",
+      "blender",
+      "openexr"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Setup",
+          "zh": "测试条件",
+          "ja": "検証条件"
+        },
+        "body": {
+          "en": "tevy v1-lod0 with glTF Transform 4.5.1. Expand EXT_meshopt_compression, KHR_mesh_quantization, KHR_texture_basisu. Check material values, then import into Blender 5.2.2 LTS. Apple M4 Pro, Cycles Metal, 384 × 384, 12 samples, AgX.",
+          "zh": "tevy v1-lod0，glTF Transform 4.5.1。解开 EXT_meshopt_compression、KHR_mesh_quantization、KHR_texture_basisu。复核材质后导入 Blender 5.2.2 LTS。Apple M4 Pro，Cycles Metal，384 × 384，12 采样，AgX。",
+          "ja": "tevy v1-lod0 を glTF Transform 4.5.1 で処理しました。EXT_meshopt_compression、KHR_mesh_quantization、KHR_texture_basisu を展開し、マテリアルの値を確認してから Blender 5.2.2 LTS に読み込みました。実行環境は Apple M4 Pro、Cycles Metal、384 × 384、12 サンプル、AgX です。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Measurements",
+          "zh": "实测结果",
+          "ja": "測定結果"
+        },
+        "body": {
+          "en": "After conversion, Khronos validator 2.0.0-dev.3.10 reported 0 errors and 3 warning(s). Imported 3 material(s) and 3 texture(s). World-axis bounds in Blender measured 2.506 × 12.245 × 2.596 m. The alpha preview and eight-channel EXR were checked.",
+          "zh": "转换后 Khronos 校验器 2.0.0-dev.3.10 报 0 个错误、3 条警告。读入 3 个材质、3 张纹理。Blender 世界轴包围盒为 2.506 × 12.245 × 2.596 米。已核对透明预览与 8 通道 EXR。",
+          "ja": "変換後に Khronos validator 2.0.0-dev.3.10 で検証したところ、エラーは 0 件、警告は 3 件でした。マテリアル 3 点とテクスチャ 3 点を読み込みました。Blender のワールド座標軸に沿った外接ボックスの寸法は 2.506 × 12.245 × 2.596 m でした。アルファ付きプレビューと8チャンネルの EXR を確認しました。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Limits",
+          "zh": "适用边界",
+          "ja": "検証範囲"
+        },
+        "body": {
+          "en": "Measured length was about 12.25 m. A 20 ft proxy needs new collision bounds and pivot points.",
+          "zh": "实测长约 12.25 米。如从 20 英尺代理换用此箱，应重建碰撞体和旋转中心。",
+          "ja": "実測した長さは約 12.25 m でした。20 ft 用の簡略モデルを流用する場合は、衝突判定範囲と回転中心の再設定が必要です。"
+        }
+      }
+    ],
+    "date": "2026-12-25",
+    "verdict": "conditional",
+    "thumbnail": "benchmarks/images/tevy-shipping-container-40ft.png"
+  },
+  {
+    "id": "import-power-pylon",
+    "kind": "benchmark",
+    "type": "model-import",
+    "title": {
+      "en": "High-voltage pylon · import test",
+      "zh": "输电塔 · 转换与试渲",
+      "ja": "高圧送電鉄塔の読み込みテスト"
+    },
+    "summary": {
+      "en": "Thin bars break up in this still. The base is about 10 cm below the origin. Temporal stability is untested.",
+      "zh": "小图中的细杆有断续，底座低于原点约 10 厘米。静帧无法判断运动闪烁。",
+      "ja": "この静止画では細い部材が途切れて見えます。基部は原点より約 10 cm 下にあります。動画でのちらつきや安定性は未検証です。"
+    },
+    "categories": [
+      "quality-control",
+      "rendering"
+    ],
+    "tags": [
+      "电塔",
+      "钢架",
+      "电力",
+      "cable",
+      "glTF",
+      "Blender",
+      "Metal"
+    ],
+    "evidence": "local",
+    "links": [
+      {
+        "label": "tevy",
+        "url": "https://tevy.dev/models/power-pylon"
+      }
+    ],
+    "related": [
+      "tevy-power-pylon",
+      "gltf-transform",
+      "gltf-validator",
+      "blender",
+      "openexr"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Setup",
+          "zh": "测试条件",
+          "ja": "検証条件"
+        },
+        "body": {
+          "en": "tevy v2-lod0 with glTF Transform 4.5.1. Expand EXT_meshopt_compression, KHR_mesh_quantization, KHR_texture_basisu. Check material values, then import into Blender 5.2.2 LTS. Apple M4 Pro, Cycles Metal, 384 × 384, 12 samples, AgX.",
+          "zh": "tevy v2-lod0，glTF Transform 4.5.1。解开 EXT_meshopt_compression、KHR_mesh_quantization、KHR_texture_basisu。复核材质后导入 Blender 5.2.2 LTS。Apple M4 Pro，Cycles Metal，384 × 384，12 采样，AgX。",
+          "ja": "tevy v2-lod0 を glTF Transform 4.5.1 で処理しました。EXT_meshopt_compression、KHR_mesh_quantization、KHR_texture_basisu を展開し、マテリアルの値を確認してから Blender 5.2.2 LTS に読み込みました。実行環境は Apple M4 Pro、Cycles Metal、384 × 384、12 サンプル、AgX です。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Measurements",
+          "zh": "实测结果",
+          "ja": "測定結果"
+        },
+        "body": {
+          "en": "After conversion, Khronos validator 2.0.0-dev.3.10 reported 0 errors and 5 warning(s). Imported 5 material(s) and 7 texture(s). World-axis bounds in Blender measured 16.299 × 65.152 × 45.500 m. The alpha preview and eight-channel EXR were checked.",
+          "zh": "转换后 Khronos 校验器 2.0.0-dev.3.10 报 0 个错误、5 条警告。读入 5 个材质、7 张纹理。Blender 世界轴包围盒为 16.299 × 65.152 × 45.500 米。已核对透明预览与 8 通道 EXR。",
+          "ja": "変換後に Khronos validator 2.0.0-dev.3.10 で検証したところ、エラーは 0 件、警告は 5 件でした。マテリアル 5 点とテクスチャ 7 点を読み込みました。Blender のワールド座標軸に沿った外接ボックスの寸法は 16.299 × 65.152 × 45.500 m でした。アルファ付きプレビューと8チャンネルの EXR を確認しました。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Limits",
+          "zh": "适用边界",
+          "ja": "検証範囲"
+        },
+        "body": {
+          "en": "Thin bars break up in this still. The base is about 10 cm below the origin. Temporal stability is untested.",
+          "zh": "小图中的细杆有断续，底座低于原点约 10 厘米。静帧无法判断运动闪烁。",
+          "ja": "この静止画では細い部材が途切れて見えます。基部は原点より約 10 cm 下にあります。動画でのちらつきや安定性は未検証です。"
+        }
+      }
+    ],
+    "date": "2026-12-25",
+    "verdict": "conditional",
+    "thumbnail": "benchmarks/images/tevy-power-pylon.png"
+  },
+  {
+    "id": "import-quay-wall-straight-bollard",
+    "kind": "benchmark",
+    "type": "model-import",
+    "title": {
+      "en": "Straight quay with bollard · import test",
+      "zh": "系船柱码头岸墙 · 转换与试渲",
+      "ja": "係船柱付きの直線岸壁の読み込みテスト"
+    },
+    "summary": {
+      "en": "The wall extends about 7 m below its origin. Check the waterline and seams. Hull collision was not tested.",
+      "zh": "墙体向原点以下延伸约 7 米，需复核水位和接缝。未测试船舷碰撞。",
+      "ja": "岸壁の下端は原点より約 7 m 下にあります。水面との境界と継ぎ目を確認してください。船体との衝突は未検証です。"
+    },
+    "categories": [
+      "quality-control",
+      "rendering"
+    ],
+    "tags": [
+      "码头",
+      "岸墙",
+      "系缆桩",
+      "港口",
+      "quay",
+      "glTF",
+      "Blender",
+      "Metal"
+    ],
+    "evidence": "local",
+    "links": [
+      {
+        "label": "tevy",
+        "url": "https://tevy.dev/models/quay-wall-straight-bollard"
+      }
+    ],
+    "related": [
+      "tevy-quay-wall-straight-bollard",
+      "gltf-transform",
+      "gltf-validator",
+      "blender",
+      "openexr"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Setup",
+          "zh": "测试条件",
+          "ja": "検証条件"
+        },
+        "body": {
+          "en": "tevy v1-lod0 with glTF Transform 4.5.1. Expand EXT_meshopt_compression, KHR_mesh_quantization, KHR_texture_basisu. Check material values, then import into Blender 5.2.2 LTS. Apple M4 Pro, Cycles Metal, 384 × 384, 12 samples, AgX.",
+          "zh": "tevy v1-lod0，glTF Transform 4.5.1。解开 EXT_meshopt_compression、KHR_mesh_quantization、KHR_texture_basisu。复核材质后导入 Blender 5.2.2 LTS。Apple M4 Pro，Cycles Metal，384 × 384，12 采样，AgX。",
+          "ja": "tevy v1-lod0 を glTF Transform 4.5.1 で処理しました。EXT_meshopt_compression、KHR_mesh_quantization、KHR_texture_basisu を展開し、マテリアルの値を確認してから Blender 5.2.2 LTS に読み込みました。実行環境は Apple M4 Pro、Cycles Metal、384 × 384、12 サンプル、AgX です。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Measurements",
+          "zh": "实测结果",
+          "ja": "測定結果"
+        },
+        "body": {
+          "en": "After conversion, Khronos validator 2.0.0-dev.3.10 reported 0 errors and 1 warning(s). Imported 1 material(s) and 3 texture(s). World-axis bounds in Blender measured 10.000 × 10.620 × 7.670 m. The alpha preview and eight-channel EXR were checked.",
+          "zh": "转换后 Khronos 校验器 2.0.0-dev.3.10 报 0 个错误、1 条警告。读入 1 个材质、3 张纹理。Blender 世界轴包围盒为 10.000 × 10.620 × 7.670 米。已核对透明预览与 8 通道 EXR。",
+          "ja": "変換後に Khronos validator 2.0.0-dev.3.10 で検証したところ、エラーは 0 件、警告は 1 件でした。マテリアル 1 点とテクスチャ 3 点を読み込みました。Blender のワールド座標軸に沿った外接ボックスの寸法は 10.000 × 10.620 × 7.670 m でした。アルファ付きプレビューと8チャンネルの EXR を確認しました。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Limits",
+          "zh": "适用边界",
+          "ja": "検証範囲"
+        },
+        "body": {
+          "en": "The wall extends about 7 m below its origin. Check the waterline and seams. Hull collision was not tested.",
+          "zh": "墙体向原点以下延伸约 7 米，需复核水位和接缝。未测试船舷碰撞。",
+          "ja": "岸壁の下端は原点より約 7 m 下にあります。水面との境界と継ぎ目を確認してください。船体との衝突は未検証です。"
+        }
+      }
+    ],
+    "date": "2026-12-25",
+    "verdict": "conditional",
+    "thumbnail": "benchmarks/images/tevy-quay-wall-straight-bollard.png"
+  },
+  {
+    "id": "import-street-lamp",
+    "kind": "benchmark",
+    "type": "model-import",
+    "title": {
+      "en": "Street lamp · import test",
+      "zh": "街灯 · 转换与试渲",
+      "ja": "街路灯の読み込みテスト"
+    },
+    "summary": {
+      "en": "The base sits about 10 cm below the origin. Two tangent warnings remain. Night lighting was not tested.",
+      "zh": "基座比原点低约 10 厘米，仍有两条切线警告。未测夜景照明。",
+      "ja": "基部は原点より約 10 cm 下にあります。接線に関する警告が2件残りました。夜間のライティングは未検証です。"
+    },
+    "categories": [
+      "quality-control",
+      "rendering"
+    ],
+    "tags": [
+      "路灯",
+      "灯杆",
+      "街景",
+      "lamp",
+      "glTF",
+      "Blender",
+      "Metal"
+    ],
+    "evidence": "local",
+    "links": [
+      {
+        "label": "tevy",
+        "url": "https://tevy.dev/models/street-lamp"
+      }
+    ],
+    "related": [
+      "tevy-street-lamp",
+      "gltf-transform",
+      "gltf-validator",
+      "blender",
+      "openexr"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Setup",
+          "zh": "测试条件",
+          "ja": "検証条件"
+        },
+        "body": {
+          "en": "tevy v1-lod0 with glTF Transform 4.5.1. Expand EXT_meshopt_compression, KHR_mesh_quantization, KHR_texture_basisu. Check material values, then import into Blender 5.2.2 LTS. Apple M4 Pro, Cycles Metal, 384 × 384, 12 samples, AgX.",
+          "zh": "tevy v1-lod0，glTF Transform 4.5.1。解开 EXT_meshopt_compression、KHR_mesh_quantization、KHR_texture_basisu。复核材质后导入 Blender 5.2.2 LTS。Apple M4 Pro，Cycles Metal，384 × 384，12 采样，AgX。",
+          "ja": "tevy v1-lod0 を glTF Transform 4.5.1 で処理しました。EXT_meshopt_compression、KHR_mesh_quantization、KHR_texture_basisu を展開し、マテリアルの値を確認してから Blender 5.2.2 LTS に読み込みました。実行環境は Apple M4 Pro、Cycles Metal、384 × 384、12 サンプル、AgX です。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Measurements",
+          "zh": "实测结果",
+          "ja": "測定結果"
+        },
+        "body": {
+          "en": "After conversion, Khronos validator 2.0.0-dev.3.10 reported 0 errors and 2 warning(s). Imported 1 material(s) and 3 texture(s). World-axis bounds in Blender measured 0.500 × 2.320 × 8.100 m. The alpha preview and eight-channel EXR were checked.",
+          "zh": "转换后 Khronos 校验器 2.0.0-dev.3.10 报 0 个错误、2 条警告。读入 1 个材质、3 张纹理。Blender 世界轴包围盒为 0.500 × 2.320 × 8.100 米。已核对透明预览与 8 通道 EXR。",
+          "ja": "変換後に Khronos validator 2.0.0-dev.3.10 で検証したところ、エラーは 0 件、警告は 2 件でした。マテリアル 1 点とテクスチャ 3 点を読み込みました。Blender のワールド座標軸に沿った外接ボックスの寸法は 0.500 × 2.320 × 8.100 m でした。アルファ付きプレビューと8チャンネルの EXR を確認しました。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Limits",
+          "zh": "适用边界",
+          "ja": "検証範囲"
+        },
+        "body": {
+          "en": "The base sits about 10 cm below the origin. Two tangent warnings remain. Night lighting was not tested.",
+          "zh": "基座比原点低约 10 厘米，仍有两条切线警告。未测夜景照明。",
+          "ja": "基部は原点より約 10 cm 下にあります。接線に関する警告が2件残りました。夜間のライティングは未検証です。"
+        }
+      }
+    ],
+    "date": "2026-12-25",
+    "verdict": "conditional",
+    "thumbnail": "benchmarks/images/tevy-street-lamp.png"
+  }
+]

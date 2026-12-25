@@ -1,0 +1,85 @@
+[
+  {
+    "id": "video-review-test",
+    "kind": "benchmark",
+    "type": "format-test",
+    "title": {
+      "en": "Round-trip review notes at 24000/1001 fps",
+      "zh": "24000/1001 帧率的审片意见往返测试",
+      "ja": "24000/1001 fps のレビューメモの書き出しと再読込"
+    },
+    "summary": {
+      "en": "Three notes and four shot markers survived export and reimport. Invalid timestamps and mismatched dimensions were rejected. The test used a silent 72-frame clip.",
+      "zh": "用 72 帧静音样片导出并重新导入，三条意见和四个镜头标记均保留。时间戳错误和画幅不符的记录被拒绝。",
+      "ja": "72 フレームの無音動画でメモ 3 件とカットマーカー 4 件を書き出し、再読込後もすべて保持されました。時刻の誤りと画面サイズの不一致は拒否されました。"
+    },
+    "categories": [
+      "quality-control",
+      "post-production"
+    ],
+    "tags": [
+      "CFR",
+      "JSON",
+      "VP9",
+      "review",
+      "shot markers",
+      "审片",
+      "逐帧",
+      "メモ",
+      "コマ送り"
+    ],
+    "evidence": "local",
+    "verdict": "pass",
+    "links": [],
+    "related": [
+      "video-review",
+      "ffmpeg"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Reproduce the checks",
+          "zh": "复现步骤",
+          "ja": "再現手順"
+        },
+        "body": {
+          "en": "On macOS arm64, FFmpeg 9.1 generated a silent 640×360 VP9 pattern. FFprobe counted 72 frames over 3.003 seconds. Open the clip and import examples/video-review/review.json. The Python 3.14.7 tests below cover the file format. Browser interactions were tested separately in headless Chromium 153.",
+          "zh": "在 macOS arm64 上使用 FFmpeg 9.1 生成 640×360 静音 VP9 测试片。FFprobe 计得 72 帧，片长 3.003 秒。打开样片，导入 examples/video-review/review.json。下方 Python 3.14.7 测试覆盖文件格式，浏览器交互在无界面 Chromium 153 中单独验证。",
+          "ja": "macOS arm64 上の FFmpeg 9.1 で 640×360 の無音 VP9 テスト動画を作成しました。FFprobe で 3.003 秒、72 フレームと確認しました。動画を開き、examples/video-review/review.json を読み込みます。下の Python 3.14.7 テストはファイル形式を検証します。画面操作はヘッドレス Chromium 153 で別途確認しました。"
+        },
+        "code": "mkdir -p output/review\nffmpeg -nostdin -n -v error -f lavfi -i testsrc2=size=640x360:rate=24000/1001 -frames:v 72 -an -c:v libvpx-vp9 -threads 2 -speed 4 -g 24 -pix_fmt yuv420p output/review/preview.webm\npython3 -B examples/video-review/test_review.py -v"
+      },
+      {
+        "heading": {
+          "en": "From first note to final frame",
+          "zh": "从首条意见到末帧",
+          "ja": "最初のメモから最終フレームまで"
+        },
+        "body": {
+          "en": "Playback started paused. At frames 24 and 48 the browser reported 1.001 and 2.002 seconds. At 71 the measured 2.961 seconds differed from the 2.961292-second target by −0.292 ms. Added a note in Japanese at 71 and a shot at 70, exported, switched to Chinese and reopened the file. The original two notes kept null presentation times.",
+          "zh": "视频打开后暂停。第 24、48 帧的呈现时间分别为 1.001、2.002 秒。第 71 帧的呈现时间为 2.961 秒，与目标 2.961292 秒相差 −0.292 毫秒。在第 71 帧添加日文意见，第 70 帧添加镜头，导出后切到中文重新导入。原有两条意见的呈现时间仍为空。",
+          "ja": "動画は一時停止で開きました。フレーム 24 と 48 の表示時刻は 1.001 秒と 2.002 秒でした。71 では表示時刻 2.961 秒と目標 2.961292 秒の差は −0.292 ミリ秒でした。71 に日本語のメモ、70 にカットを追加して書き出し、中国語に切り替えて読み込みました。既存のメモ 2 件の表示時刻は未取得のままです。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Limits and failure cases",
+          "zh": "边界与反例",
+          "ja": "制約と異常系"
+        },
+        "body": {
+          "en": "Frame 72 was outside the clip. Unknown fields, a wrong target time and different dimensions left prior notes intact. A direct local file check covered initial rendering. Interaction tests used an isolated local server. These observations do not establish frame accuracy on other browsers, variable-rate sources or production media.",
+          "zh": "第 72 帧越界。导入未知字段、错误目标时间或不同画幅的文件后，原意见均保留。本地文件直开检查了初始界面，交互测试使用隔离的本地服务器。未据此判定其他浏览器、可变帧率或生产片源的准确性。",
+          "ja": "フレーム 72 は範囲外です。未知の項目、目標時刻の誤り、画面サイズの違いがあるファイルを読み込んでも既存のメモは保持されました。ローカルファイルの直接起動では初期表示を確認し、操作試験には隔離したローカルサーバーを使いました。他のブラウザや可変フレームレート、本番素材の精度は未検証です。"
+        }
+      }
+    ],
+    "version": "1.0.0",
+    "platforms": [
+      "macOS"
+    ],
+    "date": "2026-12-25",
+    "entry": "examples/video-review/test_review.py",
+    "command": "python3 -B examples/video-review/test_review.py -v"
+  }
+]

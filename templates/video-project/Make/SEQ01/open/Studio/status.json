@@ -1,0 +1,11 @@
+{
+  "id": "open",
+  "kind": "segment",
+  "goal": "风筝升起，掠过夕阳。 Follow the kite as it rises and crosses the evening sky.",
+  "feedback": [],
+  "Processing": [],
+  "Finished": [
+    "v001"
+  ],
+  "selected": "v001"
+}

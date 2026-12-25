@@ -1,0 +1,85 @@
+[
+  {
+    "id": "exr-check-test",
+    "kind": "benchmark",
+    "type": "format-test",
+    "title": {
+      "en": "Finding invalid depth in a layered EXR",
+      "zh": "多层 EXR 中的异常深度值",
+      "ja": "多層 EXR の不正な深度値を検出"
+    },
+    "summary": {
+      "en": "The eight left-layer channels passed. Scanning all channels found the planted infinity at (3, 1) in the right depth plane. An ambiguous preset request was refused.",
+      "zh": "指定左层后八通道通过。全图检查在右层深度通道的像素 (3, 1) 找到预置的无穷值。未选层的八通道请求被拒绝。",
+      "ja": "Left レイヤーでは全8チャンネルが検査に合格しました。全チャンネルを走査すると Right の深度チャンネルの (3, 1) に入れた無限大を検出しました。対象レイヤーを特定できないプリセット指定は拒否されました。"
+    },
+    "categories": [
+      "quality-control",
+      "compositing"
+    ],
+    "tags": [
+      "EXR",
+      "多层",
+      "通道",
+      "深度",
+      "覆盖率",
+      "float32",
+      "NaN",
+      "alpha",
+      "OpenEXR"
+    ],
+    "evidence": "local",
+    "verdict": "pass",
+    "links": [],
+    "related": [
+      "exr-check",
+      "openexr"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Generate and read back",
+          "zh": "生成与回读",
+          "ja": "生成と読み戻し"
+        },
+        "body": {
+          "en": "Write and read temporary EXRs on macOS arm64 with Python 3.12.13, OpenEXR 3.5.5 and NumPy 2.5.5. First use eight 6×4 float32 planes to check alpha. Then compare all-channel, selected and ambiguous preset requests on 16 channels across Left and Right layers.",
+          "zh": "在 macOS arm64、Python 3.12.13、OpenEXR 3.5.5、NumPy 2.5.5 上写入并回读临时 EXR。先用 6×4 的八通道 float32 数组验证透明度。再用 Left 和 Right 两层共 16 个通道，对比全图、指定层和未指定层的结果。",
+          "ja": "macOS arm64、Python 3.12.13、OpenEXR 3.5.5、NumPy 2.5.5 で一時的な EXR を書き出して読み戻しました。まず 6×4 の float32 データ8チャンネルでアルファを確認しました。次に Left と Right の計 16 チャンネルで、全チャンネル検査、レイヤー指定、レイヤーを特定できないプリセット指定の結果を比較しました。"
+        },
+        "code": "python3 -B examples/exr-check/demo.py\npython3 -B examples/exr-check/test_exr.py -v"
+      },
+      {
+        "heading": {
+          "en": "Findings",
+          "zh": "检查结果",
+          "ja": "結果"
+        },
+        "body": {
+          "en": "Of 24 pixels, 16 had positive alpha and 8 reached 0.999. Coverage measured 0.666667 and opaque fraction 0.333333. The preset reported two candidates until Left was specified. Its eight planes passed. The full scan found a single infinity in Right.Depth.Z at absolute pixel (3, 1). Both inputs remained unchanged.",
+          "zh": "24 个像素中，16 个透明度大于 0，8 个达到 0.999。覆盖率 0.666667，不透明比例 0.333333。未指定前缀时报告两个候选层，指定 Left 后八通道通过。全图扫描检出 Right.Depth.Z 的一个无穷值，绝对像素坐标为 (3, 1)。两份源文件均未改变。",
+          "ja": "24 ピクセルのうち 16 ピクセルでアルファが正の値となり、8 ピクセルが 0.999 に達しました。被覆率は 0.666667、不透明な画素の割合は 0.333333 でした。プリセットは Left を指定するまで二つの候補を表示し、指定後はその8チャンネルすべてが合格しました。全体走査で Right.Depth.Z の絶対ピクセル座標 (3, 1) だけに無限大を検出しました。入力ファイルはどちらも変更されていません。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Limits and failure cases",
+          "zh": "边界与反例",
+          "ja": "検証範囲と異常系"
+        },
+        "body": {
+          "en": "Additional tests covered half floats, unsigned integers, offset windows, single-level tiles, missing planes, empty or out-of-range alpha, NaN, truncation and missing dependencies. Multipart and subsampled inputs were refused. These small synthetic checks do not measure long sequences, production images, visual quality or peak memory.",
+          "zh": "另测半精度、整数、数据窗口偏移、单层瓦片、缺通道、空透明度、越界透明度、NaN、截断文件和缺失依赖。拒绝多部件及降采样文件。结果只说明这组小型合成数据的检查行为，未评估长序列、真实场景、画质或峰值内存。",
+          "ja": "半精度浮動小数点、符号なし整数、原点をずらしたデータウィンドウ、単一レベルのタイル、チャンネルの欠落、空または範囲外のアルファ、NaN、途中で切れたファイル、依存パッケージの欠落も確認しました。マルチパートとサブサンプリングされた入力は拒否されました。小規模な合成データでの確認に限り、長い連番、本番画像、画質、メモリ使用量のピークは評価していません。"
+        }
+      }
+    ],
+    "version": "1.0.0",
+    "platforms": [
+      "macOS"
+    ],
+    "date": "2026-12-25",
+    "entry": "examples/exr-check/test_exr.py",
+    "command": "python3 -B examples/exr-check/test_exr.py -v"
+  }
+]

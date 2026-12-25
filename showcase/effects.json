@@ -1,0 +1,346 @@
+[
+  {
+    "id": "cargo-ship-flip",
+    "kind": "showcase",
+    "type": "case-study",
+    "title": {
+      "en": "Cargo Ship FLIP Sim · layering a wake",
+      "zh": "Cargo Ship FLIP Sim · 船尾白水分层",
+      "ja": "Cargo Ship FLIP Sim · 航跡をレイヤーに分けて作る"
+    },
+    "summary": {
+      "en": "Study how Anthony_Juno_Han separates a ship, a local tank, distant ocean and wake.",
+      "zh": "从 Anthony_Juno_Han 的作品观察船体、局部水槽、远海和尾流怎样分开处理。",
+      "ja": "Anthony_Juno_Han が船体、局所的な水槽、遠方の海面、航跡をどう分けて扱ったかを学ぶ。"
+    },
+    "categories": [
+      "simulation",
+      "vfx",
+      "compositing"
+    ],
+    "tags": [
+      "货轮",
+      "尾流",
+      "白水",
+      "ship",
+      "propeller wake",
+      "FLIP",
+      "Nuke",
+      "Mantra"
+    ],
+    "evidence": "community",
+    "links": [
+      {
+        "label": "Cargo Ship FLIP Sim",
+        "url": "https://www.sidefx.com/gallery/houdini-flip-simulation-of-a-cargo-ship-plus-whitewater-sim/"
+      },
+      {
+        "label": "Applied Houdini · Liquids III",
+        "url": "https://www.sidefx.com/tutorials/applied-houdini-liquids-iii-ocean-flat-tank/"
+      }
+    ],
+    "related": [
+      "blender-ocean",
+      "houdini-flip"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Artist breakdown",
+          "zh": "作者公开的做法",
+          "ja": "制作者による解説"
+        },
+        "body": {
+          "en": "The artist describes a narrow-band FLIP tank around the vessel and an extra whitewater source at the propeller. Mantra renders the ship, dynamic water, distant sea and foam separately for compositing in Nuke.",
+          "zh": "船体附近采用窄带 FLIP 水槽。作者给推进器尾流增加独立白水源，用 Mantra 分别渲染船、模拟水面、远海与泡沫，再在 Nuke 中合成。",
+          "ja": "作者によると、船の周囲にはナローバンド方式の FLIP 水槽を使い、プロペラの位置にホワイトウォーターの発生源を追加した。船、水の動きを計算した部分、遠くの海、泡を Mantra で別々にレンダリングし、Nuke で合成している。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested trial",
+          "zh": "建议试做",
+          "ja": "試し方"
+        },
+        "body": {
+          "en": "Tow a sloped proxy hull at constant speed. Lock the camera and speed, then compare renders with and without the added whitewater source. Check where the wake begins and whether the boundary between ocean and tank drifts.",
+          "zh": "用有坡面的简船体做匀速测试。锁住船速与相机，分别渲染关掉和打开额外白水源的两版。看尾迹是否从推进器处开始，远近水面交界是否随镜头漂移。",
+          "ja": "傾斜のある簡易船体を一定の速度で引く。カメラと船速を固定し、追加したホワイトウォーターの発生源のオンとオフでレンダリング結果を比べる。航跡の始まる位置と、遠くの海面と水槽の境界がずれないかを確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Scope and limits",
+          "zh": "适用范围",
+          "ja": "適用範囲と制約"
+        },
+        "body": {
+          "en": "The gallery documents the method. No reusable project or asset rights were verified. The paid flat-tank lesson by Steven Knipping is an independent comparison.",
+          "zh": "画廊说明可供研究，未确认提供工程或素材许可。另列 Steven Knipping 的付费平水槽课程作方法对照，两者是独立来源。",
+          "ja": "ギャラリーで確認できるのは制作方法。再利用可能なプロジェクトの提供や素材の利用許諾は確認していない。Steven Knipping による静水槽（Flat Tank）の有料講座は、比較用の独立した資料。"
+        }
+      }
+    ],
+    "license": "Check source"
+  },
+  {
+    "id": "ocean-beach-long-shot",
+    "kind": "showcase",
+    "type": "case-study",
+    "title": {
+      "en": "Ocean Beach Long Shot · shoreline resolution",
+      "zh": "Ocean Beach Long Shot · 岸线分辨率",
+      "ja": "Ocean Beach Long Shot · 波打ち際の解像度"
+    },
+    "summary": {
+      "en": "Sajad Alavi varies particle spacing between the ocean and shore, with separate wetness and whitewater passes.",
+      "zh": "手动核权。Sajad Alavi 为大范围海面与近岸破浪设置不同粒子间距，单独处理湿痕和白水。",
+      "ja": "利用条件は担当者が直接確認する。Sajad Alavi は沖と波打ち際で粒子間隔を変え、濡れ跡とホワイトウォーターを別々のパスで処理している。"
+    },
+    "categories": [
+      "simulation",
+      "vfx",
+      "rendering",
+      "compositing"
+    ],
+    "tags": [
+      "beach",
+      "ocean",
+      "shoreline",
+      "whitewater",
+      "wetmap",
+      "Houdini",
+      "海面",
+      "滩涂",
+      "泡沫",
+      "破浪",
+      "手动核权",
+      "manual-review"
+    ],
+    "evidence": "community",
+    "links": [
+      {
+        "label": "SideFX Gallery",
+        "url": "https://www.sidefx.com/gallery/ocean-beach-long-shot-hip-file/"
+      },
+      {
+        "label": "Author’s project",
+        "url": "https://sajadalavi.gumroad.com/l/pereku"
+      }
+    ],
+    "related": [
+      "houdini-flip",
+      "blender-ocean",
+      "cargo-ship-flip"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Published setup",
+          "zh": "作者披露",
+          "ja": "公開された設定"
+        },
+        "body": {
+          "en": "The artist lists particle separations of 0.05 offshore and 0.03 on the shoreline. Wetness, whitewater and horizon extension are separate concerns. Karma CPU renders the layers for Nuke.",
+          "zh": "作者在商品页说明远海与岸线的粒子间距分别为 0.05 和 0.03，另做湿痕、白水和远海延伸。作者采用 Karma CPU 渲染，分层交给 Nuke。",
+          "ja": "作者の記載では粒子間隔は沖で 0.05、波打ち際で 0.03。濡れ跡、ホワイトウォーター、水平線までの海面の延長を個別に扱い、Karma CPU で各レイヤーをレンダリングして Nuke に渡している。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested trial",
+          "zh": "建议试做",
+          "ja": "試し方"
+        },
+        "body": {
+          "en": "Use a narrow slope and a single retreating wave. Compare a uniform tank with a finer shoreline zone. Keep the camera fixed. Examine boundary seams, crest discontinuities, receding wet marks and flicker.",
+          "zh": "只搭一个窄坡和一次退浪。比较单一水槽和近岸细分两版，用相同相机检查远近接缝、浪尖断层、回水湿痕与逐帧闪动。",
+          "ja": "幅の狭い斜面と 1 回の引き波を用意する。カメラを固定し、水槽全体を一様な解像度にした場合と、波打ち際だけ細かくした場合を比較する。境界の継ぎ目、波頭の途切れ、水が引いた後の濡れ跡、ちらつきを調べる。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Scope and limits",
+          "zh": "适用范围",
+          "ja": "適用範囲と制約"
+        },
+        "body": {
+          "en": "The project is sold separately. The artist estimates roughly 1 TB of cache space. The spacing values are specific to that scene scale. The files were not purchased, downloaded or tested. Check the author’s rights terms.",
+          "zh": "Gumroad 上的工程收费，作者估计缓存约 1 TB。间距只适用于其场景比例。未购买、下载或验证工程，具体作品使用和再分发权须查作者条款。",
+          "ja": "プロジェクトは別売り。作者によるとキャッシュの見積もりは約 1 TB。粒子間隔はこのシーンの縮尺に合わせた値である。ファイルの購入、ダウンロード、動作検証はいずれも行っていない。利用にあたっては作者が示す許諾条件を確認する。"
+        }
+      }
+    ],
+    "license": "Check source",
+    "cost": "paid"
+  },
+  {
+    "id": "fractured-by-fire",
+    "kind": "showcase",
+    "type": "case-study",
+    "title": {
+      "en": "Fractured by Fire · sequencing different materials",
+      "zh": "Fractured by Fire · 多种材料的破坏顺序",
+      "ja": "Fractured by Fire · 材料ごとに壊れる順序を演出する"
+    },
+    "summary": {
+      "en": "Eva Chan distinguishes concrete, glass, wood and rebar, controlling debris with masks.",
+      "zh": "Eva Chan 将混凝土、玻璃、木材和钢筋分开处理，并用遮罩控制碎屑。",
+      "ja": "Eva Chan はコンクリート、ガラス、木材、鉄筋を分け、マスクで破片の動きを制御している。"
+    },
+    "categories": [
+      "simulation",
+      "vfx",
+      "compositing"
+    ],
+    "tags": [
+      "RBD",
+      "破坏",
+      "建筑",
+      "木材",
+      "混凝土",
+      "钢筋",
+      "Pyro",
+      "Houdini",
+      "Nuke",
+      "destruction"
+    ],
+    "evidence": "community",
+    "links": [
+      {
+        "label": "Fractured by Fire",
+        "url": "https://www.sidefx.com/gallery/fractured-by-fire/"
+      },
+      {
+        "label": "Building Destruction",
+        "url": "https://www.sidefx.com/tutorials/building-destruction-rbd-bullet-solver/"
+      }
+    ],
+    "related": [
+      "houdini-guided-fracture",
+      "houdini-wire",
+      "houdini-fireball"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Gallery notes",
+          "zh": "画廊说明",
+          "ja": "ギャラリーの解説"
+        },
+        "body": {
+          "en": "The artist describes a procedural destruction setup in Houdini 21, with Vellum, Pyro and controls for debris. Karma and Nuke handle the lighting, renders and composite.",
+          "zh": "作者在 Houdini 21 中使用按材质区分的程序化破坏流程，辅以 Vellum、Pyro 和碎屑控制。灯光与最终画面经 Karma 和 Nuke 处理。",
+          "ja": "作者の解説では Houdini 21 でプロシージャルな破壊の仕組みを組み、Vellum、Pyro、破片の制御を取り入れている。照明、レンダリング、合成には Karma と Nuke を使っている。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested trial",
+          "zh": "建议试做",
+          "ja": "試し方"
+        },
+        "body": {
+          "en": "Build an independent one-bay frame. Color-code concrete, glazing and ties. Disable smoke and inspect the order of cracks, detachments and hanging parts. Add dust at break locations and compare readability.",
+          "zh": "自己搭一个单跨框架，混凝土、窗玻璃和连接筋分色。先关掉烟尘，检查裂开、脱落和构件牵连的顺序。再让尘土跟随断裂位置，比较遮挡前后的动作可读性。",
+          "ja": "1 スパンの骨組みを自作し、コンクリート、窓ガラス、つなぎ材を色分けする。煙を消した状態で、ひび割れ、脱落、部材がぶら下がる動きの順序を見る。破断箇所に粉じんを加え、動きの読み取りやすさを比べる。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Scope and limits",
+          "zh": "适用范围",
+          "ja": "適用範囲と制約"
+        },
+        "body": {
+          "en": "Use the published breakdown as reference. Kenny Lammers’s separate tutorial demonstrates a basic building setup. No reusable source scene or media rights were obtained.",
+          "zh": "只参考公开拆解。另列 Kenny Lammers 的独立教学演示基础楼体刚体流程。未取得作者原工程或素材复用许可。",
+          "ja": "公開された制作解説を参考にする。Kenny Lammers の別のチュートリアルでは、建物の基本的な設定を学べる。元のシーンや映像素材を再利用する権利は取得していない。"
+        }
+      }
+    ],
+    "license": "Check source"
+  },
+  {
+    "id": "skyfire-descent",
+    "kind": "showcase",
+    "type": "case-study",
+    "title": {
+      "en": "SkyFire Descent · matching render segments",
+      "zh": "SkyFire Descent · 分段渲染与对帧",
+      "ja": "SkyFire Descent · 分割レンダリングのつなぎ目をそろえる"
+    },
+    "summary": {
+      "en": "The grandvisionsai Three.js project describes locking camera timing and comparing devices before splitting a render.",
+      "zh": "手动核权。grandvisionsai 用 Three.js 先固定运镜，再比对不同设备上的同一帧，最后分段渲染。",
+      "ja": "利用権は担当者が直接確認する。grandvisionsai の Three.js プロジェクトでは、レンダリングを分割する前にカメラワークのタイミングを固定し、デバイス間で出力を比較した手順を説明している。"
+    },
+    "categories": [
+      "cinematography",
+      "animation",
+      "rendering",
+      "pipeline"
+    ],
+    "tags": [
+      "Three.js",
+      "camera",
+      "运动模糊",
+      "运镜",
+      "分段渲染",
+      "多机",
+      "render farm",
+      "manual-review",
+      "手动核权"
+    ],
+    "evidence": "community",
+    "links": [
+      {
+        "label": "Project",
+        "url": "https://github.com/grandvisionsai/SkyFire-Descent-Astra"
+      }
+    ],
+    "related": [
+      "blender-tracking",
+      "cycles-metal"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Author’s workflow",
+          "zh": "作者的流程",
+          "ja": "作者の制作手順"
+        },
+        "body": {
+          "en": "The README describes locking eight camera moves and paths before scene refinement. The team compared one frame locally and in the cloud, then split two minutes into 30 segments of 240 frames. The published movie is a separate viewing encode.",
+          "zh": "作者在 README 中说明先固定八段运镜和路径，细化场景后比对本地与云端的同一帧，再把两分钟画面拆成 30 段、每段 240 帧渲染。仓库影片为另行压缩的观看版。",
+          "ja": "README によると、シーンの細部を作り込む前に 8 つのカメラワークと軌道を固定した。チームは同じ 1 フレームをローカルとクラウドで比較し、2 分の映像を 240 フレームずつ 30 区間に分けた。公開映像は視聴用に別途エンコードしたもの。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested trial",
+          "zh": "建议试做",
+          "ja": "試し方"
+        },
+        "body": {
+          "en": "Make a separate test with three rows of boxes and a moving camera. Fix random seeds and absolute frame numbers. Render continuously, then in two segments with two overlapping frames. Compare pose, shadows and motion blur.",
+          "zh": "自建三排方盒和一条飞行相机轨迹，统一随机种子和绝对帧号。先连续渲染，再分两段渲染并多算两张重叠帧。比较相机位置、阴影和运动模糊。",
+          "ja": "箱を 3 列に並べ、動くカメラを使って独立したテストを作る。乱数シードと絶対フレーム番号を固定する。通しでレンダリングした後、2 フレーム重なるように 2 区間に分けてレンダリングし、カメラの位置と姿勢、影、モーションブラーを比較する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Scope and limits",
+          "zh": "适用范围",
+          "ja": "適用範囲と制約"
+        },
+        "body": {
+          "en": "This review covers the project notes only. No local reproduction or reusable license for the code, media or bundled dependencies was established. Consult the write-up and verify rights separately.",
+          "zh": "这里只核对项目说明，未复跑。未确认仓库代码、媒体或第三方目录可重用的许可证。请只查阅公开介绍，工程实现和素材需分别核权。",
+          "ja": "今回確認したのはプロジェクトの説明のみ。ローカルでの再現は行っておらず、コード、メディア、同梱の依存ライブラリの再利用を認めるライセンスも確認できていない。公開資料を参照し、権利は個別に確認する。"
+        }
+      }
+    ],
+    "license": "Check source"
+  }
+]

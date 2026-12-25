@@ -1,0 +1,22 @@
+{
+  "edit": "card-pass-v1",
+  "fps": [24, 1],
+  "sample_rate": 48000,
+  "frames": 144,
+  "shots": [
+    {
+      "id": "wide",
+      "in": 0,
+      "out": 72,
+      "handles": [0, 6],
+      "events": {"offer": 48}
+    },
+    {
+      "id": "hands",
+      "in": 72,
+      "out": 144,
+      "handles": [6, 0],
+      "events": {"touch": 84, "grip": 88, "release": 96}
+    }
+  ]
+}

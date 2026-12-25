@@ -1,0 +1,2155 @@
+[
+  {
+    "id": "blender-translucent",
+    "kind": "catalog",
+    "type": "documentation",
+    "title": {
+      "en": "Blender Translucent BSDF",
+      "zh": "Blender 半透明着色器",
+      "ja": "Blender の半透明 BSDF（Translucent BSDF）"
+    },
+    "summary": {
+      "en": "A backlight study for thin leaves in close view. Diffuse transmission can shape the light on the reverse side.",
+      "zh": "近景薄叶背光测试。可用漫透射分量控制被太阳照亮的叶背。",
+      "ja": "逆光を受ける薄い葉を近くから観察する。拡散透過で葉の裏側に回る光を調整できる。"
+    },
+    "categories": [
+      "materials",
+      "rendering"
+    ],
+    "tags": [
+      "Blender",
+      "透光",
+      "叶片",
+      "shader",
+      "foliage"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Blender 4.3 Manual · Translucent BSDF",
+        "url": "https://docs.blender.org/manual/en/4.3/render/shader_nodes/shader/translucent.html"
+      },
+      {
+        "label": "Blender 4.3 Manual · Licence",
+        "url": "https://docs.blender.org/manual/en/4.3/copyright.html"
+      }
+    ],
+    "related": [
+      "blender",
+      "ph-fern-02"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Controlled comparison",
+          "zh": "同机位对照",
+          "ja": "条件をそろえて比較"
+        },
+        "body": {
+          "en": "Mix Translucent BSDF with a reflective shader. Lock exposure and leaf orientation and vary only the mix weight. Compare reverse brightness, cast shadows and vein contrast from both sides.",
+          "zh": "按手册接入半透明 BSDF，和反射着色器按比例混合。固定曝光与叶片朝向，仅改变混合权重。拍正反面，检查叶背亮度、投影和叶脉对比。",
+          "ja": "半透明 BSDF と反射シェーダーを混ぜる。露出と葉の向きを固定し、混合比だけを変える。表と裏の両方から、葉裏の明るさ、落ちる影、葉脈のコントラストを見比べる。"
+        }
+      }
+    ],
+    "license": "Manual · CC BY-SA 4.0 or later, except where noted",
+    "cost": "free",
+    "platforms": [],
+    "version": "4.3"
+  },
+  {
+    "id": "blendswap-esh-2501",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "ESH-2501 Modern Fighter Jet",
+      "zh": "ESH-2501 喷气机",
+      "ja": "ESH-2501 現代型ジェット戦闘機"
+    },
+    "summary": {
+      "en": "A legacy rig for a medium shot of landing gear movement, listed for Blender 2.5x and Blender Internal.",
+      "zh": "中景收放起落架的旧版绑定参考。来源标为 Blender 2.5x 与 Blender Internal。",
+      "ja": "中景で降着装置の動きを試せる旧式のリグ。配布元の記載では Blender 2.5x と Blender Internal 向け。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "turquoiserabbit",
+      "BlendSwap",
+      "Blender",
+      "绑定",
+      "战斗机",
+      "CC BY-SA",
+      "manual-review",
+      "手动核权"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "ESH-2501 Modern Fighter Jet · turquoiserabbit",
+        "url": "https://blendswap.com/blend/3452"
+      },
+      {
+        "label": "CC BY-SA 4.0 · reference only",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
+    "related": [
+      "blender",
+      "glb-modern-fighter-jet"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Licence and credit",
+          "zh": "授权与署名",
+          "ja": "ライセンスとクレジット表記"
+        },
+        "body": {
+          "en": "Credit the creator and mark changes. Check share-alike obligations before sharing adaptations. Confirm the exact licence version on acquisition. Suggested record follows.\nESH-2501 Modern Fighter Jet · turquoiserabbit · BlendSwap · CC BY-SA",
+          "zh": "署名并注明更改，分享改作须核对相同方式共享义务。取得原包时确认实际许可版本。可按以下信息登记。\nESH-2501 Modern Fighter Jet · turquoiserabbit · BlendSwap · CC BY-SA",
+          "ja": "作者を明記し、変更点を示す。改変版を共有する前に、継承条件を確認する。入手時にライセンスの正確なバージョンを確認する。記録例\nESH-2501 Modern Fighter Jet · turquoiserabbit · BlendSwap · CC BY-SA"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Open an isolated copy with automatic scripts disabled. Inspect constraints, drivers and texture paths, then test conversion of legacy materials separately.",
+          "zh": "使用隔离副本，关闭自动脚本。检查约束、驱动器和贴图路径，给旧渲染器的材质另做转换试样。",
+          "ja": "スクリプトの自動実行を無効にし、隔離したコピーを開く。コンストレイント、ドライバー、テクスチャのパスを調べ、旧式マテリアルの変換は別に試す。"
+        }
+      }
+    ],
+    "license": "CC BY-SA · Check source for version",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "fab-f18-siriosx",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "F18 Super Hornet with Cocpit-Rigged-Changeable Decal and Texts",
+      "zh": "F18 座舱与绑定 · SiriosX",
+      "ja": "F18 スーパーホーネット · コックピットとリグ付き、デカールと文字の変更可"
+    },
+    "summary": {
+      "en": "An option for medium close cockpit and gear animation. Check the advertised rig in the target application.",
+      "zh": "中近景座舱、翼面和起落架动画候选。控制能力据卖家说明，需在目标软件复核。",
+      "ja": "コックピットや降着装置をやや近くから動かして見せる場合の候補。商品説明にあるリグが使用先のソフトでも機能するか確認する。"
+    },
+    "categories": [
+      "asset-libraries",
+      "animation"
+    ],
+    "tags": [
+      "Fab",
+      "SiriosX",
+      "Blender",
+      "cockpit",
+      "座舱",
+      "起落架",
+      "manual-review",
+      "手动核权"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "SiriosX · Fab",
+        "url": "https://www.fab.com/listings/75b6e547-c7c7-4ff2-8e6a-12841eea33d7"
+      },
+      {
+        "label": "Fab EULA",
+        "url": "https://www.fab.com/eula"
+      }
+    ],
+    "related": [
+      "blender",
+      "glb-vinish-carrier-jet-fighter"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Before acquisition",
+          "zh": "取得前",
+          "ja": "入手前の確認"
+        },
+        "body": {
+          "en": "Check the price, licence tier, formats and versions. Fab Standard terms distinguish incorporation into a project from standalone redistribution. Check livery and markings separately.",
+          "zh": "核对售价、许可档位、交付格式和版本。若购买 Fab 标准许可，成片内使用与单独分发原件的权利不同。单独核实涂装与标识权利。",
+          "ja": "価格、ライセンス区分、ファイル形式、バージョンを確認する。Fab Standard の規約ではプロジェクトへの組み込みと単体での再配布を区別している。機体の塗装と標章は別途確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Try opening the canopy on an isolated copy. Check the hinge and clearance from seats, then retest empty controls and decals after conversion.",
+          "zh": "用隔离副本试开舱盖，核对铰点、玻璃与座椅间距。转换格式后复测空物体控制和贴花材质。",
+          "ja": "隔離したコピーでキャノピーを開け、ヒンジの位置と座席との隙間を調べる。変換後はエンプティによる制御とデカールを再確認する。"
+        }
+      }
+    ],
+    "license": "Check source",
+    "cost": "unknown",
+    "platforms": []
+  },
+  {
+    "id": "glb-vinish-carrier-jet-fighter",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Carrier Jet Fighter · vinish.dev",
+      "zh": "舰载战斗机 · Vinish",
+      "ja": "艦載ジェット戦闘機 · vinish.dev"
+    },
+    "summary": {
+      "en": "A candidate for wing folding on a medium deck shot. Start with the named wing nodes in the source.",
+      "zh": "中景停机坪上的折翼动作候选。可先利用上游命名的左右折翼节点。",
+      "ja": "甲板上で主翼を折り畳む動きを中景で見せる場合の候補。まず元データで名前が付いた翼のノードを見る。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "vinish.dev",
+      "GLB",
+      "aircraft",
+      "舰载机",
+      "折叠机翼"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Carrier Jet Fighter · vinish.dev",
+        "url": "https://vinish.dev/free-3d-models/fighter-jets"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "related": [
+      "gltf-validator",
+      "glb-vinish-aircraft-carrier"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Acquisition and credit",
+          "zh": "取用与署名",
+          "ja": "入手とクレジット表記"
+        },
+        "body": {
+          "en": "Select Carrier Jet Fighter on the source page and choose GLB. Check the supplied credit in asset.copyright or CREDITS.txt. Keep the source and license URLs with the credit and describe any changes you made.",
+          "zh": "在原页选择 Carrier Jet Fighter 的 GLB。按 asset.copyright 或 CREDITS.txt 核对原署名。署名中保留作品和许可链接，有修改时另加实际改动说明。",
+          "ja": "配布ページで「Carrier Jet Fighter」の GLB を選ぶ。asset.copyright または CREDITS.txt で配布元の表記を確認する。クレジットには作品とライセンスへのリンクを残し、変更した場合はその内容を追記する。"
+        },
+        "code": "“Carrier Jet Fighter” by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0\nhttps://vinish.dev/free-3d-models/fighter-jets\nhttps://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Locate Wing_Fold_L and Wing_Fold_R. Preview a small rotation from below to inspect pivots and clearance on both sides.",
+          "zh": "核对 Wing_Fold_L 和 Wing_Fold_R 是否存在。低角度试转，检查铰点和折叠后的两侧净空。",
+          "ja": "Wing_Fold_L と Wing_Fold_R を探す。少し回転させて下からプレビューし、両側の回転軸と周囲の隙間を確認する。"
+        }
+      }
+    ],
+    "license": "CC BY 4.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "mint",
+    "kind": "catalog",
+    "type": "asset-library",
+    "title": {
+      "en": "Mint free models",
+      "zh": "Mint 免费三维模型",
+      "ja": "Mint の無料モデル"
+    },
+    "summary": {
+      "en": "Compare silhouettes of ships, vehicles and aircraft at a distance before deciding whether separate moving parts are needed.",
+      "zh": "适合先比较船舶、车辆与飞行器的远景外形，再判断是否需要可拆分模型。",
+      "ja": "船、車両、航空機の遠景での輪郭を見比べ、可動部を別パーツにする必要があるか判断する。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "Mint",
+      "GLB",
+      "OBJ",
+      "FBX",
+      "预演",
+      "blocking"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Mint · Free 3D models",
+        "url": "https://mint.gg/free-3d-models"
+      },
+      {
+        "label": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    ],
+    "related": [
+      "gltf-validator"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Acquire and verify",
+          "zh": "取用与复核",
+          "ja": "入手と検証"
+        },
+        "body": {
+          "en": "Use a free listing marked CC0 and retain its source and import copy. Choose GLB or another format shown on that page. Compare top, side and perspective silhouettes to a scale reference and check whether moving parts separate.",
+          "zh": "选择明确标明 CC0 的免费条目，保留原页及导入副本。根据条目实际格式选 GLB 或其他格式。做顶视、侧视和透视三张剪影，对照尺寸参照物，再查运动部件是否独立。",
+          "ja": "CC0 と明記された無料モデルを選び、出典と読み込み用のコピーを保存する。GLB か、そのページにある別形式を選ぶ。上面、側面、透視図の輪郭を縮尺の分かる資料と比べ、可動部を切り離せるか調べる。"
+        }
+      }
+    ],
+    "license": "CC0 1.0 · free model listings",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-clay-roof-tiles",
+    "kind": "catalog",
+    "type": "texture",
+    "title": {
+      "en": "Clay Roof Tiles",
+      "zh": "陶土屋瓦",
+      "ja": "粘土瓦"
+    },
+    "summary": {
+      "en": "Clay roofing for wide views of pitched roofs. Add individual tiles closer to camera.",
+      "zh": "远景成片坡屋顶的陶土瓦层，近处可接独立瓦片。",
+      "ja": "遠景の勾配屋根に使う瓦の表面。カメラに近い部分には瓦を 1 枚ずつ立体で追加する。"
+    },
+    "categories": [
+      "materials",
+      "asset-libraries"
+    ],
+    "tags": [
+      "Poly Haven",
+      "PBR",
+      "贴图",
+      "tile",
+      "clay",
+      "屋瓦",
+      "陶土",
+      "Amal Kumar"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Amal Kumar",
+        "url": "https://polyhaven.com/a/clay_roof_tiles"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-clay-roof-tiles-02",
+      "sketchfab-old-tiles-01"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 4 m across. Set the UV scale to the area covered. Read roughness and normal maps as data.",
+          "zh": "原页标注宽4 米。按实际覆盖范围定 UV 比例，粗糙度和法线按数据读取。",
+          "ja": "配布元によると幅は 4 m。貼る範囲の実寸に合わせて UV の縮尺を調整する。ラフネスと法線のマップは非カラーデータとして読み込む。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Estimate column count across the eaves and compare the implied width with an individual tile. Adjust UV scale and inspect the ridge.",
+          "zh": "以檐口宽度估算瓦列数，对照单瓦模型的宽度，调整 UV 后检查屋脊接缝。",
+          "ja": "軒先に沿って瓦の列数を見積もり、逆算した 1 列の幅を実際の瓦 1 枚と比べる。UV の縮尺を調整して棟を確認する。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-coastal-cliff-01",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Coastal Cliff 01",
+      "zh": "海岸峭壁 01",
+      "ja": "海岸の断崖 01"
+    },
+    "summary": {
+      "en": "A broad sea-cliff outline for distant views. Smaller inshore rocks can bridge the gap to water level.",
+      "zh": "远景海崖的大块轮廓，可用较小的近岸礁石衔接水面。",
+      "ja": "遠景に大きな海食崖の輪郭を作る。岸寄りの小さな岩を置いて水面までの高低差をつなぐ。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling",
+      "environments"
+    ],
+    "tags": [
+      "Poly Haven",
+      "3D",
+      "模型",
+      "coastal",
+      "cliff",
+      "岩石",
+      "海崖",
+      "Rico Cilliers",
+      "Rob Tuytel"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Rico Cilliers, Rob Tuytel",
+        "url": "https://polyhaven.com/a/coastal_cliff_01"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-coast-rocks-03",
+      "ph-namaqualand-cliff-02"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 92 m across. Check import units and the bounds of the set before measuring any one part.",
+          "zh": "原页标注宽92 米。先核导入单位与整组边界，再量单件。",
+          "ja": "配布元によると幅は 92 m。個々の部品を測る前に、読み込み時の単位とセット全体の外寸を確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Raise a plane to the expected wave crest and fly along the coast. Inspect the foot of the cliff and its reflection for holes.",
+          "zh": "将水平面抬高到预期浪顶，沿海岸飞行一遍。检查崖底与镜面倒影中是否露出空洞。",
+          "ja": "平面を想定する波頭の高さまで上げ、海岸に沿って飛ぶ。崖の根元と水面の映り込みに穴が見えないか確かめる。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-grass-medium-01",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Grass Medium 01",
+      "zh": "中等草丛 01",
+      "ja": "中丈の草むら 01"
+    },
+    "summary": {
+      "en": "Grass patches to break up field boundaries in wide rural views.",
+      "zh": "远景田埂的成片草簇，用来打散大片农田的边界。",
+      "ja": "田園の遠景で畑の境界を自然に崩す草のまとまり。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling",
+      "environments"
+    ],
+    "tags": [
+      "Poly Haven",
+      "3D",
+      "模型",
+      "vegetation",
+      "grass",
+      "草地",
+      "田埂",
+      "Rico Cilliers",
+      "Rob Tuytel"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Rico Cilliers, Rob Tuytel",
+        "url": "https://polyhaven.com/a/grass_medium_01"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-grass-medium-02",
+      "tevy-wheat-patch"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 7.3 m across. Check import units and the bounds of the set before measuring any one part.",
+          "zh": "原页标注宽7.3 米。先核导入单位与整组边界，再量单件。",
+          "ja": "配布元によると幅は 7.3 m。個々の部品を測る前に、読み込み時の単位とセット全体の外寸を確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Inspect neighbouring patches from above. Vary heading and density to break straight repeated edges.",
+          "zh": "俯看相邻草簇的外沿，改变局部旋转和疏密，检查是否形成重复直线。",
+          "ja": "隣り合う草のまとまりを真上から見る。まっすぐな縁が繰り返し現れないよう、向きと密度を変える。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-namaqualand-cliff-02",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Namaqualand Cliff 02",
+      "zh": "纳马夸兰峭壁 02",
+      "ja": "ナマクアランドの断崖 02"
+    },
+    "summary": {
+      "en": "Cliff corners for medium landscape shots. Overlap rock faces to reveal valley depth.",
+      "zh": "中景峭壁转角。用岩壁分块的遮挡关系交代谷地深度。",
+      "ja": "風景を中景で捉えるときの崖の曲がり角。岩壁を重ねて谷の奥行きを見せる。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling",
+      "environments"
+    ],
+    "tags": [
+      "Poly Haven",
+      "3D",
+      "模型",
+      "岩石",
+      "cliff",
+      "岩壁",
+      "landscape",
+      "Dario Barresi",
+      "Rico Cilliers"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Dario Barresi, Rico Cilliers",
+        "url": "https://polyhaven.com/a/namaqualand_cliff_02"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-coastal-cliff-01",
+      "ph-rock-face-01"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 20.2 m across. Check import units and the bounds of the set before measuring any one part.",
+          "zh": "原页标注宽20.2 米。先核导入单位与整组边界，再量单件。",
+          "ja": "配布元によると幅は 20.2 m。個々の部品を測る前に、読み込み時の単位とセット全体の外寸を確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Frame the cliff head-on and sample a view on each side. Look for exposed bases or open backs entering the frame.",
+          "zh": "先正对崖壁构图，再向两侧各移一个机位，检查基底和背面切口有没有进入画框。",
+          "ja": "崖を正面から画面に収め、左右それぞれからも試し撮りする。むき出しの底や裏側の開口部が映り込まないか見る。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-pine-tree-01",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Pine Tree 01",
+      "zh": "松树 01",
+      "ja": "松の木 01"
+    },
+    "summary": {
+      "en": "An upper canopy for medium or distant pine woods, mixed with firs and saplings.",
+      "zh": "中远景松林的上层树冠，适合与冷杉、幼松混排。",
+      "ja": "中景や遠景の松林で樹冠の上層を作る。モミや松の幼木と混ぜて配置する。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling",
+      "environments"
+    ],
+    "tags": [
+      "Poly Haven",
+      "3D",
+      "模型",
+      "pine",
+      "vegetation",
+      "松树",
+      "树冠",
+      "Rico Cilliers",
+      "Rob Tuytel"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Rico Cilliers, Rob Tuytel",
+        "url": "https://polyhaven.com/a/pine_tree_01"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-fir-tree-01",
+      "ph-pine-sapling-small",
+      "blender-translucent"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 26.7 m across. Check import units and the bounds of the set before measuring any one part.",
+          "zh": "原页标注宽26.7 米。先核导入单位与整组边界，再量单件。",
+          "ja": "配布元によると幅は 26.7 m。個々の部品を測る前に、読み込み時の単位とセット全体の外寸を確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Space two rows apart and move along the forest edge. Check for parallax between rows and repeated crown shapes.",
+          "zh": "拉开两排树的间距，沿林缘侧移。看远排是否随近排整体滑动，并检查相同树形的重复。",
+          "ja": "間隔を空けて 2 列に並べ、林の縁に沿ってカメラを動かす。列の間に視差が出るか、同じ形の樹冠が繰り返し現れないかを確認する。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "poly-haven",
+    "kind": "catalog",
+    "type": "asset-library",
+    "title": {
+      "en": "Poly Haven",
+      "zh": "Poly Haven 模型、贴图与环境光",
+      "ja": "Poly Haven のモデル・テクスチャ・環境光"
+    },
+    "summary": {
+      "en": "Choose between geometry, surface maps and environment lighting. Check real-world scale and terms before production.",
+      "zh": "先按用途选模型、材质或环境图，随后核对实际比例和许可。",
+      "ja": "用途に応じてジオメトリ、表面マップ、環境光を選ぶ。制作前に実寸と利用条件を確かめる。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "Poly Haven",
+      "PBR",
+      "HDRI",
+      "3D",
+      "扫描",
+      "模型",
+      "环境光"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven",
+        "url": "https://polyhaven.com/"
+      },
+      {
+        "label": "Asset licence and website terms",
+        "url": "https://polyhaven.com/license"
+      },
+      {
+        "label": "API guide",
+        "url": "https://polyhaven.com/our-api"
+      },
+      {
+        "label": "Live API terms",
+        "url": "https://github.com/Poly-Haven/Public-API/blob/master/ToS.md"
+      }
+    ],
+    "related": [
+      "blender"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Choose by view",
+          "zh": "按镜头选资源",
+          "ja": "画角に合わせた素材選び"
+        },
+        "body": {
+          "en": "Use models where silhouettes and occlusion matter, materials for broad coverage and HDRIs for reflection or lighting. Start small and check units, map channels and viewing distance before increasing resolution.",
+          "zh": "近处需要轮廓和遮挡，先找三维模型。大面积铺底可选材质。需要天空反射和环境照明时选 HDRI。先取够用的小尺寸，核实比例、通道和镜头距离后再提高分辨率。",
+          "ja": "輪郭や遮蔽が重要ならモデル、広い面を覆うならマテリアル、反射や照明には HDRI を使う。まず低解像度で単位、マップの各チャンネル、カメラからの距離を確認し、それから解像度を上げる。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Provenance and API",
+          "zh": "来源和接口",
+          "ja": "出典と API の利用"
+        },
+        "body": {
+          "en": "Models, textures and HDRIs carry CC0. Website images and copy have separate terms. Identify the application in the Referer or User-Agent for live API calls. Credit Poly Haven when presenting live API results without suggesting endorsement.",
+          "zh": "模型、贴图与 HDRI 采用 CC0。网站配图和文字另有条款。实时 API 调用需用可识别应用的 Referer 或 User-Agent，展示接口内容时标明 Poly Haven 来源，避免暗示官方背书。",
+          "ja": "モデル、テクスチャ、HDRI は CC0。ウェブサイト上の画像と文章には別の規約がある。API をリアルタイムで呼び出す際は Referer または User-Agent でアプリを識別できるようにする。API の結果を直接表示するときは出典を Poly Haven と明記し、公式の推奨を受けているかのような表現は避ける。"
+        }
+      }
+    ],
+    "license": "CC0 1.0 assets · separate site and live API terms",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "poly-pizza-tent",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Tent · Quaternius",
+      "zh": "低多边形帐篷",
+      "ja": "テント · Quaternius"
+    },
+    "summary": {
+      "en": "A low-poly prop for a distant campsite. Block sight lines and walking routes before detailed dressing.",
+      "zh": "远景营地的轻量占位道具。低多边形风格适合先排视线与人行通道。",
+      "ja": "遠景のキャンプ場に置くローポリの小道具。細部を飾り込む前に、見通しと人の動線を大まかに決める。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "帐篷",
+      "野营",
+      "低多边形",
+      "low poly",
+      "Quaternius",
+      "Poly Pizza"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Tent · Quaternius · Poly Pizza",
+        "url": "https://poly.pizza/m/5Q7qIrfDxA"
+      },
+      {
+        "label": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    ],
+    "related": [
+      "ph-grass-medium-02"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Choose FBX or glTF and compare the entrance to a human proxy. On slopes inspect corner contact and roof intersections.",
+          "zh": "选 FBX 或 glTF，用人物代理核对入口和地面比例。沿坡布置时检查四角接地和帐顶穿插。",
+          "ja": "FBX または glTF を選び、入口の大きさを仮の人体モデルと比べる。傾斜地では四隅の接地と屋根の干渉を調べる。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "sketchfab-b2-bohmerang",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Northrop Grumman B-2 Spirit - FREE",
+      "zh": "B-2 飞翼 · 非商业",
+      "ja": "ノースロップ・グラマン B-2 スピリット · 無料版"
+    },
+    "summary": {
+      "en": "For noncommercial medium or distant studies. Compare how different creators simplify a flying wing.",
+      "zh": "仅作非商业中远景对照。可与另一作者的飞翼比较轮廓简化程度。",
+      "ja": "非営利の中景・遠景の検討用。作者によって全翼機の形をどう簡略化しているかを見比べる。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "bohmerang",
+      "Sketchfab",
+      "aircraft",
+      "非商业",
+      "飞翼",
+      "CC BY-NC-SA",
+      "manual-review",
+      "手动核权",
+      "noncommercial"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Northrop Grumman B-2 Spirit - FREE · bohmerang",
+        "url": "https://sketchfab.com/3d-models/northrop-grumman-b-2-spirit-free-9cd6b00813c04401a5427ae71b7a0cdc"
+      },
+      {
+        "label": "CC BY-NC-SA 4.0 · reference only",
+        "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+      }
+    ],
+    "related": [
+      "sketchfab-b2-immersive3d"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Licence and credit",
+          "zh": "授权与署名",
+          "ja": "ライセンスとクレジット表記"
+        },
+        "body": {
+          "en": "For noncommercial evaluation. Credit the creator, identify changes and observe share-alike terms on shared adaptations. Obtain separate permission for commercial use. Confirm the exact licence version on acquisition. Suggested record follows.\nNorthrop Grumman B-2 Spirit - FREE · bohmerang · Sketchfab · CC BY-NC-SA",
+          "zh": "仅作为非商业候选。署名并注明更改，分享改作须遵守相同方式共享条款。商业或变现用途请先另获许可。取得原包时确认实际许可版本。可按以下信息登记。\nNorthrop Grumman B-2 Spirit - FREE · bohmerang · Sketchfab · CC BY-NC-SA",
+          "ja": "非営利での評価用。作者と変更点を明記し、改変版を共有する際は継承条件を守る。商用利用には別途許諾を得る。入手時にライセンスの正確なバージョンを確認する。記録例\nNorthrop Grumman B-2 Spirit - FREE · bohmerang · Sketchfab · CC BY-NC-SA"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Match span, lens and lighting, then overlay top silhouettes. Note outer-wing differences and use a separately cleared source for commercial production.",
+          "zh": "统一翼展、焦距和光向，叠合俯视轮廓。记录外翼转折的差异，商业制作另选许可合适的来源。",
+          "ja": "翼幅、レンズ、照明をそろえ、真上からのシルエットを重ねる。外翼の違いを記録し、商用制作には別途権利を確認した素材を使う。"
+        }
+      }
+    ],
+    "license": "CC BY-NC-SA · Check source for version",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "sketchfab-b2-immersive3d",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "[PBR] B-2 Spirit",
+      "zh": "B-2 飞翼 · Immersive3D",
+      "ja": "[PBR] B-2 スピリット"
+    },
+    "summary": {
+      "en": "A flying-wing candidate for medium and distant shots, suited to comparing panel response in sun and overcast light.",
+      "zh": "中远景飞翼剪影候选，适合对比直射和阴天光下的表面明暗层次。",
+      "ja": "中景や遠景の全翼機の候補。直射日光と曇天で機体パネルの光の反応を比較するのに向く。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "Immersive3D",
+      "Sketchfab",
+      "aircraft",
+      "飞翼",
+      "PBR",
+      "CC BY",
+      "manual-review",
+      "手动核权"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "[PBR] B-2 Spirit · Immersive3D",
+        "url": "https://sketchfab.com/3d-models/pbr-b-2-spirit-b16592b1083948a49ae2afa90d190a08"
+      },
+      {
+        "label": "CC BY 4.0 · reference only",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "related": [
+      "glb-stealth-bomber-flying-wing"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Licence and credit",
+          "zh": "授权与署名",
+          "ja": "ライセンスとクレジット表記"
+        },
+        "body": {
+          "en": "Credit the creator, link the listing and licence and disclose changes. Confirm the exact licence version on acquisition. Suggested record follows.\n[PBR] B-2 Spirit · Immersive3D · Sketchfab · CC BY",
+          "zh": "使用时保留署名、原页和许可链接，注明更改。取得原包时确认实际许可版本。可按以下信息登记。\n[PBR] B-2 Spirit · Immersive3D · Sketchfab · CC BY",
+          "ja": "作者を明記し、作品ページとライセンスへのリンクを添え、変更点を示す。入手時にライセンスの正確なバージョンを確認する。記録例\n[PBR] B-2 Spirit · Immersive3D · Sketchfab · CC BY"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Check the trailing-edge breaks in plan view. Use raking light to inspect roughness alignment and imported transparent parts.",
+          "zh": "核对俯视轮廓的后缘折点。掠射光下比较粗糙度图的方向和透明部件导入结果。",
+          "ja": "平面図で翼の後縁の折れ点を確かめる。浅い角度から光を当て、ラフネスマップの位置合わせと読み込んだ透明部品を確認する。"
+        }
+      }
+    ],
+    "license": "CC BY · Check source for version",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "sketchfab-fa18f-bohmerang",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Boeing F/A-18F Super Hornet - Free",
+      "zh": "F/A-18F 双座机 · 限个人用途",
+      "ja": "ボーイング F/A-18F スーパーホーネット · 無料版"
+    },
+    "summary": {
+      "en": "The creator also specifies personal use. Limit this to personal framing practice unless separate rights are secured.",
+      "zh": "作者另标个人使用。仅用于个人中景构图练习，变现项目先另行获权。",
+      "ja": "作者は個人利用に限る旨も明記している。別途許諾を得るまでは、個人での構図の練習に限る。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "bohmerang",
+      "Sketchfab",
+      "aircraft",
+      "非商业",
+      "双座机",
+      "CC BY-NC-SA",
+      "manual-review",
+      "手动核权",
+      "noncommercial"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Boeing F/A-18F Super Hornet - Free · bohmerang",
+        "url": "https://sketchfab.com/3d-models/boeing-fa-18f-super-hornet-free-447caa975f534554a83f70f0877b73fb"
+      },
+      {
+        "label": "CC BY-NC-SA 4.0 · reference only",
+        "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+      }
+    ],
+    "related": [
+      "fab-f18-siriosx"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Licence and credit",
+          "zh": "授权与署名",
+          "ja": "ライセンスとクレジット表記"
+        },
+        "body": {
+          "en": "For noncommercial evaluation. Credit the creator, identify changes and observe share-alike terms on shared adaptations. Obtain separate permission for commercial use. Confirm the exact licence version on acquisition. Suggested record follows.\nBoeing F/A-18F Super Hornet - Free · bohmerang · Sketchfab · CC BY-NC-SA",
+          "zh": "仅作为非商业候选。署名并注明更改，分享改作须遵守相同方式共享条款。商业或变现用途请先另获许可。取得原包时确认实际许可版本。可按以下信息登记。\nBoeing F/A-18F Super Hornet - Free · bohmerang · Sketchfab · CC BY-NC-SA",
+          "ja": "非営利での評価用。作者と変更点を明記し、改変版を共有する際は継承条件を守る。商用利用には別途許諾を得る。入手時にライセンスの正確なバージョンを確認する。記録例\nBoeing F/A-18F Super Hornet - Free · bohmerang · Sketchfab · CC BY-NC-SA"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Frame both seats in profile and compare their spacing to the canopy outline. Check whether the canopy separates before planning movement.",
+          "zh": "侧拍双座舱，比较座椅间距和舱盖轮廓。若需要开合动作，先确认能否分离舱盖。",
+          "ja": "2 席を横から画面に収め、座席の間隔とキャノピーの輪郭を見比べる。開閉動作を計画する前に、キャノピーを分離できるか調べる。"
+        }
+      }
+    ],
+    "license": "CC BY-NC-SA · Check source for version",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "sketchfab-old-tiles-01",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Old Tiles 01",
+      "zh": "旧屋瓦 01",
+      "ja": "古い屋根瓦 01"
+    },
+    "summary": {
+      "en": "A traditional tile model to join detailed eaves to a tiled roof surface in close view.",
+      "zh": "近景屋檐的传统瓦面模型，可与屋坡上的平铺贴图衔接。",
+      "ja": "軒先に寄ったとき、細かく作った軒と瓦のテクスチャを貼った屋根面をつなぐ伝統的な瓦のモデル。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "Game industry veteran",
+      "Sketchfab",
+      "roof",
+      "瓦片",
+      "建筑",
+      "CC BY",
+      "manual-review",
+      "手动核权"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Old Tiles 01 · Game industry veteran",
+        "url": "https://sketchfab.com/3d-models/old-tiles-01-fdda33d3eca548d2bcf7f3e12081fce2"
+      },
+      {
+        "label": "CC BY 4.0 · reference only",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "related": [
+      "ph-clay-roof-tiles-02"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Licence and credit",
+          "zh": "授权与署名",
+          "ja": "ライセンスとクレジット表記"
+        },
+        "body": {
+          "en": "Credit the creator, link the listing and licence and disclose changes. Confirm the exact licence version on acquisition. Suggested record follows.\nOld Tiles 01 · Game industry veteran · Sketchfab · CC BY",
+          "zh": "使用时保留署名、原页和许可链接，注明更改。取得原包时确认实际许可版本。可按以下信息登记。\nOld Tiles 01 · Game industry veteran · Sketchfab · CC BY",
+          "ja": "作者を明記し、作品ページとライセンスへのリンクを添え、変更点を示す。入手時にライセンスの正確なバージョンを確認する。記録例\nOld Tiles 01 · Game industry veteran · Sketchfab · CC BY"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Check whether tiles separate, then fit a short run along the eaves. Inspect overlap thickness and match the spacing to the roof texture.",
+          "zh": "先查瓦片能否分离，再按屋檐长度试排一小段。侧看搭接厚度，核对与贴图相接处的瓦距。",
+          "ja": "瓦を分割できるか確かめ、軒先に短い区間だけ並べる。重なりの厚みを確認し、屋根のテクスチャと瓦の間隔をそろえる。"
+        }
+      }
+    ],
+    "license": "CC BY · Check source for version",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "sketchfab-oxygen-mask",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Oxygen Mask",
+      "zh": "客机飞行员氧气面罩",
+      "ja": "酸素マスク"
+    },
+    "summary": {
+      "en": "A close prop for a passenger-aircraft cockpit. The creator reconstructed unseen details from limited reference.",
+      "zh": "近景客机驾驶舱道具。作者参考照片重建，部分不可见细节为推测。",
+      "ja": "旅客機の操縦席で使う近景用の小道具。見えない細部は作者が限られた資料から推定して再現している。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "Vince Dulay",
+      "Sketchfab",
+      "pilot",
+      "面罩",
+      "氧气",
+      "CC BY",
+      "manual-review",
+      "手动核权"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Oxygen Mask · Vince Dulay",
+        "url": "https://sketchfab.com/3d-models/oxygen-mask-e4e07d4474a846cfa34f9dbcd6a59001"
+      },
+      {
+        "label": "CC BY 4.0 · reference only",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "related": [
+      "sketchfab-pilot-helmet"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Licence and credit",
+          "zh": "授权与署名",
+          "ja": "ライセンスとクレジット表記"
+        },
+        "body": {
+          "en": "Credit the creator, link the listing and licence and disclose changes. Confirm the exact licence version on acquisition. Suggested record follows.\nOxygen Mask · Vince Dulay · Sketchfab · CC BY",
+          "zh": "使用时保留署名、原页和许可链接，注明更改。取得原包时确认实际许可版本。可按以下信息登记。\nOxygen Mask · Vince Dulay · Sketchfab · CC BY",
+          "ja": "作者を明記し、作品ページとライセンスへのリンクを添え、変更点を示す。入手時にライセンスの正確なバージョンを確認する。記録例\nOxygen Mask · Vince Dulay · Sketchfab · CC BY"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Turn a proxy head both ways and inspect jaw intersections. Check the mounting points separately when pairing it with any other helmet.",
+          "zh": "把头部代理转向两侧，观察面罩与下颌是否碰撞。与其他头盔配对时重新核对固定方式。",
+          "ja": "仮の頭部モデルを左右に向け、顎との食い込みを調べる。別のヘルメットと組み合わせる場合は、取り付け位置をあらためて確認する。"
+        }
+      }
+    ],
+    "license": "CC BY · Check source for version",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "sketchfab-pilot-helmet",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "PILOT HELMET",
+      "zh": "飞行头盔",
+      "ja": "パイロット用ヘルメット"
+    },
+    "summary": {
+      "en": "A helmet for close texture studies. The source mentions UDIM, so inventory the tiles before conversion.",
+      "zh": "近景头盔贴图候选。作者注明使用 UDIM，转换前清点所有贴图块。",
+      "ja": "近景でテクスチャを検討するためのヘルメット。配布元に UDIM の記載があるため、変換前にタイルをすべて確認する。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "SoftNote",
+      "Sketchfab",
+      "helmet",
+      "头盔",
+      "UDIM",
+      "CC BY",
+      "manual-review",
+      "手动核权"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "PILOT HELMET · SoftNote",
+        "url": "https://sketchfab.com/3d-models/pilot-helmet-b83a80b98e2440e5ab6e4a139ba5d26d"
+      },
+      {
+        "label": "CC BY 4.0 · reference only",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "related": [
+      "sketchfab-oxygen-mask"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Licence and credit",
+          "zh": "授权与署名",
+          "ja": "ライセンスとクレジット表記"
+        },
+        "body": {
+          "en": "Credit the creator, link the listing and licence and disclose changes. Confirm the exact licence version on acquisition. Suggested record follows.\nPILOT HELMET · SoftNote · Sketchfab · CC BY",
+          "zh": "使用时保留署名、原页和许可链接，注明更改。取得原包时确认实际许可版本。可按以下信息登记。\nPILOT HELMET · SoftNote · Sketchfab · CC BY",
+          "ja": "作者を明記し、作品ページとライセンスへのリンクを添え、変更点を示す。入手時にライセンスの正確なバージョンを確認する。記録例\nPILOT HELMET · SoftNote · Sketchfab · CC BY"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Move a narrow reflection card around the helmet and inspect tile boundaries, transparent surfaces and neck clearance.",
+          "zh": "绕头盔转动一块窄反光板，逐块核对贴图接缝、透明面片和颈圈间隙。",
+          "ja": "細い反射板をヘルメットの周囲で動かし、タイルの境界、透明な面、首回りの隙間を見る。"
+        }
+      }
+    ],
+    "license": "CC BY · Check source for version",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "tevy",
+    "kind": "catalog",
+    "type": "asset-library",
+    "title": {
+      "en": "tevy models",
+      "zh": "tevy 分级模型库",
+      "ja": "tevy のモデルライブラリ"
+    },
+    "summary": {
+      "en": "Compare compressed models at a fixed camera position by version and level of detail.",
+      "zh": "按版本和细节等级挑选压缩模型，适合做同一机位的几何与材质对照。",
+      "ja": "カメラの位置を固定し、圧縮モデルをバージョンと詳細度ごとに比較する。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "tevy",
+      "GLB",
+      "glTF",
+      "LOD",
+      "KTX2",
+      "压缩纹理"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "tevy · Models",
+        "url": "https://tevy.dev/models"
+      },
+      {
+        "label": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    ],
+    "related": [
+      "gltf-validator",
+      "gltf-transform",
+      "tevy-street-lamp",
+      "tevy-shipping-container-40ft",
+      "tevy-power-pylon",
+      "tevy-quay-wall-straight-bollard",
+      "tevy-hatchback",
+      "tevy-harbour-crane-v2"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Pin a reproducible version",
+          "zh": "保留可复现版本",
+          "ja": "再現できるようにバージョンを固定"
+        },
+        "body": {
+          "en": "Pick a pinned link and the required LOD. Record the URL, version, byte size and digest. Keep the production copy when evaluating an update.",
+          "zh": "在模型页选择固定版本与所需 LOD，记录来源、版本、字节数和摘要。更新资源时另建版本，保留已经用于制作的那份。",
+          "ja": "バージョンを固定したリンクと必要な LOD を選び、URL、バージョン、バイト数、ハッシュ値を記録する。更新版を試す間も制作に使っているコピーは残す。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Inspect the extensions, then check maps and shape in the target application. Decode on a copy when needed. Lock the camera and compare ground contact and silhouette across levels of detail.",
+          "zh": "先查扩展清单，再在目标软件核对贴图和轮廓。若需解压，在副本上操作。保持相机不动，比较高低细节版的接地点与屏幕轮廓。",
+          "ja": "拡張の一覧を調べたうえで、使用先のソフトでマップと形状を確かめる。デコードが必要ならコピーを使う。カメラを固定し、詳細度を変えたときの接地と輪郭を比べる。"
+        }
+      }
+    ],
+    "license": "CC0 1.0 models",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "tevy-abandoned-hospital-gurney",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Abandoned Hospital Gurney",
+      "zh": "废旧病床推车",
+      "ja": "使い古した病院のストレッチャー"
+    },
+    "summary": {
+      "en": "A worn medical prop for medium interiors. Contrast the frame and mattress to express age.",
+      "zh": "中景遗弃医疗器具。用轮架和床垫的材质差异表现长期磨损。",
+      "ja": "屋内の中景に置く年季の入った医療用具。フレームとマットレスの質感の差で古さを表す。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "tevy",
+      "GLB",
+      "LOD",
+      "hospital",
+      "道具",
+      "担架车"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Abandoned Hospital Gurney · tevy",
+        "url": "https://tevy.dev/models/abandoned-hospital-gurney"
+      },
+      {
+        "label": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    ],
+    "related": [
+      "tevy"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Acquisition",
+          "zh": "取用",
+          "ja": "入手と読み込み"
+        },
+        "body": {
+          "en": "Choose a pinned v1 link at the required detail level. Check support for compressed geometry and textures.",
+          "zh": "原页选择固定版 v1 和所需细节等级。先核压缩网格与贴图能否解码。",
+          "ja": "必要な詳細度に合わせて、v1 に固定したリンクを選ぶ。圧縮されたジオメトリとテクスチャを読み込めるか確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Check against a length of about 2 m. Inspect caster contact at floor level and verify that the backrest retains a usable pivot.",
+          "zh": "按约 2 米床长校准。贴地检查脚轮与地面的接触，再确认活动靠背是否保留独立轴心。",
+          "ja": "全長約 2 m を目安にする。床の高さからキャスターの接地を調べ、背もたれに使える回転軸が残っているか確認する。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": [],
+    "version": "v1"
+  },
+  {
+    "id": "tevy-dairy-cow",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Dairy Cow",
+      "zh": "奶牛",
+      "ja": "乳牛"
+    },
+    "summary": {
+      "en": "A moving subject for medium farm scenes. The listing suggests travel speeds for in-place walk and trot cycles.",
+      "zh": "中景牧场的动物运动候选。原页标出原地行走与小跑的匹配速度。",
+      "ja": "牧場の中景で動きを見せる被写体。配布ページにはその場で繰り返す常歩と速歩に合う移動速度の目安がある。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling",
+      "animation"
+    ],
+    "tags": [
+      "tevy",
+      "GLB",
+      "LOD",
+      "cow",
+      "animal",
+      "牲畜",
+      "步态"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Dairy Cow · tevy",
+        "url": "https://tevy.dev/models/dairy-cow"
+      },
+      {
+        "label": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    ],
+    "related": [
+      "tevy",
+      "tevy-grain-silos"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Acquisition",
+          "zh": "取用",
+          "ja": "入手と読み込み"
+        },
+        "body": {
+          "en": "Choose a pinned v2 link at the required detail level. Check support for compressed geometry and textures.",
+          "zh": "原页选择固定版 v2 和所需细节等级。先核压缩网格与贴图能否解码。",
+          "ja": "必要な詳細度に合わせて、v2 に固定したリンクを選ぶ。圧縮されたジオメトリとテクスチャを読み込めるか確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Start root motion at 1.1 m/s walking and 2.6 m/s trotting. Film two cycles in profile and adjust for drift of each planted hoof.",
+          "zh": "行走先按每秒 1.1 米、小跑按 2.6 米驱动根节点。侧拍两个周期，按支撑蹄的地面滑动量微调。",
+          "ja": "ルートモーションを常歩は 1.1 m/s、速歩は 2.6 m/s から試す。横から 2 周期分を撮り、接地中のひづめが滑らないように脚ごとに調整する。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": [],
+    "version": "v2"
+  },
+  {
+    "id": "tevy-factory-hall",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Factory Hall",
+      "zh": "生产车间",
+      "ja": "工場の作業場"
+    },
+    "summary": {
+      "en": "An open factory interior for medium shots. Skylights, a bridge crane and floor lines lead the eye.",
+      "zh": "中景开敞车间。借助屋顶采光带、桥式起重机和地面标线引导视线。",
+      "ja": "中景に使える開放的な工場内部。天窓、天井クレーン、床のラインで視線を導く。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "tevy",
+      "GLB",
+      "LOD",
+      "factory",
+      "车间",
+      "桥式起重机"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Factory Hall · tevy",
+        "url": "https://tevy.dev/models/factory-hall"
+      },
+      {
+        "label": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    ],
+    "related": [
+      "tevy",
+      "ph-modular-factory-facade"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Acquisition",
+          "zh": "取用",
+          "ja": "入手と読み込み"
+        },
+        "body": {
+          "en": "Choose a pinned v1 link at the required detail level. Check support for compressed geometry and textures.",
+          "zh": "原页选择固定版 v1 和所需细节等级。先核压缩网格与贴图能否解码。",
+          "ja": "必要な詳細度に合わせて、v1 に固定したリンクを選ぶ。圧縮されたジオメトリとテクスチャを読み込めるか確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Dolly into the hall and inspect the transition from roof light to shade. Check clearance under the crane beam.",
+          "zh": "从室外向车间内部推镜，观察采光带亮度与阴影过渡，确认梁下有可用净空。",
+          "ja": "作業場へカメラを前進させ、天窓の光から日陰への移り変わりを見る。クレーンの梁の下に十分な空間があるか確かめる。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": [],
+    "version": "v1"
+  },
+  {
+    "id": "tevy-fishing-trawler",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Fishing Trawler",
+      "zh": "尾拖渔船",
+      "ja": "船尾式トロール漁船"
+    },
+    "summary": {
+      "en": "A coastal workboat for medium or wide shots, with a stern gantry and forward wheelhouse for orientation.",
+      "zh": "近岸中远景的工作船。用船尾作业架与前部驾驶室区分航向。",
+      "ja": "沿岸の中景や遠景で使う作業船。船尾のガントリーと前方の操舵室で船の向きを示せる。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "tevy",
+      "GLB",
+      "LOD",
+      "ship",
+      "渔船",
+      "港口"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Fishing Trawler · tevy",
+        "url": "https://tevy.dev/models/fishing-trawler"
+      },
+      {
+        "label": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    ],
+    "related": [
+      "tevy",
+      "tevy-tugboat"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Acquisition",
+          "zh": "取用",
+          "ja": "入手と読み込み"
+        },
+        "body": {
+          "en": "Choose a pinned v1 link at the required detail level. Check support for compressed geometry and textures.",
+          "zh": "原页选择固定版 v1 和所需细节等级。先核压缩网格与贴图能否解码。",
+          "ja": "必要な詳細度に合わせて、v1 に固定したリンクを選ぶ。圧縮されたジオメトリとテクスチャを読み込めるか確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Check transforms against the listed 28 m length and waterline origin. Roll the hull slightly and inspect the changing draft on both sides.",
+          "zh": "按原页 28 米船长和水线原点检查导入变换。做小幅横摇，核对两舷吃水变化。",
+          "ja": "記載の全長 28 m と水線上の原点を基準に、読み込み後の座標や縮尺を確かめる。船体を少し横揺れさせ、両舷の喫水の変化を見る。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": [],
+    "version": "v1"
+  },
+  {
+    "id": "tevy-grain-silos",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Grain Silo Set",
+      "zh": "双筒粮仓",
+      "ja": "穀物サイロのセット"
+    },
+    "summary": {
+      "en": "Twin silos with an elevator tower for a readable farm skyline in wide shots.",
+      "zh": "农场远景地标。双仓和中间提升塔形成高低轮廓。",
+      "ja": "サイロ 2 基と穀物を引き上げる塔の組み合わせ。農場の遠景で空を背景に輪郭を見分けやすい。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "tevy",
+      "GLB",
+      "LOD",
+      "farm",
+      "粮仓",
+      "农业"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Grain Silo Set · tevy",
+        "url": "https://tevy.dev/models/grain-silos"
+      },
+      {
+        "label": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    ],
+    "related": [
+      "tevy",
+      "tevy-wheat-patch"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Acquisition",
+          "zh": "取用",
+          "ja": "入手と読み込み"
+        },
+        "body": {
+          "en": "Choose a pinned v2 link at the required detail level. Check support for compressed geometry and textures.",
+          "zh": "原页选择固定版 v2 和所需细节等级。先核压缩网格与贴图能否解码。",
+          "ja": "必要な詳細度に合わせて、v2 に固定したリンクを選ぶ。圧縮されたジオメトリとテクスチャを読み込めるか確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Check the slab against an individual bin about 8 m across. Compare ladder flicker between detail levels during a lateral move.",
+          "zh": "按单仓约 8 米的直径核对地坪尺寸。侧移时看扶梯是否闪烁，比较细节等级。",
+          "ja": "1 基の幅を約 8 m として基礎スラブの寸法を確認する。カメラを横移動させ、詳細度ごとにはしごのちらつきを比べる。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": [],
+    "version": "v2"
+  },
+  {
+    "id": "tevy-stealth-fighter",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Stealth Fighter",
+      "zh": "隐身飞机 · tevy",
+      "ja": "ステルス戦闘機"
+    },
+    "summary": {
+      "en": "A single-seat jet for medium or wide shots. Facets and a gold canopy make a bank easier to read.",
+      "zh": "中远景单座飞机。棱面机身和金色座舱罩适合表现转向。",
+      "ja": "中景や遠景用の単座ジェット機。角張った機体と金色のキャノピーで、機体の傾きを見せやすい。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "tevy",
+      "GLB",
+      "LOD",
+      "aircraft",
+      "战斗机"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Stealth Fighter · tevy",
+        "url": "https://tevy.dev/models/stealth-fighter"
+      },
+      {
+        "label": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    ],
+    "related": [
+      "tevy",
+      "glb-stealth-fighter-jet"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Acquisition",
+          "zh": "取用",
+          "ja": "入手と読み込み"
+        },
+        "body": {
+          "en": "Choose a pinned v1 link at the required detail level. Check support for compressed geometry and textures.",
+          "zh": "原页选择固定版 v1 和所需细节等级。先核压缩网格与贴图能否解码。",
+          "ja": "必要な詳細度に合わせて、v1 に固定したリンクを選ぶ。圧縮されたジオメトリとテクスチャを読み込めるか確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Compare wingspan against the listed 11.7 m. Test canopy reflections against light and dark skies and watch wing edges.",
+          "zh": "对照原页约 11.7 米翼展校准。用明暗两种天空测试座舱罩反光，确保机翼边缘连续。",
+          "ja": "翼幅を資料の 11.7 m と照合する。明るい空と暗い空の両方でキャノピーの映り込みを試し、翼の縁も観察する。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": [],
+    "version": "v1"
+  },
+  {
+    "id": "tevy-tugboat",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Harbour Tug",
+      "zh": "港口拖船",
+      "ja": "港のタグボート"
+    },
+    "summary": {
+      "en": "A harbour tug for medium and wide shots. The low hull and fenders establish scale beside a larger ship.",
+      "zh": "中远景拖船。用低矮的船体和护舷表现靠近大型船舶时的比例。",
+      "ja": "中景や遠景で大型船に寄り添う曳船。低い船体と防舷材で大きさの違いを伝える。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "tevy",
+      "GLB",
+      "LOD",
+      "tugboat",
+      "拖船",
+      "港口"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Harbour Tug · tevy",
+        "url": "https://tevy.dev/models/tugboat"
+      },
+      {
+        "label": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    ],
+    "related": [
+      "tevy",
+      "glb-cargo-freighter-ship"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Acquisition",
+          "zh": "取用",
+          "ja": "入手と読み込み"
+        },
+        "body": {
+          "en": "Choose a pinned v1 link at the required detail level. Check support for compressed geometry and textures.",
+          "zh": "原页选择固定版 v1 和所需细节等级。先核压缩网格与贴图能否解码。",
+          "ja": "必要な詳細度に合わせて、v1 に固定したリンクを選ぶ。圧縮されたジオメトリとテクスチャを読み込めるか確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Start around the listed 30 m length and verify the waterline origin. Bring the fenders against a freighter to check the collision proxy.",
+          "zh": "按原页约 30 米船长定标，检查水线原点。将护舷贴近货轮外壳，观察碰撞代理是否过宽。",
+          "ja": "記載の全長 30 m を目安に、水線上に原点があるか確かめる。防舷材を貨物船に当て、衝突判定用の形状を確認する。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": [],
+    "version": "v1"
+  },
+  {
+    "id": "tevy-warehouse",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Steel Warehouse",
+      "zh": "钢结构仓库",
+      "ja": "鉄骨倉庫"
+    },
+    "summary": {
+      "en": "A loading warehouse for medium or wide views. Compare door scale against containers and parked vehicles.",
+      "zh": "中远景装卸仓库，可对齐装卸门、货柜和停靠车辆的比例。",
+      "ja": "中景や遠景の荷役用倉庫。コンテナや駐車中の車両と出入口の大きさを比較する。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "tevy",
+      "GLB",
+      "LOD",
+      "warehouse",
+      "工业",
+      "仓库"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Steel Warehouse · tevy",
+        "url": "https://tevy.dev/models/warehouse"
+      },
+      {
+        "label": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    ],
+    "related": [
+      "tevy",
+      "tevy-shipping-container-40ft"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Acquisition",
+          "zh": "取用",
+          "ja": "入手と読み込み"
+        },
+        "body": {
+          "en": "Choose a pinned v2 link at the required detail level. Check support for compressed geometry and textures.",
+          "zh": "原页选择固定版 v2 和所需细节等级。先核压缩网格与贴图能否解码。",
+          "ja": "必要な詳細度に合わせて、v2 に固定したリンクを選ぶ。圧縮されたジオメトリとテクスチャを読み込めるか確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Compare the footprint to the listed 40 × 25 m. Pass a proxy container under the lintel and inspect floor and column clearance.",
+          "zh": "用原页 40 × 25 米平面核尺寸。让货柜代理穿过门洞，检查门楣、地面与室内立柱净空。",
+          "ja": "平面寸法を記載の 40 × 25 m と比べる。仮のコンテナをまぐさの下に通し、床や柱との間隔を調べる。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": [],
+    "version": "v2"
+  },
+  {
+    "id": "tevy-water-tower",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Railway Water Tower",
+      "zh": "铁路水塔",
+      "ja": "鉄道用の給水塔"
+    },
+    "summary": {
+      "en": "A water tower and delivery arm for medium shots of a railway yard.",
+      "zh": "车站中景的水塔与供水臂，可用于区分铁路和普通仓库场景。",
+      "ja": "鉄道の構内を中景で撮るときの給水塔と給水アーム。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "tevy",
+      "GLB",
+      "LOD",
+      "railway",
+      "工业",
+      "铁路"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Railway Water Tower · tevy",
+        "url": "https://tevy.dev/models/water-tower"
+      },
+      {
+        "label": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    ],
+    "related": [
+      "tevy",
+      "tevy-warehouse"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Acquisition",
+          "zh": "取用",
+          "ja": "入手と読み込み"
+        },
+        "body": {
+          "en": "Choose a pinned v2 link at the required detail level. Check support for compressed geometry and textures.",
+          "zh": "原页选择固定版 v2 和所需细节等级。先核压缩网格与贴图能否解码。",
+          "ja": "必要な詳細度に合わせて、v2 に固定したリンクを選ぶ。圧縮されたジオメトリとテクスチャを読み込めるか確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Set an initial height of 7.5 m from the listing and check arm and hose clearance over a proxy rail car.",
+          "zh": "按原页 7.5 米高度设比例，检查供水臂和软管能否越过代理车厢的边缘。",
+          "ja": "配布元の記載に合わせて高さを 7.5 m に仮設定し、仮の車両モデルの上で給水アームとホースが干渉しないか見る。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": [],
+    "version": "v2"
+  },
+  {
+    "id": "tevy-wheat-patch",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Wheat Field Patch",
+      "zh": "小麦田块",
+      "ja": "小麦畑の区画"
+    },
+    "summary": {
+      "en": "A repeatable wheat patch for broad views. Follow the rows and leave irregular headlands.",
+      "zh": "远景麦田的可拼接单元。沿播种方向排列，地头保留不规则边界。",
+      "ja": "遠景で繰り返し配置できる小麦畑。植え付けの列に沿って並べ、畑の端の作業用スペースは不規則な形で残す。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "tevy",
+      "GLB",
+      "LOD",
+      "farm",
+      "wheat",
+      "农田"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Wheat Field Patch · tevy",
+        "url": "https://tevy.dev/models/wheat-patch"
+      },
+      {
+        "label": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    ],
+    "related": [
+      "tevy",
+      "ph-grass-medium-01"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Acquisition",
+          "zh": "取用",
+          "ja": "入手と読み込み"
+        },
+        "body": {
+          "en": "Choose a pinned v1 link at the required detail level. Check support for compressed geometry and textures.",
+          "zh": "原页选择固定版 v1 和所需细节等级。先核压缩网格与贴图能否解码。",
+          "ja": "必要な詳細度に合わせて、v1 に固定したリンクを選ぶ。圧縮されたジオメトリとテクスチャを読み込めるか確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Arrange a three-by-three grid on 4 m centres. Inspect seams low down and check for a checkerboard pattern from above.",
+          "zh": "按 4 米间距排成三行三列。低机位看接缝，升高后检查麦穗颜色是否呈棋盘状。",
+          "ja": "中心間隔 4 m で 3 行 3 列に並べる。低い位置から継ぎ目を調べ、上空から市松模様が出ていないか確認する。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": [],
+    "version": "v1"
+  },
+  {
+    "id": "vinish-warships",
+    "kind": "catalog",
+    "type": "asset-library",
+    "title": {
+      "en": "vinish.dev warships",
+      "zh": "vinish.dev 舰船模型与署名",
+      "ja": "vinish.dev の艦艇モデル"
+    },
+    "summary": {
+      "en": "Use published lengths from one collection to establish scale between vessels and track the required credits.",
+      "zh": "用同一来源列出的船长对齐多艘舰艇的尺度，集中核对署名要求。",
+      "ja": "同じコレクションに載っている全長で艦艇間の縮尺をそろえ、必要なクレジットを管理する。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "vinish.dev",
+      "warships",
+      "舰船",
+      "GLB",
+      "船队",
+      "署名"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "vinish.dev · Warships",
+        "url": "https://vinish.dev/free-3d-models/warships"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "related": [
+      "glb-vinish-aircraft-carrier",
+      "glb-vinish-guided-missile-destroyer",
+      "glb-vinish-stealth-frigate"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Acquisition and credit",
+          "zh": "取用与署名",
+          "ja": "入手とクレジット表記"
+        },
+        "body": {
+          "en": "Choose GLB by vessel name. Copy the corresponding credit, keep source and licence links and note changes. Credit is required for commercial use too. Record each vessel separately.",
+          "zh": "在舰船页按模型名选择 GLB，复制对应的署名，保留作品与许可链接并注明修改。商用时仍须署名。若使用多个模型，每件分别登记。",
+          "ja": "艦名から GLB を選ぶ。対応するクレジットを転記し、出典とライセンスのリンクを残して変更点を明記する。商用利用でもクレジットが必要。艦ごとに記録を分ける。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Verify scale",
+          "zh": "复核尺度",
+          "ja": "縮尺の確認"
+        },
+        "body": {
+          "en": "Place the ships on one plane and compare their measured lengths to the source. Check whether projecting fittings bias the bounds, then calibrate each waterline.",
+          "zh": "在同一水平面上摆放各船，将测得的船长与原页对照。检查包围盒是否含有突出的桅杆附件，再校准水线。",
+          "ja": "同じ平面に各艦を置き、測った全長を配布元の値と比較する。突き出した艤装品が外寸に影響していないか調べてから、各艦の水線を合わせる。"
+        }
+      }
+    ],
+    "license": "CC BY 4.0",
+    "cost": "free",
+    "platforms": []
+  }
+]

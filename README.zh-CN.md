@@ -1,0 +1,131 @@
+# Agent Video Toolkit · 视频制作工具库
+
+[English](README.md) · 简体中文 · [日本語](README.ja.md) · [制片指南](production-guide/README.zh-CN.md) · [命令行](guides/cli.zh-CN.md) · [网页开发](web/README.zh-CN.md) · [贡献指南](CONTRIBUTING.zh-CN.md)
+
+Agent Video Toolkit 帮助视频创作者、动画师和 AI Agent 查找工具与素材、学习制作方法、查看别人实际测过什么。离线网页、Python 命令行和 [Agent 技能](skills/agent-video-toolkit/SKILL.md) 共用英、中、日三语记录。
+
+**把公共工具库当作资料库。** 每部作品用模板另建一个独立工程，让 Codex 在里面做预演、改镜头、剪成片。原始素材、制作文件、缓存和成片都留在自己的工程里。
+
+## 做出第一段动画
+
+[从这里开始，新电脑也能跟着做](templates/series-project/START-HERE.zh-CN.md) · [工程使用指南](templates/series-project/README.zh-CN.md)
+
+想先看看效果？解压完整工具库，双击 `docs/index.html`，切换到简体中文，点「使用 Codex 创建我的动画 → 看 5 秒纸飞机示例」，再点「播放」。这段示例可以离线观看，空白工程 ZIP 里不含示例作品。
+
+打开 [ChatGPT 桌面应用](https://learn.chatgpt.com/docs/app)，登录后选择 **Codex**。已经有 Codex 就直接选下面一种方式。两种都不用自己敲命令。
+
+- **只下载多集空白工程**　[获取 series-project.zip](docs/downloads/series-project.zip)。在 GitHub 文件页可点[右上角的下载图标](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-files-from-github#downloading-a-single-file)。解压后找到同时含 `AGENTS.md`、`Make/`、`Studio/` 的文件夹，把它移到工具库外，改名为「**屋顶纸飞机**」。双击 `START-HERE.html` 可以离线看指南。在 Codex 直接打开「**屋顶纸飞机**」，这就是你的工程，无需再建一层。
+- **下载完整工具库**　在仓库首页点 [Code → Download ZIP](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives)，全部解压后双击 `docs/index.html`。切到简体中文，点「[使用 Codex 创建我的动画](docs/index.html#start/zh) → 我已有 Codex → 我有完整工具库 → 多集动画」。在工具库外新建「**我的动画**」文件夹，用 Codex 打开。回向导填作品名「屋顶纸飞机」和含 `avt` 的工具库位置，点「复制提示词」，粘贴到当前文件夹的 Codex 对话框里发送。网页只生成文字。Codex 创建工程需要 Python 3.11 或更新版本。收到回复后，在 Codex 改为打开新建的「**我的动画 → 屋顶纸飞机**」。
+
+**在作品文件夹里**新建 Codex 聊天，粘贴下面这段。用空白工程做这个练习，无需 Python 或 Blender。
+
+> 请确认当前是工具库外我自己的多集动画空白副本。读 AGENTS.md 和首镜计划。做一段 5 秒预演，让橙色纸飞机掠过屋顶，先俯冲再爬升。保存为带「播放」和「重播」按钮的单个离线网页，位置是 Make/S01/EP001/Sequences/SQ010/Shots/SH0010/Processing/v001/Previews/first-look.html。只写入空的预演目录，保留可能已有的 .gitkeep 占位文件，已有作品就停下。不要下载、安装或覆盖文件。检查播放后发我链接。
+
+用浏览器打开文件，连看两遍。告诉 Codex 第几秒要改哪里。第二天打开同一工程，让它读镜头状态、给你看上次的预演。逐镜看过正式画面再确认定稿，最后让它把整集成片放到 `Make/S01/EP001/Delivery/`。
+
+### 空白多集工程里有什么
+
+在向导的「模板目录」里可以逐层展开，查看每个文件夹的用途。
+
+```text
+AGENTS.md                    Codex 的工作说明
+Design/                      故事与美术规划
+Materials/                   共用素材原件
+Studio/                      工程、素材和工具登记
+Make/
+└── S01/                     第 1 季
+    └── EP001/               第 1 集
+        ├── Editing/         剪辑、音轨、字幕和调色
+        ├── Delivery/        整集成片
+        └── Sequences/SQ010/ 剧情段落
+            └── Shots/SH0010/         第一镜
+                ├── Processing/v001/  在制版、Build/ 制作方法和预演
+                └── Finished/         定稿前为空
+```
+
+每次定稿都要保留采用的方法、参数、锁定的输入和验收记录。另做备份，先单独[演练恢复](templates/series-project/FORMAT.zh-CN.md)，再决定是否授权清理。成片能播也不能直接清空 `Processing/`。
+
+<a href="benchmarks/glb-imports.json"><img src="benchmarks/images/tevy-hatchback.png" width="28%" alt="红色两厢车导入试渲"></a>
+<a href="benchmarks/glb-imports.json"><img src="benchmarks/images/tevy-street-lamp.png" width="28%" alt="解压几何和纹理后的街灯"></a>
+<a href="benchmarks/screening.json"><img src="benchmarks/images/ph-wooden-crate-01.png" width="28%" alt="木箱材质与多通道检查"></a>
+
+*本机导入试渲的小图。原模型和来源见[汽车与街灯](catalog/tevy.json)、[木箱](catalog/objects.json)条目。*
+
+## 直接浏览
+
+下载仓库后，保留完整的 [docs](docs/) 文件夹，双击 **`docs/index.html`** 即可离线查看。浏览器需启用 JavaScript。网页默认英文，可在语言菜单切换简体中文或日文。指定语言的链接会优先使用链接里的语言。无需启动服务、登录或安装前端依赖。在 GitHub 仓库里点 HTML 文件会看到源码。
+
+打开[中文手册](docs/manuals/zh.html#first-animation)，可以离线阅读入门指南、双镜头练习和工具说明。切换语言时会保留当前篇目。
+
+试着搜 **KTX2**，筛选有关联实测的资源，打开「街灯」。[第一次测试](benchmarks/compatibility.json)显示格式检查零错误，Blender 却导入失败。校验器没覆盖两项压缩扩展。[解压后](benchmarks/glb-imports.json)成功读入三张纹理，仍有两条警告。用在夜景前，还得单独测试灯光。
+
+收藏两到四个候选，在「我的收藏」里并排比较费用、许可和测试结果。页脚的「导出全部条目 · JSON」会导出完整索引，收藏和搜索记录不会写入文件。
+
+## 在制作工程里调用
+
+命令行默认英文，加 `--lang zh` 可选中文，`--lang ja` 可选日文。在工具库根目录运行下列命令，只需 Python 3.10 以上版本和标准库。在其他工程中，把 `avt` 换成工具库启动文件的路径即可。用稳定的条目编号建立关联，素材本地路径、具体工程参数、使用审批与验收结果由制作工程自己保管。
+
+```sh
+python3 avt search KTX2 --kind catalog --tested --lang zh
+python3 avt related tevy-street-lamp --kind benchmark --json
+python3 avt show raw-street-lamp --lang zh
+python3 avt search 街路灯 --lang ja
+python3 avt search --tag manual-review
+python3 avt search --kind catalog --exclude-manual --limit 5
+python3 avt doctor
+python3 avt check --json
+python3 avt export
+```
+
+[命令行指南](guides/cli.zh-CN.md)有 Python 调用示例，其他语言可以读取[导出结构](schemas/export.schema.json)。查询时不会安装或执行条目中的工具。运行示例命令前请先检查参数和来源。
+
+## 从制作问题出发
+
+| 想做什么 | 从这里开始 | 可以查到什么 |
+| --- | --- | --- |
+| 规划一段动画并交给下一个人 | [13 篇制片指南](production-guide/README.zh-CN.md) | 两镜递卡练习，从动作到剪接，再对齐 144 帧和 288,000 个采样 |
+| 制作多集动画 | [多集工程模板](templates/series-project/README.zh-CN.md) · [恢复说明](templates/series-project/FORMAT.zh-CN.md) | 建季、加镜头、共用原件，并在独立目录核验定稿 |
+| 制作短片 | [选择工程模板](guides/project-starter.zh-CN.md) | 使用精简结构，或用两镜风筝动画练习恢复定稿 |
+| 找工具、模型或素材 | [第三方资源](catalog/) · [18 个制作分类](schemas/categories.json) | 出处、版本、平台、使用范围和试用方法 |
+| 复现一种效果 | [制作方案](recipes/) | 要准备哪些输入，固定哪些条件，如何做对照 |
+| 学习其他作者的办法 | [作品与技术拆解](showcase/) | 作者原始资料、制作过程和待复现部分 |
+| 分辨哪些结论可以复用 | [测评记录](benchmarks/) · [31 件模型初筛](benchmarks/gltf-sample.csv) | 测过什么、哪里失败、还有哪些警告 |
+| 在自己的机器上复测 | [生成本机报告](guides/test-report.zh-CN.md) | 实测数值、用时、缺失依赖与跳过原因 |
+
+新建多集动画工程时，在工具库根目录使用 Python 3.11 或更新版本运行一次下面的命令，然后打开新目录中的 README。
+
+```sh
+python3 -B templates/new_project.py --layout series ../MySeries
+```
+
+## 运行通用工具
+
+按需要单独安装依赖。每个工具都配有代码、命令示例和独立的测试输入。
+
+| 工具 | 适用任务 | 依赖 |
+| --- | --- | --- |
+| [资源清单](tools/asset-ledger/README.zh-CN.md) | 查替换影响、相同内容与缺失文件，保留原件 | Python 和支持相应操作的 POSIX 系统 |
+| [glTF 模型检查](tools/gltf-inspector/README.zh-CN.md) | 检查模型和贴图，另存解压后的 GLB | Python、Node.js 和锁定的 npm 依赖 |
+| [EXR 检查](tools/exr-check/README.zh-CN.md) | 核对图层、通道和数值 | Python、OpenEXR 和 NumPy |
+| [多语封装](tools/media-packager/README.zh-CN.md) | 一条画面配多种音轨和可切换字幕 | Python、FFmpeg 和 FFprobe |
+| [视频质检](tools/video-qc/README.zh-CN.md) | 比对画面数据包、时间戳和解码情况 | Python、FFmpeg 和 FFprobe |
+| [离线审片](tools/video-review/README.zh-CN.md) | 打开本机视频，按帧查看和导出意见 | 支持 JavaScript 的浏览器 |
+| [渲染队列](tools/render-queue/) | 限制多个工程协同启动的并发任务数 | Python 和支持相应操作的 POSIX 系统 |
+| [实测报告](guides/test-report.zh-CN.md) | 运行合成示例，区分失败和跳过的检查 | Python，选测项另配依赖 |
+
+```sh
+python3 -B examples/production/check_cut.py examples/production/cut.json
+python3 -B examples/asset-ledger/demo.py
+python3 -B examples/media/demo.py
+python3 -B scripts/test_report.py --json
+```
+
+## 维护和分享
+
+资料改在[六类原始记录](guides/architecture.zh-CN.md)里，按[贡献指南](CONTRIBUTING.zh-CN.md)验证。[web/](web/) 是独立的 React、TypeScript 和 Ant Design 前端工程。[构建命令](web/README.zh-CN.md)把静态站点输出到 `docs/`，网页资源使用相对路径。将构建结果推送至 GitHub 后，仓库管理者可以在 [GitHub Pages 设置](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)中选择 `main` 分支的 `/docs` 目录。本地构建不会自动发布。
+
+资料调研、官方演示、作者案例、本地实测和制片验收分开标注。失败也计入实测。选用时请阅读结论和边界，带 `manual-review` 的条目仅供人工核查，跳过自动选用和下载。跨工程复用前请看[接入约定](guides/adapters.zh-CN.md)。
+
+英文为主版本，修改时照[语言规范](guides/languages.zh-CN.md)同步核对简体中文和日文。
+
+本项目原创部分采用 [Apache 2.0](LICENSE)。第三方资源和[随网页分发的组件](docs/licenses.txt)各自保留原许可，使用前请核对具体用途。大文件、模型权重、缓存、专有代码和私人制片记录留在仓库外。

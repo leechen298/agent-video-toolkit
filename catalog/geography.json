@@ -1,0 +1,887 @@
+[
+  {
+    "id": "geo-etopo",
+    "kind": "catalog",
+    "type": "dataset",
+    "title": {
+      "en": "ETOPO 2022 · global land and seafloor",
+      "zh": "ETOPO 2022 · 全球陆海地形",
+      "ja": "ETOPO 2022 · 陸地と海底の標高"
+    },
+    "summary": {
+      "en": "Create a continuous land and seafloor base for a regional shot.",
+      "zh": "为大区域镜头建立连续的陆地和水下地形。",
+      "ja": "広域ショット用に陸地から海底まで連続する地形の土台を作る。"
+    },
+    "categories": [
+      "environments",
+      "simulation"
+    ],
+    "tags": [
+      "NOAA",
+      "高程",
+      "海深",
+      "全球",
+      "地形",
+      "DEM",
+      "bathymetry"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "NOAA NCEI",
+        "url": "https://www.ncei.noaa.gov/products/etopo-global-relief-model"
+      },
+      {
+        "label": "Metadata",
+        "url": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ngdc.mgg.dem%3Aetopo_2022/html"
+      },
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.25921/fd45-gt74"
+      }
+    ],
+    "related": [
+      "geo-noaa",
+      "geo-skadi"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Choose a grid",
+          "zh": "如何选择",
+          "ja": "グリッドを選ぶ"
+        },
+        "body": {
+          "en": "Choose bedrock or ice surface and a resolution at NCEI. Clip to the area of interest. Record units, height datum, NoData and the recommended citation.",
+          "zh": "从 NCEI 选取基岩或冰面版本及分辨率。按地理范围裁切，记录单位、垂直基准和无效值。保存来源与建议引用。",
+          "ja": "NCEI で基盤岩か氷床表面かを選び、解像度を決めて対象範囲を切り出す。単位、標高の基準面、NoData 値、推奨の引用方法を記録する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Scale check",
+          "zh": "检查尺度",
+          "ja": "縮尺の確認"
+        },
+        "body": {
+          "en": "A 15 arc-second cell spans roughly 460 m near the equator. Use a finer local survey for seawalls, docks and narrow waterways.",
+          "zh": "15 角秒格网在赤道附近每格约 460 米。海堤、码头和窄水道需要更细的区域测量。",
+          "ja": "15秒角のセルは赤道付近で約460 m。防潮堤、桟橋、狭い水路には、より細かい現地測量データを用いる。"
+        }
+      }
+    ],
+    "license": "NOAA NCEI · check metadata and cite subset",
+    "cost": "free",
+    "platforms": [],
+    "version": "2022"
+  },
+  {
+    "id": "geo-noaa",
+    "kind": "catalog",
+    "type": "dataset",
+    "title": {
+      "en": "NOAA coastal DEMs · one coast, two vertical datums",
+      "zh": "NOAA 沿岸 DEM · 同一海岸的两种高程基准",
+      "ja": "NOAA 沿岸 DEM · 同じ海岸の異なる高さの基準"
+    },
+    "summary": {
+      "en": "Compare the NAVD 88 and mean high water grids for Crescent City.",
+      "zh": "用 Crescent City 比较 NAVD 88 和平均高潮位 MHW。",
+      "ja": "クレセントシティを対象に NAVD 88 基準と平均高潮面基準のグリッドを比較する。"
+    },
+    "categories": [
+      "environments",
+      "simulation",
+      "quality-control"
+    ],
+    "tags": [
+      "NOAA",
+      "地形",
+      "DEM",
+      "MHW",
+      "潮位",
+      "coastal",
+      "height"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "NAVD 88 · 724",
+        "url": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ngdc.mgg.dem%3A724/html"
+      },
+      {
+        "label": "MHW · 693",
+        "url": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ngdc.mgg.dem%3A693/html"
+      }
+    ],
+    "related": [
+      "geo-etopo",
+      "contour-lines"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Get the data",
+          "zh": "取数",
+          "ja": "データ取得"
+        },
+        "body": {
+          "en": "NCEI 724 and 693 have 1/3 arc-second grids. The first uses NAVD 88 and the second mean high water. Read the extent, date, depth convention and access terms for each.",
+          "zh": "NCEI 的 724 和 693 均为 1/3 角秒。前者采用 NAVD 88，后者按平均高潮位。逐份读清覆盖范围、年代、海深正负和下载条件。",
+          "ja": "NCEI 724 と 693 はどちらも1/3秒角のグリッド。前者の基準は NAVD 88、後者は平均高潮面。各データの範囲、日付、水深の符号、利用条件を確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Alignment",
+          "zh": "如何对齐",
+          "ja": "位置合わせ"
+        },
+        "body": {
+          "en": "Sample a dry point, shore point and submerged point in the overlap. Reconcile both horizontal and vertical reference systems before overlay. A zero contour alone does not establish the waterline at capture time.",
+          "zh": "在公共覆盖区布设岸上、岸边和水下控制点，将数据变换到同一水平和垂直基准，再叠加岸线。不能把任一文件的零米线直接当作拍摄时刻的水边。",
+          "ja": "重複域で陸上、汀線付近、水中から各1点を選ぶ。平面位置と高さの基準を合わせて重ねる。等高線の0 m が撮影時の水際と一致するとは限らない。"
+        }
+      }
+    ],
+    "license": "NOAA NCEI · check individual metadata",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "geo-osm",
+    "kind": "catalog",
+    "type": "dataset",
+    "title": {
+      "en": "OpenStreetMap · roads and building footprints",
+      "zh": "OpenStreetMap · 道路与建筑轮廓",
+      "ja": "OpenStreetMap · 道路と建物外形"
+    },
+    "summary": {
+      "en": "Block out streets and buildings while keeping measured and inferred heights distinct.",
+      "zh": "用开放地图锁定城市布局，区分有测量依据的高度和估高。",
+      "ja": "道路と建物を仮組みし、実測の高さと推定値を区別しておく。"
+    },
+    "categories": [
+      "environments",
+      "3d-modeling"
+    ],
+    "tags": [
+      "OSM",
+      "道路",
+      "建筑",
+      "城市",
+      "GIS",
+      "轮廓",
+      "buildings"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "OSM",
+        "url": "https://www.openstreetmap.org/copyright"
+      },
+      {
+        "label": "Attribution",
+        "url": "https://osmfoundation.org/wiki/Attribution_Guidelines"
+      },
+      {
+        "label": "Extracts",
+        "url": "https://download.geofabrik.de/"
+      }
+    ],
+    "related": [
+      "geo-skadi",
+      "geo-worldcover"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Local extract",
+          "zh": "本地取用",
+          "ja": "地域を切り出す"
+        },
+        "body": {
+          "en": "Use a permitted vector extract. Clip it and retain the date, feature IDs, height and building:levels. Project to local metric coordinates before extrusion.",
+          "zh": "取获准使用的矢量摘录，按范围裁切，保留数据日期、要素 ID、height 与 building:levels。投影到当地米制坐标后再挤出。",
+          "ja": "利用可能なベクターデータを切り出し、日付、地物 ID、height、building:levels を残す。押し出しの前に現地のメートル座標へ投影する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Credit and gaps",
+          "zh": "来源与缺口",
+          "ja": "帰属表示と欠損"
+        },
+        "body": {
+          "en": "Review ODbL and attribution instructions for the chosen use. Flag estimates when levels or height are missing. Map tile services have their own access terms.",
+          "zh": "按用途核对 ODbL 和署名指引。缺层数或高度时单独标记估算值。地图瓦片服务有各自的取用条件。",
+          "ja": "用途に応じて ODbL と帰属表示の規定を確認する。高さや階数がなく推定した箇所には印を付ける。地図タイル配信には別の利用条件がある。"
+        }
+      }
+    ],
+    "license": "ODbL 1.0 · attribution required",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "geo-skadi",
+    "kind": "catalog",
+    "type": "dataset",
+    "title": {
+      "en": "Tilezen Skadi · elevation tiles",
+      "zh": "Tilezen Skadi · 地形切片",
+      "ja": "Tilezen Skadi · 標高タイル"
+    },
+    "summary": {
+      "en": "Inspect elevation tile seams, orientation and missing data in a small area.",
+      "zh": "在一个小范围内检查瓦片接缝、朝向和高程空洞。",
+      "ja": "小さな範囲で標高タイルの継ぎ目、向き、欠損を確認する。"
+    },
+    "categories": [
+      "environments",
+      "3d-modeling"
+    ],
+    "tags": [
+      "Skadi",
+      "HGT",
+      "地形",
+      "瓦片",
+      "Tilezen",
+      "高程"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Joerd",
+        "url": "https://github.com/tilezen/joerd"
+      },
+      {
+        "label": "Attribution",
+        "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      },
+      {
+        "label": "Terrain Tiles",
+        "url": "https://registry.opendata.aws/terrain-tiles/"
+      }
+    ],
+    "related": [
+      "geo-etopo",
+      "geo-osm"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Read a tile",
+          "zh": "读取方法",
+          "ja": "タイルを読む"
+        },
+        "body": {
+          "en": "Use the joerd docs to identify the grid edition and file format. Inspect the shared edge of two neighbours. Check row direction and units against a known point.",
+          "zh": "按 joerd 文档确定网格版本和文件格式。先读两片相邻瓦片并检查共享边。以标定点核对行方向和海拔单位。",
+          "ja": "joerd の文書でデータの版とファイル形式を特定する。隣り合う2枚の境界を調べ、既知の地点で行の向きと単位を確かめる。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Provenance",
+          "zh": "来源",
+          "ja": "出典"
+        },
+        "body": {
+          "en": "List the source datasets behind the chosen area and check their attribution individually. Log how the files were obtained and cropped.",
+          "zh": "按实际覆盖区保留底层数据集清单并分别核查署名。记录获取方式和本地裁切范围。",
+          "ja": "対象地域の元データを列挙し、それぞれの出典表記を確認する。取得方法と切り出し条件を記録する。"
+        }
+      }
+    ],
+    "license": "Multiple source licenses · see attribution",
+    "cost": "unknown",
+    "platforms": []
+  },
+  {
+    "id": "geo-worldcover",
+    "kind": "catalog",
+    "type": "dataset",
+    "title": {
+      "en": "ESA WorldCover · land cover",
+      "zh": "ESA WorldCover · 地表覆盖",
+      "ja": "ESA WorldCover · 土地被覆"
+    },
+    "summary": {
+      "en": "Make water, tree and built-up masks from categorical land cover.",
+      "zh": "从土地覆盖类别生成水体、树林和建成区的分布遮罩。",
+      "ja": "土地被覆の分類から水域、樹木、市街地のマスクを作る。"
+    },
+    "categories": [
+      "environments",
+      "materials"
+    ],
+    "tags": [
+      "ESA",
+      "WorldCover",
+      "Sentinel",
+      "森林",
+      "植被",
+      "地理",
+      "landcover"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "WorldCover",
+        "url": "https://esa-worldcover.org/en/data-access"
+      },
+      {
+        "label": "Copernicus terms",
+        "url": "https://dataspace.copernicus.eu/terms-and-conditions"
+      },
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.5281/zenodo.7254221"
+      }
+    ],
+    "related": [
+      "geo-osm"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Sampling",
+          "zh": "处理方案",
+          "ja": "サンプリング"
+        },
+        "body": {
+          "en": "Choose the 10 m 2021 v200 classification and decode values with the legend. Use nearest-neighbour resampling when reprojecting categorical grids so IDs remain discrete.",
+          "zh": "从数据页选 2021 v200 的 10 米分类产品。按图例解码类别。重投影分类格网时用最近邻方式，避免类别编号被平均。",
+          "ja": "2021年版 v200 の10 m 分類を選び、凡例に従って値を読む。再投影時は最近傍法を使い、分類 ID が混ざるのを防ぐ。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Cross-check",
+          "zh": "对照检查",
+          "ja": "照合"
+        },
+        "body": {
+          "en": "Compare the boundary with imagery of similar date and extent. Use independent evidence for species, heights and individual structures. Document credit and modifications.",
+          "zh": "用范围相同、日期相近的影像复核边界。树种、株高和单栋建筑形状要另寻依据。记录 WorldCover 引用和加工说明。",
+          "ja": "時期と範囲の近い画像で境界を比較する。樹種、高さ、個々の構造物は別の資料で確かめる。クレジットと加工内容を残す。"
+        }
+      }
+    ],
+    "license": "CC BY 4.0 · WorldCover product",
+    "cost": "free",
+    "platforms": [],
+    "version": "2021 v200"
+  },
+  {
+    "id": "nasa-earth",
+    "kind": "catalog",
+    "type": "dataset",
+    "title": {
+      "en": "NASA · day, night and imagery services",
+      "zh": "NASA · 昼夜地表与影像服务",
+      "ja": "NASA · 昼夜の地表と観測画像"
+    },
+    "summary": {
+      "en": "Choose separate layers for surface color, night lights and dated observations.",
+      "zh": "为大范围地表、城市夜光和分时观测选择不同图层。",
+      "ja": "地表色、夜間光、特定日の観測を別レイヤーとして選ぶ。"
+    },
+    "categories": [
+      "environments",
+      "compositing"
+    ],
+    "tags": [
+      "NASA",
+      "GIBS",
+      "夜景",
+      "地球",
+      "Blue-Marble",
+      "Black-Marble",
+      "夜光"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Night",
+        "url": "https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/"
+      },
+      {
+        "label": "Day",
+        "url": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/"
+      },
+      {
+        "label": "GIBS examples",
+        "url": "https://github.com/nasa-gibs/gibs-web-examples"
+      },
+      {
+        "label": "Guidelines",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      }
+    ],
+    "related": [
+      "geo-etopo",
+      "atmospheric-scattering"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Choose the layer",
+          "zh": "选材",
+          "ja": "レイヤーを選ぶ"
+        },
+        "body": {
+          "en": "Identify the month of the Blue Marble map and observation year of night lights. For dated imagery check the GIBS layer, date, projection and coverage.",
+          "zh": "先核 Blue Marble 的月份和 Black Marble 的观测年份。需要逐日观察时按 GIBS 示例检查图层名称、日期、投影和覆盖。",
+          "ja": "Blue Marble は対象月、夜間光は観測年を調べる。日付を指定する画像では GIBS のレイヤー、日付、投影法、範囲を確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Registration and permissions",
+          "zh": "配准与权限",
+          "ja": "位置合わせと利用条件"
+        },
+        "body": {
+          "en": "Align layers by coastlines and estuaries. Control surface color and emission independently. Check each credit line, third-party notices and NASA media guidelines.",
+          "zh": "以海岸线和河口对齐两层，分开调节反射色和自发光。核对每张图的署名、第三方标注和 NASA 媒体使用条件。",
+          "ja": "海岸線と河口を基準にそろえる。地表色と発光を個別に調整する。各クレジット、第三者の注意書き、NASA のメディア利用指針を確認する。"
+        }
+      }
+    ],
+    "license": "NASA media guidelines · per-image review",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "contour-lines",
+    "kind": "catalog",
+    "type": "library",
+    "title": {
+      "en": "scikit-image · raster contours",
+      "zh": "scikit-image · 栅格等值线",
+      "ja": "scikit-image · ラスターから等高線を抽出"
+    },
+    "summary": {
+      "en": "Trace a height field or mask and check axis order and open boundaries.",
+      "zh": "从高度图或遮罩提取曲线，排查行列顺序和开口边界。",
+      "ja": "標高場やマスクの輪郭をたどり、軸の順序と開いた境界を調べる。"
+    },
+    "categories": [
+      "environments",
+      "2d-animation"
+    ],
+    "tags": [
+      "Python",
+      "marching-squares",
+      "contour",
+      "等值线",
+      "轮廓",
+      "地形"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Example",
+        "url": "https://scikit-image.org/docs/stable/auto_examples/edges/plot_contours.html"
+      },
+      {
+        "label": "License",
+        "url": "https://github.com/scikit-image/scikit-image/blob/main/LICENSE.txt"
+      }
+    ],
+    "related": [
+      "geo-noaa"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Try a contour",
+          "zh": "试算",
+          "ja": "等高線を試す"
+        },
+        "body": {
+          "en": "Install scikit-image in an isolated Python environment. Try a 3 × 3 grid with one peak and inspect the returned row and column order.",
+          "zh": "在隔离的 Python 环境安装 scikit-image。测试中央有一个高点的 3 × 3 小格，检查输出的行、列顺序。",
+          "ja": "独立した Python 環境に scikit-image を入れる。頂点が一つの 3 × 3 グリッドで、返される座標の行・列の順序を確認する。"
+        },
+        "code": "from skimage.measure import find_contours\nimport numpy as np\ngrid = np.zeros((3, 3))\ngrid[1, 1] = 1\nprint(find_contours(grid, 0.5)[0])"
+      },
+      {
+        "heading": {
+          "en": "Use in a scene",
+          "zh": "落地",
+          "ja": "シーンへの反映"
+        },
+        "body": {
+          "en": "Apply the raster transform to map pixel coordinates to scene units. Check for open contours at borders and missing cells before filling polygons.",
+          "zh": "将像素坐标通过原始栅格变换映射到场景单位。边界或缺值处可出现开曲线，先检查再补面。",
+          "ja": "ラスターの座標変換を使い、画素座標をシーンの単位に変換する。多角形を塗る前に、画像端や欠損セルの近くで線が閉じているかを確かめる。"
+        }
+      }
+    ],
+    "license": "BSD-3-Clause and file notices",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "atmospheric-scattering",
+    "kind": "catalog",
+    "type": "library",
+    "title": {
+      "en": "Eric Bruneton · precomputed atmospheric scattering",
+      "zh": "Eric Bruneton · 预计算大气散射",
+      "ja": "Eric Bruneton · 大気散乱の事前計算"
+    },
+    "summary": {
+      "en": "Control distant contrast using sun direction, eye altitude and atmospheric path length.",
+      "zh": "用太阳方向、观察高度和大气路径控制远景层次。",
+      "ja": "太陽方向、視点の高度、大気中の光路長で遠景のコントラストを調整する。"
+    },
+    "categories": [
+      "rendering",
+      "environments",
+      "compositing"
+    ],
+    "tags": [
+      "atmosphere",
+      "scattering",
+      "大气",
+      "散射",
+      "天空",
+      "GLSL"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Source & demo",
+        "url": "https://github.com/ebruneton/precomputed_atmospheric_scattering"
+      }
+    ],
+    "related": [
+      "nasa-earth"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Start with the demo",
+          "zh": "取用",
+          "ja": "デモから始める"
+        },
+        "body": {
+          "en": "Build the example using the upstream instructions at its default planetary scale. Hold the sun angle constant, vary altitude and compare the horizon luminance and color.",
+          "zh": "按作者仓库构建示例，先在默认行星尺度运行。保持太阳角度，逐步改变观察高度，观察地平线亮度和颜色变化。",
+          "ja": "公式の手順で惑星の縮尺を既定のままサンプルをビルドする。太陽の角度を固定し、高度を変えて地平線の輝度と色を比較する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Integration",
+          "zh": "接入要点",
+          "ja": "組み込み"
+        },
+        "body": {
+          "en": "Unify the radius, altitude and path units. Compare a port with the same view ray in the reference demo. Test clouds, local smoke and terrain occlusion separately.",
+          "zh": "统一行星半径、高度和光程单位。自定义后端应拿同一视线比较原示例和移植结果。云、局部烟雾和地形遮挡分别验证。",
+          "ja": "半径、高度、光路長の単位をそろえる。移植版と参照デモで同一の視線を比較する。雲、近くの煙、地形の遮蔽は個別に試す。"
+        }
+      }
+    ],
+    "license": "BSD · see source terms",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "geoclaw",
+    "kind": "catalog",
+    "type": "library",
+    "title": {
+      "en": "GeoClaw · shallow-water waves over terrain",
+      "zh": "GeoClaw · 地形上的浅水波",
+      "ja": "GeoClaw · 地形上の浅水波"
+    },
+    "summary": {
+      "en": "Use a public example to distinguish a maximum water level from time-resolved output.",
+      "zh": "用公开小算例理解最大水位和逐时水面输出的区别。",
+      "ja": "公開例を使い、最大水位の記録と時間ごとの出力の違いを確認する。"
+    },
+    "categories": [
+      "simulation",
+      "environments"
+    ],
+    "tags": [
+      "海啸",
+      "洪水",
+      "水位",
+      "潮汐",
+      "浅水求解器",
+      "tsunami",
+      "wave",
+      "FGmax",
+      "FGout"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "GeoClaw",
+        "url": "https://github.com/clawpack/geoclaw"
+      },
+      {
+        "label": "Chile 2010",
+        "url": "https://www.clawpack.org/gallery/_static/geoclaw/examples/tsunami/chile2010_fgmax-fgout/README.html"
+      },
+      {
+        "label": "Installation",
+        "url": "https://www.clawpack.org/installing.html"
+      }
+    ],
+    "related": [
+      "geo-etopo",
+      "geo-noaa",
+      "parcels"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Start with an example",
+          "zh": "从例题起步",
+          "ja": "例題を読む"
+        },
+        "body": {
+          "en": "Check Fortran, Python and build dependencies against the matching Clawpack release. Inspect the Chile 2010 fgmax and fgout example for domain, topography and time span.",
+          "zh": "按 Clawpack 的版本文档检查 Fortran、Python 与编译依赖。用 Chile 2010 的 fgmax 和 fgout 示例检查地形、网格和时间范围。",
+          "ja": "対象の Clawpack 版に合った Fortran、Python、ビルド依存を確認する。2010年チリの fgmax と fgout の例で領域、地形、対象時間を調べる。"
+        }
+      },
+      {
+        "heading": {
+          "en": "For animation",
+          "zh": "动画用途",
+          "ja": "アニメーションへの利用"
+        },
+        "body": {
+          "en": "Use fgout for time evolution and fgmax to compare extrema. Record inputs, units and assumptions. Revalidate after changing terrain. This recipe supplies no hazard forecast.",
+          "zh": "用 fgout 的时序数据作水面变化参考。用 fgmax 对照极值分布。保留输入、单位和假设，换地形后重新验证。该方案不提供灾害预测。",
+          "ja": "時間変化には fgout、極値の比較には fgmax を使う。入力、単位、仮定を残し、地形を変えたら再検証する。ここでは災害予測は行わない。"
+        }
+      }
+    ],
+    "license": "BSD-3-Clause · check example data",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "parcels",
+    "kind": "catalog",
+    "type": "library",
+    "title": {
+      "en": "Parcels · particle tracks in flow fields",
+      "zh": "Parcels · 流场中的粒子轨迹",
+      "ja": "Parcels · 流れの中の粒子軌跡"
+    },
+    "summary": {
+      "en": "Compare passive particle motion over time in a supplied velocity field.",
+      "zh": "给定速度场，比较漂浮物随时间移动的位置。",
+      "ja": "指定した速度場で流される粒子の動きを時間に沿って比較する。"
+    },
+    "categories": [
+      "simulation",
+      "vfx"
+    ],
+    "tags": [
+      "ocean",
+      "drift",
+      "海洋",
+      "粒子",
+      "漂浮物",
+      "漂移",
+      "Python"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Source",
+        "url": "https://github.com/Parcels-code/Parcels"
+      },
+      {
+        "label": "Documentation",
+        "url": "https://docs.oceanparcels.org/"
+      }
+    ],
+    "related": [
+      "geoclaw"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Trial",
+          "zh": "试算",
+          "ja": "試用"
+        },
+        "body": {
+          "en": "Install Parcels from the upstream guide. Start with a uniform velocity field, seed position, step and output interval. Check distance, direction and units first.",
+          "zh": "按官方文档安装 Parcels。从恒定速度场开始，指定粒子初始位置、步长和输出间隔。先检验距离、方向、单位。",
+          "ja": "公式手順で Parcels を入れる。一様な速度場、初期位置、時間刻み、出力間隔を設定し、移動距離、向き、単位を確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Boundary",
+          "zh": "限制",
+          "ja": "適用範囲"
+        },
+        "body": {
+          "en": "Check the coordinate reference and clock before import. Collisions, tumbling and displacement of large objects need separate models.",
+          "zh": "进场前核对坐标系和时间轴。大物件的碰撞、翻转和排水需要独立求解。",
+          "ja": "読み込む前に座標系と時間軸を確認する。大型物体の衝突、回転、水の押しのけには別のモデルが必要になる。"
+        }
+      }
+    ],
+    "license": "MIT · code",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "geo-sentinel",
+    "kind": "catalog",
+    "type": "dataset",
+    "title": {
+      "en": "Sentinel-2 L2A · surface imagery",
+      "zh": "Sentinel-2 L2A · 地表影像",
+      "ja": "Sentinel-2 L2A · 地表画像"
+    },
+    "summary": {
+      "en": "Choose by date and cloud cover, then crop surface reflectance imagery for the same area.",
+      "zh": "对同一片区域按日期和云量筛选，裁切校正后的多光谱影像。",
+      "ja": "観測日と雲量から選び、同じ範囲の地表面反射率画像を切り出す。"
+    },
+    "categories": [
+      "environments",
+      "materials"
+    ],
+    "tags": [
+      "卫星",
+      "遥感",
+      "云量",
+      "GeoTIFF",
+      "影像",
+      "COG",
+      "Sentinel",
+      "地貌"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Data registry",
+        "url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/"
+      },
+      {
+        "label": "Copernicus",
+        "url": "https://dataspace.copernicus.eu/terms-and-conditions"
+      }
+    ],
+    "related": [
+      "geo-worldcover",
+      "geo-osm"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Access",
+          "zh": "读取",
+          "ja": "取得"
+        },
+        "body": {
+          "en": "Choose one scene and read just the target window with a Cloud Optimized GeoTIFF client. Record the product ID, date, bands and scale factors.",
+          "zh": "从目录选取一个场景，用支持 Cloud Optimized GeoTIFF 的客户端读取目标窗口。记录产品标识、日期、波段和缩放系数。",
+          "ja": "1シーンを選び、Cloud Optimized GeoTIFF 対応ツールで必要な範囲だけを読む。製品 ID、日付、バンド、スケール係数を記録する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Composite",
+          "zh": "合成",
+          "ja": "合成"
+        },
+        "body": {
+          "en": "Align the bands and mask clouds and invalid values. Check the coastline and building positions. Record permissions and modifications. Separate baked shadows from albedo.",
+          "zh": "对齐波段分辨率，排除云与无效值，检验岸线和建筑定位。保留授权及修改说明。阴影不应再被当作纯色反照率使用。",
+          "ja": "バンドの位置を合わせ、雲と無効値をマスクする。海岸線や建物の位置を確認し、利用条件と加工内容を残す。画像に写り込んだ影はアルベドと分ける。"
+        }
+      }
+    ],
+    "license": "Copernicus Sentinel terms · see data notice",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "geo-srtm",
+    "kind": "catalog",
+    "type": "dataset",
+    "title": {
+      "en": "SRTM · terrain and ridge lines",
+      "zh": "SRTM · 山脊与地势",
+      "ja": "SRTM · 地形と稜線"
+    },
+    "summary": {
+      "en": "Project radar elevations onto the horizon to cross-check distant terrain.",
+      "zh": "将雷达高程投影到地平线，交叉核对远景起伏。",
+      "ja": "レーダー標高を画面の地平線に投影し、遠景の地形と照らし合わせる。"
+    },
+    "categories": [
+      "environments",
+      "cinematography"
+    ],
+    "tags": [
+      "NASA",
+      "地形",
+      "DEM",
+      "山脊",
+      "SRTM",
+      "雷达"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "NASA Earthdata",
+        "url": "https://www.earthdata.nasa.gov/data/instruments/srtm"
+      }
+    ],
+    "related": [
+      "geo-skadi",
+      "geo-etopo"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Select and check",
+          "zh": "选取与检查",
+          "ja": "選択と確認"
+        },
+        "body": {
+          "en": "Read the product spacing, height datum, void treatment and date. Extract a profile along one sight line before building a full distant ridge.",
+          "zh": "查产品条目中的采样间距、垂直基准、缺值处理和数据日期。先抽取一条视线的剖面，再生成整片远山。",
+          "ja": "格子間隔、標高基準、欠損の補い方、取得日を読む。遠景の稜線全体を作る前に視線1本分の断面を取り出す。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Limits",
+          "zh": "限制",
+          "ja": "限界"
+        },
+        "body": {
+          "en": "Vegetation and roofs can affect radar returns. Near-field ground contact and individual building heights need additional data.",
+          "zh": "植被和房屋可能影响回波高度。近景地面接触与现场建筑高度要用更明确的资料。",
+          "ja": "レーダーの反射には植生や屋根が影響する。近景の接地や個々の建物の高さには追加データが必要になる。"
+        }
+      }
+    ],
+    "license": "NASA Earthdata · check product terms",
+    "cost": "free",
+    "platforms": []
+  }
+]

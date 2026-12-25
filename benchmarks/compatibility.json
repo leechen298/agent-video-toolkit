@@ -1,0 +1,303 @@
+[
+  {
+    "id": "raw-street-lamp",
+    "kind": "benchmark",
+    "type": "model-import",
+    "title": {
+      "en": "Street lamp · zero errors, failed import",
+      "zh": "路灯原包 · 格式零错误仍导入失败",
+      "ja": "街路灯モデルの検証エラーはゼロでも読み込みに失敗"
+    },
+    "summary": {
+      "en": "Direct import failed. Check importer support when the validator skips compressed extensions.",
+      "zh": "原样导入返回错误。遇到未检查的压缩扩展时，先核对导入器支持范围。",
+      "ja": "元ファイルの直接読み込みに失敗しました。圧縮拡張が検証対象外の場合は、インポーターの対応状況を確認してください。"
+    },
+    "categories": [
+      "quality-control",
+      "3d-modeling"
+    ],
+    "tags": [
+      "KTX2",
+      "meshopt",
+      "BasisU",
+      "GLB",
+      "纹理",
+      "导入"
+    ],
+    "evidence": "local",
+    "links": [
+      {
+        "label": "Source",
+        "url": "https://tevy.dev/models/street-lamp"
+      }
+    ],
+    "related": [
+      "tevy-street-lamp",
+      "gltf-validator",
+      "blender",
+      "import-street-lamp"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Method",
+          "zh": "测试方法",
+          "ja": "検証方法"
+        },
+        "body": {
+          "en": "Validate the 806,712-byte tevy v1 LOD0 lamp with Khronos glTF Validator 2.0.0-dev.3.10. Import the unmodified file into Blender 5.2.2 in background mode.",
+          "zh": "先用 Khronos glTF Validator 2.0.0-dev.3.10 检查 tevy 街灯 v1 LOD0 的 806,712 字节原包，再用 Blender 5.2.2 后台原样读入。",
+          "ja": "tevy の街路灯モデル v1 LOD0（806,712 バイト）を Khronos glTF Validator 2.0.0-dev.3.10 で検証し、未加工のファイルを Blender 5.2.2 のバックグラウンドモードで読み込みました。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Results",
+          "zh": "实测结果",
+          "ja": "結果"
+        },
+        "body": {
+          "en": "Zero errors and eight warnings. The validator did not cover EXT_meshopt_compression and KHR_texture_basisu. The import process exited with status 4.",
+          "zh": "0 个错误、8 条警告。校验器未覆盖 EXT_meshopt_compression 和 KHR_texture_basisu。该次后台导入进程以状态码 4 退出。",
+          "ja": "エラーは0件、警告は8件でした。検証ツールは EXT_meshopt_compression と KHR_texture_basisu に対応していませんでした。読み込みプロセスは終了コード 4 で停止しました。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Limits",
+          "zh": "适用边界",
+          "ja": "検証範囲"
+        },
+        "body": {
+          "en": "This result applies to this source and tool combination. See the separate preview after texture-preserving conversion.",
+          "zh": "只覆盖该版原始输入和工具组合。另见保留纹理转换后的独立试渲。",
+          "ja": "この結果は、今回の元データとツールの組み合わせに限ります。テクスチャを保持した変換後のプレビューは別の検証結果を参照してください。"
+        }
+      }
+    ],
+    "date": "2026-12-25",
+    "verdict": "fail"
+  },
+  {
+    "id": "cycles-camera-check",
+    "kind": "benchmark",
+    "type": "render-test",
+    "title": {
+      "en": "Object and camera checks on the same frame",
+      "zh": "同一帧的模型与相机检查",
+      "ja": "同じフレームでオブジェクトとカメラを検査"
+    },
+    "summary": {
+      "en": "Use an animated box to test scene evaluation, camera, frame rate and output guards.",
+      "zh": "用动画方块验证场景读取、相机、帧率和输出保护。",
+      "ja": "アニメーションする直方体を使い、シーンの評価結果、カメラ、フレームレート、出力時の保護機能を確認します。"
+    },
+    "categories": [
+      "cinematography",
+      "rendering",
+      "quality-control"
+    ],
+    "tags": [
+      "Cycles",
+      "Metal",
+      "CPU",
+      "EXR",
+      "Blender",
+      "相机"
+    ],
+    "evidence": "local",
+    "links": [],
+    "related": [
+      "blender",
+      "openexr"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Method",
+          "zh": "测试方法",
+          "ja": "検証方法"
+        },
+        "body": {
+          "en": "Blender 5.2.2 LTS, 60 fps. Evaluate frame 8 of a short animation. Use two samples each for a 128 × 128 CPU preview and the original 128 × 72 camera on Metal.",
+          "zh": "Blender 5.2.2 LTS，60 fps。短动画取第 8 帧，分别用 CPU 预览 128 × 128 和 Metal 原相机 128 × 72，各 2 采样。",
+          "ja": "Blender 5.2.2 LTS、60 fps の短いアニメーションでフレーム 8 を評価しました。CPU のプレビューは 128 × 128、Metal では元のカメラで 128 × 72 とし、それぞれ2サンプルでレンダリングしました。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Results",
+          "zh": "实测结果",
+          "ja": "結果"
+        },
+        "body": {
+          "en": "Both paths measured 2 × 1 × 3 scene units at the same position. The original camera and rate were retained. Transparent PNG and float EXR decoded. Missing textures, absent cameras and output collisions were rejected.",
+          "zh": "两种读法的物体尺寸均为 2 × 1 × 3 个场景单位，位置相同。保留原相机及帧率，可解码透明 PNG 和浮点 EXR。缺纹理、缺相机和已有输出的用例均被拒绝。",
+          "ja": "どちらも寸法はシーン単位で 2 × 1 × 3、位置も同じでした。元のカメラとフレームレートが保持され、透過 PNG と浮動小数点 EXR をデコードできました。テクスチャやカメラがない場合と出力先が既存ファイルと重なる場合は処理が拒否されました。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Limits",
+          "zh": "适用边界",
+          "ja": "検証範囲"
+        },
+        "body": {
+          "en": "The preview used a different camera and resolution. Pixel parity and noise across a long take remain untested.",
+          "zh": "预览机位和像素尺寸有别。不能据此推断两后端逐像素一致，也未测长动画的噪声。",
+          "ja": "プレビューではカメラと解像度が異なります。ピクセル単位の一致と長回しでのノイズは未検証です。"
+        }
+      }
+    ],
+    "date": "2026-12-25",
+    "verdict": "pass"
+  },
+  {
+    "id": "otio-roundtrip",
+    "kind": "benchmark",
+    "type": "interchange",
+    "title": {
+      "en": "Timeline exchange · clips and marker round trip",
+      "zh": "剪辑交换 · 轨道与标记回读",
+      "ja": "タイムライン交換でクリップとマーカーを往復"
+    },
+    "summary": {
+      "en": "Check markers inside long clips separately from frame maps for retimes.",
+      "zh": "把长段内标记和逐帧变速映射分别核对。",
+      "ja": "長いクリップ内のマーカーと、速度変更時のフレーム対応表を個別に確認します。"
+    },
+    "categories": [
+      "post-production",
+      "pipeline",
+      "quality-control"
+    ],
+    "tags": [
+      "OTIO",
+      "标记",
+      "帧率",
+      "markers",
+      "时间线"
+    ],
+    "evidence": "local",
+    "links": [],
+    "related": [
+      "otio"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Method",
+          "zh": "测试方法",
+          "ja": "検証方法"
+        },
+        "body": {
+          "en": "Write one 60 fps picture track and clip markers using OpenTimelineIO 0.18.1. Read native OTIO back and compare frame-map counts for two retimes against the edit table.",
+          "zh": "OpenTimelineIO 0.18.1，以 60 fps 保存一条视频轨和片内标记，再通过原生 OTIO 读取。将两个变速区间的帧映射条数与编辑表比对。",
+          "ja": "OpenTimelineIO 0.18.1 を使い、60 fps の映像トラック一本とクリップ内のマーカーを書き出しました。ネイティブの OTIO 形式で読み戻し、速度を変更した二つの区間のフレーム対応表の件数を編集表と照合しました。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Results",
+          "zh": "实测结果",
+          "ja": "結果"
+        },
+        "body": {
+          "en": "Read back 45 clips totaling 43,226 frames. A long clip retained 28 markers. The two frame maps had 2,490 and 840 entries.",
+          "zh": "回读 45 段，合计 43,226 帧。长段内保留 28 个标记。两个变速区间分别有 2,490 和 840 条源帧映射。",
+          "ja": "45クリップ、合計 43,226 フレームを読み戻しました。長いクリップには 28 個のマーカーが残り、二つのフレーム対応表にはそれぞれ 2,490 件と 840 件の記録がありました。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Limits",
+          "zh": "适用边界",
+          "ja": "検証範囲"
+        },
+        "body": {
+          "en": "Native OTIO round trip only. Audio, subtitles, downstream editors and rendered picture alignment require separate checks.",
+          "zh": "仅验证 OTIO 原生往返。声音、字幕、其他剪辑软件和最终成片的视觉对位需要独立验证。",
+          "ja": "OTIO のネイティブ形式での往復だけを確認しました。音声、字幕、外部の編集ソフトでの読み込み、レンダリング後の映像との位置合わせは別途検証が必要です。"
+        }
+      }
+    ],
+    "date": "2026-12-25",
+    "verdict": "pass"
+  },
+  {
+    "id": "crane-footprint",
+    "kind": "benchmark",
+    "type": "model-fit",
+    "title": {
+      "en": "Harbour crane · wheel spacing breaks the old rig",
+      "zh": "岸吊 · 轮距不匹配，不能复用旧动作",
+      "ja": "港湾クレーンの車輪間隔が既存のリグと合わない"
+    },
+    "summary": {
+      "en": "The model rendered successfully. Scaling for one axis left a support more than three metres off.",
+      "zh": "模型可以渲染。按一个方向缩放后，另一侧支点仍偏出三米多。",
+      "ja": "モデルのレンダリングには成功しました。一方の軸に合わせて拡大縮小しても、別の軸で支点が3メートルを超えてずれました。"
+    },
+    "categories": [
+      "3d-modeling",
+      "animation",
+      "quality-control"
+    ],
+    "tags": [
+      "rig",
+      "pivot",
+      "尺寸",
+      "轮距",
+      "转轴",
+      "穿模",
+      "岸吊"
+    ],
+    "evidence": "local",
+    "links": [],
+    "related": [
+      "tevy-harbour-crane-v2",
+      "import-harbour-crane-v2"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Method",
+          "zh": "测试方法",
+          "ja": "検証方法"
+        },
+        "body": {
+          "en": "Locate four support centres at wheel height across 21 nodes and 87,380 vertices. Compare with a 9.4 × 9.4 m support layout. Fit the first axis uniformly and apply an existing end pose.",
+          "zh": "从候选 GLB 的 21 个节点和 87,380 个顶点中，取轮组高度处四脚的中心，和 9.4 × 9.4 米的标准支承布局比较。先按第一轴等比缩放，再代入已有终点姿态。",
+          "ja": "21 ノード、87,380 頂点から車輪の高さで四つの支点の中心を求め、9.4 × 9.4 m の支点配置と比較しました。最初の軸に合わせて全体を均等に縮小し、既存の最終ポーズを適用しました。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Results",
+          "zh": "实测结果",
+          "ja": "結果"
+        },
+        "body": {
+          "en": "Support spans measured 17.999 × 30.479 m. A scale of 0.52225 left one wheel centre 3.259 m out on the other axis. The old end pose introduced about 3.219 m of extra drop.",
+          "zh": "实测支点跨度约 17.999 × 30.479 米。等比因子 0.52225 时，另一轴单侧轮心偏出 3.259 米。原末姿会多下沉约 3.219 米。",
+          "ja": "支点間の距離は 17.999 × 30.479 m でした。倍率 0.52225 では、もう一方の軸で片側の車輪中心が 3.259 m ずれました。既存の最終ポーズを適用すると約 3.219 m 余分に沈み込みました。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Limits",
+          "zh": "适用边界",
+          "ja": "検証範囲"
+        },
+        "body": {
+          "en": "These are geometric offsets between reference points. Rebuild supports, collision proxies and constraints before retesting clearances. No structural strength was evaluated.",
+          "zh": "这是参考点几何偏差。换用该模型要重建支点、碰撞体和约束并复测间隙。测量不涉及结构强度。",
+          "ja": "計測値は基準点間の幾何学的なずれです。支点、衝突判定用の簡略形状、拘束条件を作り直してからクリアランスを再検証してください。構造強度は評価していません。"
+        }
+      }
+    ],
+    "date": "2026-12-24",
+    "verdict": "fail"
+  }
+]

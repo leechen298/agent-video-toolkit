@@ -1,1 +1,129 @@
-# agent-video-toolkit
+# Agent Video Toolkit
+
+English · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Production guide](production-guide/README.md) · [CLI](guides/cli.md) · [Website](web/README.md) · [Contributing](CONTRIBUTING.md)
+
+Agent Video Toolkit helps filmmakers, animators and AI agents find tools and assets, follow production methods and check what others actually tested. The offline site, Python CLI and [agent skill](skills/agent-video-toolkit/SKILL.md) share the same records in English, Simplified Chinese and Japanese.
+
+**Keep the toolkit as your reference library.** Use a template to start a separate project for each film. Ask Codex to make previews, revise shots and prepare a cut in that project. Your originals, working files, caches and finished videos stay there.
+
+## Make your first animation
+
+[Start here, even on a new computer](templates/series-project/START-HERE.md) · [Project guide](templates/series-project/README.md)
+
+Want to see the result first? Open `docs/index.html` in the extracted toolkit. Choose **Create my animation with Codex → Watch the 5-second example**. Press **Play** to see the paper plane dive and climb. The example runs offline and stays outside the blank ZIP.
+
+Open the [ChatGPT desktop app](https://learn.chatgpt.com/docs/app), sign in and select **Codex**. Already have it? Pick one route. Both routes work without typing commands.
+
+- **Blank series ZIP** — [Get series-project.zip](docs/downloads/series-project.zip). On GitHub use the [download icon at the top right](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-files-from-github#downloading-a-single-file) if needed. Extract it, find the folder with `AGENTS.md`, `Make/` and `Studio/`, and move it outside the toolkit. Rename it **Paper Flight**. Double-click `START-HERE.html` for the offline guide. Open **Paper Flight** directly in Codex. This is already your project.
+- **Full toolkit** — Choose [Code → Download ZIP](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives) on the repository home. Extract everything and double-click `docs/index.html`. Choose [Create my animation with Codex](docs/index.html#start) → **I have Codex → I have the full toolkit → Series**. Outside the toolkit, create **My animations** and open it in Codex. Enter **Paper Flight** and the toolkit folder containing `avt` in the wizard. Click **Copy prompt** and send it in that folder’s Codex chat. The site only generates text. Codex needs Python 3.11+ to create the project. Open the new **My animations → Paper Flight** folder in Codex when it replies.
+
+**In the film folder**, paste this in a new Codex chat. The blank project can do this exercise without Python or Blender.
+
+> Check that this is my own blank series copy outside the toolkit. Read AGENTS.md and the first shot’s plan. Make a five-second preview of an orange paper plane dipping and climbing over rooftops. Save a single offline page with Play and Replay at Make/S01/EP001/Sequences/SQ010/Shots/SH0010/Processing/v001/Previews/first-look.html. Use only the empty preview folder. Keep any .gitkeep placeholder. Stop if it holds work. No downloads, installs or overwrites. Check playback and send me the link.
+
+Open the file in a browser and play it twice. Tell Codex which second to change. Tomorrow, open the same project and ask it to read the shot status and show the last preview. Review each final shot before approving it. Ask for the completed episode in `Make/S01/EP001/Delivery/`.
+
+### Inside the blank series project
+
+Explore **Template folders** in the wizard. These are the main places you’ll use.
+
+```text
+AGENTS.md                    Instructions for Codex
+Design/                      Story and visual direction
+Materials/                   Shared originals
+Studio/                      Project, asset and tool records
+Make/
+└── S01/                     Season 1
+    └── EP001/               Episode 1
+        ├── Editing/         Cut, audio, subtitles and color
+        ├── Delivery/        Episode exports
+        └── Sequences/SQ010/ Story sequence
+            └── Shots/SH0010/         First shot
+                ├── Processing/v001/  Draft, Build/ method and previews
+                └── Finished/         Empty until a version is approved
+```
+
+Keep the approved method, settings, locked inputs and review record with each release. [Rehearse recovery](templates/series-project/FORMAT.md) separately before authorizing any cleanup. Keep a backup. A playable export alone cannot replace `Processing/`.
+
+<a href="benchmarks/glb-imports.json"><img src="benchmarks/images/tevy-hatchback.png" width="28%" alt="Red hatchback, isolated import test"></a>
+<a href="benchmarks/glb-imports.json"><img src="benchmarks/images/tevy-street-lamp.png" width="28%" alt="Street lamp after geometry and texture decompression"></a>
+<a href="benchmarks/screening.json"><img src="benchmarks/images/ph-wooden-crate-01.png" width="28%" alt="Wooden crate, material and multi-channel test"></a>
+
+*Local import checks. The [car and lamp](catalog/tevy.json) and [wooden crate](catalog/objects.json) are small previews. Each source record links to the original asset.*
+
+## Start in a browser
+
+Download the repository, keep the entire [docs](docs/) folder together and open **`docs/index.html`** in a browser with JavaScript enabled. No server, login, CDN or package installation is required to browse. The site starts in English. Use the language menu to switch to Simplified Chinese or Japanese. A link can also specify a language. The checked-in HTML viewer on GitHub shows the source code.
+
+Open [Docs](docs/manuals/en.html#first-animation) for the offline manuals. Start with your first animation, a two-shot exercise or a tool. Switching languages keeps the same article.
+
+Try **KTX2**. Filter to resources with linked tests and open **Street lamp**. The [first check](benchmarks/compatibility.json) reported zero format errors but Blender could not import the raw file. Two compressed extensions had gone unchecked. The [unpacked copy](benchmarks/glb-imports.json) imported with three textures and two remaining warnings. Night lighting still needs a separate test.
+
+Bookmark two to four candidates and compare costs, terms and results under **Bookmarks**. Use **Export library · JSON** at the bottom of the page to take the complete index with you. Bookmarks and search history stay private.
+
+## Use the library from a project
+
+English is the default. Add `--lang zh` or `--lang ja` for translated output. Run from this repository with Python 3.10+ and its standard library. From a different checkout, point Python to this checkout’s `avt` file. Keep stable IDs in your project and leave private paths, local copies and approval decisions there.
+
+```sh
+python3 avt search KTX2 --kind catalog --tested
+python3 avt related tevy-street-lamp --kind benchmark --json
+python3 avt show raw-street-lamp
+python3 avt search 街路灯 --lang ja
+python3 avt search --tag manual-review
+python3 avt search --kind catalog --exclude-manual --limit 5
+python3 avt doctor
+python3 avt check --json
+python3 avt export
+```
+
+Read the [CLI guide](guides/cli.md) for a Python client and the [export schema](schemas/export.schema.json) for integrations. Lookups do not install or run any listed tool. Treat embedded commands as examples to review.
+
+## Choose a starting point
+
+| Goal | Start here | What to check |
+| --- | --- | --- |
+| Plan and review a sequence | [13 production chapters](production-guide/README.md) | Trace a two-shot handoff through 144 frames and 288,000 audio samples |
+| Plan a series | [Multi-episode template](templates/series-project/README.md) · [Recovery](templates/series-project/FORMAT.md) | Create a season, add shots, share originals and verify a release in isolation |
+| Make a short video | [Project starter](guides/project-starter.md) | Use the compact layout or practice recovering a two-shot kite animation |
+| Research a tool or resource | [Catalog](catalog/) · [18 stages](schemas/categories.json) | Source, version, access terms, platform and what to try |
+| Reproduce a technique | [Recipes](recipes/) | Inputs, fixed conditions and the smallest useful comparison |
+| Learn from a production | [Breakdowns](showcase/) | Creator sources, methods and what has yet to be replicated |
+| Compare evidence | [Reports](benchmarks/) · [31-model screening](benchmarks/gltf-sample.csv) | Exact test scope, failures and unresolved warnings |
+| Repeat local checks | [Reproduction reports](guides/test-report.md) | Compare observed results, missing dependencies and runtime |
+
+For a new animated series, run this once in the toolkit root with Python 3.11+. Open the new folder and follow its README.
+
+```sh
+python3 -B templates/new_project.py --layout series ../MySeries
+```
+
+## Run a tool
+
+Only set up the dependencies needed for your task. Each tool includes a programmatic entry point, commands and independent test inputs.
+
+| Tool | Example | Requirements |
+| --- | --- | --- |
+| [Asset ledger](tools/asset-ledger/README.md) | Trace dependents and flag duplicate content without deleting files | Python on POSIX |
+| [glTF inspector](tools/gltf-inspector/README.md) | Check a model and prepare a separate unpacked GLB | Python, Node.js and locked npm dependencies |
+| [EXR check](tools/exr-check/) | Check image layers, channels and numerical values | Python, OpenEXR and NumPy |
+| [Media packager](tools/media-packager/README.md) | Share one picture track across languages | Python, FFmpeg and FFprobe |
+| [Video QC](tools/video-qc/README.md) | Compare picture packets, timing and decoding | Python, FFmpeg and FFprobe |
+| [Video review](tools/video-review/) | Open a local file, step through shots and export notes | Browser with JavaScript |
+| [Render queue](tools/render-queue/) | Limit concurrent jobs across cooperating projects | Python on a supported POSIX host |
+| [Test report](guides/test-report.md) | Run synthetic examples and distinguish failures from skipped checks | Python, optional tool dependencies |
+
+```sh
+python3 -B examples/production/check_cut.py examples/production/cut.json
+python3 -B examples/asset-ledger/demo.py
+python3 -B examples/media/demo.py
+python3 -B scripts/test_report.py --json
+```
+
+## Maintain and share
+
+Maintain one record per item across the [six collections](guides/architecture.md). Write in English first and [review both translations](guides/languages.md) in the same change. Use the [validation and contribution checklist](CONTRIBUTING.md). The standalone [web/](web/) project uses React, TypeScript and Ant Design. Its [build](web/README.md) writes the static site to `docs/`. Runtime assets use relative URLs. A repository owner can select the `main` branch and `/docs` folder in [GitHub Pages settings](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) after publishing the build. No hosting is enabled by a local build.
+
+Separate research, vendor demos and independent cases from local tests and production reviews. A failure still counts as a test. Read the verdict and limits before choosing a resource. Keep `manual-review` entries out of automated selection and acquisition. See [integrating an adapter](guides/adapters.md) for a safe division between library and project.
+
+The [Apache 2.0 license](LICENSE) applies to original contributions. Upstream resources and [bundled software](docs/licenses.txt) retain their own terms. Confirm rights for each intended use. Keep large media, weights, caches, proprietary code and private production records out of this repository.

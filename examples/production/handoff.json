@@ -1,0 +1,48 @@
+{
+  "example": true,
+  "brief": {
+    "en": "The receiver takes the card before the giver lets go. The action should read with sound muted.",
+    "zh": "接卡人先握稳，递卡人再松手。静音时也要看清先后。",
+    "ja": "受け手がカードをしっかりつかんでから、渡し手が指を離す。音を消してもこの順番が伝わるようにする。"
+  },
+  "edit": "card-pass-v1",
+  "shot": "hands",
+  "task": "grip-timing-v1",
+  "owner_role": "animator",
+  "reviewer_role": "editor",
+  "inputs": ["card-v1", "wide-pose-v1"],
+  "editable": {"layer": "finger-poses", "range": [84, 96]},
+  "protect": ["camera", "timing", "card-corners", "release-pose"],
+  "research": {
+    "candidate": "protect-keyframes",
+    "source_review": "pending",
+    "rights_review": "pending",
+    "alternative": "single-held-pose"
+  },
+  "trial": {
+    "compare": ["held-pose", "finger-inbetweens"],
+    "fixed": ["camera", "playback-rate", "card-size"],
+    "observe": ["contact-gap", "frame-of-grip", "frame-of-release"],
+    "runtime_seconds": null,
+    "peak_bytes": null,
+    "decision": "pending"
+  },
+  "delivery": {
+    "version": null,
+    "preview": null,
+    "review_range": [66, 108],
+    "include_previous_shot": true
+  },
+  "review": {
+    "status": "pending",
+    "observation": null,
+    "requested_change": null,
+    "accepted_version": null,
+    "scope": null
+  },
+  "recovery": {
+    "backup_reference": null,
+    "rebuild_recipe": null,
+    "restore_test": "pending"
+  }
+}

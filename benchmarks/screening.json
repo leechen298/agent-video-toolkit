@@ -1,0 +1,285 @@
+[
+  {
+    "id": "fir-tree-uv",
+    "kind": "benchmark",
+    "type": "model-import",
+    "title": {
+      "en": "Fir tree · three errors from one missing UV set",
+      "zh": "冷杉 · 三项报错来自一个 UV 缺口",
+      "ja": "モミの木で UV セットが一つ欠け、3件のエラーが発生"
+    },
+    "summary": {
+      "en": "Base color, normal and metallic-roughness maps refer to the same missing texture coordinates.",
+      "zh": "底色、法线、金属粗糙度贴图都指向同一组缺失的纹理坐标。",
+      "ja": "ベースカラー、法線、メタリック・ラフネスの各マップは同じテクスチャ座標を参照していますが、その座標が欠落しています。"
+    },
+    "categories": [
+      "3d-modeling",
+      "quality-control",
+      "materials"
+    ],
+    "tags": [
+      "UV",
+      "TEXCOORD_0",
+      "贴图",
+      "冷杉",
+      "模型",
+      "材质"
+    ],
+    "evidence": "local",
+    "links": [
+      {
+        "label": "Poly Haven",
+        "url": "https://polyhaven.com/a/fir_tree_01"
+      }
+    ],
+    "related": [
+      "ph-fir-tree-01",
+      "gltf-validator"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Method",
+          "zh": "测试方法",
+          "ja": "検証方法"
+        },
+        "body": {
+          "en": "Run Khronos glTF Validator 2.0.0-dev.3.10 on the fir_tree_01 glTF from Poly Haven with its local dependencies. Group errors by primitive path.",
+          "zh": "对 Poly Haven 的 fir_tree_01 glTF 及本地依赖运行 Khronos glTF Validator 2.0.0-dev.3.10，按图元地址合并错误。",
+          "ja": "Poly Haven の fir_tree_01 の glTF とローカルの依存ファイルを Khronos glTF Validator 2.0.0-dev.3.10 で検証し、プリミティブのパスごとにエラーをまとめました。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Results",
+          "zh": "实测结果",
+          "ja": "結果"
+        },
+        "body": {
+          "en": "Three errors and 12 warnings. The primitive at /meshes/2/primitives/3 lacks TEXCOORD_0. Three texture slots on material 5 require it.",
+          "zh": "3 个错误、12 条警告。/meshes/2/primitives/3 缺 TEXCOORD_0，材质 5 的三个纹理槽都要求这组坐标。",
+          "ja": "エラーは3件、警告は 12 件でした。/meshes/2/primitives/3 のプリミティブには TEXCOORD_0 がなく、マテリアル 5 の三つのテクスチャスロットがこの座標を要求していました。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Limits",
+          "zh": "适用边界",
+          "ja": "検証範囲"
+        },
+        "body": {
+          "en": "This concerns one downloaded revision. Rebuild the UV set on a copy or try another asset. Check again on an updated export.",
+          "zh": "仅覆盖本次下载的版本。可修复副本的 UV 或改用其他资产。更换版本后需重新检查。",
+          "ja": "今回ダウンロードした版に限った結果です。コピー上で UV セットを作り直すか、別のアセットを試してください。更新版が書き出されたら再度確認します。"
+        }
+      }
+    ],
+    "date": "2026-12-25",
+    "verdict": "fail"
+  },
+  {
+    "id": "wooden-crate-metal",
+    "kind": "benchmark",
+    "type": "render-test",
+    "title": {
+      "en": "Wooden crate · materials and eight render channels",
+      "zh": "木箱 · 材质读入与八通道检查",
+      "ja": "木箱のマテリアルと8チャンネルのレンダリング検査"
+    },
+    "summary": {
+      "en": "Rope handles and lid seams survived import. Eight float channels passed. Check the origin before placing the crate on a floor.",
+      "zh": "绳环和接缝可见，八个浮点通道完整。放到地面上之前还要校正原点。",
+      "ja": "ロープの取っ手とふたの継ぎ目は読み込み後も確認でき、浮動小数点の8チャンネルが合格しました。床に置く前に原点を確認してください。"
+    },
+    "categories": [
+      "rendering",
+      "quality-control",
+      "materials"
+    ],
+    "tags": [
+      "Metal",
+      "Blender",
+      "Cycles",
+      "贴图",
+      "通道",
+      "阴影",
+      "OpenEXR",
+      "木箱",
+      "EXR"
+    ],
+    "evidence": "local",
+    "links": [
+      {
+        "label": "Poly Haven",
+        "url": "https://polyhaven.com/a/wooden_crate_01"
+      }
+    ],
+    "related": [
+      "ph-wooden-crate-01",
+      "blender",
+      "gltf-validator",
+      "openexr"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Method",
+          "zh": "测试方法",
+          "ja": "検証方法"
+        },
+        "body": {
+          "en": "Wooden Crate 01 from Poly Haven at 1K. Blender 5.2.2 LTS on an Apple M4 Pro, Cycles Metal, 384 × 384, 12 samples. AgX preview and linear Rec.709 EXR.",
+          "zh": "Poly Haven 的 Wooden Crate 01，1K。Blender 5.2.2 LTS，Apple M4 Pro，Cycles Metal，384 × 384，12 采样。预览使用 AgX，输出线性 Rec.709 EXR。",
+          "ja": "Poly Haven の Wooden Crate 01 の 1K 版を使用しました。Apple M4 Pro、Blender 5.2.2 LTS、Cycles Metal、384 × 384、12 サンプルで、プレビューには AgX、EXR にはリニア Rec.709 を使いました。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Results",
+          "zh": "实测结果",
+          "ja": "結果"
+        },
+        "body": {
+          "en": "Three meshes, three 1024² textures and three tangent warnings. OpenEXR 3.5.5 read float32 RGBA, normal XYZ and depth Z. All values were finite and 31.14% of pixels had nonzero alpha.",
+          "zh": "3 个网格、3 张 1024² 贴图，3 条切线警告。OpenEXR 3.5.5 读到 32 位浮点 RGBA、法线 XYZ 和深度 Z，数值全部有限。非零透明度覆盖 31.14%。",
+          "ja": "メッシュ3個、1024² のテクスチャ3点、接線の警告3件がありました。OpenEXR 3.5.5 で float32 の RGBA、法線 XYZ、深度 Z を読み込めました。すべての値が有限で、アルファがゼロ以外の画素は 31.14% でした。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Limits",
+          "zh": "适用边界",
+          "ja": "検証範囲"
+        },
+        "body": {
+          "en": "The base sits about 8 mm below the origin. The preview shows grain. No motion or alternate lighting test was made.",
+          "zh": "底部比原点低约 8 毫米。小样可见噪声，尚未评估移动镜头或其他光线条件。",
+          "ja": "底面は原点より約 8 mm 下にあります。プレビューには粒状ノイズが見られます。動きや別の照明条件は未検証です。"
+        }
+      }
+    ],
+    "date": "2026-12-25",
+    "verdict": "pass",
+    "thumbnail": "benchmarks/images/ph-wooden-crate-01.png"
+  },
+  {
+    "id": "gltf-batch-screen",
+    "kind": "benchmark",
+    "type": "quality-control",
+    "title": {
+      "en": "31 models · separate errors, warnings and unsupported features",
+      "zh": "31 件模型 · 按错误、警告和未覆盖扩展分流",
+      "ja": "31 点のモデルをエラー、警告、未対応機能で分類"
+    },
+    "summary": {
+      "en": "29 passed format checks, including 26 with warnings. One was missing UVs and one required decompression.",
+      "zh": "29 件通过格式检查，其中 26 件带警告。一件缺失 UV，一件需要先解压。",
+      "ja": "29 点が形式検査に合格し、そのうち 26 点には警告がありました。残る1点は UV が欠落し、もう1点は圧縮データの展開が必要でした。"
+    },
+    "categories": [
+      "quality-control",
+      "3d-modeling",
+      "pipeline"
+    ],
+    "tags": [
+      "glTF",
+      "GLB",
+      "纹理",
+      "校验",
+      "meshopt",
+      "BasisU",
+      "切线"
+    ],
+    "evidence": "local",
+    "links": [],
+    "related": [
+      "gltf-validator",
+      "glb-cargo-container-ship",
+      "glb-modern-fighter-jet",
+      "glb-vinish-aircraft-carrier",
+      "glb-vinish-guided-missile-destroyer",
+      "glb-vinish-stealth-frigate",
+      "ph-concrete-road-barrier-02",
+      "ph-dead-tree-trunk",
+      "ph-exterior-aircon-unit",
+      "ph-fern-02",
+      "ph-fir-tree-01",
+      "ph-grass-medium-02",
+      "ph-island-tree-01",
+      "ph-modular-chainlink-fence",
+      "ph-modular-electricity-poles",
+      "ph-modular-factory-facade",
+      "ph-modular-industrial-pipes-01",
+      "ph-modular-urban-apartments-facade",
+      "ph-periwinkle-plant",
+      "ph-pine-roots",
+      "ph-pine-sapling-small",
+      "ph-power-box-01",
+      "ph-rock-07",
+      "ph-rock-moss-set-01",
+      "ph-root-cluster-01",
+      "ph-shrub-01",
+      "ph-shrub-03",
+      "ph-street-lamp-02",
+      "ph-tree-small-02",
+      "ph-tree-stump-01",
+      "ph-wooden-crate-01",
+      "tevy-harbour-crane-v2"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Method",
+          "zh": "测试方法",
+          "ja": "検証方法"
+        },
+        "body": {
+          "en": "Run Khronos glTF Validator 2.0.0-dev.3.10 offline on 31 source files with their external dependencies. Record per-asset errors, warnings, unsupported extensions and result.",
+          "zh": "以 Khronos glTF Validator 2.0.0-dev.3.10 离线读取 31 份源文件与其外置依赖。按单件保留错误、警告、未覆盖扩展及判定。",
+          "ja": "31 点の元ファイルと外部の依存ファイルを Khronos glTF Validator 2.0.0-dev.3.10 でオフライン検証しました。アセットごとにエラー、警告、未対応の拡張機能、判定を記録しました。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Results",
+          "zh": "实测结果",
+          "ja": "結果"
+        },
+        "body": {
+          "en": "678 warnings in total. The fir lacks a texture coordinate set. The crane has no format errors but meshopt and BasisU were outside the validator’s coverage, leaving its source result inconclusive. See the itemized table.",
+          "zh": "共 678 条警告。冷杉缺纹理坐标。岸吊无格式错误，但 meshopt 和 BasisU 未被完整检查，原包列为待复核。详见逐件表。",
+          "ja": "警告は合計 678 件でした。モミの木にはテクスチャ座標のセットが欠落していました。クレーンには形式上のエラーはありませんでしたが、meshopt と BasisU が検証対象外のため、元ファイルの判定は保留としました。詳細はアセット別の一覧を参照してください。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Limits",
+          "zh": "适用边界",
+          "ja": "検証範囲"
+        },
+        "body": {
+          "en": "Each row describes an input snapshot. A pass covers format and dependencies only. Appearance, size, rigging and performance need their own tests.",
+          "zh": "每行是一个输入快照。这里的通过只指格式与依赖。外观、尺寸、绑定和动作需要各自测试。",
+          "ja": "各行は検査時点の入力を示します。合格は形式と依存ファイルの検査に限ります。外観、寸法、リギング、動作は個別にテストしてください。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Results by asset",
+          "zh": "逐件读数",
+          "ja": "アセット別の結果"
+        },
+        "body": {
+          "en": "Columns give the entry ID, error and warning counts, unchecked extensions and the result.",
+          "zh": "从左到右为条目编号、错误数、警告数、未覆盖扩展和判定。",
+          "ja": "列は左から順に、項目 ID、エラー数、警告数、未検査の拡張機能、判定です。"
+        },
+        "code": "id,errors,warnings,unexamined,outcome\nglb-cargo-container-ship,0,1,,pass\nglb-modern-fighter-jet,0,1,,pass\nglb-vinish-aircraft-carrier,0,0,,pass\nglb-vinish-guided-missile-destroyer,0,0,,pass\nglb-vinish-stealth-frigate,0,0,,pass\nph-concrete-road-barrier-02,0,1,,pass\nph-dead-tree-trunk,0,1,,pass\nph-exterior-aircon-unit,0,4,,pass\nph-fern-02,0,4,,pass\nph-fir-tree-01,3,12,,fail\nph-grass-medium-02,0,5,,pass\nph-island-tree-01,0,3,,pass\nph-modular-chainlink-fence,0,26,,pass\nph-modular-electricity-poles,0,103,,pass\nph-modular-factory-facade,0,263,,pass\nph-modular-industrial-pipes-01,0,8,,pass\nph-modular-urban-apartments-facade,0,193,,pass\nph-periwinkle-plant,0,6,,pass\nph-pine-roots,0,2,,pass\nph-pine-sapling-small,0,6,,pass\nph-power-box-01,0,2,,pass\nph-rock-07,0,1,,pass\nph-rock-moss-set-01,0,6,,pass\nph-root-cluster-01,0,1,,pass\nph-shrub-01,0,1,,pass\nph-shrub-03,0,4,,pass\nph-street-lamp-02,0,3,,pass\nph-tree-small-02,0,3,,pass\nph-tree-stump-01,0,1,,pass\nph-wooden-crate-01,0,3,,pass\ntevy-harbour-crane-v2,0,14,EXT_meshopt_compression|KHR_texture_basisu,inconclusive"
+      }
+    ],
+    "date": "2026-12-25",
+    "verdict": "conditional",
+    "entry": "benchmarks/gltf-sample.csv"
+  }
+]

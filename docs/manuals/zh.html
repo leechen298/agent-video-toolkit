@@ -1,0 +1,1636 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>手册 · Agent Video Toolkit</title>
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./reader.css">
+  <script defer src="./reader.js"></script>
+<meta name="avt-review" content="96ba53ec6c3167f3a3456d0dffc46cac8eeee8bbbfc25f962b1bff6cb4b4635e">
+</head>
+<body>
+<a class="skip" href="#reading">跳到正文</a>
+<header>
+  <div class="bar">
+    <a href="../index.html?lang=zh" class="brand" aria-label="Agent Video Toolkit"><img src="../assets/mark.svg" width="36" height="36" alt=""><span>Agent Video Toolkit</span></a>
+    <strong>手册</strong>
+    <nav class="languages" aria-label="语言"><a hreflang="en" lang="en" href="./en.html#production">English</a><span aria-current="page">简体中文</span><a hreflang="ja" lang="ja" href="./ja.html#production">日本語</a></nav>
+    <a class="back" href="../index.html?lang=zh"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>工具库</a>
+  </div>
+</header>
+<div class="layout">
+  <details class="topics" open>
+    <summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></svg><b>全部手册</b><span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <nav aria-label="全部手册"><section><h2>开始制作</h2><a href="#production"><span aria-hidden="true">01</span>用两镜练习制片</a>
+<a href="#first-animation"><span aria-hidden="true">02</span>从零制作第一段动画</a>
+<a href="#project-starter"><span aria-hidden="true">03</span>选择工程模板</a>
+<a href="#series-project"><span aria-hidden="true">04</span>多集动画工程</a>
+<a href="#series-format"><span aria-hidden="true">05</span>镜头清单与定稿恢复</a>
+<a href="#cli"><span aria-hidden="true">06</span>命令行检索</a></section>
+<section><h2>工具手册</h2><a href="#asset-ledger"><span aria-hidden="true">07</span>素材台账</a>
+<a href="#gltf-inspector"><span aria-hidden="true">08</span>glTF 模型检查</a>
+<a href="#render-queue"><span aria-hidden="true">09</span>渲染队列</a>
+<a href="#exr-check"><span aria-hidden="true">10</span>EXR 图层检查</a>
+<a href="#media-packager"><span aria-hidden="true">11</span>多语封装</a>
+<a href="#video-qc"><span aria-hidden="true">12</span>视频质检</a>
+<a href="#video-review"><span aria-hidden="true">13</span>逐帧审片</a>
+<a href="#test-report"><span aria-hidden="true">14</span>生成实测报告</a></section>
+<section><h2>参与维护</h2><a href="#contribute"><span aria-hidden="true">15</span>贡献指南</a>
+<a href="#architecture"><span aria-hidden="true">16</span>资料格式</a>
+<a href="#adapters"><span aria-hidden="true">17</span>工具接入</a>
+<a href="#languages"><span aria-hidden="true">18</span>语言复核</a>
+<a href="#implementation"><span aria-hidden="true">19</span>验收清单</a>
+<a href="#web"><span aria-hidden="true">20</span>前端工程</a></section></nav>
+  </details>
+  <main id="reading" data-table="参考表格"><article id="production">
+    <nav class="languages fallback" aria-label="语言"><a hreflang="en" lang="en" href="./en.html#production">English</a><span aria-current="page">简体中文</span><a hreflang="ja" lang="ja" href="./ja.html#production">日本語</a></nav>
+    <div class="eyebrow">开始制作<span>01 / 20</span></div>
+    <h1>用两镜练习制片</h1>
+    <div class="prose"><p>使用<a href="#project-starter">工程模板</a>（Python 3.11 或更新版本）可选择多集动画或精简短片。帆船和风筝示例分别演示两种结构的恢复方法。下方递卡练习侧重动作时序。</p>
+<p><strong>把声音关掉，能看清接卡人握稳了，递卡人才松手吗？</strong> 用一个六秒钟的递卡动作，练习如何立项、交接和审片。示例提供剪辑表和任务单，无需下载影片。时长和分工可以按项目调整。</p>
+<h2>跑一遍递卡练习</h2>
+<p>在仓库根目录运行以下命令。准备 Python 3.10 或更新版本即可，练习只用标准库。</p>
+<pre><code class="language-sh">python3 avt show production-start --lang zh
+python3 -B examples/production/check_cut.py examples/production/cut.json
+python3 -B examples/production/test_cut.py -v
+</code></pre>
+<p><a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/production/cut.json" data-checkout="examples/production/cut.json" target="_blank" rel="noopener noreferrer">剪辑表</a>先安排一个全景，再切到手部。全片每秒 24 帧，共 144 帧。每镜渲染 78 帧，实际使用 72 帧。全景片尾多留 6 帧，手部特写片头多留 6 帧。</p>
+<table>
+<thead>
+<tr>
+<th>动作</th>
+<th style="text-align:right">剪辑帧</th>
+<th style="text-align:right"><code>hands</code> 镜内帧</th>
+<th style="text-align:right">带片头余量的素材帧</th>
+<th style="text-align:right">48 kHz 采样位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>指尖碰卡</td>
+<td style="text-align:right">84</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">168000</td>
+</tr>
+<tr>
+<td>接卡人握稳</td>
+<td style="text-align:right">88</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">22</td>
+<td style="text-align:right">176000</td>
+</tr>
+<tr>
+<td>递卡人松手</td>
+<td style="text-align:right">96</td>
+<td style="text-align:right">24</td>
+<td style="text-align:right">30</td>
+<td style="text-align:right">192000</td>
+</tr>
+</tbody>
+</table>
+<p>帧号和采样位置从零开始，区间包含起点、不含终点。<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/production/check_cut.py" data-checkout="examples/production/check_cut.py" target="_blank" rel="noopener noreferrer">检查脚本</a>适用单轨、连续、恒帧率的剪辑。它按绝对帧边界换算到最近的采样位置，正好一半时向上取整。脚本只检查计划中的时间关系，成片的动作和声音还要回放确认。</p>
+<p>可以在副本里试一次错误。把 <code>hands</code> 的 <code>touch</code> 改到第 71 帧，再把检查命令的最后一个参数换成副本的路径。脚本应报错，因为这一镜从第 72 帧才开始。恢复为 84 后再检查一次。</p>
+<h2>看一次改动会传到哪里</h2>
+<p>把<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/production/handoff.json" data-checkout="examples/production/handoff.json" target="_blank" rel="noopener noreferrer">交接表</a>复制到自己的工程。改掉剪辑编号和镜号，分配制作人、复核人，写清能改的部分。示例只允许修改 <code>[84,96)</code> 区间内的手指姿势，保留第 96 帧松手姿势。复核时连续播放 <code>[66,108)</code>，看看两个镜头怎样衔接。审完再填结论，示例里的道具和姿势代号也要替换成自己工程的输入版本。</p>
+<p>在支持目录文件描述符和 <code>O_NOFOLLOW</code> 的 POSIX 系统上，可以试用<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/tools/asset-ledger/manifest.schema.json" data-checkout="tools/asset-ledger/manifest.schema.json" target="_blank" rel="noopener noreferrer">资产清单</a>。</p>
+<pre><code class="language-sh">python3 -B tools/asset-ledger/asset_ledger.py examples/production/ledger.json --impact grip-brief
+python3 -B tools/asset-ledger/asset_ledger.py examples/production/ledger.json --impact cut
+</code></pre>
+<p><a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/production/ledger.json" data-checkout="examples/production/ledger.json" target="_blank" rel="noopener noreferrer">示例清单</a>只核对剪辑表和交接表的字节数和 SHA-256。另有两个计划镜头和一个预定审片版。改动 <code>grip-brief</code> 会影响 <code>hands</code>，继而影响 <code>review</code>。改动 <code>cut</code> 还会影响 <code>wide</code>。清单里的权利核对仅覆盖练习文本，制作任务仍待审。</p>
+<p>每份资产或修订版可配一份<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/production/source-review.json" data-checkout="examples/production/source-review.json" target="_blank" rel="noopener noreferrer">来源与使用核对表</a>，用 <code>asset_id</code> 对应清单的 <code>id</code>。记录条款、各项用途和交付时实际采用的署名。配套组件适用的条款不同时，给它们单独编号。未确认的用途保留待核状态。这张表可以选用，与清单分开保存，供人工复核。</p>
+<p>实际制作时，给每份原件分配稳定编号，分别保存来源和条款链接。转换件和代理分别关联到上游版本。镜头、缓存和交付物也要登记依赖。核实新版本的大小和摘要，再锁定引用。遇到相同内容，先检查全部引用和使用条件，再决定是否合并。实际工程清单留在制片方本地。</p>
+<h2>按当前问题选读</h2>
+<p>在离线网站的制片指引中，从 <code>production-start</code> 开始阅读。命令行用 <code>python3 avt show</code> 加下表的编号。默认显示英文（<code>--lang en</code>），加 <code>--lang zh</code> 显示简体中文，加 <code>--lang ja</code> 显示日文。每一篇都可以找到相邻章节和所用的工具或资料。</p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>指南编号</th>
+<th>复核时带上什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td><code>production-start</code></td>
+<td>观众能说清的一个动作</td>
+</tr>
+<tr>
+<td>02</td>
+<td><code>production-clock</code></td>
+<td>剪辑表和统一的事件位置</td>
+</tr>
+<tr>
+<td>03</td>
+<td><code>production-research</code></td>
+<td>两次可比的短测、结论和备选方案</td>
+</tr>
+<tr>
+<td>04</td>
+<td><code>production-assets</code></td>
+<td>来源、用途、署名和导入检查</td>
+</tr>
+<tr>
+<td>05</td>
+<td><code>production-dependencies</code></td>
+<td>原件、代理和受影响的镜头</td>
+</tr>
+<tr>
+<td>06</td>
+<td><code>production-team</code></td>
+<td>分工、允许改动的范围和保护帧</td>
+</tr>
+<tr>
+<td>07</td>
+<td><code>production-motion</code></td>
+<td>跨越剪接点的静音预演</td>
+</tr>
+<tr>
+<td>08</td>
+<td><code>production-render</code></td>
+<td>高难度样帧、预计占用和续算结果</td>
+</tr>
+<tr>
+<td>09</td>
+<td><code>production-sound</code></td>
+<td>分轨、各语言混音和字幕方案</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>production-review</code></td>
+<td>指向具体动作和剪辑版本的意见</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>production-qc</code></td>
+<td>文件检查和实际播放记录</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>production-archive</code></td>
+<td>恢复成功的镜头和复核过的保留清单</td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>production-report</code></td>
+<td>可复现的实测结果、可公开的输入和适用范围</td>
+</tr>
+</tbody>
+</table>
+<h2>让 Agent 读取指南</h2>
+<pre><code class="language-sh">python3 avt search --kind guide --json
+python3 avt related production-dependencies --json
+python3 avt show production-qc --json
+</code></pre>
+<p>JSON 结果保留三种语言。按编号阅读证据，逐条核对示例命令是否符合当前任务的权限和范围。工程路径、预算和验收记录留在本地。<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/media/demo.py" data-checkout="examples/media/demo.py" target="_blank" rel="noopener noreferrer">两秒钟的封装练习</a>需要 FFmpeg 和 FFprobe，在临时目录独立验证轨道和时钟，与六秒递卡练习分开运行。</p>
+</div>
+    <nav class="neighbors">
+      
+      <a rel="next" href="#first-animation"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>下一篇</span>从零制作第一段动画</a>
+    </nav>
+  </article>
+<article id="first-animation">
+    <nav class="languages fallback" aria-label="语言"><a hreflang="en" lang="en" href="./en.html#first-animation">English</a><span aria-current="page">简体中文</span><a hreflang="ja" lang="ja" href="./ja.html#first-animation">日本語</a></nav>
+    <div class="eyebrow">开始制作<span>02 / 20</span></div>
+    <h1>从零制作第一段动画</h1>
+    <div class="prose"><p>《<strong>屋顶纸飞机</strong>》的开场，一架橙色纸飞机掠过屋顶，俯冲，再爬升。今天先让这 5 秒在浏览器里播出来，再重播一次。准备一台能上网的电脑和浏览器就够了，不用会编程、Git 或命令行。</p>
+<p>工具库帮你查软件、素材、方法和实测。模板给你一套放作品的文件夹。你在聊天里描述想法，Codex 在作品文件夹里制作。故事怎么讲、画面是否满意、保留哪一版，由你决定。</p>
+<h2>0 · 我从零开始</h2>
+<p><strong>我已有 Codex</strong>　能打开本机文件夹，就直接去第 1 步。</p>
+<ol>
+<li>打开 <a href="https://learn.chatgpt.com/docs/app" target="_blank" rel="noopener noreferrer">ChatGPT 桌面应用指南</a>，选适合电脑的版本，下载后打开安装程序，按提示操作。Windows 在「设置 → 系统 → 系统信息」查看系统类型。<a href="https://help.openai.com/en/articles/9275200-downloading-the-chatgpt-macos-app" target="_blank" rel="noopener noreferrer">Mac</a> 在苹果菜单的「关于本机」查看芯片和系统版本。<a href="https://learn.chatgpt.com/docs/linux/linux-app" target="_blank" rel="noopener noreferrer">Linux 预览版</a> 要核对发行版及 x64 或 ARM64。需要命令行或管理员权限时，请管理员协助。</li>
+<li>打开 ChatGPT，用 ChatGPT 账号登录。还没有账号就先注册。按<a href="https://learn.chatgpt.com/docs/quickstart" target="_blank" rel="noopener noreferrer">官方入门说明</a>在侧栏选 <strong>Codex</strong>。这套本机练习无需 API 密钥。找不到 Codex 时，检查<a href="https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan" target="_blank" rel="noopener noreferrer">账号方案和工作区权限</a>，或请管理员协助。</li>
+<li>在 Codex 找「打开文件夹」。支持本地文件夹时也可以用<a href="https://learn.chatgpt.com/docs/app/commands" target="_blank" rel="noopener noreferrer">快捷键</a> Ctrl+O，Mac 用 ⌘O。看到选文件夹的窗口就准备好了。按下一步选位置，只开放需要的目录。</li>
+</ol>
+<h2>1 · 选一种起步方式</h2>
+<h3>A · 只下载空白工程，第一次试做最简单</h3>
+<ol>
+<li>已经有 <code>series-project.zip</code> 就不用再下载。工具库网页里依次点「使用 Codex 创建我的动画 → 设置工程 → 我只下载了空白工程 → 下载多集空白工程 ZIP」。</li>
+<li>解压 ZIP。Windows 右键选「全部解压缩」，Mac 双击，Linux 选「解压」。找到同时含 <code>AGENTS.md</code>、<code>Make/</code>、<code>Materials/</code> 和 <code>Studio/</code> 的那层文件夹。把它整个移到工具库外，改名为「<strong>屋顶纸飞机</strong>」。双击里面的 <code>START-HERE.html</code> 就能离线读本指南。</li>
+<li>在 Codex 里打开「<strong>屋顶纸飞机</strong>」，在这个文件夹下新建聊天。把下面这段粘贴到对话框里发送。看到第一镜建议后，继续留在这里做。</li>
+</ol>
+<blockquote>
+<p>请核实当前是工具库外的多集动画空白副本。读 AGENTS.md 和 Studio/project.json。片名为空时填「屋顶纸飞机」。直接在这里工作，不要再套一层工程。先用系统自带方式检查已有软件，无需先运行 Python。给我一个橙色纸飞机的开场建议，暂不安装、下载或渲染。</p>
+</blockquote>
+<h3>B · 下载完整工具库，方便查资料、开新片</h3>
+<ol>
+<li>打开 <a href="https://github.com/leechen298/agent-video-toolkit" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>，按<a href="https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives" target="_blank" rel="noopener noreferrer">下载说明</a>点 <strong>Code → Download ZIP</strong>。全部解压，找到同时有 <code>avt</code>、<code>templates/</code> 和 <code>docs/</code> 的文件夹。双击其中的 <code>docs/index.html</code>，在语言菜单选简体中文。</li>
+<li>在工具库外新建一个能保存文件的文件夹「<strong>我的动画</strong>」。在 Codex 里打开「<strong>我的动画</strong>」。先别建「屋顶纸飞机」，这个文件夹留给 Codex 创建。</li>
+<li>回到网页，点「使用 Codex 创建我的动画 → 我已有 Codex → 我有完整工具库 → 多集动画」。作品名填「屋顶纸飞机」。父文件夹位置留空，就使用 Codex 当前打开的文件夹。知道完整工具库位置就填上，也可以补充创意。</li>
+<li>点「<strong>复制提示词</strong>」。失败时点「全选」，按 Ctrl+C，Mac 用 ⌘C。网页只生成文字。核对位置后，粘贴到 Codex「我的动画」的对话框里发送。缺 Python 可看第 3 步，或改走 A。重名就换个新名字。</li>
+<li>收到新目录后，在 Codex 改为打开「<strong>我的动画 → 屋顶纸飞机</strong>」，在里面新建聊天。个人作品、素材、缓存和成片都放在这个工程里。公共工具库只读。</li>
+</ol>
+<h2>2 · 让第一镜动起来</h2>
+<p>在「屋顶纸飞机」里发送下面这段。网页「预演和交付 → 首镜 5 秒预演」也有示例。</p>
+<blockquote>
+<p>读 AGENTS.md、首镜状态和计划。做一段 5 秒预演，让一架橙色纸飞机掠过屋顶，先俯冲再爬升。做成一个能离线播放的网页，带「播放」和「重播」按钮。存到 Make/S01/EP001/Sequences/SQ010/Shots/SH0010/Processing/v001/Previews/first-look.html。只写入空的预演目录，保留可能已有的 .gitkeep 占位文件，已有作品就停下。不要安装、下载或覆盖文件。检查播放后给我文件链接。</p>
+</blockquote>
+<p>点链接，或双击工程里的 <code>first-look.html</code>。先点「播放」再点「重播」，两遍都能看到飞机俯冲再爬升就成功了。只看到文字时，用浏览器打开文件。如果画面不动，把现象告诉 Codex，请它离线检查这个网页。预演是按你的要求新做的，空白 ZIP 里没有影片。</p>
+<p><strong>试改一处。</strong> 对照两版再选。</p>
+<blockquote>
+<p>第 2 秒俯冲幅度小一点，在最后一座屋顶上方多停半秒。保留原稿，另出一版预演给我对比。把我的意见、当前版本和下一步记在工程里。</p>
+</blockquote>
+<p><strong>第二天续做</strong>，在 Codex 打开同一个作品文件夹，新建聊天。</p>
+<blockquote>
+<p>读 AGENTS.md、镜头的 Studio/status.json、计划和上次记录。给我最近一次预演的链接，说说上次做到哪了。只接着做约好的下一步。</p>
+</blockquote>
+<h2>3 · 要用什么，再装什么</h2>
+<p>策划和空白 ZIP 的浏览器预演无需额外制作软件。ZIP 不含安装包或大模型。下载前先发这段。</p>
+<blockquote>
+<p>先用电脑自带的方式核对系统、处理器和已有版本，也查常见的应用安装位置。说清这一步需要什么、缺什么、从哪获取。按已有授权操作，超出授权的下载、安装或升级先问我，避免重复安装。装好后试用，把版本记在我的工程里。</p>
+</blockquote>
+<p>可以自己安装，也可以说「请只帮我安装刚才确认缺少的那一项」。系统要求授权时自己处理，安装包留在工具库外。</p>
+<ul>
+<li><strong>用脚本建工程、做检查</strong>时用 <a href="https://www.python.org/downloads/" target="_blank" rel="noopener noreferrer">Python 3.11 或更新版本</a>。<a href="https://docs.python.org/3/using/windows.html" target="_blank" rel="noopener noreferrer">Windows</a> 打开 Python 安装管理器的安装包，点「安装」。再让 Codex 确认能实际运行的 Python 也已装好。<a href="https://docs.python.org/3/using/mac.html" target="_blank" rel="noopener noreferrer">Mac</a> 打开 universal2 安装包。<a href="https://docs.python.org/3/using/unix.html" target="_blank" rel="noopener noreferrer">Linux</a> 用发行版提供的软件包。保留系统的 Python。请 Codex 报出实际版本并运行 <code>Tools/check.py</code>。</li>
+<li><strong>做三维模型或渲染</strong>时选择与电脑兼容的 <a href="https://www.blender.org/download/" target="_blank" rel="noopener noreferrer">Blender 稳定版</a>。Windows 按处理器选安装包，Mac 拖到「应用程序」，Linux 解压对应版本。打开 Blender 看版本。Mac 上按名称找不到时，请 Codex 查<a href="https://docs.blender.org/manual/en/latest/advanced/command_line/launch/macos.html" target="_blank" rel="noopener noreferrer">应用内的程序</a> <code>/Applications/Blender.app/Contents/MacOS/Blender</code>。</li>
+<li><strong>导出和检查影片</strong>时打开 <a href="https://ffmpeg.org/download.html" target="_blank" rel="noopener noreferrer">FFmpeg 下载页</a>。Linux 选发行版软件包。Windows 和 Mac 可从官网列出的第三方下载点选适合处理器的版本。解压后把 FFmpeg 和 <a href="https://ffmpeg.org/ffprobe.html" target="_blank" rel="noopener noreferrer">ffprobe</a> 的位置告诉 Codex。请它核对两者的版本、试导一小段，再检查时长和音轨。</li>
+</ul>
+<h2>4 · 从预演到整集成片</h2>
+<p><strong>制作正式镜头。</strong> 网页预演用来看动作。先想好结尾，看过连起来的效果再做正式画面。</p>
+<blockquote>
+<p>加第二镜，纸飞机落在窗台上。保存计划，先低成本试剪，给我看两镜连播。等我确认动作后再制作正式视频，逐镜给我看片并标明版本。</p>
+</blockquote>
+<p><strong>看完正式镜头后</strong>再逐个确认具体版本。分不清版本时先让 Codex 说清镜号和版本号。</p>
+<blockquote>
+<p>我批准刚看过的这个正式镜头版本。保留采用的 Build/ 可编辑工程、方法、参数、素材与工具版本、验收记录和成片。在空目录试着重建。采用前给我看结果和 Finished/、状态登记的变更方案。保留在制版和旧剪辑。</p>
+</blockquote>
+<p>核对后可以说「只采用已核验的这个版本，更新登记并检查工程。已有剪辑继续用原来选定的版本」。模板能整理和校验文件。采用版本和实际重建仍要按作品的具体方法操作。</p>
+<p><strong>全部镜头定稿后</strong>，再要整集成片。</p>
+<blockquote>
+<p>在 Make/S01/EP001/Editing/ 按定稿镜头剪辑。保存镜头顺序和版本、剪辑独用素材、原始音轨和字幕、混音与导出设置。把整集另存到 Make/S01/EP001/Delivery/。核对播放和同步后发我文件链接。</p>
+</blockquote>
+<p>在 <strong>Delivery</strong> 里打开新文件，看到最后一帧。逐个切换你要求的音轨和字幕。工程与成片另做备份。</p>
+<h2>5 · 先验证能恢复，再考虑清理</h2>
+<blockquote>
+<p>保持原工程不动。在全新目录里，只用定稿方法、锁定输入、工具和剪辑记录，逐镜重建，再恢复整集。不要拿 Processing/、旧成片或缓存当输入。对照独立保存的验收记录，比对文件摘要、画面、声音、字幕和时间。实际播放，列出差异和缺项。</p>
+</blockquote>
+<p>检查通过也不能凭空找回丢失的原画或录音。保留 <code>Materials/</code> 的共用原件、<code>Studio/</code> 的登记、各镜头 <code>Finished/</code> 中的定稿方法。人工核对剪辑里隐含的引用。能播放成片也不能直接清空 <code>Processing/</code>。</p>
+<p>让 Codex 列出还有哪些集的剪辑没有核对完（<code>pending_edits</code>）。一起逐集确认配乐、对白、字幕和链接的文件。有一集没查清，就先保留全部共享素材。核对结果按<a href="#series-format">单集剪辑盘点步骤</a>保存。</p>
+<blockquote>
+<p>只列出已证明能重做且闲置的缓存。核对运行中的任务、全部镜头和剪辑、各版定稿、归档保留项、备份和恢复结果。列出大小和理由，没把握的先保留。没有我另行批准，什么都不要删。</p>
+</blockquote>
+<p><strong>工具库搬家了</strong>，在个人工程里请 Codex 核实新位置再重新关联。用完整工具库创建工程时，会把可选的本机关联记在 <code>Studio/toolkit.local.json</code>，分享工程时排除它。空白 ZIP 默认没有关联。不连工具库也能继续制作，重新关联时仍保留锁定的输入和工具。</p>
+<p><strong>要做下一部作品</strong>，回到第 1 步，另起名字，用全新的副本，保留这部作品。</p>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#production"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>上一篇</span>用两镜练习制片</a>
+      <a rel="next" href="#project-starter"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>下一篇</span>选择工程模板</a>
+    </nav>
+  </article>
+<article id="project-starter">
+    <nav class="languages fallback" aria-label="语言"><a hreflang="en" lang="en" href="./en.html#project-starter">English</a><span aria-current="page">简体中文</span><a hreflang="ja" lang="ja" href="./ja.html#project-starter">日本語</a></nav>
+    <div class="eyebrow">开始制作<span>03 / 20</span></div>
+    <h1>选择工程模板</h1>
+    <div class="prose"><p>在工具库根目录使用 Python 3.11 或更新版本，按需要选择一种。制作多集作品或试播集时用 <strong>series</strong>。练习独立短片时用 <strong>compact</strong>。生成目标必须尚不存在。为兼容原命令，省略 <code>--layout</code> 仍创建精简工程。</p>
+<h2>新建多集工程</h2>
+<pre><code class="language-sh">python3 -B templates/new_project.py --layout series ../MySeries
+(cd ../MySeries &amp;&amp; python3 -B Tools/check.py --json)
+</code></pre>
+<p>在副本里读<a href="#series-project">多集动画指南</a>。初始登记一个空白镜头。季、集和段落分别记录创作意图，单集管理剪辑与交付，镜头各自管理在制和定稿。也能直接复制整个 <code>templates/series-project/</code>，包括隐藏文件。</p>
+<h2>在工程外试一次恢复</h2>
+<pre><code class="language-sh">python3 -B templates/series_demo.py --json
+</code></pre>
+<p>帆船的两段原创动画共用同一份调色板。演练会临时建项目、转存定稿，在隔离目录重建。可对照<a href="#series-format">镜头清单与定稿恢复</a>。如需观看，追加 <code>--preview ../SailboatPreview</code>，使用尚不存在的目录。</p>
+<h2>精简短片的风筝练习</h2>
+<p>下文使用<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/video-project/README.zh-CN.md" data-checkout="templates/video-project/README.zh-CN.md" target="_blank" rel="noopener noreferrer">精简短片示例</a>。其中的段落和镜头目录仅用于这种结构。</p>
+<h3>查一次变更会影响哪里</h3>
+<p>一只红纸风筝升空，接着在夕阳中滑行。制作人员在第二镜试用了蓝纸。替换共用素材前，先查清哪些定稿还要用红纸。以下操作只读。</p>
+<pre><code class="language-sh">python3 -B templates/video-project/Tools/check.py
+python3 -B templates/video-project/Tools/check.py --cache-report
+python3 -B templates/video-project/Tools/kite_v1.py Make/SEQ01/open/Finished/v001
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>需要保留的用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sky-v1</code></td>
+<td>两镜定稿和返工共用</td>
+</tr>
+<tr>
+<td><code>red-v1</code></td>
+<td>两镜定稿</td>
+</tr>
+<tr>
+<td><code>blue-v1</code></td>
+<td>只有第二镜返工使用</td>
+</tr>
+<tr>
+<td><code>gold-v1</code></td>
+<td>没有镜头在用，但<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/video-project/Archive/holds.json" data-checkout="templates/video-project/Archive/holds.json" target="_blank" rel="noopener noreferrer">归档记录</a>要求保留</td>
+</tr>
+</tbody>
+</table>
+<p>最后一条命令按每秒 24 帧重算原始的 96 帧 RGB，并与<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/video-project/Make/SEQ01/open/Finished/v001/manifest.json" data-checkout="templates/video-project/Make/SEQ01/open/Finished/v001/manifest.json" target="_blank" rel="noopener noreferrer">定稿清单</a>比对摘要。<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/benchmarks/starter.json" data-checkout="benchmarks/starter.json" target="_blank" rel="noopener noreferrer">实测记录</a>还验证了视频输出。需要 MP4 时，在副本里按示例说明操作，另需支持 libx264 的 FFmpeg。</p>
+<h3>预览定稿内容</h3>
+<pre><code class="language-sh">python3 -B templates/video-project/Tools/stage_release.py Make/SEQ01/open/Shots/drift/Processing/v002
+</code></pre>
+<p>该命令列出蓝纸版将要保留的文件。原剪辑仍指向红纸版。清单只列直接依赖。停用原件前，另查文件内部引用、许可、在跑任务和归档保留项。缓存报告只统计文件数和逻辑字节数。</p>
+<h3>创建精简短片工程</h3>
+<p>选一个尚不存在的目录。下面的命令会在工具库旁新建文件夹、进入工程并检查初始记录。生成器会拒绝已有目标目录。</p>
+<pre><code class="language-sh">python3 -B templates/new_project.py --layout compact ../MyFilm
+cd ../MyFilm
+python3 -B Tools/check.py
+</code></pre>
+<ol>
+<li>先读新工程的 <code>AGENTS.md</code>。在第一镜的 <code>Studio/status.json</code> 里写明动作、观众、画幅、时长和验收条件。</li>
+<li>在 <code>Processing/v001/</code> 下用 <code>Research/</code> 存出处，<code>Plans/</code> 存备选方案，<code>Build/</code> 存选定的做法。开工前换掉占位时间表。</li>
+<li>在 <code>Studio/assets.json</code> 为每个原件登记编号，在 <code>Studio/tools.json</code> 登记软件。每版固定实际输入。公开条目编号、授权凭据和本机位置分别保管。</li>
+<li>返工保留原定稿。对照<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/video-project/FORMAT.md" data-checkout="templates/video-project/FORMAT.md" target="_blank" rel="noopener noreferrer">清单字段</a>，清理前再做一次恢复演练。</li>
+</ol>
+<p>交接时参考<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/START.md" data-checkout="templates/START.md" target="_blank" rel="noopener noreferrer">第一镜检查单</a>和<a href="#asset-ledger">资源清单工具</a>。</p>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#first-animation"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>上一篇</span>从零制作第一段动画</a>
+      <a rel="next" href="#series-project"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>下一篇</span>多集动画工程</a>
+    </nav>
+  </article>
+<article id="series-project">
+    <nav class="languages fallback" aria-label="语言"><a hreflang="en" lang="en" href="./en.html#series-project">English</a><span aria-current="page">简体中文</span><a hreflang="ja" lang="ja" href="./ja.html#series-project">日本語</a></nav>
+    <div class="eyebrow">开始制作<span>04 / 20</span></div>
+    <h1>多集动画工程</h1>
+    <div class="series-download">
+      <a href="../downloads/series-project.zip" download="series-project.zip" aria-describedby="series-unpack">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span>下载多集模板</span> <small>ZIP</small>
+      </a>
+      <p id="series-unpack">解压后，打开文件夹中的 <code>README.zh-CN.md</code>。</p>
+    </div>
+    <div class="prose"><p><strong><a href="#first-animation">用 Codex 做一段 5 秒预演</a></strong>，或在副本里双击 <code>START-HERE.html</code>。指南从新电脑开始，讲到软件安装、改镜头、交付和恢复。</p>
+<p>用空白 ZIP 时，在 Codex 里直接打开解压后改了名的工程文件夹。如果从完整工具库开始，把<strong>整个空白目录</strong>连同隐藏文件复制出来，或用 <code>--layout series</code> 创建工程。始终在工具库外自己的工程里工作。先填<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Design/Brief.md" data-checkout="templates/series-project/Design/Brief.md" target="_blank" rel="noopener noreferrer">创作目标</a>和<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Make/S01/EP001/Studio/script.md" data-checkout="templates/series-project/Make/S01/EP001/Studio/script.md" target="_blank" rel="noopener noreferrer">第一集剧本</a>。第一镜处于规划期，定稿目录为空。</p>
+<h2>可选的工具库关联</h2>
+<p>用完整工具库创建工程时，本机位置和目录内容摘要会保存在 <code>Studio/toolkit.local.json</code>。Git 会忽略它，分享副本时也要排除。空白 ZIP 默认没有关联。工具库搬家后，可让 Codex 核实新位置和版本，再重新关联。查询只读，不关联也能继续制作，重新关联不会替换锁定的输入和工具。</p>
+<p>使用 Python 3.11 或更新版本，在本工程运行 <code>python3 -B Tools/toolkit.py status</code> 查状态。把 <code>status</code> 换成 <code>link &quot;PATH&quot;</code> 可以关联或重新关联含 <code>avt</code> 的完整工具库目录，<code>search TERM</code> 搜索，<code>show ID</code> 查看条目，<code>unlink</code> 只解除本机关联。PATH、TERM 和 ID 分别换成实际路径、搜索词和条目编号。</p>
+<h2>检查副本</h2>
+<p>使用 Python 3.11 或更新版本，在副本根目录运行。先读 <code>AGENTS.md</code>，在<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Studio/project.json" data-checkout="templates/series-project/Studio/project.json" target="_blank" rel="noopener noreferrer">项目登记</a>填片名。无需额外安装软件包或连接工具库。</p>
+<pre><code class="language-sh">python3 -B Tools/check.py
+python3 -B Tools/check.py --json
+</code></pre>
+<p>查看 JSON 报告的 <code>incomplete</code> 和 <code>versions.Finished</code>。最初应有一个处于规划期的镜头。交接前再运行 <code>python3 -B Tools/check.py --require-outputs</code>，检查已登记定稿的成片是否齐全。另做审片和重建演练。</p>
+<h2>各级目录分别管什么</h2>
+<table>
+<thead>
+<tr>
+<th>层级</th>
+<th>管理内容</th>
+<th>入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>项目</td>
+<td>故事、风格、素材和工具版本</td>
+<td><a href="https://github.com/leechen298/agent-video-toolkit/tree/main/templates/series-project/Design" data-checkout="templates/series-project/Design" target="_blank" rel="noopener noreferrer">创作规划</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Materials/AGENTS.md" data-checkout="templates/series-project/Materials/AGENTS.md" target="_blank" rel="noopener noreferrer">素材入库</a> · <a href="https://github.com/leechen298/agent-video-toolkit/tree/main/templates/series-project/Studio" data-checkout="templates/series-project/Studio" target="_blank" rel="noopener noreferrer">登记</a></td>
+</tr>
+<tr>
+<td>季</td>
+<td>整季剧情与跨集连续性</td>
+<td><a href="https://github.com/leechen298/agent-video-toolkit/tree/main/templates/series-project/Make/S01" data-checkout="templates/series-project/Make/S01" target="_blank" rel="noopener noreferrer">S01</a> · <a href="https://github.com/leechen298/agent-video-toolkit/tree/main/templates/series-project/Make/S01/Studio" data-checkout="templates/series-project/Make/S01/Studio" target="_blank" rel="noopener noreferrer">制片记录</a></td>
+</tr>
+<tr>
+<td>集</td>
+<td>剧本、分镜、制片、连续性、剪辑和交付</td>
+<td><a href="https://github.com/leechen298/agent-video-toolkit/tree/main/templates/series-project/Make/S01/EP001" data-checkout="templates/series-project/Make/S01/EP001" target="_blank" rel="noopener noreferrer">EP001</a> · <a href="https://github.com/leechen298/agent-video-toolkit/tree/main/templates/series-project/Make/S01/EP001/Studio" data-checkout="templates/series-project/Make/S01/EP001/Studio" target="_blank" rel="noopener noreferrer">制片记录</a> · <a href="https://github.com/leechen298/agent-video-toolkit/tree/main/templates/series-project/Make/S01/EP001/Editing" data-checkout="templates/series-project/Make/S01/EP001/Editing" target="_blank" rel="noopener noreferrer">剪辑</a> · <a href="https://github.com/leechen298/agent-video-toolkit/tree/main/templates/series-project/Make/S01/EP001/Delivery" data-checkout="templates/series-project/Make/S01/EP001/Delivery" target="_blank" rel="noopener noreferrer">交付</a></td>
+</tr>
+<tr>
+<td>段落</td>
+<td>一段连贯的剧情，可以跨多个场景</td>
+<td><a href="https://github.com/leechen298/agent-video-toolkit/tree/main/templates/series-project/Make/S01/EP001/Sequences/SQ010" data-checkout="templates/series-project/Make/S01/EP001/Sequences/SQ010" target="_blank" rel="noopener noreferrer">SQ010</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Make/S01/EP001/Sequences/SQ010/Studio/layout.md" data-checkout="templates/series-project/Make/S01/EP001/Sequences/SQ010/Studio/layout.md" target="_blank" rel="noopener noreferrer">布局</a></td>
+</tr>
+<tr>
+<td>镜头</td>
+<td>一次连续的拍摄、镜头目的和前后衔接</td>
+<td><a href="https://github.com/leechen298/agent-video-toolkit/tree/main/templates/series-project/Make/S01/EP001/Sequences/SQ010/Shots/SH0010" data-checkout="templates/series-project/Make/S01/EP001/Sequences/SQ010/Shots/SH0010" target="_blank" rel="noopener noreferrer">SH0010</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Make/S01/EP001/Sequences/SQ010/Shots/SH0010/Studio/brief.md" data-checkout="templates/series-project/Make/S01/EP001/Sequences/SQ010/Shots/SH0010/Studio/brief.md" target="_blank" rel="noopener noreferrer">镜头目标</a></td>
+</tr>
+</tbody>
+</table>
+<p>逐级继承上级要求。各级 <code>AGENTS.md</code> 只补充例外，<code>README.md</code> 记意图和验收重点，<code>Studio/status.json</code> 记状态，空文件表示没有补充要求。单集的 <code>Editing/</code> 管剪辑工程、时间线、音轨、字幕和调色。只有镜头下设<a href="https://github.com/leechen298/agent-video-toolkit/tree/main/templates/series-project/Make/S01/EP001/Sequences/SQ010/Shots/SH0010/Processing/v001" data-checkout="templates/series-project/Make/S01/EP001/Sequences/SQ010/Shots/SH0010/Processing/v001" target="_blank" rel="noopener noreferrer">在制</a>和<a href="https://github.com/leechen298/agent-video-toolkit/tree/main/templates/series-project/Make/S01/EP001/Sequences/SQ010/Shots/SH0010/Finished" data-checkout="templates/series-project/Make/S01/EP001/Sequences/SQ010/Shots/SH0010/Finished" target="_blank" rel="noopener noreferrer">定稿</a>目录。</p>
+<h2>新建镜头和下一集</h2>
+<p>第一条给首集加第二镜，第二条新建第二集及首段首镜。在副本内按需各执行一次。完整编号允许不同集使用相同的镜号，已有镜头不会被覆盖。</p>
+<pre><code class="language-sh">python3 -B Tools/add_shot.py S01_EP001_SQ010_SH0020
+python3 -B Tools/add_shot.py S01_EP002_SQ010_SH0010
+python3 -B Tools/check.py
+</code></pre>
+<p>如果加镜中断并留下 <code>Studio/.add_shot.pending</code>，先确认是否还有任务在写。对照待登记清单、<code>Studio/project.json</code> 和实际目录后再人工处理。不要覆盖在用的登记表。</p>
+<h2>开镜、续做与交接</h2>
+<ol>
+<li><strong>首次开镜</strong>先读<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Rules/Production.md" data-checkout="templates/series-project/Rules/Production.md" target="_blank" rel="noopener noreferrer">单集和段落</a>，<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Rules/Research.md" data-checkout="templates/series-project/Rules/Research.md" target="_blank" rel="noopener noreferrer">调研</a>成熟工具、素材和限制。写<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Rules/ShotPlanning.md" data-checkout="templates/series-project/Rules/ShotPlanning.md" target="_blank" rel="noopener noreferrer">镜头计划</a>，对比小样，连同前后接点审看完整低成本预演。</li>
+<li><strong>日常续做</strong>从状态、计划和上次断点继续，只补新问题。已定稿镜头需要修改时<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Rules/Revision.md" data-checkout="templates/series-project/Rules/Revision.md" target="_blank" rel="noopener noreferrer">另开工作版</a>。</li>
+<li><strong>审片</strong>时对实际结果做<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Rules/Review.md" data-checkout="templates/series-project/Rules/Review.md" target="_blank" rel="noopener noreferrer">逐帧定位的记录</a>。保留生效方法、依赖、验收记录和选定成片。采用新版前按<a href="#series-format">清单与恢复指引</a>复核。</li>
+<li><strong>清理前</strong>先查<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Archive/README.md" data-checkout="templates/series-project/Archive/README.md" target="_blank" rel="noopener noreferrer">归档保留</a>、共用原件、在写任务和<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Rules/Storage.md" data-checkout="templates/series-project/Rules/Storage.md" target="_blank" rel="noopener noreferrer">存储规则</a>。工具检查不能代替删除授权。Git 忽略渲染输出，交付件需另行备份。</li>
+</ol>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#project-starter"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>上一篇</span>选择工程模板</a>
+      <a rel="next" href="#series-format"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>下一篇</span>镜头清单与定稿恢复</a>
+    </nav>
+  </article>
+<article id="series-format">
+    <nav class="languages fallback" aria-label="语言"><a hreflang="en" lang="en" href="./en.html#series-format">English</a><span aria-current="page">简体中文</span><a hreflang="ja" lang="ja" href="./ja.html#series-format">日本語</a></nav>
+    <div class="eyebrow">开始制作<span>05 / 20</span></div>
+    <h1>镜头清单与定稿恢复</h1>
+    <div class="prose"><p><a href="#series-project">从这里开始</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Rules/Production.md" data-checkout="templates/series-project/Rules/Production.md" target="_blank" rel="noopener noreferrer">制作规则</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Materials/AGENTS.md" data-checkout="templates/series-project/Materials/AGENTS.md" target="_blank" rel="noopener noreferrer">素材入库</a></p>
+<h2>固定输入</h2>
+<p>JSON 使用 UTF-8，路径从项目根目录起算，用 <code>/</code> 分隔。仅引用普通文件，按实际字节计算小写 SHA-256。每次改版使用独立 ID 和路径，更新在制镜头的引用，保留已有定稿所用版本。</p>
+<p>机器读取的 ID 要符合 <code>[A-Za-z0-9][A-Za-z0-9._-]*</code>。片名和说明可用创作语言。导出时素材、镜头版本与剪辑节点的 ID 不可重复。例如第一版天空用 <code>sky-v1</code>，新版另用 <code>sky-v2</code>。</p>
+<ol>
+<li>
+<p><a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Studio/assets.json" data-checkout="templates/series-project/Studio/assets.json" target="_blank" rel="noopener noreferrer">Studio/assets.json</a> 是列表。每项填 <code>id</code>、字符串 <code>version</code>、位于 <code>Materials/&lt;类别&gt;/&lt;版本目录&gt;/</code> 下的 <code>path</code>、<code>bytes</code>、<code>sha256</code>、<code>kind</code> 和 <code>depends_on</code>。原件 <code>original</code> 的依赖列表为空，衍生件 <code>derived</code> 列出所有直接输入的 ID。核实来源和授权后，<code>source</code> 与 <code>rights</code> 各填一个对象，含 <code>status</code> 为 <code>reviewed</code> 和实际依据 <code>note</code>。重建成功后才能标记 <code>rebuildable: true</code>。</p>
+</li>
+<li>
+<p><a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Studio/tools.json" data-checkout="templates/series-project/Studio/tools.json" target="_blank" rel="noopener noreferrer">Studio/tools.json</a> 按工具 ID 登记 <code>id</code>、<code>version</code>、<code>path</code>、<code>sha256</code>、<code>helpers</code>（路径到摘要的映射）、<code>environment</code>（记录运行环境版本的非空对象）和 <code>command</code>（供人审阅）。可信脚本和辅助文件放在 <code>Tools/</code>。外部软件另记安装方式，转存时不会自动安装。</p>
+</li>
+<li>
+<p>在 <code>Processing/v001/</code> 内，把用到的工具完整登记项按 ID 写入 <code>tools.json</code>。将每个必要素材及所有上游输入的 ID 映射到原样的 <code>version</code>、<code>path</code>、<code>sha256</code>、<code>depends_on</code>，写入 <code>assets.json</code>。就绪版至少要有一个工具和一项素材。</p>
+</li>
+</ol>
+<h2>从计划到验收</h2>
+<p>只把生效做法、参数、可编辑源文件放进 <code>Build/</code>。实验、日志和缓存留在外面。<code>manifest.json</code> 填正整数 <code>frames</code>、分子与分母组成的 <code>fps</code>、宽高组成的 <code>size</code>、空列表 <code>children</code>，<code>output</code> 指向 <code>Output/</code> 中的选定成片。填写 <code>Build/recipe.json</code> 的 <code>decision</code>、<code>steps</code> 和 <code>acceptance</code> 后再将 <code>state</code> 改为 <code>ready</code>。</p>
+<pre><code class="language-sh">shot=Make/S01/EP001/Sequences/SQ010/Shots/SH0010
+draft=$shot/Processing/v001
+python3 -B Tools/check.py --locks &quot;$draft&quot;
+</code></pre>
+<p>实际验收后才在工作版内新建 <code>Reports/release.json</code>。原样写入命令返回的 <code>locks</code> 对象，填 <code>review</code> 为 <code>approved</code>、指向真实验收记录的 <code>approval_ref</code>，以及 <code>outputs</code>，后者只列已通过的 <code>Output/...</code> 路径与对应摘要。另存验收决定。摘要只能核对字节，是否通过由审片人决定。</p>
+<h2>独立演练恢复</h2>
+<p>先预览清单，将可信的 <code>report_sha256</code> 另存到演练目录外。以下命令在同一终端执行，目标要用<strong>尚不存在的同级目录</strong>。如已有 <code>Review</code>，请换个名字。</p>
+<pre><code class="language-sh">python3 -B Tools/stage_release.py &quot;$draft&quot;
+python3 -B Tools/stage_release.py &quot;$draft&quot; --to ../Review
+(cd ../Review &amp;&amp; python3 -B Tools/verify_release.py &quot;$shot/Finished/v001&quot;)
+</code></pre>
+<p>可追加 <code>--report-sha256</code> 和另存的可信摘要。要测重建，另用不含成片的隔离副本，先加 <code>--inputs-only</code> 验证输入。审阅代码、核对环境后，仅用转存的文件按定稿配方重建。再做完整验证并播放检查。结果不一致时查原因，保留原始锁定记录。</p>
+<p>一个演练目录只放一镜。备注、日志和摘要另存。清单外文件（包括 <code>.DS_Store</code>）会使核验失败。<code>--inputs-only</code> 允许交付文件或整个交付目录缺失，仍会检查现存成片。重建程序应能补建输出目录，遇到已有文件就停止。</p>
+<h2>采用与留存</h2>
+<p>确认采用后，只将核实过的 <code>Finished/v001/</code> 放回对应镜头下，不能覆盖旧版。在镜头 <code>Studio/status.json</code> 的 <code>Finished</code> 列表加入 <code>v001</code>，选用时再设 <code>selected</code>。在制版本仍在就保留其登记。单集剪辑引用具体镜头版本。下例是 <code>Editing/timeline.json</code> 内 <code>tracks</code> 数组中的一条轨道。</p>
+<pre><code class="language-json">{&quot;id&quot;:&quot;picture&quot;,&quot;clips&quot;:[{&quot;unit&quot;:&quot;S01_EP001_SQ010_SH0010&quot;,&quot;version&quot;:&quot;v001&quot;}]}
+</code></pre>
+<pre><code class="language-sh">python3 -B Tools/check.py --json
+python3 -B Tools/check.py --require-outputs --json
+python3 -B Tools/check.py --cache-report
+</code></pre>
+<p>即使 <code>ok</code> 为真也要读 <code>incomplete</code>。普通盘点允许定稿成片缺失，以便恢复。<code>--require-outputs</code> 严查所有登记的定稿文件，包括备选成片。空白工程也会通过，需另对照 <code>versions.Finished</code> 与预期剪辑。能否恢复仍需实际重建。</p>
+<h3>核对单集剪辑用到的文件</h3>
+<p>进入该集的 <code>Editing/</code>。打开剪辑工程，核对配乐、对白、音效、字幕、字体、调色文件及外部媒体。把剪辑另用的每项素材和上游输入按镜头的锁定格式写进 <code>assets.json</code>。确认没有额外素材后才能填 <code>{}</code>。如用到已登记的工具，把 <code>Studio/tools.json</code> 中对应的整条记录复制到可选的 <code>tools.json</code>。可编辑源文件放在 <code>Project/</code>。工程里的内嵌引用和外链需要人工检查。</p>
+<p>回到项目根目录，运行 <code>python3 -B Tools/check.py --edit-locks S01_EP001</code> 查看盘点草稿。核对路径、摘要和引用。待查的问题逐条写进 <code>unresolved</code> 列表。把核对后的记录保存到该集的 <code>Editing/inventory.json</code>。不要把命令输出直接重定向到这个文件，程序要先读旧记录才能保留待查的问题。改动后重新盘点。检查范围包括时间线、依赖声明和非缓存输入，略过盘点文件本身、空白说明和占位标记。只有能替换的缓存才放入顶层 <code>Editing/Cache/</code>。</p>
+<p>只有确认尚未开剪的空集可用 <code>{&quot;state&quot;:&quot;unstarted&quot;}</code>。缺失盘点记录、增删文件、改名、内容变化或外链未查清，都可能让该集出现在 <code>pending_edits</code> 中，即使 <code>ok</code> 为真也要核对。只要有一集待核，全项目暂停提供共享素材清理候选。台账仍显示已知使用者，其他闲置输入受 <code>Archive.pending-edits</code> 保护。<code>--require-outputs</code> 检查各镜定稿，整集成片要另验。</p>
+<p><a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Archive/holds.json" data-checkout="templates/series-project/Archive/holds.json" target="_blank" rel="noopener noreferrer">保留清单</a> 保护登记的素材及其上游。只有零引用且明确可重建的衍生件才会进入 <code>review_candidates</code>。另查工程内嵌引用和运行中任务。解除单镜引用不会删除文件。清理需要另行授权。入库后可用 <code>--ledger</code> 导出依赖关系，在项目根目录配合工具库的 <code>asset-ledger</code> 核对。</p>
+<h2>找回已归档的镜头</h2>
+<p>如果在制版已清理，从保留的 <code>Finished</code> 版开始。固定的 <code>Materials/</code> 和 <code>Tools/</code> 必须仍在原路径。先将 <code>REVIEW_SHA256</code> 设为当时独立保留的验收报告摘要，目标用一个全新的同级目录。</p>
+<pre><code class="language-sh">shot=Make/S01/EP001/Sequences/SQ010/Shots/SH0010
+release=$shot/Finished/v001
+python3 -B Tools/stage_release.py &quot;$release&quot; --inputs-only --to ../Restore --report-sha256 &quot;$REVIEW_SHA256&quot;
+(cd ../Restore &amp;&amp; python3 -B Tools/verify_release.py &quot;$release&quot; --inputs-only --report-sha256 &quot;$REVIEW_SHA256&quot;)
+</code></pre>
+<p>这里仅导出经核验的输入。查看定稿内的 <code>Build/recipe.json</code> 和工具配置，在 <code>Restore</code> 中按自己的工程方法重建。检查器不会执行清单内的命令。完成后核对全部成片摘要，复播通过前保留原版。</p>
+<pre><code class="language-sh">(cd ../Restore &amp;&amp; python3 -B Tools/verify_release.py &quot;$release&quot; --report-sha256 &quot;$REVIEW_SHA256&quot;)
+</code></pre>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#series-project"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>上一篇</span>多集动画工程</a>
+      <a rel="next" href="#cli"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>下一篇</span>命令行检索</a>
+    </nav>
+  </article>
+<article id="cli">
+    <nav class="languages fallback" aria-label="语言"><a hreflang="en" lang="en" href="./en.html#cli">English</a><span aria-current="page">简体中文</span><a hreflang="ja" lang="ja" href="./ja.html#cli">日本語</a></nav>
+    <div class="eyebrow">开始制作<span>06 / 20</span></div>
+    <h1>命令行检索</h1>
+    <div class="prose"><p>在仓库根目录使用 Python 3.10 及以上版本即可。Unix 下也可执行 <code>./avt</code>。程序每次从入口文件所在的仓库读取六类公开条目，使用 Python 标准库，查询期间无需安装额外的包、下载素材、登录、联网或使用数据库。</p>
+<h2>从一个制作问题入手</h2>
+<p>拿到一个使用压缩纹理的模型，怎么判断是否可以直接导入？先按格式检索，跟着模型的关联记录找到实测报告，再对比原包导入和转换后的结果。</p>
+<pre><code class="language-sh">python3 avt check --lang zh
+python3 avt categories --lang zh
+python3 avt search KTX2 --kind catalog --tested --exclude-manual --lang zh
+python3 avt show tevy-street-lamp --lang zh
+python3 avt related tevy-street-lamp --kind benchmark --lang zh
+python3 avt search 街路灯 --kind benchmark --lang zh
+python3 avt show raw-street-lamp --lang zh
+python3 avt show import-street-lamp --lang zh
+</code></pre>
+<p>用日文关键词 <code>街路灯</code>（路灯）查到的三份报告，与模型关联的测评一致。原始 GLB 在验证时错误数为零，但验证器没有覆盖两个压缩扩展，Blender 5.2.2 导入失败。转换后可以导入，灯座底部比原点低约 10 cm，夜景照明也未测试。采用结论前，先对照自己镜头的需求，逐项核实<strong>输入文件、转换步骤、软件版本和适用范围</strong>。</p>
+<p>无论显示哪种语言，检索都会同时匹配英文、简体中文和日文，兼容大小写和全角字符。用空白字符分隔的词须全部命中，编号、标题匹配的条目优先。也可以按制作阶段寻找方案。</p>
+<pre><code class="language-sh">python3 avt search --kind recipe --category post-production --lang zh
+python3 avt search --category rendering --cost free --platform macOS --lang zh
+python3 avt search --kind benchmark --verdict fail --lang zh
+python3 avt search --kind guide --limit 5 --lang zh
+python3 avt search --help
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>选项</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--kind</code></td>
+<td>第三方资源 <code>catalog</code>、通用工具 <code>tool</code>、方案 <code>recipe</code>、测评 <code>benchmark</code>、案例 <code>showcase</code>、指南 <code>guide</code></td>
+</tr>
+<tr>
+<td><code>--category</code></td>
+<td>按 <code>avt categories</code> 列出的制作环节查找。一条记录可以跨多个环节。</td>
+</tr>
+<tr>
+<td><code>--type</code>、<code>--tag</code>、<code>--platform</code></td>
+<td>匹配细分类型、完整标签、明确列出的平台。平台未知时不推定兼容。</td>
+</tr>
+<tr>
+<td><code>--cost</code></td>
+<td>免费 <code>free</code>、付费 <code>paid</code>、混合 <code>mixed</code>、未知 <code>unknown</code>。使用前仍须核实原页价格和许可。</td>
+</tr>
+<tr>
+<td><code>--evidence</code></td>
+<td>该条记录自身的依据。支持调研 <code>research</code>、官方 <code>official</code>、社区 <code>community</code>、本地实测 <code>local</code>、生产验证 <code>production</code>。</td>
+</tr>
+<tr>
+<td><code>--tested</code></td>
+<td>被本地或生产实测报告引用的条目，包含失败和有条件通过。</td>
+</tr>
+<tr>
+<td><code>--exclude-manual</code></td>
+<td>跳过带 <code>manual-review</code> 的条目。这些条目需要人工核权，不参与自动选择或下载。保留的条目仍需按具体用途核实许可。</td>
+</tr>
+<tr>
+<td><code>--verdict</code></td>
+<td>查找标记为通过 <code>pass</code>、有条件 <code>conditional</code>、失败 <code>fail</code> 或无定论 <code>inconclusive</code> 的报告。</td>
+</tr>
+<tr>
+<td><code>--limit</code></td>
+<td>最多返回的条数，填写正整数。</td>
+</tr>
+<tr>
+<td><code>--lang en</code>、<code>--lang zh</code>、<code>--lang ja</code></td>
+<td>文本默认显示英文，也可选择简体中文或日文。JSON 中的多语言字段始终保留三语。</td>
+</tr>
+</tbody>
+</table>
+<p>检索词和过滤条件须同时满足。没有结果只说明当前记录中未找到匹配项。<code>python3 avt doctor</code> 查看系统、架构、Python 版本和 PATH 中能找到的常用命令，全程不启动被检测的软件。未加入 PATH 的软件仍可能已经安装。</p>
+<h2>给本机其他项目取用</h2>
+<p>用本地仓库的绝对路径调用 <code>avt</code> 入口。下列函数只读取记录，不复制工具库、不写入共享索引，也不执行条目里的命令。</p>
+<pre><code class="language-python">import json, subprocess, sys
+from pathlib import Path
+
+def read_entry(checkout: Path, record_id: str):
+    result = subprocess.run(
+        [sys.executable, str(checkout / &quot;avt&quot;), &quot;show&quot;, record_id, &quot;--json&quot;],
+        capture_output=True, check=True, encoding=&quot;utf-8&quot;,
+    )
+    return json.loads(result.stdout)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>使用 <code>--json</code> 时的输出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>search</code></td>
+<td>完整记录数组。无条件时按约定顺序列出全部。</td>
+</tr>
+<tr>
+<td><code>show ID</code></td>
+<td>一条记录，加上引用它的编号数组 <code>backlinks</code>。文本模式标记正向 → 与反向 ←。</td>
+</tr>
+<tr>
+<td><code>related ID</code></td>
+<td>两个方向的关联条目经过合并去重，可按 <code>--kind</code> 缩小范围。</td>
+</tr>
+<tr>
+<td><code>categories</code></td>
+<td>制作环节编号、三语名称和条目计数。</td>
+</tr>
+<tr>
+<td><code>check</code></td>
+<td>校验状态、各类条目和环节计数。</td>
+</tr>
+<tr>
+<td><code>doctor</code></td>
+<td><code>python</code>、<code>os</code>、<code>arch</code> 和 <code>on_path</code>。后者用布尔值标记各命令能否在 PATH 中找到。</td>
+</tr>
+<tr>
+<td><code>export</code></td>
+<td>固定输出 JSON。v1 包含 <code>version</code>、<code>categories</code> 和 <code>items</code>，不添加反向引用。</td>
+</tr>
+</tbody>
+</table>
+<p>成功返回 0，找不到编号或数据校验失败返回 1，命令参数错误返回 2。先核对退出码，再解析标准输出。错误信息走标准错误流。编辑器可使用<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/schemas/collection.schema.json" data-checkout="schemas/collection.schema.json" target="_blank" rel="noopener noreferrer">集合规范</a>、<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/schemas/record.schema.json" data-checkout="schemas/record.schema.json" target="_blank" rel="noopener noreferrer">条目规范</a>和<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/schemas/export.schema.json" data-checkout="schemas/export.schema.json" target="_blank" rel="noopener noreferrer">导出规范</a>。</p>
+<h2>公开前的检查</h2>
+<p>运行 <code>python3 avt check</code> 和 <code>python3 -B -m unittest discover -s tests -p 'test_avt*.py'</code>。检查范围包括数据格式、日期、编号关联、本地文件、网址写法和部分容易泄露的信息。单份目录 JSON 和被引用的入口文件各不超过 4 MiB，单张 PNG 或 WebP 预览不超过 512 KiB。大型素材只留取得方式。公开前逐项核对授权、图片、元数据、链接和实测依据。离线检查无法确认外站是否可访问、测试结论是否属实或授权是否适用于某个用途。</p>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#series-format"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>上一篇</span>镜头清单与定稿恢复</a>
+      <a rel="next" href="#asset-ledger"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>下一篇</span>素材台账</a>
+    </nav>
+  </article>
+<article id="asset-ledger">
+    <nav class="languages fallback" aria-label="语言"><a hreflang="en" lang="en" href="./en.html#asset-ledger">English</a><span aria-current="page">简体中文</span><a hreflang="ja" lang="ja" href="./ja.html#asset-ledger">日本語</a></nav>
+    <div class="eyebrow">工具手册<span>07 / 20</span></div>
+    <h1>素材台账</h1>
+    <div class="prose"><p><strong>1.0.0</strong> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/tools/asset-ledger/manifest.schema.json" data-checkout="tools/asset-ledger/manifest.schema.json" target="_blank" rel="noopener noreferrer">清单结构</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/asset-ledger/demo.py" data-checkout="examples/asset-ledger/demo.py" target="_blank" rel="noopener noreferrer">示例</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/asset-ledger/test_ledger.py" data-checkout="examples/asset-ledger/test_ledger.py" target="_blank" rel="noopener noreferrer">测试</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/benchmarks/asset-ledger.json" data-checkout="benchmarks/asset-ledger.json" target="_blank" rel="noopener noreferrer">实测结果</a></p>
+<p>替换一份原件前，先查哪些派生文件、镜头和交付件会受影响。每个项目在本地维护自己的清单。工具只读列出的文件，不扫描目录、不跟随符号链接、不更改文件，也不判断哪些内容可以删除。</p>
+<h2>运行</h2>
+<p>使用 Python 3.10 以上版本，需支持目录文件描述符和 O_NOFOLLOW 的 POSIX 系统。本次实测为 macOS arm64。只用标准库，无需联网或安装其他软件。下列命令从仓库根目录执行。</p>
+<pre><code class="language-sh">python3 -B examples/asset-ledger/demo.py
+python3 -B examples/asset-ledger/demo.py --sample
+python3 -B examples/asset-ledger/test_ledger.py -v
+</code></pre>
+<p>样例使用临时目录，演示六条相互引用的记录并清理。第二条命令只打印清单模板。实际使用时，将调整后的清单保存在自己的项目中，再替换以下路径。</p>
+<pre><code class="language-sh">python3 -B tools/asset-ledger/asset_ledger.py project/ledger.json --impact palette
+python3 -B tools/asset-ledger/asset_ledger.py project/ledger.json --json
+python3 -B avt export | python3 -B tools/asset-ledger/asset_ledger.py project/ledger.json --catalog - --json
+</code></pre>
+<h2>首次登记</h2>
+<p>以下最小清单只登记一份文件和一个逻辑镜头。替换实际文件名、来源和审查备注。首次暂不填大小和摘要，工具会打印实测值并以 1 退出，供人工核实和补录。已有基线不匹配时，先查原因，勿直接用新值覆盖。</p>
+<pre><code class="language-json">{
+  &quot;version&quot;: 1,
+  &quot;root&quot;: &quot;.&quot;,
+  &quot;assets&quot;: [
+    {
+      &quot;id&quot;: &quot;palette&quot;,
+      &quot;kind&quot;: &quot;original&quot;,
+      &quot;path&quot;: &quot;palette.txt&quot;,
+      &quot;source&quot;: {&quot;status&quot;: &quot;pending&quot;, &quot;note&quot;: &quot;Confirm the supplied revision&quot;},
+      &quot;rights&quot;: {&quot;status&quot;: &quot;pending&quot;, &quot;note&quot;: &quot;Check allowed uses&quot;},
+      &quot;depends_on&quot;: []
+    },
+    {
+      &quot;id&quot;: &quot;intro&quot;,
+      &quot;kind&quot;: &quot;shot&quot;,
+      &quot;source&quot;: {&quot;status&quot;: &quot;reviewed&quot;, &quot;note&quot;: &quot;Local shot plan&quot;},
+      &quot;rights&quot;: {&quot;status&quot;: &quot;pending&quot;, &quot;note&quot;: &quot;Review input terms&quot;},
+      &quot;depends_on&quot;: [&quot;palette&quot;]
+    }
+  ]
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>version</code>, <code>root</code></td>
+<td>版本为 1。根目录是清单所在目录（<code>.</code>）或其子目录。</td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td>项目内唯一。首位是英文字母或数字，其后还可使用点、连字符和下划线。</td>
+</tr>
+<tr>
+<td><code>kind</code>, <code>depends_on</code></td>
+<td><code>original</code> 的依赖列表为空。<code>derived</code>、<code>shot</code> 和 <code>delivery</code> 必须列出至少一个直接输入 ID，不能重复。</td>
+</tr>
+<tr>
+<td><code>path</code></td>
+<td>使用根目录下不重复的普通文件相对路径。原件和派生文件必填，镜头或交付件可只做逻辑登记。</td>
+</tr>
+<tr>
+<td><code>bytes</code>, <code>sha256</code></td>
+<td>有文件时同时填非负字节数和 64 位小写十六进制摘要，首次测量可一起省略。</td>
+</tr>
+<tr>
+<td><code>source</code>, <code>rights</code></td>
+<td>两项均需填写非空的 <code>note</code> 及 <code>status</code>。状态为 <code>pending</code> 或 <code>reviewed</code>，权利还可标记 <code>restricted</code>。</td>
+</tr>
+<tr>
+<td><code>public_id</code></td>
+<td>可选，关联 AVT 公共库中的稳定条目 ID。</td>
+</tr>
+</tbody>
+</table>
+<h2>解读结果</h2>
+<ul>
+<li><code>--impact ID</code> 列出直接使用者和所有间接使用者。多条路径命中同一条目时按最短距离归类。报告区分缺失依赖和真正参与循环的节点。清单外的引用和其他软件内部的引用无法自动识别。</li>
+<li><code>--catalog FILE</code> 或 <code>--catalog -</code> 只核对提供的 AVT v1 导出数据中的公共 ID，未提供时有对应 ID 的条目保持待核。ID 存在不能证明文件版本一致、授权有效或兼容。</li>
+<li><code>--json</code> 输出顺序稳定的报告。有效清单中，<code>errors</code> 是错误，<code>reviews</code> 是待核项。<code>integrity_ok</code> 表示未检出完整性错误。没有错误和待核项时 <code>ok</code> 为真，退出码为 0。发现问题或无法读取输入时返回 1，参数语法错误返回 2。<code>--version</code> 显示版本并退出。</li>
+<li>重复候选以本次读到的字节数和 SHA-256 摘要分组。逻辑大小按路径累加，唯一内容按大小和摘要组合计一次。克隆、硬链接、文件系统开销、授权和未登记使用者都会影响判断。两者之差不代表实际可释放空间。</li>
+</ul>
+<h2>Python 接口</h2>
+<p>将 <code>tools/asset-ledger</code> 加入模块路径后调用 <code>asset_ledger.audit(manifest, impact=None, catalog=None)</code>。后两项只能用关键字传参。配置无效时可能抛出 <code>ValueError</code> 或 <code>OSError</code>。</p>
+<p>请使用稳定、可信的本地目录。清单及可选导出文件需要提供真实路径，含系统别名在内的符号链接都会被拒绝。清单内的文件名以正斜杠分隔，不含点目录。单份 JSON 最多 32 MiB，文件按块读取，不创建全项目快照。报告含相对文件名、摘要和引用关系，建议留在本地。审核备注只检查是否填写，不写进报告。</p>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#cli"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>上一篇</span>命令行检索</a>
+      <a rel="next" href="#gltf-inspector"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>下一篇</span>glTF 模型检查</a>
+    </nav>
+  </article>
+<article id="gltf-inspector">
+    <nav class="languages fallback" aria-label="语言"><a hreflang="en" lang="en" href="./en.html#gltf-inspector">English</a><span aria-current="page">简体中文</span><a hreflang="ja" lang="ja" href="./ja.html#gltf-inspector">日本語</a></nav>
+    <div class="eyebrow">工具手册<span>08 / 20</span></div>
+    <h1>glTF 模型检查</h1>
+    <div class="prose"><p><a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/gltf-inspector/triangle.py" data-checkout="examples/gltf-inspector/triangle.py" target="_blank" rel="noopener noreferrer">离线样例</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/benchmarks/gltf-inspector.json" data-checkout="benchmarks/gltf-inspector.json" target="_blank" rel="noopener noreferrer">本机实测</a></p>
+<p>导入模型前先在本地检查 glTF 2.0 文件。如果目标软件无法读取 Meshopt 网格、量化顶点或 BasisU 纹理，可以另存一份展开后的 GLB。保留原件，便于日后换用其他导入器。</p>
+<h2>安装和试跑</h2>
+<p>在仓库根目录执行。准备 Python 3.9 以上版本，以及支持 ESM、WebAssembly 和同步 <code>import.meta.resolve</code> 的新版 Node.js，将 node 和 npm 加入 PATH。本次实测使用 arm64 macOS、Python 3.14.7、Node.js 26.0.0 和 npm 11.12.1。其他平台和版本尚未验证。</p>
+<pre><code class="language-sh">npm ci --prefix tools/gltf-inspector --ignore-scripts --no-fund --no-audit
+python3 -B examples/gltf-inspector/triangle.py
+python3 -B tools/gltf-inspector/test_inspector.py -v
+</code></pre>
+<p>安装命令会根据 <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/tools/gltf-inspector/package-lock.json" data-checkout="tools/gltf-inspector/package-lock.json" target="_blank" rel="noopener noreferrer">package-lock.json</a> 获取固定版本，替换本工具目录下的 node_modules。样例和测试均可离线执行，无需安装 Python 第三方包或渲染软件。生成文件保存在临时目录，结束时自动清理。样例成功时输出的 JSON 中，<code>ok</code> 为 true，<code>after</code> 为空列表。测试还会检查展开后的顶点坐标、外置缓冲区、非法路径、缺失依赖、不支持的材质，以及拒绝覆盖已有文件的行为。</p>
+<h2>检查自己的模型</h2>
+<p>将 <code>assets</code> 换成实际工作目录，模型文件名相对于该目录填写。</p>
+<pre><code class="language-sh">python3 -B tools/gltf-inspector/inspector.py validate scene.gltf --root assets --json
+python3 -B tools/gltf-inspector/inspector.py validate model.glb --root assets --json
+python3 -B tools/gltf-inspector/inspector.py prepare model.glb --root assets --out expanded --json
+python3 -B tools/gltf-inspector/inspector.py validate expanded/model.glb --root assets --json
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>validate SOURCE</code></td>
+<td>只读检查 GLB 或 glTF 的结构、扩展声明和本地依赖。</td>
+</tr>
+<tr>
+<td><code>prepare SOURCE</code></td>
+<td>展开支持的压缩 GLB，复验并返回转换报告。</td>
+</tr>
+<tr>
+<td><code>--root DIR</code></td>
+<td>默认使用当前工作目录。输入和输出都在此目录内解析，绝对路径也须位于其中。</td>
+</tr>
+<tr>
+<td><code>--out DIR</code></td>
+<td>prepare 必填，需指定新目录。已有目录或文件均会拒绝。</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td>输出一个 JSON 对象。省略时输出便于阅读的摘要。</td>
+</tr>
+</tbody>
+</table>
+<p>退出码 0 表示 <code>ok</code> 为 true。退出码 1 涵盖输入错误、不支持的扩展、检查不完整或工具故障。退出码 2 表示参数不合法，使用说明写入标准错误流。即使错误数为零，验证器也可能无法识别某些扩展，请同时查看 <code>unsupported</code>、<code>truncated</code> 和 <code>warnings</code>。计数取自验证器，<code>issues</code> 优先展示错误，最多列出 12 条样本。验证器最多收集 400 条问题，截断的检查无法通过。</p>
+<p>展开成功后，新目录中有 <code>model.glb</code> 和 <code>prepare.json</code>。报告包含前后文件的 SHA-256、<code>before</code> 和 <code>after</code> 两次检查、转换的顶点属性和纹理、材质扩展名及耗时。后续步骤失败时可能留下目录和失败报告，可先查看原因，再换一个新目录重试。只有命令成功且报告中 <code>ok</code> 为 true 时才取用副本。</p>
+<h2>Python 调用</h2>
+<pre><code class="language-python">from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(&quot;tools/gltf-inspector&quot;).resolve()))
+from inspector import validate, prepare
+
+root = Path(&quot;assets&quot;)
+result = validate(root, Path(&quot;model.glb&quot;))
+print(result[&quot;ok&quot;], result[&quot;unsupported&quot;], result[&quot;issues&quot;])
+# Only for an eligible compressed asset, with a fresh destination.
+copy = prepare(root, Path(&quot;model.glb&quot;), Path(&quot;expanded-python&quot;))
+print(copy, validate(root, copy)[&quot;ok&quot;])
+</code></pre>
+<p><code>validate</code> 返回字典，检查失败也有报告。<code>prepare</code> 成功时返回复验后的文件路径，失败时抛出异常。同目录的两个 Node 脚本供可信程序调用，标准输入读取一份 JSON，结果写入标准输出最后一行。验证脚本接收 <code>{source, dependencies, extensions}</code>，依次为已解析的源文件绝对路径、获准读取且已解码的相对依赖路径列表和扩展名列表。转换脚本接收 <code>{source, target}</code> 两个绝对路径。通常从 Python 入口调用，以便执行前后检查、超时控制和目标保护。</p>
+<h2>适用范围和限制</h2>
+<ul>
+<li>在可信、运行时无人改写的工作目录中使用。拒绝路径越界和工作目录下的符号链接，外置缓冲区与图像必须在模型所在目录或其子目录。验证支持 data URI，转换只接受没有 URI 引用的内嵌 GLB。此工具不隔离进程，大模型可能消耗较多内存。每个 Node 子进程超时为 120 秒。</li>
+<li>展开要求至少包含 <code>EXT_meshopt_compression</code>、<code>KHR_mesh_quantization</code>、<code>KHR_texture_basisu</code> 中的一种。普通未压缩文件、Draco 和不在支持列表内的扩展会被拒绝。对于验证器无法检查的受支持压缩扩展，可以尝试展开后再验证。原包有验证错误时停止转换。</li>
+<li>展开整数 POSITION、NORMAL、TANGENT 和 TEXCOORD 等顶点属性，对基础几何体的法线和切线方向归一化，保留场景中的节点变换。KTX2 要求单张 2D 图像，最多 16,777,216 像素，取最高分辨率一层转为 RGBA PNG。应为解压后的副本预留更多空间。</li>
+<li>比较前后的网格、节点、材质、纹理、动画和蒙皮数量。核对材质名称及清漆、镜面反射、发光强度、透射这四类扩展的标量与颜色。遇到扩展内的纹理贴图或未识别字段会停止。这些检查无法证明视觉一致，仍需在目标软件里复核法线、颜色、动画和真实尺寸。</li>
+<li>报告可能含模型名称和诊断信息，转发前请检查。工具沿用仓库许可证，依赖和素材的授权需单独核对。</li>
+</ul>
+<h2>用真实模型复测</h2>
+<p>运行 <code>python3 -B avt show tevy-street-lamp --json</code> 查看来源及固定版本的下载信息。自行准备符合条目的 v1-lod0 原件。脚本只读取本地文件，核对大小和摘要后使用临时副本测试，保留用户提供的原件。</p>
+<pre><code class="language-sh">python3 -B examples/gltf-inspector/verify_lamp.py street-lamp.glb
+</code></pre>
+<p>初验预期有两项扩展无法验证。本次副本复验通过，仍有两条切线空间警告。重复写入须失败且已有文件保持原样。实测覆盖文件兼容性，未进行画质验收。</p>
+<h2>更新记录</h2>
+<p><strong>1.0.0 · 2026-12-25</strong> 发布首版命令行、Python 接口、本地依赖检查、GLB 解压副本、离线测试和可复现的真实模型试验。</p>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#asset-ledger"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>上一篇</span>素材台账</a>
+      <a rel="next" href="#render-queue"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>下一篇</span>渲染队列</a>
+    </nav>
+  </article>
+<article id="render-queue">
+    <nav class="languages fallback" aria-label="语言"><a hreflang="en" lang="en" href="./en.html#render-queue">English</a><span aria-current="page">简体中文</span><a hreflang="ja" lang="ja" href="./ja.html#render-queue">日本語</a></nav>
+    <div class="eyebrow">工具手册<span>09 / 20</span></div>
+    <h1>渲染队列</h1>
+    <div class="prose"><p><strong>1.0.0</strong> · Python 3.9 及以上版本的标准库。需要支持目录文件描述符、打开文件时拒绝跟随符号链接及本地建议锁的 POSIX 环境。已在 macOS 和 Python 3.14.7 上测试。</p>
+<p>多个工作目录可以共用一组前台任务名额。先在仓库根目录运行示例。它在临时目录创建队列，启动短时 Python 进程，输出获准执行的顺序后回收测试文件。</p>
+<pre><code class="language-sh">python3 -B examples/render-queue/demo.py
+python3 -B examples/render-queue/test_queue.py -v
+</code></pre>
+<h2>查看与执行</h2>
+<p>选一个<strong>专用目录</strong>，上级目录应存在且受信任。各方使用完全相同的绝对路径和容量。第一次执行任务时按需创建末级目录并固定容量。仅查询状态不会创建目录。下方最后一条命令仅示意执行方式，使用时替换为审核过的前台程序。</p>
+<pre><code class="language-sh">queue=&quot;$(pwd -P)/.local-jobs&quot;
+python3 -B tools/render-queue/render_queue.py --queue &quot;$queue&quot; --capacity 2 status --json
+python3 -B tools/render-queue/render_queue.py --queue &quot;$queue&quot; --capacity 2 run --timeout 60 -- python3 -B my_job.py &quot;Part A&quot;
+</code></pre>
+<ul>
+<li>默认操作 <code>status</code> 不接受待执行命令或 <code>--timeout</code>。加 <code>--json</code> 以紧凑格式输出 JSON。<code>active</code> 列出占用的槽号，<code>waiting</code> 按票号列出仍在等候的进程，<code>stale_tickets</code> 统计已解锁的残留票据。<code>free</code> 只显示当前空闲名额，查询不会预留位置。</li>
+<li><code>run -- PROGRAM ARG ...</code> 直接传递参数列表。在调用方的 shell 中仍需正确使用引号。请只运行可信程序。它会接替排队进程，沿用进程号、工作目录和标准输入、输出及错误流。</li>
+<li><code>--timeout</code> 以秒为单位，只限制获准执行前的等待时间，须填有限的非负数。0 表示立即尝试一次，省略则一直等待。程序运行时间不受此参数限制。等候时可用 Ctrl+C 或 SIGTERM 取消自己的进程。开始执行后由程序自己处理信号。</li>
+<li><code>status</code> 和 <code>run</code> 都要传 <code>--queue</code> 和正整数 <code>--capacity</code>。要更改容量，先等旧队列中的任务全部退出，再协调各方切换到新目录。队列在用时请保持文件完整。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>退出码</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>查询或任务成功</td>
+</tr>
+<tr>
+<td>1 / 2</td>
+<td>路径或状态异常 / 用法错误</td>
+</tr>
+<tr>
+<td>124</td>
+<td>入场等待超时</td>
+</tr>
+<tr>
+<td>126 / 127</td>
+<td>无法执行 / 找不到程序</td>
+</tr>
+<tr>
+<td>130 / 143</td>
+<td>等候时中断 / 终止</td>
+</tr>
+</tbody>
+</table>
+<p>任务入场后原样返回程序退出码，可能与上表重合。状态和启动错误通过标准错误输出 JSON，参数语法错误输出命令用法。</p>
+<h2>Python 接口</h2>
+<p>将已核对的工具目录加入调用方的模块搜索路径。下例假定当前路径为仓库根目录。任务全部完成后再退出上下文。</p>
+<pre><code class="language-python">from pathlib import Path
+import sys
+sys.path.insert(0, str(Path.cwd() / &quot;tools/render-queue&quot;))
+from render_queue import slot, status
+
+directory = Path.cwd() / &quot;.local-jobs&quot;
+print(status(directory, 2))
+with slot(directory, 2, timeout=10) as number:
+    print(&quot;Working in slot&quot;, number)
+</code></pre>
+<p><code>status(directory, capacity)</code> 返回字典。<code>slot(directory, capacity, *, timeout=None)</code> 给出从 1 开始的槽号，正常结束或发生异常都会释放槽位。<code>exec_command(directory, capacity, argv, *, timeout=None)</code> 成功时<strong>替换调用进程</strong>。调用方需要处理 <code>QueueError</code>、<code>TimeoutError</code> 和操作系统错误。每项任务使用独立的前台进程。</p>
+<h2>适用范围</h2>
+<p>适用于同一可信账号使用的本地文件系统。目录应归当前账号所有，其他用户和用户组不可写入。已有目录须为空或是兼容队列。路径含符号链接、有未知文件、控制文件有其他硬链接、含数据、权限过宽或归属错误时都会拒绝操作。队列用空文件标识容量、槽位和等候票。只在核对身份后移除自己的票。强制终止可能留下已解锁的空票，查询仍可看见，后续任务会跳过。</p>
+<p>任务按持有目录锁时登记的票号获准执行。同时空出多个位置时，程序实际开始工作的顺序可能不同。任务必须保持继承的锁描述符直到退出，提前关闭会提前释放，子进程继承可能延迟释放。本工具不常驻、不检查渲染器、不自动重试，无法约束绕过队列的程序。未覆盖敌对的同账号进程或网络文件系统。运行时请勿更名、替换或改写队列内容。</p>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#gltf-inspector"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>上一篇</span>glTF 模型检查</a>
+      <a rel="next" href="#exr-check"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>下一篇</span>EXR 图层检查</a>
+    </nav>
+  </article>
+<article id="exr-check">
+    <nav class="languages fallback" aria-label="语言"><a hreflang="en" lang="en" href="./en.html#exr-check">English</a><span aria-current="page">简体中文</span><a hreflang="ja" lang="ja" href="./ja.html#exr-check">日本語</a></nav>
+    <div class="eyebrow">工具手册<span>10 / 20</span></div>
+    <h1>EXR 图层检查</h1>
+    <div class="prose"><p><strong>1.0.0</strong> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/exr-check/demo.py" data-checkout="examples/exr-check/demo.py" target="_blank" rel="noopener noreferrer">示例</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/benchmarks/exr-check.json" data-checkout="benchmarks/exr-check.json" target="_blank" rel="noopener noreferrer">实测报告</a></p>
+<p>合成前只读检查平面 EXR 文件。建议在独立的 Python 环境中使用。本次实测为 macOS arm64、Python 3.12.13、OpenEXR 3.5.5、NumPy 2.5.5。依赖 OpenEXR 的 Python 文件流接口。</p>
+<h2>试跑</h2>
+<p>如环境缺少依赖，先在自己的虚拟环境中安装。下列命令从仓库根目录执行。示例和测试会生成并清理临时文件，无需渲染器。</p>
+<pre><code class="language-sh">python3 -m pip install OpenEXR==3.5.5 numpy==2.5.5
+python3 -B examples/exr-check/demo.py
+python3 -B examples/exr-check/test_exr.py -v
+</code></pre>
+<p>6×4 示例中，Left 层通过检查。全量扫描在 Right.Depth.Z 的 (3, 1) 像素检出无穷值。未指定层的预设因歧义未通过。</p>
+<h2>检查本地文件</h2>
+<p>先查看所有通道的实际名称，再按交付要求替换路径、层前缀和尺寸。限定通道后，结果只覆盖所选范围。</p>
+<pre><code class="language-sh">python3 -B tools/exr-check/exr_check.py frame.exr --json
+python3 -B tools/exr-check/exr_check.py frame.exr --preset passes --prefix Left --size 1920x1080 --json
+python3 -B tools/exr-check/exr_check.py frame.exr --prefix Left --channel Depth.Z --channel Combined.A --alpha Combined.A --json
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>检查范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--preset all</code></td>
+<td>默认逐通道检查 NaN 和正负无穷。</td>
+</tr>
+<tr>
+<td><code>--preset rgba</code></td>
+<td>要求 R、G、B 和 A，并检查透明度覆盖率。</td>
+</tr>
+<tr>
+<td><code>--preset passes</code></td>
+<td>要求 float32 的 Combined.R/G/B/A、Normal.X/Y/Z 和 Depth.Z，并检查 Combined.A。</td>
+</tr>
+<tr>
+<td><code>--prefix NAME</code></td>
+<td>层名不含末尾的点。rgba 或 passes 有歧义时须明确选层。无前缀组用 <code>.</code>。</td>
+</tr>
+<tr>
+<td><code>--channel NAME</code></td>
+<td>可多次指定相对层名的精确通道，不与 preset 同用。</td>
+</tr>
+<tr>
+<td><code>--alpha NAME</code></td>
+<td>在全部或自选模式下，指定已选中的透明度通道。</td>
+</tr>
+<tr>
+<td><code>--size WxH</code>, <code>--dtype TYPE</code></td>
+<td>限定数据窗口尺寸或所选通道类型，类型可选 float16、float32、uint32。</td>
+</tr>
+<tr>
+<td><code>--max-mib N</code></td>
+<td>解码前按全文件通道数组估算，默认上限 1024 MiB。</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td>标准输出一行 JSON，省略则缩进显示。</td>
+</tr>
+<tr>
+<td><code>--version</code></td>
+<td>显示版本并退出。</td>
+</tr>
+</tbody>
+</table>
+<h2>接口与解读</h2>
+<pre><code class="language-python">from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(&quot;tools/exr-check&quot;).resolve()))
+from exr_check import check, inspect
+
+report = check(&quot;frame.exr&quot;, preset=&quot;passes&quot;, prefix=&quot;Left&quot;)
+print(report[&quot;ok&quot;], report[&quot;issues&quot;])
+</code></pre>
+<ul>
+<li><code>check</code> 返回字典。<code>inspect(filename, *, prefix=None)</code> 使用严格八通道预设，返回简短摘要或抛出 <code>ValueError</code>。命令行检查通过返回 0，未通过或无法检查返回 1，参数语法错误返回 2。</li>
+<li><code>finite</code> 仅表示所选通道是否全为有限数，null 表示未完成。极值仅统计有限像素。异常位置 <code>first_xy</code> 含数据窗口偏移。HDR 色值可超过 1。若深度用无穷值表示背景，检查该通道时仍会报异常。</li>
+<li>透明度须有非零覆盖且在 0 到 1 内，容差为 0.00001。coverage 统计透明度大于零的比例，opaque 统计达到 0.999 的比例，分母都是整个数据窗口。默认模式不推断透明度通道。</li>
+<li>适用于可信本地文件，支持单部件、全分辨率扫描线及单级瓦片。Deep EXR、多部件、降采样和多级瓦片不在范围内。只选部分通道时底层仍读取全部数组。估算按每像素每通道四字节计算，未计工作内存。解码错误有时会输出到标准错误流。数值通过不代表画质验收。</li>
+</ul>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#render-queue"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>上一篇</span>渲染队列</a>
+      <a rel="next" href="#media-packager"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>下一篇</span>多语封装</a>
+    </nav>
+  </article>
+<article id="media-packager">
+    <nav class="languages fallback" aria-label="语言"><a hreflang="en" lang="en" href="./en.html#media-packager">English</a><span aria-current="page">简体中文</span><a hreflang="ja" lang="ja" href="./ja.html#media-packager">日本語</a></nav>
+    <div class="eyebrow">工具手册<span>11 / 20</span></div>
+    <h1>多语封装</h1>
+    <div class="prose"><p><strong>1.0.0</strong> · <a href="#video-qc">视频核验</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/media/demo.py" data-checkout="examples/media/demo.py" target="_blank" rel="noopener noreferrer">示例</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/benchmarks/media.json" data-checkout="benchmarks/media.json" target="_blank" rel="noopener noreferrer">实测结果</a></p>
+<p>复制 MOV 或 MP4 中的唯一画面，将指定混音编码为 AAC，可加可切换的文字字幕。主片原有音频、字幕和章节不会带入新文件。保留原件，需要切换翻译时请准备无烧录字幕的画面。</p>
+<h2>在仓库根目录运行</h2>
+<p>需要 Python 3.9 以上版本、相邻的 video-qc 目录和 PATH 中的新版 FFmpeg、FFprobe。无需 pip 安装。离线样例和测试使用原生 MPEG-4 编码器、lavfi 和两个测试音，结束后清理片源。本机实测 FFmpeg 9.1 支持 AAC、SRT 和 mov_text 编码。请检查本机编译选项和使用条款。</p>
+<pre><code class="language-sh">python3 -B examples/media/demo.py
+python3 -B examples/media/test_media.py -v
+</code></pre>
+<p>替换文件名后，第一条命令默认只检查并预演。核对计划后，在第一条命令末尾追加 <code>--execute</code> 才会写文件。再用第二条独立核对成片。</p>
+<pre><code class="language-sh">python3 -B tools/media-packager/media_packager.py picture.mp4 --audio zho=zh.wav --audio eng=en.wav --default-audio eng --subtitle zho=zh.srt --out release.mp4 --json
+python3 -B tools/video-qc/video_qc.py release.mp4 --compare picture.mp4 --decode --json
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SOURCE</code></td>
+<td>MOV 或 MP4 主片有且只有一路视频。</td>
+</tr>
+<tr>
+<td><code>--audio LANG=FILE</code></td>
+<td>每个文件一个单声道或立体声混音。至少指定一项，可重复指定。</td>
+</tr>
+<tr>
+<td><code>--subtitle LANG=FILE</code></td>
+<td>可选，纯文本 UTF-8 SRT，每份最多 8 MiB。</td>
+</tr>
+<tr>
+<td><code>--default-audio LANG</code>, <code>--default-subtitle LANG</code></td>
+<td>每类默认选第一项，可分别改选。</td>
+</tr>
+<tr>
+<td><code>--out NEW.mp4</code></td>
+<td>现有目录须支持硬链接，文件名须未使用。</td>
+</tr>
+<tr>
+<td><code>--execute</code></td>
+<td>先写临时副本并复验，再创建成片，拒绝覆盖。</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td>输出紧凑 JSON。核对 <code>mode</code>、<code>written</code> 和 <code>qc</code>。</td>
+</tr>
+<tr>
+<td><code>--version</code></td>
+<td>显示版本并退出。</td>
+</tr>
+</tbody>
+</table>
+<h2>Python 接口</h2>
+<p>将 <code>tools/media-packager</code> 加入模块路径，按语言和文件名成对传参。成功返回字典，失败抛出异常。预演时 <code>written</code> 为 false，<code>qc</code> 为 null。命令行预演或执行成功返回 0，失败返回 1，参数语法错误返回 2。</p>
+<pre><code class="language-python">from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(&quot;tools/media-packager&quot;).resolve()))
+import media_packager
+
+report = media_packager.package(
+    &quot;picture.mp4&quot;, &quot;release.mp4&quot;, audio=[(&quot;zho&quot;, &quot;zh.wav&quot;), (&quot;eng&quot;, &quot;en.wav&quot;)],
+    subtitles=[], default_audio=&quot;eng&quot;, execute=False,
+)
+print(report[&quot;mode&quot;], report[&quot;written&quot;], report[&quot;qc&quot;])
+</code></pre>
+<h2>适用范围</h2>
+<ul>
+<li>同一类轨道中使用不同的三位小写语言代码。工具拒绝 <code>und</code>、<code>mul</code> 和 <code>zxx</code>，实际语言须自行确认。混音和画面要从零开始，已知时长相差不超过 50 ms。AAC 目标码率为 128 kb/s，不裁切或拉伸。</li>
+<li>SRT 字幕须带编号，文字非空，时间段不重叠且不超出画面时长。时间格式为 <code>HH:MM:SS,mmm --&gt; HH:MM:SS,mmm</code>。</li>
+<li>执行时检查视频包和时间，解码视频与音频，核对语言、默认标记，并回读字幕内容和时间。请在稳定目录使用可信本地输入，预留一份成片空间。预演无法保证编码兼容性，请在目标播放器检查声画同步、混音和选轨功能。</li>
+</ul>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#exr-check"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>上一篇</span>EXR 图层检查</a>
+      <a rel="next" href="#video-qc"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>下一篇</span>视频质检</a>
+    </nav>
+  </article>
+<article id="video-qc">
+    <nav class="languages fallback" aria-label="语言"><a hreflang="en" lang="en" href="./en.html#video-qc">English</a><span aria-current="page">简体中文</span><a hreflang="ja" lang="ja" href="./ja.html#video-qc">日本語</a></nav>
+    <div class="eyebrow">工具手册<span>12 / 20</span></div>
+    <h1>视频质检</h1>
+    <div class="prose"><p><strong>1.0.0</strong> · <a href="#media-packager">多语言封装</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/media/demo.py" data-checkout="examples/media/demo.py" target="_blank" rel="noopener noreferrer">离线示例</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/benchmarks/media.json" data-checkout="benchmarks/media.json" target="_blank" rel="noopener noreferrer">实测结果</a></p>
+<p>检查本地视频的轨道、时间戳和解码帧数。重新封装后，可指定原件比对压缩视频包。</p>
+<h2>运行</h2>
+<p>在仓库根目录使用 Python 3.9 以上版本和 PATH 中的 FFprobe。解码和演示还需要 FFmpeg。无需 pip 安装。本机使用 macOS arm64 和 FFmpeg 9.1。</p>
+<pre><code class="language-sh">python3 -B examples/media/demo.py
+python3 -B examples/media/test_media.py -v
+</code></pre>
+<p>2 秒示例解码出 48 帧，48 个视频包的内容和时间均保持一致。时间相同的替换画面未通过内容核对。以下示例请替换为本地文件名。第一条仅探测元数据，需要实测时再加入相应参数。</p>
+<pre><code class="language-sh">python3 -B tools/video-qc/video_qc.py release.mp4 --json
+python3 -B tools/video-qc/video_qc.py release.mp4 --timestamps --decode --json
+python3 -B tools/video-qc/video_qc.py release.mp4 --compare picture.mp4 --decode --json
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>检查范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>默认</td>
+<td>读取轨道元数据、语言、默认标记及已有的声明帧数。</td>
+</tr>
+<tr>
+<td><code>--video N</code></td>
+<td>两份文件都使用从 0 起算的视频流序号，默认 0。不能选择封面图。</td>
+</tr>
+<tr>
+<td><code>--timestamps</code></td>
+<td>按 PTS 排序后检查显示区间是否连续。文件顺序中的 DTS 须递增，允许 B 帧重排。</td>
+</tr>
+<tr>
+<td><code>--compare ORIGINAL</code></td>
+<td>同时检查两份文件的时间线。比对包数、按序有效载荷、有理数时间戳、编码格式、尺寸和额外配置数据。</td>
+</tr>
+<tr>
+<td><code>--decode</code></td>
+<td>用 FFmpeg 解码指定视频和全部音轨，若有声明帧数则与实测帧数比较。</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td>输出紧凑 JSON。值为 <code>null</code> 表示未执行该项检查。</td>
+</tr>
+<tr>
+<td><code>--version</code></td>
+<td>显示版本并退出。</td>
+</tr>
+</tbody>
+</table>
+<h2>Python 接口</h2>
+<p>将 <code>tools/video-qc</code> 加入模块路径。检查返回字典中的 <code>ok</code>。输入和进程错误会抛出异常。命令行退出码为 0 表示所选检查全部通过，1 表示失败，2 表示参数语法错误。</p>
+<pre><code class="language-python">from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(&quot;tools/video-qc&quot;).resolve()))
+import video_qc
+
+report = video_qc.inspect(&quot;release.mp4&quot;, video=0, timestamps=True,
+                          full_decode=True, reference=&quot;picture.mp4&quot;)
+print(report[&quot;ok&quot;], report[&quot;comparison&quot;])
+</code></pre>
+<h2>解读报告</h2>
+<ul>
+<li>探测通过仅代表能读取元数据。视频包数和解码帧数分开统计。对每个视频包的二进制内容计算 SHA-256，再将摘要的原始字节按顺序合并计算 SHA-256。时间用每个包的 PTS、DTS 和时长换算为有理秒数。比对范围不含音频、字幕、容器元数据、旁数据和解码像素。</li>
+<li>仅用于可信本地 MOV/MP4 或 Matroska/WebM。严格时间检查要求 PTS、DTS 和正时长齐全。字段缺失、有意剪跳或容器时钟精度不足均可能失败。临时元数据和内存占用随包数增加。元数据探测限时 60 秒，其他命令每个进程限时 4 小时。</li>
+<li>输入文件须非空，文件本身不能是符号链接。<code>--decode</code> 作用于待检文件。画面缺陷、重复画面、响度、对白同步和播放器表现需另查。</li>
+</ul>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#media-packager"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>上一篇</span>多语封装</a>
+      <a rel="next" href="#video-review"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>下一篇</span>逐帧审片</a>
+    </nav>
+  </article>
+<article id="video-review">
+    <nav class="languages fallback" aria-label="语言"><a hreflang="en" lang="en" href="./en.html#video-review">English</a><span aria-current="page">简体中文</span><a hreflang="ja" lang="ja" href="./ja.html#video-review">日本語</a></nav>
+    <div class="eyebrow">工具手册<span>13 / 20</span></div>
+    <h1>逐帧审片</h1>
+    <div class="prose"><p>双击 <a href="../tools/video-review/index.html?lang=zh">index.html</a> 或把这个文件复制到另一台设备。选择本机视频后，画面默认暂停。无需服务器、账号或安装。默认英文，可在菜单中切换，或在地址末尾添加 <code>?lang=zh</code>、<code>?lang=ja</code>。</p>
+<h2>试用</h2>
+<p>在仓库根目录用带 libvpx-vp9 的 FFmpeg 生成约三秒的静音样片。目标文件已存在时命令会停止。</p>
+<pre><code class="language-sh">mkdir -p output/review
+ffmpeg -nostdin -n -v error -f lavfi -i testsrc2=size=640x360:rate=24000/1001 -frames:v 72 -an -c:v libvpx-vp9 -threads 2 -speed 4 -g 24 -pix_fmt yuv420p output/review/preview.webm
+</code></pre>
+<ol>
+<li>打开 <code>output/review/preview.webm</code>，导入<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/video-review/review.json" data-checkout="examples/video-review/review.json" target="_blank" rel="noopener noreferrer">示例意见</a>。页面恢复 24000/1001 帧率，跳到首条意见所在的第 24 帧。</li>
+<li>退到第 23 帧。连续两次点下一镜，依次检查第 24、48 帧。输入 71 并点击定位，检查末帧。</li>
+<li>写一条意见，保存并导出 JSON。重新打开相同的剪辑版，导入刚才的文件，应能看到三条意见和三个镜头。导出不会修改视频。导入会替换当前记录，请先导出已有工作。</li>
+</ol>
+<h2>查看自己的剪辑</h2>
+<p>添加记录前，先将默认的 24 帧改为片源的恒定帧率并应用。在审片说明中简要标注版本。点击意见或镜头可跳转，已保存的条目可删除重建。修改暂存在内存中，关闭前务必导出。导出文件不包含视频、源文件名和路径。分享前检查自己填写的文本。</p>
+<table>
+<thead>
+<tr>
+<th>快捷键</th>
+<th>操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>← / →</td>
+<td>前后移动一帧</td>
+</tr>
+<tr>
+<td>Shift + ← / →</td>
+<td>上一个或下一个镜头起点</td>
+</tr>
+<tr>
+<td>空格</td>
+<td>焦点离开按钮后播放或暂停</td>
+</tr>
+<tr>
+<td>N / M</td>
+<td>写意见或标记镜头</td>
+</tr>
+<tr>
+<td>Ctrl 或 ⌘ + Enter</td>
+<td>保存当前记录</td>
+</tr>
+</tbody>
+</table>
+<p>使用播放快捷键前先退出输入框。帧号从 0 开始，总帧数按时长和帧率估算。目标时间指该帧起点，呈现时间取自浏览器报告的媒体时间戳，缺测时显示未报告。两者的差值无法测量显示器延迟。浏览器可能跳帧，也可能不支持某些编码。可变帧率或精确验收请另用解码器核对。</p>
+<h2>记录格式与检查</h2>
+<p>UTF-8 格式的 <code>avt-review/1</code> 文件上限为 2 MiB。记录包含说明、画幅、估算帧数、分数帧率，以及最多各 4,096 条镜头和意见。镜头起点严格递增，意见按帧排序。目标时间与呈现时间以秒计，缺测的呈现时间为 <code>null</code>。导入时核对画幅和估算帧数。相同规格仍可能对应不同版本，需人工确认。</p>
+<p>Python 3.10 及以上可单独校验文件，无需读取视频。第一条命令按镜头汇总意见数量和时间统计，不输出意见正文。输入无效时退出码为 2。第二条运行解析测试。</p>
+<pre><code class="language-sh">python3 -B tools/video-review/review_notes.py examples/video-review/review.json --json
+python3 -B examples/video-review/test_review.py -v
+</code></pre>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#video-qc"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>上一篇</span>视频质检</a>
+      <a rel="next" href="#test-report"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>下一篇</span>生成实测报告</a>
+    </nav>
+  </article>
+<article id="test-report">
+    <nav class="languages fallback" aria-label="语言"><a hreflang="en" lang="en" href="./en.html#test-report">English</a><span aria-current="page">简体中文</span><a hreflang="ja" lang="ja" href="./ja.html#test-report">日本語</a></nav>
+    <div class="eyebrow">工具手册<span>14 / 20</span></div>
+    <h1>生成实测报告</h1>
+    <div class="prose"><p>在可信的仓库根目录中使用 Python 3.10 或更新版本。默认两项检查只需标准库，其中资产清单还要求 POSIX 环境支持目录文件描述符和 <code>O_NOFOLLOW</code>。无需自备媒体、登录或联网。每个示例使用独立的临时目录，脚本将报告打印到标准输出。</p>
+<pre><code class="language-sh">python3 -B scripts/test_report.py
+python3 -B scripts/test_report.py --json
+python3 -B scripts/test_report.py --all --json
+</code></pre>
+<h2>检查范围</h2>
+<table>
+<thead>
+<tr>
+<th>示例</th>
+<th>所需环境</th>
+<th>通过时的观测</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/production/check_cut.py" data-checkout="examples/production/check_cut.py" target="_blank" rel="noopener noreferrer">cut-clock</a></td>
+<td>Python</td>
+<td><a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/production/cut.json" data-checkout="examples/production/cut.json" target="_blank" rel="noopener noreferrer">递卡片段</a>共 144 帧、288,000 个音频采样。指尖碰卡落在第 84 帧和第 168,000 个采样，均从零计。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/asset-ledger/demo.py" data-checkout="examples/asset-ledger/demo.py" target="_blank" rel="noopener noreferrer">asset-ledger</a></td>
+<td>POSIX 上的 Python</td>
+<td>6 条记录关联 3 个文件。读取 28 字节，按内容去重后为 21 字节。找到 1 组重复文件，调色板有 2 个直接和 2 个间接使用者。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/gltf-inspector/triangle.py" data-checkout="examples/gltf-inspector/triangle.py" target="_blank" rel="noopener noreferrer">gltf-inspector</a></td>
+<td><code>--all</code> · Node.js 及<a href="#gltf-inspector">锁定的依赖</a></td>
+<td>临时生成的三角形解量化后仍有 1 个网格、1 个节点。必需的扩展从 1 个（<code>KHR_mesh_quantization</code>）变为 0 个。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/media/demo.py" data-checkout="examples/media/demo.py" target="_blank" rel="noopener noreferrer">media-packager</a></td>
+<td><code>--all</code> · 在 PATH 中可找到 <a href="#media-packager">FFmpeg 和 FFprobe</a></td>
+<td>封装后仍有 48 个视频包，解出 48 帧，含 2 条音轨和 2 条字幕轨。示例比对时序与包内容，并验证程序拒绝覆盖已有输出。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/exr-check/demo.py" data-checkout="examples/exr-check/demo.py" target="_blank" rel="noopener noreferrer">exr-check</a></td>
+<td><code>--all</code> · 当前解释器可导入 <a href="#exr-check">OpenEXR 和 NumPy</a></td>
+<td>6×4 基础图像中，Alpha 非零的像素占 0.666667，完全不透明的占 0.333333。多层文件中指定的 8 个通道通过，扫描全部 16 个通道后，在 <code>[3, 1]</code> 发现 1 处刻意放入的非有限深度值。</td>
+</tr>
+</tbody>
+</table>
+<h3>另测多集定稿恢复</h3>
+<p>多集制作可单独用 Python 3.11 或更新版本做<a href="#series-format">定稿恢复演练</a>。v1 报告仍按原有五项统计，方便前后比较。演练的 JSON 需核对 <code>finished_rebuilt</code>、两镜各自的 <code>identical</code> 和 <code>shared.archive_only</code>。</p>
+<pre><code class="language-sh">python3 -B templates/series_demo.py --json
+</code></pre>
+<p>脚本只运行预先指定的程序和参数，不执行资源条目中的命令，也不安装依赖。Python 子解释器以隔离模式启动，忽略用户包目录和 <code>PYTHONPATH</code>。选测所需的 Python 包可使用已准备好的虚拟环境。请确认外部程序可信，且 <code>PATH</code> 中列出的程序所在目录为绝对路径。</p>
+<h2>如何判断结果</h2>
+<ul>
+<li><strong>passed</strong> 表示示例运行成功，实际观测符合小样预期。</li>
+<li><strong>skipped</strong> 列出选测依赖不可用的原因，跳过项不能计为通过。EXR 的缺包提示也可能表示当前绑定无法加载或缺少 <code>File</code> 接口。</li>
+<li><strong>failed</strong> 表示子进程异常退出、超时、环境故障或结果不符。单个工具版本检查限时 8 秒，每项示例限时 90 秒。可在本机单独运行上表对应示例定位问题。</li>
+</ul>
+<p>退出码 1 表示至少一项失败，参数错误返回 2。返回 0 时也可能有选测项跳过。要求完整复测时，还需确认 <code>scope</code> 为 <code>all</code>，5 项均通过，跳过数为零。</p>
+<pre><code class="language-python">import json
+import subprocess
+import sys
+
+result = subprocess.run(
+    [sys.executable, &quot;-B&quot;, &quot;scripts/test_report.py&quot;, &quot;--all&quot;, &quot;--json&quot;],
+    capture_output=True, text=True,
+)
+report = json.loads(result.stdout)
+complete = (result.returncode == 0 and report[&quot;scope&quot;] == &quot;all&quot; and
+            report[&quot;summary&quot;] == {&quot;passed&quot;: 5, &quot;failed&quot;: 0, &quot;skipped&quot;: 0})
+print(complete)
+</code></pre>
+<h2>结论与分享</h2>
+<p><a href="https://github.com/leechen298/agent-video-toolkit/blob/main/schemas/test-report.schema.json" data-checkout="schemas/test-report.schema.json" target="_blank" rel="noopener noreferrer">v1 数据规范</a>采用 JSON Schema Draft 2020-12。报告列出 UTC 日期（<code>date_utc</code>）、操作系统类别、处理器架构与 Python 版本（<code>environment</code>），以及本次所选的各项结果（<code>results</code>）。每项的毫秒耗时 <code>duration_ms</code> 包含环境准备和依赖探测。无法识别的版本记为 <code>unknown</code>。单次耗时受本机负载影响。</p>
+<p>报告省略主机名、文件路径、账户、原始日志和错误堆栈。分享前仍应复查统计结果。小样无法判断真实作品的画质、工程数据或交付验收状态。脚本不会更新目录。如需公开，可参考<a href="#production">制片指引</a>另行整理实测记录。</p>
+<pre><code class="language-sh">python3 -B -m unittest discover -s tests -p test_reproduction_report.py -v
+</code></pre>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#video-review"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>上一篇</span>逐帧审片</a>
+      <a rel="next" href="#contribute"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>下一篇</span>贡献指南</a>
+    </nav>
+  </article>
+<article id="contribute">
+    <nav class="languages fallback" aria-label="语言"><a hreflang="en" lang="en" href="./en.html#contribute">English</a><span aria-current="page">简体中文</span><a hreflang="ja" lang="ja" href="./ja.html#contribute">日本語</a></nav>
+    <div class="eyebrow">参与维护<span>15 / 20</span></div>
+    <h1>贡献指南</h1>
+    <div class="prose"><h2>提交什么</h2>
+<p>先写下要解决的一个具体制作问题。用关键词、编号和出处查重。没有本机环境也可以整理官方资料，说明下一步如何试用。测试要写清任务、输入、环境和限制。失败、有条件通过和无法判定的记录都值得保留。</p>
+<ol>
+<li>在相应分类的 JSON 数组内编辑，参照<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/schemas/record.schema.json" data-checkout="schemas/record.schema.json" target="_blank" rel="noopener noreferrer">字段规范</a>。使用稳定的小写编号。英文为主版本，同步提供简体中文和日文。日期、单位、结论对应。用 <code>related</code> 关联直接相关的条目。含义变化时另建编号。</li>
+<li>第三方资料列出作者、原始链接、许可、费用、适用平台、取用办法与最小试验。许可有疑问写 <code>Check source</code>。需单独核权的条目用 <code>manual-review</code> 标记，不加自动下载配置。遵守来源站点的访问条件，不抓取网站内容。</li>
+<li>通用工具放在 <code>tools/&lt;id&gt;/</code>，补充工具条目、说明、依赖、独立的离线示例、测试、失败案例、限制和版本记录。显式选择输入，保护已有输出文件。可选依赖独立安装。</li>
+<li>本地实测单独写入 <code>benchmarks/</code>，列明时间、环境、方法、结果、限制和实测对象链接。写明实测波动。画面与声音写明实际看过、听过的范围。分别记录探测、导入、视觉效果和制作验收。引用外部案例时保留一手出处，效果描述以出处能证明的范围为限。</li>
+<li>仓库收录文本、代码和少量已获许可的小图。每张 PNG 或 WebP 不超过 512 KiB，清除个人元数据。大型素材、软件、视频和完整外部工程只留获取方式。私人项目编号、原始数据、本地路径、账号信息、凭据、非公开服务地址、缓存、人声音色、渲染分层文件与未授权内容不进仓库。映射表归使用方保管。</li>
+<li>改完资料或前端后重新构建，补齐<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/web/src/labels.ts" data-checkout="web/src/labels.ts" target="_blank" rel="noopener noreferrer">类型译名</a>。保留原始<a href="../licenses.txt">许可文件</a>和随站点分发的依赖声明。公开分享前人工复看变更清单和缩略图。</li>
+</ol>
+<h2>同步三种语言</h2>
+<p>运行 <code>python3 -B scripts/check_languages.py</code>，逐一对照英文原文核查列出的条目和手册。核实名称、数字、命令、适用范围和失败记录。全部复核完再运行一次 <code>python3 -B scripts/check_languages.py --record-reviewed</code> 并检查<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/schemas/languages.lock.json" data-checkout="schemas/languages.lock.json" target="_blank" rel="noopener noreferrer">复核记录</a>的变更。详见<a href="#languages">语言约定</a>。网页构建只检查记录，不会代替人确认。</p>
+<h2>验证</h2>
+<p>在仓库根目录执行。需要 Python 3.10 以上版本和 Node.js 22.18 以上版本。</p>
+<pre><code class="language-sh">python3 -B avt check
+python3 -B scripts/check_languages.py
+python3 -B -m unittest discover -s tests
+npm ci --prefix web --ignore-scripts --no-audit --no-fund
+npm test --prefix web
+npm run build --prefix web
+npm run check:site --prefix web
+python3 -B scripts/check_site.py --json
+</code></pre>
+<p>按改动范围运行对应工具的测试与示例。核对手机、桌面和子目录访问时的英中日三语搜索、失败报告、收藏和条目直达。自动检查后，仍需单独核实授权、外部链接和实际效果。</p>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#test-report"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>上一篇</span>生成实测报告</a>
+      <a rel="next" href="#architecture"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>下一篇</span>资料格式</a>
+    </nav>
+  </article>
+<article id="architecture">
+    <nav class="languages fallback" aria-label="语言"><a hreflang="en" lang="en" href="./en.html#architecture">English</a><span aria-current="page">简体中文</span><a hreflang="ja" lang="ja" href="./ja.html#architecture">日本語</a></nav>
+    <div class="eyebrow">参与维护<span>16 / 20</span></div>
+    <h1>资料格式</h1>
+    <div class="prose"><p>创作者、AI Agent 和离线网站按同一个 ID 查阅同一条公开记录。工具库只读取自身的数据。使用方在自己的工作区保存项目文件、别名、选用结果和执行权限。</p>
+<h2>1. 数据来源与顺序</h2>
+<p>按表格顺序读取六个集合。各目录只收录直接位于其中的 <code>*.json</code> 文件，按文件名排序，保留每个 UTF-8 数组内的原始顺序。缺少的目录会跳过。子目录里的源代码和测试样例不进入索引。</p>
+<table>
+<thead>
+<tr>
+<th>数据来源</th>
+<th><code>kind</code></th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>catalog/*.json</code></td>
+<td><code>catalog</code></td>
+<td>第三方软件、模型、素材与服务</td>
+</tr>
+<tr>
+<td><code>tools/*.json</code></td>
+<td><code>tool</code></td>
+<td>独立工具与适配器</td>
+</tr>
+<tr>
+<td><code>recipes/*.json</code></td>
+<td><code>recipe</code></td>
+<td>可复现的制作方法与流程</td>
+</tr>
+<tr>
+<td><code>benchmarks/*.json</code></td>
+<td><code>benchmark</code></td>
+<td>测试报告、结果与局限</td>
+</tr>
+<tr>
+<td><code>showcase/*.json</code></td>
+<td><code>showcase</code></td>
+<td>公开作品与技术拆解</td>
+</tr>
+<tr>
+<td><code>production-guide/*.json</code></td>
+<td><code>guide</code></td>
+<td>制片规划与资源管理</td>
+</tr>
+</tbody>
+</table>
+<p>一条记录可以涉及多个制作阶段。<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/schemas/categories.json" data-checkout="schemas/categories.json" target="_blank" rel="noopener noreferrer">分类表</a>中每项包含 <code>id</code> 和三语 <code>title</code>，顺序固定如下。</p>
+<pre><code>pre-production generative-ai 3d-modeling asset-libraries materials environments
+characters animation simulation vfx 2d-animation cinematography rendering
+compositing audio post-production quality-control pipeline
+</code></pre>
+<h2>2. 记录格式</h2>
+<p>数据结构见<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/schemas/record.schema.json" data-checkout="schemas/record.schema.json" target="_blank" rel="noopener noreferrer">单条记录</a>、<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/schemas/collection.schema.json" data-checkout="schemas/collection.schema.json" target="_blank" rel="noopener noreferrer">集合</a>和<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/schemas/export.schema.json" data-checkout="schemas/export.schema.json" target="_blank" rel="noopener noreferrer">导出</a>的定义。下面的精简示例是集合数组中的一个对象。库内已有 <code>ffprobe</code>，可用 <code>python3 -B avt show ffprobe --json</code> 查看完整记录。</p>
+<pre><code class="language-json">{
+  &quot;id&quot;: &quot;ffprobe&quot;,
+  &quot;kind&quot;: &quot;catalog&quot;,
+  &quot;type&quot;: &quot;software&quot;,
+  &quot;title&quot;: {&quot;en&quot;: &quot;FFprobe&quot;, &quot;zh&quot;: &quot;FFprobe&quot;, &quot;ja&quot;: &quot;FFprobe&quot;},
+  &quot;summary&quot;: {
+    &quot;en&quot;: &quot;Inspect a container and its media streams.&quot;,
+    &quot;zh&quot;: &quot;检查容器及其中的媒体流。&quot;,
+    &quot;ja&quot;: &quot;コンテナと各メディアストリームを確認する。&quot;
+  },
+  &quot;categories&quot;: [&quot;quality-control&quot;],
+  &quot;tags&quot;: [&quot;FFmpeg&quot;, &quot;音轨&quot;],
+  &quot;evidence&quot;: &quot;research&quot;,
+  &quot;links&quot;: [{&quot;label&quot;: &quot;FFprobe manual&quot;, &quot;url&quot;: &quot;https://ffmpeg.org/ffprobe.html&quot;}],
+  &quot;related&quot;: [],
+  &quot;sections&quot;: [
+    {
+      &quot;heading&quot;: {&quot;en&quot;: &quot;Usage&quot;, &quot;zh&quot;: &quot;用法&quot;, &quot;ja&quot;: &quot;使い方&quot;},
+      &quot;body&quot;: {
+        &quot;en&quot;: &quot;Check the time base of each stream first.&quot;,
+        &quot;zh&quot;: &quot;先检查各条流的时基。&quot;,
+        &quot;ja&quot;: &quot;まず各ストリームのタイムベースを確認する。&quot;
+      },
+      &quot;code&quot;: &quot;ffprobe -v error -show_streams -of json input.mp4&quot;
+    }
+  ],
+  &quot;license&quot;: &quot;LGPL / GPL by build&quot;,
+  &quot;cost&quot;: &quot;free&quot;,
+  &quot;platforms&quot;: [&quot;macOS&quot;, &quot;Linux&quot;, &quot;Windows&quot;]
+}
+</code></pre>
+<p>每条记录必填 <code>id</code>、<code>kind</code>、<code>type</code>、<code>title</code>、<code>summary</code>、<code>categories</code>、<code>tags</code>、<code>evidence</code>、<code>links</code>、<code>related</code> 和 <code>sections</code>。JSON 对象中不允许重复的键或未定义的字段。</p>
+<ul>
+<li><code>id</code> 在全部集合中唯一。<code>kind</code> 与目录对应。<code>type</code> 用于细分类型。<code>id</code> 和 <code>type</code> 只能使用 ASCII 小写字母和数字，单词之间用单个连字符连接。</li>
+<li><code>title</code>、<code>summary</code> 和各节的 <code>heading</code>、<code>body</code> 都要按 <code>en</code>、<code>zh</code>、<code>ja</code> 的顺序填写非空文本。以英文为主。至少提供一节，保留换行，使用不含 HTML 的纯文本。可在每节增加 <code>code</code>，也可在整条记录增加 <code>command</code>。两者都保留原文供使用者审阅，禁止自动执行库中的内容。</li>
+<li><code>categories</code>、<code>tags</code>、<code>related</code> 和 <code>platforms</code> 各自存放不重复的字符串。前两项至少各有一个值。<code>categories</code> 使用制作阶段 ID。<code>related</code> 中的每个 ID 都须指向库内其他记录，除下文要求的情形外可以留空数组。</li>
+<li><code>links</code> 中的每项包含纯文本 <code>label</code> 和公开的 HTTPS <code>url</code>。链接不可带凭据或签名参数。<code>catalog</code> 条目及证据为 <code>official</code> 或 <code>community</code> 的记录至少提供一个来源，其余记录的链接数组可以为空。</li>
+<li><code>catalog</code> 还须填写 <code>license</code>（不明确时写 <code>Check source</code>）、<code>cost</code>（<code>free</code>、<code>paid</code>、<code>mixed</code>、<code>unknown</code>）和 <code>platforms</code>（允许空数组）。其他类型可选填。再分发权限须另行确认。</li>
+</ul>
+<h2>3. 证据与文件</h2>
+<p><code>evidence</code> 区分调研资料 <code>research</code>、官方资料 <code>official</code>、社区案例 <code>community</code>、本地实测 <code>local</code> 和实际制片使用 <code>production</code>。只有 <code>benchmark</code> 可填写 <code>verdict</code>（<code>pass</code>、<code>conditional</code>、<code>fail</code>、<code>inconclusive</code>）。标为 <code>local</code> 或 <code>production</code> 时，必须是 <code>benchmark</code>，含有效的 <code>date</code>（<code>YYYY-MM-DD</code>）、测试结论和至少一个关联 ID。请写清步骤、结果和限制，让他人可以独立判断。失败记录也要保留。决定是否采用前，须查看各项测试的结论与适用范围。</p>
+<ul>
+<li>可选的 <code>entry</code> 指向仓库内已有的文件。集合文件与入口文件每个上限为 4 MiB。可选的 <code>thumbnail</code> 指向 <code>benchmarks/images/</code> 中已确认可公开的 PNG 或 WebP 文件，大小不超过 512 KiB。扩展名前的文件名只用 ASCII 小写字母、数字和连字符。使用以仓库根目录为基准的相对路径，按 <code>/</code> 分隔，禁止隐藏路径段、上级目录跳转和符号链接。私人资料、模型权重、安装包和缓存留在库外。</li>
+<li>除特定必填情形外，<code>date</code> 与字符串 <code>version</code> 可选填。若提供 <code>download</code>，须在记录中指定固定版本，下载信息只含三个字段，分别为公开的 HTTPS <code>url</code>、正整数 <code>bytes</code> 和 由 64 个十六进制字符组成的 <code>sha256</code>。带 <code>manual-review</code> 标签的记录禁止包含 <code>download</code>。自动选用时须排除这些记录，即便它们已经过测试。</li>
+</ul>
+<h2>4. 读取与验证</h2>
+<p>从仓库根目录执行以下命令。</p>
+<pre><code class="language-sh">python3 -B avt check --json
+python3 -B avt search FFmpeg --kind catalog --tested --exclude-manual --json
+python3 -B avt show ffprobe --json
+python3 -B avt related ffprobe --json
+python3 -B avt export
+python3 -B scripts/check_languages.py --json
+</code></pre>
+<ul>
+<li><code>check</code> 校验本地数据、引用和路径，筛查常见隐私信息并检查图片文件头。它无法确认远端资源可用性、授权范围、测试质量或翻译准确性。独立的语言检查会验证语言键顺序，并把当前内容与上次审校记录比较。</li>
+<li><code>search --tested</code> 选出 <code>local</code> 或 <code>production</code> 报告指向的条目，包含所有测试结论。<code>--evidence</code> 按条目自身的证据类型筛选。<code>--exclude-manual</code> 跳过有 <code>manual-review</code> 标签的记录。<code>show</code> 补充 <code>backlinks</code>。<code>related</code> 合并并去重正向与反向关联。</li>
+<li><code>export</code> 向标准输出写入一个顺序稳定的对象，含数值为 1 的 <code>version</code> 和两个数组 <code>categories</code>、<code>items</code>。导出不附加构建时间戳、绝对路径或客户端状态。检索索引与反向关联由这份导出或原始记录生成，避免维护两套数据。</li>
+</ul>
+<h2>5. 离线网站与发布检查</h2>
+<p><a href="#web">React 与 Ant Design 前端工程</a>位于 <code>web/</code>。语言审校完成后，在该目录运行 <code>npm run build</code> 生成 <code>docs/</code>。构建程序会在生成网站前检查审校结果。<code>npm run check:site</code> 将预期文件与本地构建产物逐字节比较。可编辑的技术手册放在 <code>guides/</code>。</p>
+<p>静态产物包含 <code>.nojekyll</code>、使用相对路径的资源、许可声明、引用的缩略图和载有导出数据的普通脚本。可断网打开 <code>docs/index.html</code>。GitHub Pages 可从项目子路径提供同一目录。请验证 <code>#/item/ffprobe?lang=ja</code> 等直达链接和页脚的 JSON 导出。</p>
+<p>网站用复核过的 Markdown 文件生成 20 篇手册。可从 <code>docs/</code> 下的 <code>manuals/zh.html#production</code> 开始阅读。切换语言时用固定编号定位到同一篇。构建会先校验语言复核记录，再把同一个复核摘要写入各语言手册。</p>
+<p>随网站打包的唯一工具须同时满足 <code>id</code> 为 <code>video-review</code>、<code>kind</code> 为 <code>tool</code>、<code>entry</code> 为 <code>tools/video-review/index.html</code>，且文件不超过 512 KiB。其他源码入口保留在构建目录外。发布前验证三语界面、窄屏布局、独立样例和既有使用方的集成。安装、上传、仓库操作和部署均须分别获得授权。</p>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#contribute"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>上一篇</span>贡献指南</a>
+      <a rel="next" href="#adapters"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>下一篇</span>工具接入</a>
+    </nav>
+  </article>
+<article id="adapters">
+    <nav class="languages fallback" aria-label="语言"><a hreflang="en" lang="en" href="./en.html#adapters">English</a><span aria-current="page">简体中文</span><a hreflang="ja" lang="ja" href="./ja.html#adapters">日本語</a></nav>
+    <div class="eyebrow">参与维护<span>17 / 20</span></div>
+    <h1>工具接入</h1>
+    <div class="prose"><p>公开的适配器要解决一个能脱离原工程独立复现的问题。接入方自己选择文件、根目录、帧计时方式和发布规则。按<a href="#architecture">公开数据约定</a>把每个适配器与相应的验证记录关联起来。</p>
+<h2>跨工程分享的范围</h2>
+<table>
+<thead>
+<tr>
+<th>可收入工具库</th>
+<th>留在制作工程中</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>稳定的资源 ID、来源链接和版本</td>
+<td>下载凭据、本机路径和审批记录</td>
+</tr>
+<tr>
+<td>使用通用示例的命令</td>
+<td>未公开的参数、定制代码和制作数据</td>
+</tr>
+<tr>
+<td>能重复执行且写明适用范围的检查</td>
+<td>剪辑决定、内部镜头表和制片验收记录</td>
+</tr>
+<tr>
+<td>经过审查、可独立移用的辅助工具</td>
+<td>本机的队列目录和正在执行任务的进程</td>
+</tr>
+</tbody>
+</table>
+<p><strong>先查库。</strong> 先搜索已有方法，沿着条目中的关联和反向引用阅读测试记录，再考虑是否需要补代码。可以使用 <a href="#cli">CLI</a>，也可以从可信的本地仓库导出带版本号的 JSON。每条记录都只供查阅。检索到网址或命令不代表可以访问或执行。</p>
+<p><strong>接入时核对版本和路径。</strong> 应用可以采用经过审查的辅助工具，固定版本，验证文件内容，并锁定依赖。分别检查输入路径和输出路径。找不到工具、版本不受支持或文件发生变化时要明确报出。启用本地备用方案时也要注明。不能把用户自定义的资源目录加入可执行程序的搜索路径。</p>
+<p><strong>另存验证记录。</strong> 写明输入和版本、任务是否实际运行、测量内容、未覆盖范围及观察到的变化。通用测试不授权修改制作工程。私有结果保存在本地，汇总数据对外分享前也要审查。</p>
+<h2>制作流程检查</h2>
+<h3>限制本地渲染的并发数</h3>
+<p>同一账号下参与排队的前台任务应明确指定同一个本地 POSIX 队列目录和相同的并发上限。所有工作目录共用这一上限。按统一顺序接纳仍然有效的排队请求。取消等待不能阻塞下一个任务，任务即使因出错而退出也要释放名额。遇到上限设置冲突时拒绝请求。只查状态时不能启动任务。</p>
+<p>把 <code>--</code> 后的参数按原样逐项传递，不通过 shell 展开。不要写死工作室路径或启动守护进程。用临时目录里的短时测试进程验证，切勿在机器的实际渲染队列上试跑。可参考<a href="#render-queue">本地渲染排队示例</a>。启动器无法约束无关的任务，无法保证应用自身能恢复，也无法让脱离控制的后代进程遵守并发上限。</p>
+<h3>离线逐帧审片</h3>
+<p>审片人应能明确选择并打开本地片段，整个过程无需上传。初始状态为暂停，允许用户用分数指定帧率。记录从 0 开始的帧号、可选的镜头边界、简短批注和审片背景。支持按计划帧逐帧移动、跳到上一个或下一个标记，以及在本地导出不含实际文件路径的记录。</p>
+<p>标明请求的时间与浏览器实际显示帧的时间差。用<a href="#video-review">合成测试片</a>检查首尾逐帧移动、跳转后是否停在标记帧、错误输入处理及导出的批注。各浏览器支持的格式和定位精度有差异，交付前仍要用解码器逐帧核对。</p>
+<h3>复测报告</h3>
+<p>一次<a href="#test-report">本地复测</a>可以针对一组范围明确的示例，记录环境、耗时、状态和实测数量。只运行事先选定并确认可信的程序和测试样本。禁止把工具库返回的命令交给解释器执行。通过、失败和跳过要分开报告。缺少依赖时说明原因，不自动安装。报告中去掉主机名、路径、原始日志和机密信息。报告先留在本地，由所有者审查后再另建公开条目。</p>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#architecture"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>上一篇</span>资料格式</a>
+      <a rel="next" href="#languages"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>下一篇</span>语言复核</a>
+    </nav>
+  </article>
+<article id="languages">
+    <nav class="languages fallback" aria-label="语言"><a hreflang="en" lang="en" href="./en.html#languages">English</a><span aria-current="page">简体中文</span><a hreflang="ja" lang="ja" href="./ja.html#languages">日本語</a></nav>
+    <div class="eyebrow">参与维护<span>18 / 20</span></div>
+    <h1>语言复核</h1>
+    <div class="prose"><p>代码、公开名称、文档、命令行和网站首次显示以英文为主。指定语言的网页链接优先于已保存的语言偏好。调用工具库的工程保留自己的界面语言。</p>
+<ul>
+<li>同一公开编号对应英文（<code>en</code>）、简体中文（<code>zh</code>，文档后缀 <code>.zh-CN.md</code>）和日文（<code>ja</code>，文档后缀 <code>.ja.md</code>）。条目标题、摘要、各节标题和正文都要翻译。将多语字段按 <code>en</code>、<code>zh</code>、<code>ja</code> 排列。网址、示例代码、标识、证据、单位和数值共用。以英文原文为准，命令保留原样。</li>
+<li>按意思翻译。日文使用影视从业者熟悉的术语。保持标题简短、文案清楚、同一事物名称一致。保留量值、许可代号、适用例外、负面结果、验证局限和价格条件。仅经调研的线索，翻译后仍是线索。</li>
+<li>用户手册可用同级文件或同一文件里的独立语言章节。技术指南三语同步。机器数据规范、许可和 Agent 指令保留原始语言。标明技术编号和上游原文。公开前对照贡献清单。</li>
+<li>在同一次改动里核对三个版本。缺失翻译或未经复核的更改会阻止公开版的构建。文意须人工复核。</li>
+</ul>
+<h2>复核草稿格式</h2>
+<p>可以将离线翻译草稿放在已忽略的 <code>output/i18n/</code> 内。每批一个 JSON 对象，以现有条目编号为键，值是按标题、摘要、各节标题与正文顺序排列的字符串数组。</p>
+<pre><code class="language-json">{&quot;example-id&quot;:[&quot;タイトル&quot;,&quot;要約&quot;,&quot;第1節の見出し&quot;,&quot;第1節の本文&quot;,&quot;第2節の見出し&quot;,&quot;第2節の本文&quot;]}
+</code></pre>
+<p>字段数应等于章节数的两倍再加二。草稿不含链接、标签或代码字段。复核后合入原条目。草稿和本机私有路径不随项目分发。</p>
+<h2>保持同步</h2>
+<ol>
+<li>运行 <code>python3 -B scripts/check_languages.py --json</code>，查看上次复核后新增、修改或删除的条目编号与手册路径。缺失语言会报错。每条摘要也覆盖共用数值、命令、条件和链接。仅调整 JSON 排版不会改变摘要。</li>
+<li>对照原文和两份译文，用实际工具核对术语。比较帧区间、单位、版本、命令、许可、警告和适用边界。只改了表达时，原译文仍可能合适。逐条判断，删除的内容也要复核。</li>
+<li>全部核完后运行 <code>python3 -B scripts/check_languages.py --record-reviewed</code>，再检查变更。该操作确认<strong>所有</strong>待复核项。缺译、整份手册原样复制或数据不合法时不能确认。命令负责记录决定，文字质量仍靠审阅。</li>
+<li>不带写入参数重跑检查，然后构建网站。有未确认的改动时构建会停止。复核清单涵盖六类公开资料、18 个制作分类、三语交接示例、各篇指南、项目介绍和贡献说明、工具和网站手册。新工具手册默认提供三个同级文件。共用手册在一个文件内同时提供三种语言。新增文档类型时扩展清单。</li>
+</ol>
+<p>另查多集模板下载包。清单记录用空白模板构建的 ZIP 的 SHA-256。确认摘要前检查变化的内容，包括工具脚本和预留空白的创作文档。模板发生变化且未复核时，网站会停止构建。</p>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#adapters"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>上一篇</span>工具接入</a>
+      <a rel="next" href="#implementation"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>下一篇</span>验收清单</a>
+    </nav>
+  </article>
+<article id="implementation">
+    <nav class="languages fallback" aria-label="语言"><a hreflang="en" lang="en" href="./en.html#implementation">English</a><span aria-current="page">简体中文</span><a hreflang="ja" lang="ja" href="./ja.html#implementation">日本語</a></nav>
+    <div class="eyebrow">参与维护<span>19 / 20</span></div>
+    <h1>验收清单</h1>
+    <div class="prose"><p>验收时请一并参照<a href="#architecture">公开数据约定</a>和<a href="#contribute">贡献检查清单</a>。</p>
+<h2>权威数据与隐私</h2>
+<p>在源码目录中维护六类公开条目。资源和针对该资源的观察结果分别使用不同的 ID。只有实际用过某个方法或做过某项检查，才在报告中关联相应条目。公开链接、上游要求和许可说明随资源记录保存。本地文件位置、各工程的专用设置和审批记录保留在接入方。工具库不读取接入方的目录。导入时逐项人工检查准备公开的字段，公开 ID 与旧名称之间的映射只存放在接入方。原始文件保存在本仓库之外。</p>
+<table>
+<thead>
+<tr>
+<th>入口</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#cli"><code>./avt search</code>、<code>show</code>、<code>related</code>、<code>doctor</code>、<code>check</code>、<code>export</code></a></td>
+<td>可以从脚本调用，在本地检索和检查源数据。查询期间不下载文件。</td>
+</tr>
+<tr>
+<td><code>web/</code></td>
+<td>独立的 React、TypeScript 和 Ant Design 工程，锁定依赖版本，自带测试。</td>
+</tr>
+<tr>
+<td><code>docs/index.html</code></td>
+<td>预先构建的静态检索页，使用相对资源路径和带片段标识的链接。通过本地文件网址或网站项目子路径都能使用。</td>
+</tr>
+<tr>
+<td>本地接入方</td>
+<td>按稳定 ID 查询，可选择在导入时核对文件摘要。断开工具库后仍保有本地清单。</td>
+</tr>
+<tr>
+<td><a href="#production"><code>production-guide/</code></a></td>
+<td>提供规划、素材获取、依赖跟踪、创作审查、发布和恢复的操作指引。</td>
+</tr>
+</tbody>
+</table>
+<h2>通用适配器</h2>
+<p>工具应能独立讲清用途、运行并接受检验，再收入工具库。路径要明确，JSON 输出应可重复。用 argv 参数数组调用子进程。不自动安装权重或可执行文件。禁止覆盖源文件或已经完成的输出。目录条目中的命令仅作示例，不自动执行。每个适配器都要有范围明确的测试、可运行示例和如实说明测试范围的记录。</p>
+<ul>
+<li><a href="#gltf-inspector">glTF 检查</a>验证本地文件及其依赖。另有独立的转换流程，可以在保留材质属性的前提下生成兼容副本。遇到不支持的特性要明确报告，不能悄悄丢弃材质。</li>
+<li><a href="#video-qc">媒体检查</a>默认读取流的元数据。选定视频流后，<code>--timestamps</code> 检查该流的数据包时序，<code>--decode</code> 解码该视频流和所有音轨。<a href="#media-packager">封装工具</a>将一条共用视频轨、明确选定的音轨和可选字幕封装到新文件。可以用内容固定的合成短片离线复测。</li>
+<li><a href="#asset-ledger">素材跟踪</a>可以用保存在制作工程内的小型清单。核对标识、来源、文件校验值、权利审查状态和依赖关系，查找缺失文件及循环依赖。决定删除文件前，先列出重复内容和引用该文件的对象。工具本身不会删除文件。</li>
+<li><a href="#exr-check">多通道渲染图检查</a>可以核对分辨率、通道、数值和 Alpha 覆盖率。使用可移到其他环境运行的测试样本。图层选择有歧义时拒绝继续。</li>
+</ul>
+<h2>制片流程</h2>
+<p>每接到一项新任务，先说明想达到的效果，搜索工具库，核查原始来源，再制订计划。用相同的输入、场景尺度、时序和机位比较各个方案。记录实测成本、结果、已知局限，以及下一步能区分方案优劣的最小测试。实际镜头须按明确的制片审查范围单独验收。可复用的验证记录另行公开，内部验收决定留在工程中。</p>
+<h2>发布前复核</h2>
+<p>在仓库根目录执行 <code>python3 -B scripts/check_languages.py --json</code>。逐一对照英文原文、简体中文和日文版本，核对单位、命令、权限和失败结论。审完<strong>全部</strong>待确认的改动后，执行 <code>python3 -B scripts/check_languages.py --record-reviewed</code>，检查 <code>schemas/languages.lock.json</code> 的差异，然后再次执行只读检查。<a href="#languages">语言复核</a>保存的是审查者的判断。网站构建时只读取复核清单，发现清单过期就停止构建。</p>
+<p>核对 CLI 和适配器测试、构建后的网站、移动端导航、直达链接、英中日三语检索、失败提示、空结果页面和本地接入兼容性。检查文件大小与第三方声明。构建网站或准备网址模板都不会自动发布，是否发布须另行明确决定。</p>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#languages"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>上一篇</span>语言复核</a>
+      <a rel="next" href="#web"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>下一篇</span>前端工程</a>
+    </nav>
+  </article>
+<article id="web">
+    <nav class="languages fallback" aria-label="语言"><a hreflang="en" lang="en" href="./en.html#web">English</a><span aria-current="page">简体中文</span><a hreflang="ja" lang="ja" href="./ja.html#web">日本語</a></nav>
+    <div class="eyebrow">参与维护<span>20 / 20</span></div>
+    <h1>前端工程</h1>
+    <div class="prose"><p>双击 <a href="../index.html?lang=zh">docs/index.html</a> 即可查阅，浏览器需启用 JavaScript。离线浏览请保留完整的 <code>docs/</code> 文件夹。要从“本地源码”打开文件，还要保留仓库其他目录。网页托管后，同一按钮打开 GitHub 的 <code>main</code> 分支。</p>
+<p>默认英文。可在页眉或条目详情选择英文、简体中文或日文。语言选择依次优先采用条目链接如 <code>#/item/video-review?lang=ja</code>、页面参数如 <code>?lang=zh</code>、浏览器中手动保存的语言。切换时保留检索词、筛选和对比选择。仅打开带语言参数的链接不会覆盖已存偏好。</p>
+<p>从首页点<strong>使用 Codex 创建我的动画</strong>。<a href="#first-animation">新手指南</a>讲解该打开哪个文件夹、如何重播第一镜。模板目录来自核验过的下载包。填写的信息只留在当前页面，复制提示词到 Codex 后在自己的文件夹里创作。</p>
+<h2>离线阅读手册</h2>
+<p>在页头打开<strong>手册</strong>，可以按「开始制作」「工具手册」「参与维护」阅读 20 篇文档。工具详情里的手册链接直达该工具的使用说明。制片指南各章可跳到两镜练习，工程模板方案可跳到新建工程指南。</p>
+<p><a href="#series-project">多集动画手册</a>提供离线下载。网站只将已复核的模板和许可证打包为 <code>docs/downloads/series-project.zip</code>，上限 256 KiB，排除演示工程、测试输出和工作副本中额外的文件。</p>
+<p>构建时将仓库中的 Markdown 文档按语言分别生成网页。路径相对于 <code>docs/</code>，格式为 <code>manuals/{en,zh,ja}.html#&lt;id&gt;</code>。选择一种语言和文档编号即可。例如，<code>manuals/en.html#production</code> 打开英文制片练习，<code>manuals/zh.html#asset-ledger</code> 打开中文素材台账手册，<code>manuals/ja.html#video-review</code> 打开日文逐帧审片手册。将任一手册页的锚点换成 <code>#web</code> 即可回到本文。</p>
+<p>站内手册可以离线阅读。本地打开源码需要保留完整仓库，访问 GitHub 或外部资源需要联网。</p>
+<h2>查找和分享条目</h2>
+<ul>
+<li>页脚「导出全部条目 · JSON」可保存与<a href="#cli">命令行</a>相同的整库索引，不含收藏和查询记录。</li>
+<li>从离线审片条目可以在新标签页用当前语言打开工具，再选择本机视频。影片和审片数据不会写入目录。构建只附带这一份经过检查的独立 HTML，不会把其他程序放进站点。</li>
+<li>按 <code>/</code> 搜索多个关键词，用空格分开。搜索覆盖英、中、日三语、标签、分类、命令和正文，可试 <code>Street 街灯 街路灯 KTX2</code>。详情只显示适合当前语言的别名，搜索和导出保留所有别名。</li>
+<li>支持按内容分类、制作阶段、类型、平台、费用、验证来源和测试结论组合筛选。关联实测只计直接相关的本地测试和制片验证。未通过的测试也可检索，具体测试范围见报告。没有关联实测时会显示说明。</li>
+<li>进入<strong>制片指南</strong>后可从第一篇读起。打开详情，用“上一篇”和“下一篇”翻页，或展开“目录”跳转。指南内的搜索结果保留章节顺序。</li>
+<li>点书签收藏条目，进入<strong>我的收藏</strong>选择 2 到 4 项，或直接“对比前两项”。可以并排核对来源、费用、许可、平台和实测。在手机上可横向滑动表格或用箭头换列。点标题或报告可查看详情，“清空对比”会保留收藏。</li>
+<li>测试结论按报告分别统计。有多份报告时，先展示失败或有条件的记录，可以展开其余报告。遇到“需核对许可”的条目，取用前请人工确认来源条款是否覆盖实际用途。</li>
+<li>在搜索框按 <code>Enter</code> 聚焦第一项，打开详情后按 <code>Esc</code> 返回。地址栏保留筛选条件和页码。详情标题旁的复制按钮只分享条目与语言。本地打开时复制相对于仓库根目录的路径。</li>
+<li>网页链接以 <code>#/item/&lt;id&gt;?lang=en</code>、<code>#/item/&lt;id&gt;?lang=zh</code> 或 <code>#/item/&lt;id&gt;?lang=ja</code> 结尾。</li>
+<li>浏览器允许时，会在本地保存收藏和语言偏好。打开页面无需账号、外部字体、API 或 CDN。外部资料和 GitHub 链接需要联网。页面只显示命令，不会执行。</li>
+</ul>
+<h2>开发与构建</h2>
+<p>修改三语 <code>templates/series-project/START-HERE*.md</code> 后，在 <code>web/</code> 运行 <code>node scripts/starter-page.mjs --write</code>。打开生成的 <code>START-HERE.html</code>，分别检查三种语言的步骤。回到仓库根目录，按<a href="#languages">语言检查表</a>复核译文后登记。目录树依据已校验的空白工程 ZIP 文件清单生成，不扫描创作者的工程。</p>
+<p>可选的 5 秒教学示例放在 <code>web/examples/paper-plane.html</code>，点击后播放，提供英中日三语控制。登记复核前，检查三个语言入口和本地预演。网站构建会核对文件与复核记录，空白工程 ZIP 不收录示例。</p>
+<p>准备 Node.js 22.18 及以上版本、npm，以及根目录命令行工具所需的 Python。在 <code>web/</code> 目录执行以下命令。</p>
+<pre><code class="language-sh">npm ci --ignore-scripts --no-audit --no-fund
+npm test
+npm run build
+npm run check:site
+</code></pre>
+<p>构建时会检查语言复核记录。先在仓库根目录运行 <code>python3 -B scripts/check_languages.py</code> 查看待核对项。对照英文核完简体中文和日文后再按<a href="#languages">复核步骤</a>更新记录。</p>
+<p><code>npm run build</code> 对 React 和 Ant Design 应用执行类型检查，在仓库根目录运行 <code>python3 -B avt export</code>，用 esbuild 打包常规脚本，仅复制条目引用的预览图。可设置 <code>PYTHON</code> 指定其他解释器。构建读取<a href="#architecture">原始记录</a>，数据缺失时不会改用样例。新增类型时，请在 <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/web/src/labels.ts" data-checkout="web/src/labels.ts" target="_blank" rel="noopener noreferrer">labels.ts</a> 更新简体中文和日文显示名。网页结构与样式保存在 <code>web/</code>，手册编号与源文件路径在 <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/web/src/manuals.ts" data-checkout="web/src/manuals.ts" target="_blank" rel="noopener noreferrer">manuals.ts</a> 维护。构建会替换 <code>../docs/</code> 中的生成站点。</p>
+<p><code>npm test</code> 用小样本和刚从命令行导出的数据检查搜索、对比、类型名称、实测范围、本地路径及章节顺序。<code>npm run check:site</code> 在内存中重新构建，逐字节比较所有输出，包括导出数据、手册、图片、<code>.nojekyll</code> 和<a href="../licenses.txt">运行时许可声明</a>。</p>
+<h2>浏览器验收与托管</h2>
+<p>在离线仓库和网站子路径（如 <code>/agent-video-toolkit/</code>）分别检查三种语言。使用桌面宽度、390 px 和 320 px 宽度。</p>
+<ol>
+<li>打开直达链接，尝试不存在的条目编号和多条件搜索，确认结果为空时有返回途径。</li>
+<li>收藏五项。从对比两项开始，加到三项、四项，确认不能再选第五项。打开失败报告，按 <code>Esc</code> 返回并确认保留了对比选择。清空对比后，五个收藏都应保留。</li>
+<li>搜索 <code>manual-review</code>，检查结果列表和详情的许可提示。</li>
+<li>打开第一章，前进一章，再从目录跳到最后一章并返回列表。确认页面和正文适应窗口宽度，只有三列或四列的对比表需要横向滚动。</li>
+<li>在详情里切换语言后返回，确认直达链接的语言优先于已存偏好。分别用三种语言打开审片工具，并将下载的 JSON 与 <code>python3 -B avt export</code> 比较。</li>
+<li>从页头打开<strong>手册</strong>，再从工具详情直达对应说明。核对每个链接的文档和语言，断网后用随站点生成的手册再试一次。</li>
+</ol>
+<p>仓库维护者启用 GitHub Pages 时，可选择 <code>main</code> 分支的 <code>/docs</code> 作为发布来源。构建不会自动发布站点。</p>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#implementation"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>上一篇</span>验收清单</a>
+      
+    </nav>
+  </article></main>
+  <aside class="outline" hidden>
+    <h2>本篇目录</h2>
+    <nav aria-label="本篇目录"></nav>
+  </aside>
+</div>
+<template id="copy-button"><button type="button" data-success="已复制" data-manual="已选中文本，请手动复制。"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h11v11H9zM15 5V4H4v11h1"/></svg><span aria-live="polite">复制</span></button></template>
+</body>
+</html>

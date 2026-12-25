@@ -1,0 +1,183 @@
+[
+  {
+    "id": "media-packager",
+    "kind": "tool",
+    "type": "media-packaging",
+    "title": {
+      "en": "Multilingual MP4 packager",
+      "zh": "多语种 MP4 封装",
+      "ja": "多言語 MP4 パッケージャー"
+    },
+    "summary": {
+      "en": "Copy one picture stream and add alternate AAC tracks and optional text subtitles. Preview the plan, then explicitly run and verify a new MP4.",
+      "zh": "复制一路视频，配上多条 AAC 音轨和可切换文字字幕。先预演，显式执行后校验副本再写入全新文件。",
+      "ja": "映像ストリームを一本だけ再エンコードせずにコピーし、切り替え用の AAC 音声と任意のテキスト字幕を追加します。計画をプレビューし、実行を明示的に指定して新しい MP4 を作成、検証します。"
+    },
+    "categories": [
+      "post-production",
+      "audio",
+      "pipeline"
+    ],
+    "tags": [
+      "多语言",
+      "字幕",
+      "音轨",
+      "MP4",
+      "SRT",
+      "AAC",
+      "mov_text",
+      "stream copy",
+      "FFmpeg"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "FFmpeg",
+        "url": "https://ffmpeg.org/ffmpeg.html"
+      }
+    ],
+    "related": [
+      "ffmpeg",
+      "video-qc"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Try it locally",
+          "zh": "先试跑",
+          "ja": "手元で試す"
+        },
+        "body": {
+          "en": "Use Python 3.9+ with ffmpeg and ffprobe on PATH. Run the example from the repository root. It creates a temporary two-second picture, two test tones and two subtitle tracks, then packages, checks and removes the media.",
+          "zh": "准备 Python 3.9 以上版本和可从 PATH 调用的 ffmpeg、ffprobe。在仓库根目录运行临时样例。它生成 2 秒测试画面、两种测试音及两条字幕轨，完成封装、核验和清理。",
+          "ja": "Python 3.9 以上を用意し、PATH から ffmpeg と ffprobe を呼び出せるようにします。リポジトリのルートでサンプルを実行すると、二秒間の映像、二つのテスト音、二本の字幕トラックを一時的に作成します。多重化と検査が終わると、テスト用メディアを削除します。"
+        },
+        "code": "python3 -B examples/media/demo.py"
+      },
+      {
+        "heading": {
+          "en": "Choose tracks",
+          "zh": "准备轨道",
+          "ja": "トラックを選ぶ"
+        },
+        "body": {
+          "en": "Choose a single-video MP4 or MOV and supply a one-audio-stream file per language. Optional subtitles use plain UTF-8 SRT. The first entry of each type is the default unless overridden by --default-audio or --default-subtitle. Replace these filenames to preview your plan.",
+          "zh": "主片为单视频流 MP4 或 MOV。显式提供各语言的单音轨文件。字幕可选，用 UTF-8 纯文本 SRT。音频和字幕分别以第一项为默认，也可用 --default-audio 和 --default-subtitle 改选。以下示例预演输入计划，按实际文件名替换。",
+          "ja": "映像が一本の MP4 または MOV と、音声が一本だけ入った言語ごとのファイルを用意します。任意の字幕は UTF-8 のプレーンテキスト SRT です。--default-audio または --default-subtitle で変更しない限り、各種類の先頭のトラックが既定になります。ファイル名を置き換えて計画を確認してください。"
+        },
+        "code": "python3 -B tools/media-packager/media_packager.py picture.mp4 --audio zho=zh.wav --audio eng=en.wav --subtitle eng=en.srt --out release.mp4 --json"
+      },
+      {
+        "heading": {
+          "en": "Execution and safeguards",
+          "zh": "执行与保护",
+          "ja": "実行と保護"
+        },
+        "body": {
+          "en": "Append --execute after review. The tool checks video packets and timing, languages, defaults and subtitle text and timing. It decodes picture and audio. Use an existing directory with hard-link support and a new filename. Original audio, captions and chapters are omitted. Verify track selection in your target player.",
+          "zh": "确认无误后在原命令追加 --execute。工具复核视频包、时间、语言、默认标记、字幕文字与时间，并完整解码视频和音频。输出目录须已存在、支持硬链接，目标文件须不存在。主片原有音轨、字幕和章节不进入新文件。目标播放器的切换体验需另行测试。",
+          "ja": "内容を確認してから --execute を追加します。映像パケットとタイミング、言語、既定トラック、字幕の文面とタイミングを検査し、映像と音声をデコードします。ハードリンクを利用できる既存のディレクトリと新しいファイル名を指定してください。元の音声、字幕、チャプターは引き継ぎません。再生先のプレーヤーでトラックの選択も確認します。"
+        }
+      }
+    ],
+    "license": "Apache-2.0 (tool). Check the local FFmpeg build separately.",
+    "cost": "free",
+    "platforms": [
+      "macOS"
+    ],
+    "version": "1.0.0",
+    "entry": "tools/media-packager/media_packager.py",
+    "command": "python3 -B tools/media-packager/media_packager.py --help"
+  },
+  {
+    "id": "video-qc",
+    "kind": "tool",
+    "type": "media-inspection",
+    "title": {
+      "en": "Video timing and packet checks",
+      "zh": "视频时间与数据包核验",
+      "ja": "映像のタイミングとパケット検査"
+    },
+    "summary": {
+      "en": "Inspect tracks, check presentation timing, count decoded frames and decode audio. Compare the compressed video packets against an original.",
+      "zh": "读取轨道信息，按需检查显示时间连续性、解码帧数与音频，也可对照原片判断视频数据包是否保留。",
+      "ja": "トラックと表示タイミングを確認し、デコードしたフレーム数を集計して音声もデコードします。圧縮映像パケットを元ファイルと比較できます。"
+    },
+    "categories": [
+      "quality-control",
+      "post-production"
+    ],
+    "tags": [
+      "FFprobe",
+      "FFmpeg",
+      "帧数",
+      "时钟",
+      "时间戳",
+      "轨道",
+      "PTS",
+      "DTS",
+      "packet",
+      "B-frame"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "FFprobe",
+        "url": "https://ffmpeg.org/ffprobe.html"
+      }
+    ],
+    "related": [
+      "ffprobe",
+      "ffmpeg"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Probe first",
+          "zh": "先探测",
+          "ja": "まずメタデータを調べる"
+        },
+        "body": {
+          "en": "Use Python 3.9+ and FFprobe on PATH. Run from the repository root with a local file. The default reads container and stream declarations, languages, defaults and any declared frame count. Checks that did not run are null.",
+          "zh": "使用 Python 3.9 以上版本和 PATH 内的 FFprobe。在仓库根目录替换示例文件名后运行。默认读取容器和轨道声明，包括语言、默认标记和可用的声明帧数。未执行的检查显示为 null。",
+          "ja": "Python 3.9 以上を用意し、PATH から FFprobe を呼び出せるようにします。リポジトリのルートでローカルファイルを指定します。既定ではコンテナとストリームの宣言情報、言語、既定トラック、記録されていればフレーム数を読みます。実行していない検査の値は null です。"
+        },
+        "code": "python3 -B tools/video-qc/video_qc.py release.mp4 --json"
+      },
+      {
+        "heading": {
+          "en": "Check timing and frame count",
+          "zh": "复核时间和帧数",
+          "ja": "タイミングとフレーム数を確認する"
+        },
+        "body": {
+          "en": "--timestamps checks contiguous PTS in presentation order and increasing DTS in file order. --decode uses FFmpeg to decode the selected video and all audio. --video selects a zero-based video ordinal, defaulting to the first.",
+          "zh": "--timestamps 在显示顺序检查 PTS 衔接，在文件顺序检查 DTS 递增。--decode 调用 FFmpeg 解码选定画面和全部音轨。--video 按从零起算的视频序号选择轨道，默认为第一条。",
+          "ja": "--timestamps で表示順の PTS の連続性と、ファイル内の順序に沿った DTS の単調増加を検査します。--decode では FFmpeg を使って指定した映像とすべての音声をデコードします。--video で先頭をゼロとする映像番号を指定できます。既定は先頭の映像です。"
+        },
+        "code": "python3 -B tools/video-qc/video_qc.py release.mp4 --timestamps --decode --json"
+      },
+      {
+        "heading": {
+          "en": "Compare to an original",
+          "zh": "比对原片",
+          "ja": "元ファイルと比較する"
+        },
+        "body": {
+          "en": "--compare checks both video timelines and combines per-packet digests in order. It reports counts, payloads, timing, codec and dimensions, and extradata separately. Review visual quality, dialogue and sync independently.",
+          "zh": "--compare 自动检查两份文件的时间，逐包计算视频内容摘要并按顺序汇总。报告分别列出包数、有效载荷、时钟、编码尺寸和额外配置。视觉质量、台词与声画同步需人工复核。",
+          "ja": "--compare で両方の映像のタイムラインを検査し、各パケットのハッシュ値を順にまとめます。パケット数、ペイロード、タイミング、コーデックと画面サイズ、extradata を個別に報告します。画質、台詞、音画同期は別途確認してください。"
+        },
+        "code": "python3 -B tools/video-qc/video_qc.py release.mp4 --compare picture.mp4 --decode --json"
+      }
+    ],
+    "license": "Apache-2.0 (tool). Check the local FFmpeg build separately.",
+    "cost": "free",
+    "platforms": [
+      "macOS"
+    ],
+    "version": "1.0.0",
+    "entry": "tools/video-qc/video_qc.py",
+    "command": "python3 -B tools/video-qc/video_qc.py --help"
+  }
+]

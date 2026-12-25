@@ -1,0 +1,896 @@
+[
+  {
+    "id": "blender",
+    "kind": "catalog",
+    "type": "software",
+    "title": {
+      "en": "Blender",
+      "zh": "Blender",
+      "ja": "Blender"
+    },
+    "summary": {
+      "en": "Model, rig and render with Cycles. Start with a short action through the production camera.",
+      "zh": "从建模和绑定到 Cycles 渲染，先用原相机拍一个能暴露问题的短动作。",
+      "ja": "モデリング、リギング、Cycles でのレンダリングを行う。本番用のカメラで短い動きを試すところから始める。"
+    },
+    "categories": [
+      "3d-modeling",
+      "animation",
+      "rendering",
+      "cinematography"
+    ],
+    "tags": [
+      "Blender",
+      "三维",
+      "绑定",
+      "Cycles",
+      "Python",
+      "CLI"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Blender",
+        "url": "https://www.blender.org/download/"
+      },
+      {
+        "label": "Manual",
+        "url": "https://docs.blender.org/manual/en/latest/"
+      },
+      {
+        "label": "CLI",
+        "url": "https://docs.blender.org/manual/en/latest/advanced/command_line/arguments.html"
+      },
+      {
+        "label": "License",
+        "url": "https://www.blender.org/about/license/"
+      }
+    ],
+    "related": [
+      "openexr",
+      "gltf-validator",
+      "godot"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Setup",
+          "zh": "获取与安装",
+          "ja": "準備"
+        },
+        "body": {
+          "en": "Download the correct build for your architecture. Match add-ons, GPU memory and rendering backend. Use the installed executable path if it is outside PATH.",
+          "zh": "按系统架构下载发行版。核对插件版本、显存和目标渲染后端。命令行找不到程序时使用安装目录里的可执行文件。",
+          "ja": "CPU に合ったビルドを入手し、アドオン、GPU メモリ、描画バックエンドを確認する。PATH にない場合は実行ファイルのパスを指定する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Practical use",
+          "zh": "怎么用",
+          "ja": "使い方"
+        },
+        "body": {
+          "en": "Open only trusted projects. Check the version in background mode, then test one frame in a separate directory. Align scale, camera, color transform and samples before comparison.",
+          "zh": "只打开可信工程。先用工厂设置在后台检查版本，再在独立目录测试一帧。对齐物体尺寸、相机、色彩变换和采样数后再比较。",
+          "ja": "信頼できるプロジェクトだけを開く。バックグラウンドでバージョンを確認し、別のフォルダーに1フレームを試し出力する。比較時は縮尺、カメラ、色変換、サンプル数をそろえる。"
+        }
+      }
+    ],
+    "license": "GPL",
+    "cost": "free",
+    "platforms": [
+      "macOS",
+      "Linux",
+      "Windows"
+    ],
+    "command": "blender --background --factory-startup --version"
+  },
+  {
+    "id": "ffprobe",
+    "kind": "catalog",
+    "type": "software",
+    "title": {
+      "en": "FFprobe",
+      "zh": "FFprobe",
+      "ja": "FFprobe"
+    },
+    "summary": {
+      "en": "Inspect time bases, audio languages, subtitles and chapters before and after muxing.",
+      "zh": "快速读出视频时基、音轨语言、字幕和章节。适合封装前后的自动核对。",
+      "ja": "多重化の前後で、タイムベース、音声の言語、字幕、チャプターを調べる。"
+    },
+    "categories": [
+      "quality-control",
+      "post-production",
+      "audio"
+    ],
+    "tags": [
+      "FFmpeg",
+      "CLI",
+      "字幕",
+      "音轨",
+      "帧率",
+      "时基",
+      "JSON"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "FFprobe manual",
+        "url": "https://ffmpeg.org/ffprobe.html"
+      },
+      {
+        "label": "Downloads",
+        "url": "https://ffmpeg.org/download.html"
+      },
+      {
+        "label": "License",
+        "url": "https://ffmpeg.org/legal.html"
+      }
+    ],
+    "related": [
+      "ffmpeg"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Setup",
+          "zh": "获取与安装",
+          "ja": "準備"
+        },
+        "body": {
+          "en": "Install a build with both ffmpeg and ffprobe. Record the version and build flags before pinning a delivery environment.",
+          "zh": "安装含 ffmpeg 和 ffprobe 的构建。先记录版本与编译选项，再锁定交付环境。",
+          "ja": "ffmpeg と ffprobe の両方を含むビルドを選ぶ。納品環境を固定する前にバージョンとビルドオプションを記録する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Practical use",
+          "zh": "怎么用",
+          "ja": "使い方"
+        },
+        "body": {
+          "en": "Compare stream types and languages first. Count decoded frames on the intended video stream with -count_frames. Container duration alone cannot prove continuity.",
+          "zh": "先按流类型和语言核对，再对目标画面流使用 -count_frames。容器标称片长无法证明没有掉帧。",
+          "ja": "ストリームの種類と言語を確認し、対象の映像トラックを -count_frames でデコードして枚数を数える。コンテナの尺だけではフレームの連続性は分からない。"
+        }
+      }
+    ],
+    "license": "LGPL / GPL by build",
+    "cost": "free",
+    "platforms": [
+      "macOS",
+      "Linux",
+      "Windows"
+    ],
+    "command": "ffprobe -v error -show_format -show_streams -show_chapters -of json input.mp4"
+  },
+  {
+    "id": "ffmpeg",
+    "kind": "catalog",
+    "type": "software",
+    "title": {
+      "en": "FFmpeg",
+      "zh": "FFmpeg",
+      "ja": "FFmpeg"
+    },
+    "summary": {
+      "en": "Decode checks, editorial intermediates and multilingual muxing with per-stream copy or encode.",
+      "zh": "解码检查、剪辑中间片和多语言封装。可按流选择直拷或转码。",
+      "ja": "デコード検査、編集用中間ファイルの作成、多言語の多重化を行う。トラックごとにコピーか再エンコードかを指定できる。"
+    },
+    "categories": [
+      "post-production",
+      "audio",
+      "quality-control"
+    ],
+    "tags": [
+      "FFmpeg",
+      "多语言",
+      "混流",
+      "音频",
+      "编码",
+      "检测",
+      "CLI"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "FFmpeg manual",
+        "url": "https://ffmpeg.org/ffmpeg.html"
+      },
+      {
+        "label": "Downloads",
+        "url": "https://ffmpeg.org/download.html"
+      },
+      {
+        "label": "License",
+        "url": "https://ffmpeg.org/legal.html"
+      }
+    ],
+    "related": [
+      "ffprobe",
+      "otio"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Setup",
+          "zh": "获取与安装",
+          "ja": "準備"
+        },
+        "body": {
+          "en": "Install a build with both ffmpeg and ffprobe. Record the version and build flags before pinning a delivery environment.",
+          "zh": "安装含 ffmpeg 和 ffprobe 的构建。先记录版本与编译选项，再锁定交付环境。",
+          "ja": "ffmpeg と ffprobe の両方を含むビルドを選ぶ。納品環境を固定する前にバージョンとビルドオプションを記録する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Practical use",
+          "zh": "怎么用",
+          "ja": "使い方"
+        },
+        "body": {
+          "en": "Decode a local copy to a null sink first. Use explicit -map selections and inspect subtitle and language tags separately. Check sync and sound in the target player.",
+          "zh": "在本地副本上先解到空输出。显式指定 -map，单独核对字幕和语言标识。发片前再用目标播放器检查同步与听感。",
+          "ja": "まずローカルのコピーを null 出力へデコードする。-map で対象を明示し、字幕と言語タグを個別に確認する。納品先のプレーヤーで音と同期を確かめる。"
+        }
+      }
+    ],
+    "license": "LGPL / GPL by build",
+    "cost": "free",
+    "platforms": [
+      "macOS",
+      "Linux",
+      "Windows"
+    ],
+    "command": "ffmpeg -nostdin -v error -xerror -i input.mp4 -map 0:v:0 -map '0:a?' -f null -"
+  },
+  {
+    "id": "gltf-validator",
+    "kind": "catalog",
+    "type": "library",
+    "title": {
+      "en": "Khronos glTF Validator",
+      "zh": "Khronos glTF Validator",
+      "ja": "Khronos glTF Validator"
+    },
+    "summary": {
+      "en": "Check file structure, dependencies, UVs and unsupported extensions before import.",
+      "zh": "在导入前检查模型格式、外部贴图、UV 和未支持的扩展。",
+      "ja": "読み込み前にファイル構造、依存ファイル、UV、未対応の拡張を点検する。"
+    },
+    "categories": [
+      "3d-modeling",
+      "quality-control"
+    ],
+    "tags": [
+      "Khronos",
+      "glTF",
+      "GLB",
+      "模型",
+      "UV",
+      "贴图",
+      "npm"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Upstream",
+        "url": "https://github.com/KhronosGroup/glTF-Validator"
+      },
+      {
+        "label": "License",
+        "url": "https://github.com/KhronosGroup/glTF-Validator/blob/main/LICENSE"
+      },
+      {
+        "label": "npm",
+        "url": "https://www.npmjs.com/package/gltf-validator"
+      }
+    ],
+    "related": [
+      "gltf-transform",
+      "gltf-inspector"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Setup",
+          "zh": "获取与安装",
+          "ja": "準備"
+        },
+        "body": {
+          "en": "Choose the upstream executable or the Node package. Use the lockfile when supplied. For this example, install the locked dependencies in tools/gltf-inspector as described in the inspector manual. Run from the toolkit root in a POSIX shell.",
+          "zh": "可选择上游命令行版或 Node 包。项目有锁文件时按锁文件安装。 示例命令使用 tools/gltf-inspector 里锁定的依赖。先按检查工具手册安装，再从工具库根目录用 POSIX 兼容的 shell 运行。",
+          "ja": "公式の実行ファイルまたは Node パッケージを使う。ロックファイルがあればそれに合わせる。 例では tools/gltf-inspector のロックファイルにある依存パッケージを使う。検査ツールの手順書に従って準備し、ツール集のルートで POSIX 対応のシェルから実行する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Practical use",
+          "zh": "怎么用",
+          "ja": "使い方"
+        },
+        "body": {
+          "en": "Preserve relative buffer and texture paths. Read errors, warnings, unsupported extensions and truncation together. Test compressed assets in the importer too.",
+          "zh": "把缓冲和纹理保留在相对路径下。报告中同时检查错误、警告、未支持的扩展和是否截断。压缩扩展需要在导入器中另测。",
+          "ja": "バッファーとテクスチャの相対パスを保つ。エラー、警告、未対応拡張、結果の打ち切りを併せて読む。圧縮素材は実際のインポーターでも試す。"
+        }
+      }
+    ],
+    "license": "Apache-2.0",
+    "cost": "free",
+    "platforms": [
+      "macOS",
+      "Linux",
+      "Windows"
+    ],
+    "command": "(cd tools/gltf-inspector && node -e \"console.log(require('gltf-validator').version())\")"
+  },
+  {
+    "id": "gltf-transform",
+    "kind": "catalog",
+    "type": "library",
+    "title": {
+      "en": "glTF Transform",
+      "zh": "glTF Transform",
+      "ja": "glTF Transform"
+    },
+    "summary": {
+      "en": "Read the scene graph, meshes and materials in a GLB and prepare a compatible copy.",
+      "zh": "读取 GLB 的场景树、网格和材质，为导入器制作兼容副本。",
+      "ja": "GLB のシーングラフ、メッシュ、マテリアルを調べ、互換性のあるコピーを作る。"
+    },
+    "categories": [
+      "3d-modeling",
+      "materials",
+      "pipeline"
+    ],
+    "tags": [
+      "GLB",
+      "glTF",
+      "KTX2",
+      "meshopt",
+      "Node",
+      "材质",
+      "压缩",
+      "量化"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Documentation",
+        "url": "https://gltf-transform.dev/"
+      },
+      {
+        "label": "Source",
+        "url": "https://github.com/donmccurdy/glTF-Transform"
+      },
+      {
+        "label": "Extensions",
+        "url": "https://gltf-transform.dev/modules/extensions/"
+      }
+    ],
+    "related": [
+      "gltf-validator",
+      "blender",
+      "gltf-inspector"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Setup",
+          "zh": "获取与安装",
+          "ja": "準備"
+        },
+        "body": {
+          "en": "Match @gltf-transform/core and @gltf-transform/extensions versions. Add Meshopt or Basis decoders where required. For this example, install the locked dependencies in tools/gltf-inspector as described in the inspector manual. Run from the toolkit root in a POSIX shell.",
+          "zh": "Node 项目用 @gltf-transform/core 与 @gltf-transform/extensions 的相同版本。按资源需要另配 Meshopt 或 Basis 解码器。 示例命令使用 tools/gltf-inspector 里锁定的依赖。先按检查工具手册安装，再从工具库根目录用 POSIX 兼容的 shell 运行。",
+          "ja": "@gltf-transform/core と @gltf-transform/extensions のバージョンをそろえる。必要に応じて Meshopt や Basis のデコーダーを用意する。 例では tools/gltf-inspector のロックファイルにある依存パッケージを使う。検査ツールの手順書に従って準備し、ツール集のルートで POSIX 対応のシェルから実行する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Practical use",
+          "zh": "怎么用",
+          "ja": "使い方"
+        },
+        "body": {
+          "en": "Inspect declared extensions and write a new file. Compare transforms, texture counts, clearcoat, specular and transmission values on readback.",
+          "zh": "先检查声明的扩展，再写新文件。回读变换、纹理数量和清漆、镜面、透射等参数。几何可见不代表材质完整。",
+          "ja": "宣言された拡張を確認して別ファイルに書き出す。再読込後に変換行列、テクスチャ数、クリアコート、鏡面反射、透過の値を比較する。"
+        }
+      }
+    ],
+    "license": "MIT",
+    "cost": "free",
+    "platforms": [
+      "macOS",
+      "Linux",
+      "Windows"
+    ],
+    "command": "(cd tools/gltf-inspector && node --input-type=module -e \"import {NodeIO} from '@gltf-transform/core'; console.log(typeof NodeIO)\")"
+  },
+  {
+    "id": "openexr",
+    "kind": "catalog",
+    "type": "library",
+    "title": {
+      "en": "OpenEXR",
+      "zh": "OpenEXR",
+      "ja": "OpenEXR"
+    },
+    "summary": {
+      "en": "Read floating-point plates and inspect color, alpha, normals and depth.",
+      "zh": "读取浮点底片，核对多层颜色、透明度、法线和深度。",
+      "ja": "浮動小数点の画像を読み、色、アルファ、法線、深度を調べる。"
+    },
+    "categories": [
+      "compositing",
+      "quality-control",
+      "rendering"
+    ],
+    "tags": [
+      "EXR",
+      "HDR",
+      "浮点",
+      "深度",
+      "通道",
+      "合成",
+      "Python"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Python API",
+        "url": "https://openexr.com/en/latest/python.html"
+      },
+      {
+        "label": "Source",
+        "url": "https://github.com/AcademySoftwareFoundation/openexr"
+      },
+      {
+        "label": "License",
+        "url": "https://github.com/AcademySoftwareFoundation/openexr/blob/main/LICENSE.md"
+      }
+    ],
+    "related": [
+      "blender",
+      "oiio"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Setup",
+          "zh": "获取与安装",
+          "ja": "準備"
+        },
+        "body": {
+          "en": "Install OpenEXR and NumPy in an isolated Python environment. Use bindings with the File API.",
+          "zh": "在独立 Python 环境装 OpenEXR 和 NumPy。File 接口需要相应的新版绑定。",
+          "ja": "独立した Python 環境に OpenEXR と NumPy を入れる。File API に対応するバインディングを使う。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Practical use",
+          "zh": "怎么用",
+          "ja": "使い方"
+        },
+        "body": {
+          "en": "Set separate_channels=True to inspect individual channels. Compare data and display windows. Interpret background depth according to the renderer.",
+          "zh": "需要逐通道检查时指定 separate_channels=True。区分画面窗口、数据窗口和背景深度约定。深度无穷值需要结合渲染设置判断。",
+          "ja": "separate_channels=True で各チャンネルを検査し、データウィンドウと表示ウィンドウを比較する。背景の深度はレンダラーの仕様に従って解釈する。"
+        }
+      }
+    ],
+    "license": "BSD-3-Clause",
+    "cost": "free",
+    "platforms": [
+      "macOS",
+      "Linux",
+      "Windows"
+    ],
+    "command": "python3 -c \"import OpenEXR; print(OpenEXR.__version__)\""
+  },
+  {
+    "id": "otio",
+    "kind": "catalog",
+    "type": "library",
+    "title": {
+      "en": "OpenTimelineIO",
+      "zh": "OpenTimelineIO",
+      "ja": "OpenTimelineIO"
+    },
+    "summary": {
+      "en": "Preserve editorial ranges, media references and markers. Track retiming with explicit frame maps.",
+      "zh": "保存剪辑范围、片源引用和标记。用逐帧映射追踪变速与删镜。",
+      "ja": "編集区間、メディア参照、マーカーを保つ。速度変更にはフレーム対応表を添える。"
+    },
+    "categories": [
+      "post-production",
+      "pipeline"
+    ],
+    "tags": [
+      "OTIO",
+      "交换",
+      "剪辑",
+      "变速",
+      "帧表",
+      "时间线",
+      "Python"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Tutorial",
+        "url": "https://opentimelineio.readthedocs.io/en/latest/tutorials/quickstart.html"
+      },
+      {
+        "label": "Source",
+        "url": "https://github.com/AcademySoftwareFoundation/OpenTimelineIO"
+      },
+      {
+        "label": "License",
+        "url": "https://github.com/AcademySoftwareFoundation/OpenTimelineIO/blob/main/LICENSE.txt"
+      }
+    ],
+    "related": [
+      "ffprobe"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Setup",
+          "zh": "获取与安装",
+          "ja": "準備"
+        },
+        "body": {
+          "en": "Install opentimelineio in a dedicated Python environment and check adapters for the target format.",
+          "zh": "独立 Python 环境安装 opentimelineio。按目标格式单独确认适配器。",
+          "ja": "専用の Python 環境に opentimelineio を入れ、受け渡し先の形式に対応するアダプターを確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Practical use",
+          "zh": "怎么用",
+          "ja": "使い方"
+        },
+        "body": {
+          "en": "Write and reopen the .otio file. Compare rate, total frames, source ranges and markers. Keep a retime map when needed and test import in the destination editor.",
+          "zh": "写出再读回 .otio，核对帧率、总帧数、素材范围和标记。需要时保留变速帧表，最后在目标剪辑软件中试导。",
+          "ja": ".otio を書き出して読み直し、フレームレート、総フレーム数、素材の使用区間、マーカーを比較する。必要なら速度変更の対応表を残し、編集ソフトでも読み込みを試す。"
+        }
+      }
+    ],
+    "license": "Apache-2.0",
+    "cost": "free",
+    "platforms": [
+      "macOS",
+      "Linux",
+      "Windows"
+    ],
+    "command": "python3 -c \"import opentimelineio as otio; print(otio.__version__)\""
+  },
+  {
+    "id": "krita",
+    "kind": "catalog",
+    "type": "software",
+    "title": {
+      "en": "Krita",
+      "zh": "Krita",
+      "ja": "Krita"
+    },
+    "summary": {
+      "en": "Layer painted backgrounds and repair frame-by-frame contours with transparency.",
+      "zh": "为手绘背景分层、修补逐帧轮廓，保留透明通道。",
+      "ja": "背景画をレイヤーに分け、透過を保ちながら1コマずつ輪郭を修正する。"
+    },
+    "categories": [
+      "2d-animation",
+      "compositing"
+    ],
+    "tags": [
+      "手绘",
+      "逐帧",
+      "绘画",
+      "KRA",
+      "alpha"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Download",
+        "url": "https://krita.org/en/download/"
+      },
+      {
+        "label": "Manual",
+        "url": "https://docs.krita.org/en/"
+      },
+      {
+        "label": "License",
+        "url": "https://krita.org/en/about/license/"
+      }
+    ],
+    "related": [
+      "blender"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Setup",
+          "zh": "获取与安装",
+          "ja": "準備"
+        },
+        "body": {
+          "en": "Use the build for your OS. Agree on canvas size, color profile, frame rate and first frame number.",
+          "zh": "下载安装对应平台的版本。先约定画布大小、色彩空间、帧率和首帧序号。",
+          "ja": "OS に合うビルドを選ぶ。キャンバスの大きさ、カラープロファイル、フレームレート、開始番号を決める。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Practical use",
+          "zh": "怎么用",
+          "ja": "使い方"
+        },
+        "body": {
+          "en": "Save a layered KRA and export a transparent sequence to a new folder. Composite the first and last frame to check edges and timing.",
+          "zh": "分层保存 KRA，在新目录导出透明帧序列。把第一帧和最后一帧叠回合成，检查混边与时间偏移。",
+          "ja": "レイヤー付きの KRA を保存し、新しいフォルダーに透過連番を書き出す。最初と最後の画像を合成して、縁とタイミングを確認する。"
+        }
+      }
+    ],
+    "license": "GPL",
+    "cost": "free",
+    "platforms": [
+      "macOS",
+      "Linux",
+      "Windows"
+    ],
+    "command": "krita --version"
+  },
+  {
+    "id": "godot",
+    "kind": "catalog",
+    "type": "software",
+    "title": {
+      "en": "Godot Engine",
+      "zh": "Godot Engine",
+      "ja": "Godot Engine"
+    },
+    "summary": {
+      "en": "Block the camera and action in real time to decide which poses need final rendering.",
+      "zh": "用实时预演验证机位、遮挡和物件走位，再决定需要精拍的范围。",
+      "ja": "カメラと動きをリアルタイムで仮組みし、どのポーズを本番品質で描くか決める。"
+    },
+    "categories": [
+      "pre-production",
+      "animation",
+      "cinematography"
+    ],
+    "tags": [
+      "预演",
+      "相机",
+      "实时",
+      "机位",
+      "glTF"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Downloads",
+        "url": "https://godotengine.org/download/"
+      },
+      {
+        "label": "License",
+        "url": "https://godotengine.org/license/"
+      },
+      {
+        "label": "Manual",
+        "url": "https://docs.godotengine.org/en/stable/"
+      }
+    ],
+    "related": [
+      "blender"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Setup",
+          "zh": "获取与安装",
+          "ja": "準備"
+        },
+        "body": {
+          "en": "Install a release build. Create a trusted empty project and import a reference with known dimensions.",
+          "zh": "使用发行版运行可信的空白项目，再导入一个带标尺的样本。",
+          "ja": "正式版を使い、信頼できる空のプロジェクトに寸法が分かる基準物を読み込む。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Practical use",
+          "zh": "怎么用",
+          "ja": "使い方"
+        },
+        "body": {
+          "en": "Verify field of view, aspect ratio, units and clipping planes. Save reference poses and document simulation versus delivery rates.",
+          "zh": "核对镜头视场、宽高比、单位与近远裁切。导出参考视角，记录游戏帧率和成片帧率的差别。",
+          "ja": "画角、縦横比、単位、クリップ範囲を確認する。基準ポーズを保存し、シミュレーションの更新頻度と納品時のフレームレートを記録する。"
+        }
+      }
+    ],
+    "license": "MIT",
+    "cost": "free",
+    "platforms": [
+      "macOS",
+      "Linux",
+      "Windows"
+    ],
+    "command": "godot --version"
+  },
+  {
+    "id": "oiio",
+    "kind": "catalog",
+    "type": "software",
+    "title": {
+      "en": "OpenImageIO",
+      "zh": "OpenImageIO",
+      "ja": "OpenImageIO"
+    },
+    "summary": {
+      "en": "Inspect channels, data windows and pixel statistics across renders with oiiotool.",
+      "zh": "用 oiiotool 批量检查渲染图片的通道、数据窗口与像素统计。",
+      "ja": "oiiotool で複数のレンダー画像のチャンネル、データ領域、画素統計を比較する。"
+    },
+    "categories": [
+      "compositing",
+      "quality-control"
+    ],
+    "tags": [
+      "oiiotool",
+      "图序列",
+      "色彩",
+      "EXR",
+      "命令行",
+      "CLI"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Documentation",
+        "url": "https://openimageio.readthedocs.io/en/latest/oiiotool.html"
+      },
+      {
+        "label": "Source",
+        "url": "https://github.com/AcademySoftwareFoundation/OpenImageIO"
+      },
+      {
+        "label": "License",
+        "url": "https://github.com/AcademySoftwareFoundation/OpenImageIO/blob/main/LICENSE.md"
+      }
+    ],
+    "related": [
+      "openexr"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Setup",
+          "zh": "获取与安装",
+          "ja": "準備"
+        },
+        "body": {
+          "en": "Choose a package that ships the command-line tools and check oiiotool on PATH. Review the license for the installed release.",
+          "zh": "安装带命令行工具的发行包并检查 oiiotool 在 PATH 中。旧版本请核对对应发行许可。",
+          "ja": "コマンドラインツールを含むパッケージを使い、PATH から oiiotool を呼べるか調べる。使用する版のライセンスも確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Practical use",
+          "zh": "怎么用",
+          "ja": "使い方"
+        },
+        "body": {
+          "en": "Measure a known-good frame first. Check empty frames, missing channels and extrema. Record the color configuration used for transforms.",
+          "zh": "先看一个正常帧作为基准，再查空画面、通道缺失和极值。需要色彩变换时留下配置版本。",
+          "ja": "まず正常な基準フレームを測る。空画像、チャンネルの欠落、最大値と最小値を点検し、変換に使ったカラー設定を記録する。"
+        }
+      }
+    ],
+    "license": "Apache-2.0 (current source)",
+    "cost": "free",
+    "platforms": [
+      "macOS",
+      "Linux",
+      "Windows"
+    ],
+    "command": "oiiotool --info -v --stats frame.exr"
+  },
+  {
+    "id": "openvdb",
+    "kind": "catalog",
+    "type": "library",
+    "title": {
+      "en": "OpenVDB",
+      "zh": "OpenVDB",
+      "ja": "OpenVDB"
+    },
+    "summary": {
+      "en": "Exchange sparse volume grids with explicit voxel sizes and world transforms.",
+      "zh": "在模拟和渲染之间传递稀疏体积格网，记录体素尺寸和世界坐标。",
+      "ja": "ボクセルの寸法とワールド変換を明記してスパースなボリュームグリッドを受け渡す。"
+    },
+    "categories": [
+      "simulation",
+      "vfx",
+      "rendering"
+    ],
+    "tags": [
+      "VDB",
+      "烟",
+      "火",
+      "云",
+      "体积",
+      "格网",
+      "volume"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Downloads",
+        "url": "https://www.openvdb.org/download/"
+      },
+      {
+        "label": "Source",
+        "url": "https://github.com/AcademySoftwareFoundation/openvdb"
+      },
+      {
+        "label": "License",
+        "url": "https://github.com/AcademySoftwareFoundation/openvdb/blob/master/LICENSE"
+      }
+    ],
+    "related": [
+      "blender"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Setup",
+          "zh": "获取与安装",
+          "ja": "準備"
+        },
+        "body": {
+          "en": "For viewing, try a compatible host application first. For grid inspection choose a build with vdb_print.",
+          "zh": "仅需查看 VDB 时先试支持该格式的宿主软件。若要查询底层格网，再安装带 vdb_print 的构建。",
+          "ja": "表示にはまず対応するホストアプリを試す。グリッドの確認には vdb_print を含むビルドを使う。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Practical use",
+          "zh": "怎么用",
+          "ja": "使い方"
+        },
+        "body": {
+          "en": "Inspect one frame. Identify actual density, temperature and velocity grids. Align units, frame rate and transforms before loading a sequence.",
+          "zh": "先读一帧，核 density、temperature 和 velocity 是否真实存在。对齐单位、帧率和变换后再加载序列。",
+          "ja": "まず1フレームで実際の密度、温度、速度グリッドを特定する。連番を読み込む前に単位、フレームレート、座標変換を合わせる。"
+        }
+      }
+    ],
+    "license": "Apache-2.0 (current source)",
+    "cost": "free",
+    "platforms": [
+      "macOS",
+      "Linux",
+      "Windows"
+    ],
+    "command": "vdb_print volume.vdb"
+  }
+]

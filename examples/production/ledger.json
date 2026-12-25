@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "root": ".",
+  "assets": [
+    {
+      "id": "cut",
+      "kind": "original",
+      "depends_on": [],
+      "source": {
+        "status": "reviewed",
+        "note": "Synthetic timeline for a card exchange."
+      },
+      "rights": {
+        "status": "reviewed",
+        "note": "Original exercise metadata only. No media or production rights reviewed."
+      },
+      "path": "cut.json",
+      "bytes": 375,
+      "sha256": "762049e9eb011c1d59fa6638310a37736d41f538726228af98f94f95aefa365b"
+    },
+    {
+      "id": "grip-brief",
+      "kind": "derived",
+      "depends_on": [
+        "cut"
+      ],
+      "source": {
+        "status": "reviewed",
+        "note": "Example work order derived from the edit and its event frames."
+      },
+      "rights": {
+        "status": "reviewed",
+        "note": "Original exercise metadata only. No media or production rights reviewed."
+      },
+      "path": "handoff.json",
+      "bytes": 1506,
+      "sha256": "5265c4843e6e25a80fe713cd79e4a72be8ac655b75d2498a164409e84c64403f"
+    },
+    {
+      "id": "wide",
+      "kind": "shot",
+      "depends_on": [
+        "cut"
+      ],
+      "source": {
+        "status": "reviewed",
+        "note": "Planned wide composition."
+      },
+      "rights": {
+        "status": "reviewed",
+        "note": "Original exercise metadata only. No media or production rights reviewed."
+      }
+    },
+    {
+      "id": "hands",
+      "kind": "shot",
+      "depends_on": [
+        "cut",
+        "grip-brief"
+      ],
+      "source": {
+        "status": "reviewed",
+        "note": "Planned insert with a timing adjustment."
+      },
+      "rights": {
+        "status": "reviewed",
+        "note": "Original exercise metadata only. No media or production rights reviewed."
+      }
+    },
+    {
+      "id": "review",
+      "kind": "delivery",
+      "depends_on": [
+        "wide",
+        "hands"
+      ],
+      "source": {
+        "status": "reviewed",
+        "note": "Proposed assembly for review. No rendered file."
+      },
+      "rights": {
+        "status": "reviewed",
+        "note": "Original exercise metadata only. No media or production rights reviewed."
+      }
+    }
+  ]
+}

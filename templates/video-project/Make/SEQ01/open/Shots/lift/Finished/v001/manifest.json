@@ -1,0 +1,15 @@
+{
+  "unit": "lift",
+  "version": "v001",
+  "frames": 48,
+  "fps": [
+    24,
+    1
+  ],
+  "size": [
+    320,
+    180
+  ],
+  "children": [],
+  "output": "Output/movie.mp4"
+}

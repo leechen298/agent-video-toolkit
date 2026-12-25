@@ -1,0 +1,462 @@
+[
+  {
+    "id": "tevy-hatchback",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Five-door hatchback",
+      "zh": "两厢车",
+      "ja": "5 ドアハッチバック"
+    },
+    "summary": {
+      "en": "A street-scale reference for testing tinted glass, clearcoat and reflections.",
+      "zh": "带车轮和玻璃的街景比例参照。适合测试清漆、透射和夜景反射。",
+      "ja": "街並みの縮尺をつかむ目安に。着色ガラス、クリアコート、映り込みを試せる。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "交通",
+      "汽车",
+      "车轮",
+      "玻璃",
+      "car",
+      "GLB",
+      "tevy",
+      "KTX2"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "GLB · tevy",
+        "url": "https://tevy.dev/models/hatchback"
+      },
+      {
+        "label": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    ],
+    "related": [],
+    "sections": [
+      {
+        "heading": {
+          "en": "Get the model",
+          "zh": "取用",
+          "ja": "モデルの入手"
+        },
+        "body": {
+          "en": "Use the v1-lod0 GLB from tevy. Match the byte count and SHA-256. Keep the original and decode mesh compression, quantized attributes and KTX2 on a copy if necessary.",
+          "zh": "在 tevy 下载 v1-lod0 的 GLB。核对字节数与 SHA-256，保留原包。需要时在副本上展开网格、量化顶点和 KTX2 贴图。",
+          "ja": "tevy の v1-lod0 版 GLB を入手し、バイト数と SHA-256 を照合する。原本を保存し、必要に応じてコピー上で圧縮メッシュを展開し、頂点属性を逆量子化して KTX2 テクスチャをデコードする。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Placement",
+          "zh": "摆入场景",
+          "ja": "シーンへの配置"
+        },
+        "body": {
+          "en": "Mark four tire contacts. Check glass with a reflection card, then test steering and suspension separately.",
+          "zh": "在轮胎底部标四个接地点。先用反光卡检查窗玻璃，再分别试转向和悬挂。",
+          "ja": "4 輪の接地点に印を付ける。反射板を映し込んでガラスを調べてから、ステアリングとサスペンションの動きを別々に試す。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": [],
+    "version": "v1-lod0",
+    "download": {
+      "url": "https://tevy.dev/models/hatchback/v1/lod0.glb",
+      "bytes": 696792,
+      "sha256": "cda4c23764d292b6feb2e33e386da1cfdff3e2dee831eebb071d7b5c9f1f4009"
+    },
+    "thumbnail": "benchmarks/images/tevy-hatchback.png"
+  },
+  {
+    "id": "tevy-harbour-crane-v2",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Harbour container crane",
+      "zh": "集装箱岸吊",
+      "ja": "岸壁のコンテナクレーン"
+    },
+    "summary": {
+      "en": "A rail-mounted gantry with boom and trolley. Check the four wheel groups before replacing a proxy.",
+      "zh": "带吊臂和小车的轨道式岸吊。替换场景中的旧吊机前要先量轮脚。",
+      "ja": "ブームとトロリーを備えたレール走行式のガントリークレーン。仮モデルを置き換える前に、4 組の車輪を確認する。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "岸吊",
+      "港口",
+      "起重机",
+      "container",
+      "crane",
+      "GLB",
+      "tevy",
+      "KTX2"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "GLB · tevy",
+        "url": "https://tevy.dev/models/harbour-crane"
+      },
+      {
+        "label": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    ],
+    "related": [],
+    "sections": [
+      {
+        "heading": {
+          "en": "Get the model",
+          "zh": "取用",
+          "ja": "モデルの入手"
+        },
+        "body": {
+          "en": "Use the v2-lod0 GLB from tevy. Match the byte count and SHA-256. Keep the original and decode mesh compression, quantized attributes and KTX2 on a copy if necessary.",
+          "zh": "在 tevy 下载 v2-lod0 的 GLB。核对字节数与 SHA-256，保留原包。需要时在副本上展开网格、量化顶点和 KTX2 贴图。",
+          "ja": "tevy の v2-lod0 版 GLB を入手し、バイト数と SHA-256 を照合する。原本を保存し、必要に応じてコピー上で圧縮メッシュを展開し、頂点属性を逆量子化して KTX2 テクスチャをデコードする。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Placement",
+          "zh": "摆入场景",
+          "ja": "シーンへの配置"
+        },
+        "body": {
+          "en": "Measure both wheel spans and rail gauge. Reset the pivot at ground level and sweep the boom through its full travel.",
+          "zh": "确认前后轮距和轨距，按地面重新定位转轴。展开吊臂，测试全行程中的净空。",
+          "ja": "両側の車輪の間隔とレールの軌間を測る。地面の高さにピボットを設定し直し、ブームを可動域いっぱいに動かす。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": [],
+    "version": "v2-lod0",
+    "download": {
+      "url": "https://tevy.dev/models/harbour-crane/v2/lod0.glb",
+      "bytes": 2685280,
+      "sha256": "24f133175c2e85914ca3b65ea3fa29a7313979b75d3bc4a0ba5ff98f652f69c9"
+    },
+    "thumbnail": "benchmarks/images/tevy-harbour-crane-v2.png"
+  },
+  {
+    "id": "tevy-shipping-container-40ft",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "40 ft shipping container",
+      "zh": "40 英尺集装箱",
+      "ja": "40 ft 海上コンテナ"
+    },
+    "summary": {
+      "en": "Use the long box to check stacking, turning clearance, door seams and lifting points.",
+      "zh": "长箱体适合测堆叠、转角、门缝与起吊净空。",
+      "ja": "長い箱形を利用し、積み重ね、旋回時の余裕、扉の隙間、吊り上げ位置を確認する。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "集装箱",
+      "港区",
+      "物流",
+      "运输",
+      "cargo",
+      "GLB",
+      "tevy",
+      "KTX2"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "GLB · tevy",
+        "url": "https://tevy.dev/models/shipping-container-40ft"
+      },
+      {
+        "label": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    ],
+    "related": [],
+    "sections": [
+      {
+        "heading": {
+          "en": "Get the model",
+          "zh": "取用",
+          "ja": "モデルの入手"
+        },
+        "body": {
+          "en": "Use the v1-lod0 GLB from tevy. Match the byte count and SHA-256. Keep the original and decode mesh compression, quantized attributes and KTX2 on a copy if necessary.",
+          "zh": "在 tevy 下载 v1-lod0 的 GLB。核对字节数与 SHA-256，保留原包。需要时在副本上展开网格、量化顶点和 KTX2 贴图。",
+          "ja": "tevy の v1-lod0 版 GLB を入手し、バイト数と SHA-256 を照合する。原本を保存し、必要に応じてコピー上で圧縮メッシュを展開し、頂点属性を逆量子化して KTX2 テクスチャをデコードする。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Placement",
+          "zh": "摆入场景",
+          "ja": "シーンへの配置"
+        },
+        "body": {
+          "en": "Sample the corner castings. Align the base before checking the pivot and collision length.",
+          "zh": "在角件处取测点，先对齐底面，再检查旋转中心和碰撞体的长度。",
+          "ja": "四隅の金具に計測点を置く。底面をそろえてから、回転中心と衝突判定用の形状の長さを調べる。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": [],
+    "version": "v1-lod0",
+    "download": {
+      "url": "https://tevy.dev/models/shipping-container-40ft/v1/lod0.glb",
+      "bytes": 2718664,
+      "sha256": "6b5bf23a6a2c5b13f5ce6e260797ace71cc7ebcd81f8f6e7e322adabedc2775b"
+    },
+    "thumbnail": "benchmarks/images/tevy-shipping-container-40ft.png"
+  },
+  {
+    "id": "tevy-power-pylon",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "High-voltage pylon",
+      "zh": "输电塔",
+      "ja": "高圧送電鉄塔"
+    },
+    "summary": {
+      "en": "A lattice tower for testing wire visibility, temporal shimmer and antialiasing at distance.",
+      "zh": "用钢架与电线测试远景中细线的可见度、运动闪烁和抗锯齿。",
+      "ja": "遠景で電線の見え方、動きに伴うちらつき、アンチエイリアシングを試せるトラス構造の鉄塔。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "电塔",
+      "钢架",
+      "电力",
+      "cable",
+      "GLB",
+      "tevy",
+      "KTX2"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "GLB · tevy",
+        "url": "https://tevy.dev/models/power-pylon"
+      },
+      {
+        "label": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    ],
+    "related": [],
+    "sections": [
+      {
+        "heading": {
+          "en": "Get the model",
+          "zh": "取用",
+          "ja": "モデルの入手"
+        },
+        "body": {
+          "en": "Use the v2-lod0 GLB from tevy. Match the byte count and SHA-256. Keep the original and decode mesh compression, quantized attributes and KTX2 on a copy if necessary.",
+          "zh": "在 tevy 下载 v2-lod0 的 GLB。核对字节数与 SHA-256，保留原包。需要时在副本上展开网格、量化顶点和 KTX2 贴图。",
+          "ja": "tevy の v2-lod0 版 GLB を入手し、バイト数と SHA-256 を照合する。原本を保存し、必要に応じてコピー上で圧縮メッシュを展開し、頂点属性を逆量子化して KTX2 テクスチャをデコードする。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Placement",
+          "zh": "摆入场景",
+          "ja": "シーンへの配置"
+        },
+        "body": {
+          "en": "Move the camera at delivery resolution. Measure the narrowest projected widths of lattice, crossarms and wires.",
+          "zh": "以交付分辨率逐帧移动相机，分别量塔身、横担和电线最细处的投影宽度。",
+          "ja": "納品解像度でカメラを動かす。鉄塔のトラス、腕金、電線のそれぞれが画面上で最も細くなる箇所の幅を測る。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": [],
+    "version": "v2-lod0",
+    "download": {
+      "url": "https://tevy.dev/models/power-pylon/v2/lod0.glb",
+      "bytes": 983788,
+      "sha256": "2cfb8be2848dc4c3145123f3528b05c206a93b6667c6d166042f577927a4dbb2"
+    },
+    "thumbnail": "benchmarks/images/tevy-power-pylon.png"
+  },
+  {
+    "id": "tevy-quay-wall-straight-bollard",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Straight quay with bollard",
+      "zh": "系船柱码头岸墙",
+      "ja": "係船柱付きの直線岸壁"
+    },
+    "summary": {
+      "en": "A modular quay for evaluating seams, berthing height and mooring points.",
+      "zh": "模块化码头岸段，可检查拼缝、靠船标高及系缆点。",
+      "ja": "区間ごとに組み合わせて、継ぎ目、接岸時の高さ、係留位置を確認できる岸壁。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "码头",
+      "岸墙",
+      "系缆桩",
+      "港口",
+      "quay",
+      "GLB",
+      "tevy",
+      "KTX2"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "GLB · tevy",
+        "url": "https://tevy.dev/models/quay-wall-straight-bollard"
+      },
+      {
+        "label": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    ],
+    "related": [],
+    "sections": [
+      {
+        "heading": {
+          "en": "Get the model",
+          "zh": "取用",
+          "ja": "モデルの入手"
+        },
+        "body": {
+          "en": "Use the v1-lod0 GLB from tevy. Match the byte count and SHA-256. Keep the original and decode mesh compression, quantized attributes and KTX2 on a copy if necessary.",
+          "zh": "在 tevy 下载 v1-lod0 的 GLB。核对字节数与 SHA-256，保留原包。需要时在副本上展开网格、量化顶点和 KTX2 贴图。",
+          "ja": "tevy の v1-lod0 版 GLB を入手し、バイト数と SHA-256 を照合する。原本を保存し、必要に応じてコピー上で圧縮メッシュを展開し、頂点属性を逆量子化して KTX2 テクスチャをデコードする。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Placement",
+          "zh": "摆入场景",
+          "ja": "シーンへの配置"
+        },
+        "body": {
+          "en": "Place two adjoining modules. Measure deck, toe and bollard independently, then set the water datum.",
+          "zh": "用两段重复排列，单独量顶面、墙底和系缆桩，按工程水位设置标高。",
+          "ja": "モジュールを 2 つ隣り合わせに置く。天端、壁の下端、係船柱を別々に測ってから、基準水位を設定する。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": [],
+    "version": "v1-lod0",
+    "download": {
+      "url": "https://tevy.dev/models/quay-wall-straight-bollard/v1/lod0.glb",
+      "bytes": 1387468,
+      "sha256": "cc57201166fddc402ebf45109f99a602a5507694c36d1fa88200c1ba25460f40"
+    },
+    "thumbnail": "benchmarks/images/tevy-quay-wall-straight-bollard.png"
+  },
+  {
+    "id": "tevy-street-lamp",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Street lamp",
+      "zh": "街灯",
+      "ja": "街路灯"
+    },
+    "summary": {
+      "en": "A simple pole to check compressed textures, lamp height, luminous surfaces and street contact.",
+      "zh": "用单柱路灯排查压缩纹理、杆高、发光面和道路接地。",
+      "ja": "圧縮テクスチャ、灯具の高さ、発光面、路面との接地を確認できるシンプルな支柱式街路灯。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "路灯",
+      "灯杆",
+      "街景",
+      "lamp",
+      "GLB",
+      "tevy",
+      "KTX2"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "GLB · tevy",
+        "url": "https://tevy.dev/models/street-lamp"
+      },
+      {
+        "label": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    ],
+    "related": [],
+    "sections": [
+      {
+        "heading": {
+          "en": "Get the model",
+          "zh": "取用",
+          "ja": "モデルの入手"
+        },
+        "body": {
+          "en": "Use the v1-lod0 GLB from tevy. Match the byte count and SHA-256. Keep the original and decode mesh compression, quantized attributes and KTX2 on a copy if necessary.",
+          "zh": "在 tevy 下载 v1-lod0 的 GLB。核对字节数与 SHA-256，保留原包。需要时在副本上展开网格、量化顶点和 KTX2 贴图。",
+          "ja": "tevy の v1-lod0 版 GLB を入手し、バイト数と SHA-256 を照合する。原本を保存し、必要に応じてコピー上で圧縮メッシュを展開し、頂点属性を逆量子化して KTX2 テクスチャをデコードする。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Placement",
+          "zh": "摆入场景",
+          "ja": "シーンへの配置"
+        },
+        "body": {
+          "en": "Align the foot with the road normal. Test the luminaire separately and inspect the shade and light on the ground.",
+          "zh": "将基座与道路法线对齐。为灯头建立独立的照明测试，检查灯罩和地面照度。",
+          "ja": "支柱の基部を路面の法線に合わせる。灯具だけを点灯して試し、ランプシェードと地面の照らされ方を確認する。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": [],
+    "version": "v1-lod0",
+    "download": {
+      "url": "https://tevy.dev/models/street-lamp/v1/lod0.glb",
+      "bytes": 806712,
+      "sha256": "c553860767f55febe6f077214be636d251fade5c62f69051ee0e7fe50b73ad46"
+    },
+    "thumbnail": "benchmarks/images/tevy-street-lamp.png"
+  }
+]

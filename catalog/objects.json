@@ -1,0 +1,4687 @@
+[
+  {
+    "id": "ph-aerial-mud-1",
+    "kind": "catalog",
+    "type": "texture",
+    "title": {
+      "en": "Aerial Mud 1",
+      "zh": "航拍泥地 1",
+      "ja": "空撮用の泥地 1"
+    },
+    "summary": {
+      "en": "A muddy base for wide aerials. Model a few channel banks before bringing the camera close.",
+      "zh": "航拍远景的泥滩底色。拉低机位前，先在近处加几条有起伏的沟岸。",
+      "ja": "広い干潟を空から捉えるときの下地。カメラを近づけるなら、水路の岸に何か所か立体的な起伏を付ける。"
+    },
+    "categories": [
+      "materials",
+      "asset-libraries"
+    ],
+    "tags": [
+      "Poly Haven",
+      "PBR",
+      "贴图",
+      "mud",
+      "航拍",
+      "泥滩",
+      "Rob Tuytel"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Rob Tuytel",
+        "url": "https://polyhaven.com/a/aerial_mud_1"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-brown-mud-leaves-01",
+      "ph-aerial-rocks-02"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 8 m across. Set the UV scale to the area covered. Read roughness and normal maps as data.",
+          "zh": "原页标注宽8 米。按实际覆盖范围定 UV 比例，粗糙度和法线按数据读取。",
+          "ja": "配布元によると幅は 8 m。貼る範囲の実寸に合わせて UV の縮尺を調整する。ラフネスと法線のマップは非カラーデータとして読み込む。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Fly along a channel across two tiles. Look for the same dark patch recurring every eight metres.",
+          "zh": "沿潮沟方向掠过两块相邻贴图，观察同一块暗斑是否按 8 米的间隔重现。",
+          "ja": "水路に沿ってタイル 2 枚分を飛び、同じ暗い斑点が 8 m ごとに現れないか見る。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-aerial-rocks-02",
+    "kind": "catalog",
+    "type": "texture",
+    "title": {
+      "en": "Aerial Rocks 02",
+      "zh": "航拍岩石 02",
+      "ja": "空撮用の岩場 02"
+    },
+    "summary": {
+      "en": "Rocky slopes seen from altitude. Align broad surface marks with the cut of a hillside road.",
+      "zh": "中高空航拍的碎岩坡面，可让道路切线和坡面方向彼此呼应。",
+      "ja": "上空から見下ろす岩がちな斜面に。地表の大きな筋を山道の切り通しの向きに合わせる。"
+    },
+    "categories": [
+      "materials",
+      "asset-libraries"
+    ],
+    "tags": [
+      "Poly Haven",
+      "PBR",
+      "贴图",
+      "aerial",
+      "rock",
+      "高地",
+      "岩石",
+      "Rob Tuytel"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Rob Tuytel",
+        "url": "https://polyhaven.com/a/aerial_rocks_02"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-aerial-rocks-04",
+      "ph-rock-ground-02"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 50 m across. Set the UV scale to the area covered. Read roughness and normal maps as data.",
+          "zh": "原页标注宽50 米。按实际覆盖范围定 UV 比例，粗糙度和法线按数据读取。",
+          "ja": "配布元によると幅は 50 m。貼る範囲の実寸に合わせて UV の縮尺を調整する。ラフネスと法線のマップは非カラーデータとして読み込む。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Lay two repeats on a slope at the listed scale. View a road bend obliquely and switch to slope projection if the stones stretch across the road.",
+          "zh": "按标注宽度在坡上铺两格，叠道路中心线后斜看转弯处。若石块横向拉长，改用坡面投影。",
+          "ja": "記載の縮尺で斜面に 2 回繰り返して貼り、道のカーブを斜めから見る。石が道路を横切る方向に伸びたら、斜面に沿った投影に切り替える。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-aerial-rocks-04",
+    "kind": "catalog",
+    "type": "texture",
+    "title": {
+      "en": "Aerial Rocks 04",
+      "zh": "航拍岩石 04",
+      "ja": "空撮用の岩場 04"
+    },
+    "summary": {
+      "en": "Broad rock coverage for distant ridges. Blend with snow by elevation and let the terrain carry the skyline.",
+      "zh": "大远景山脊的宽幅岩层。适合与雪地按高度混合，轮廓另用地形塑造。",
+      "ja": "遠くの尾根を広く覆う岩肌。標高に応じて雪と混ぜ、空との境界は地形そのもので形づくる。"
+    },
+    "categories": [
+      "materials",
+      "asset-libraries"
+    ],
+    "tags": [
+      "Poly Haven",
+      "PBR",
+      "贴图",
+      "aerial",
+      "rock",
+      "高空",
+      "岩石",
+      "Rob Tuytel"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Rob Tuytel",
+        "url": "https://polyhaven.com/a/aerial_rocks_04"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-snow-field-aerial",
+      "ph-rock-face-01"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 80 m across. Set the UV scale to the area covered. Read roughness and normal maps as data.",
+          "zh": "原页标注宽80 米。按实际覆盖范围定 UV 比例，粗糙度和法线按数据读取。",
+          "ja": "配布元によると幅は 80 m。貼る範囲の実寸に合わせて UV の縮尺を調整する。ラフネスと法線のマップは非カラーデータとして読み込む。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Render the same ridge from above and from a low angle. If the ridge flattens when the texture fades, add mid-scale relief to the terrain.",
+          "zh": "用同一山脊拍顶视和低角度两帧。若纹理消失后山脊也变平，给地形增加中尺度起伏。",
+          "ja": "同じ尾根を真上と低い位置からレンダリングする。テクスチャを薄くすると尾根まで平らに見える場合は、地形に中程度の起伏を加える。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-box-profile-metal-sheet",
+    "kind": "catalog",
+    "type": "texture",
+    "title": {
+      "en": "Box Profile Metal Sheet",
+      "zh": "梯形压型钢板",
+      "ja": "角波鋼板"
+    },
+    "summary": {
+      "en": "Box-profile cladding for medium industrial exteriors. The long ribs can carry a line of raking sunlight.",
+      "zh": "中景厂房的压型板外皮。长直棱线适合表现斜阳扫过墙面。",
+      "ja": "工場の外観を中景で撮るときの外装材。長いリブに沿って斜めに差す日光を走らせる。"
+    },
+    "categories": [
+      "materials",
+      "asset-libraries"
+    ],
+    "tags": [
+      "Poly Haven",
+      "PBR",
+      "贴图",
+      "sheet metal",
+      "cladding",
+      "围护板",
+      "厂房",
+      "Amal Kumar"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Amal Kumar",
+        "url": "https://polyhaven.com/a/box_profile_metal_sheet"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-modular-factory-facade",
+      "ph-corrugated-iron-03"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 2 m across. Set the UV scale to the area covered. Read roughness and normal maps as data.",
+          "zh": "原页标注宽2 米。按实际覆盖范围定 UV 比例，粗糙度和法线按数据读取。",
+          "ja": "配布元によると幅は 2 m。貼る範囲の実寸に合わせて UV の縮尺を調整する。ラフネスと法線のマップは非カラーデータとして読み込む。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Set rib spacing against a door frame and truck along the wall. If highlights reverse, check the normal map green channel and the tangent direction.",
+          "zh": "用门框标尺校正肋距，再沿墙横移。若高光突然反向，核对法线贴图的绿色通道与切线方向。",
+          "ja": "ドア枠を基準にリブの間隔を合わせ、壁に沿ってカメラを横移動させる。ハイライトが反転したら、法線マップの緑チャンネルと接線の向きを確かめる。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-brick-gravel",
+    "kind": "catalog",
+    "type": "texture",
+    "title": {
+      "en": "Brick Gravel",
+      "zh": "碎砖砾石",
+      "ja": "レンガの砕石"
+    },
+    "summary": {
+      "en": "A brick-chip bed for downward close shots, bridging loose brick props and compacted soil.",
+      "zh": "俯视近景铺在墙脚的砖屑层，可衔接独立碎砖和压实泥地。",
+      "ja": "足元を見下ろす寄りのカットに。ばらばらに置いたレンガ片と踏み固めた土の境目をなじませる。"
+    },
+    "categories": [
+      "materials",
+      "asset-libraries"
+    ],
+    "tags": [
+      "Poly Haven",
+      "PBR",
+      "贴图",
+      "gravel",
+      "brick",
+      "砾石",
+      "砖块",
+      "Dimitrios Savva"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Dimitrios Savva",
+        "url": "https://polyhaven.com/a/brick_gravel"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-broken-brick-wall",
+      "ph-rubble"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 2 m across. Set the UV scale to the area covered. Read roughness and normal maps as data.",
+          "zh": "原页标注宽2 米。按实际覆盖范围定 UV 比例，粗糙度和法线按数据读取。",
+          "ja": "配布元によると幅は 2 m。貼る範囲の実寸に合わせて UV の縮尺を調整する。ラフネスと法線のマップは非カラーデータとして読み込む。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Set a brick of known size beside the surface. Lower the camera to ground level and add geometry for larger chips crossing the silhouette.",
+          "zh": "放一块已知尺寸的砖作参照。将镜头降至地面，给会越过轮廓线的大碎块补几何。",
+          "ja": "寸法の分かるレンガを傍らに置く。カメラを地面まで下げ、輪郭からはみ出す大きな破片は立体で作る。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-broken-brick-wall",
+    "kind": "catalog",
+    "type": "texture",
+    "title": {
+      "en": "Broken Brick Wall",
+      "zh": "破损砖墙",
+      "ja": "崩れたレンガ壁"
+    },
+    "summary": {
+      "en": "A broken brick surface for medium close shots. Align exposed courses with gaps in the plaster.",
+      "zh": "中近景旧砖墙饰面。可把露砖与灰泥缺口对齐，交代墙体的层次。",
+      "ja": "やや寄ったカットで使う、傷んだレンガの壁面。しっくいの剥がれた箇所にレンガの段を合わせる。"
+    },
+    "categories": [
+      "materials",
+      "asset-libraries"
+    ],
+    "tags": [
+      "Poly Haven",
+      "PBR",
+      "贴图",
+      "broken brick",
+      "masonry",
+      "破砖",
+      "墙面",
+      "Amal Kumar"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Amal Kumar",
+        "url": "https://polyhaven.com/a/broken_brick_wall"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-rough-plaster-broken",
+      "ph-brick-gravel"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 1.8 m across. Set the UV scale to the area covered. Read roughness and normal maps as data.",
+          "zh": "原页标注宽1.8 米。按实际覆盖范围定 UV 比例，粗糙度和法线按数据读取。",
+          "ja": "配布元によると幅は 1.8 m。貼る範囲の実寸に合わせて UV の縮尺を調整する。ラフネスと法線のマップは非カラーデータとして読み込む。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Mark a level line around an outside corner and compare course heights on both faces. Add a broken edge wherever the opening reveals wall thickness.",
+          "zh": "在外墙转角画一条水平线，比较两面砖缝的高度。用真实断边接住看得到厚度的缺口。",
+          "ja": "壁の出隅をまたいで水平線を引き、両面の目地の高さを比べる。壁の厚みが見える穴には欠けた断面を作る。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-brown-mud-leaves-01",
+    "kind": "catalog",
+    "type": "texture",
+    "title": {
+      "en": "Brown Mud Leaves 01",
+      "zh": "落叶泥地",
+      "ja": "落ち葉の積もる泥地 01"
+    },
+    "summary": {
+      "en": "Damp leaf litter at ground level for softening the shoulder of a woodland path.",
+      "zh": "贴地近景的潮湿落叶底层。适合给林间小径的路肩留出柔软边缘。",
+      "ja": "地面近くから撮る湿った落ち葉の層。森の小道と路肩の境目を柔らかくなじませる。"
+    },
+    "categories": [
+      "materials",
+      "asset-libraries"
+    ],
+    "tags": [
+      "Poly Haven",
+      "PBR",
+      "贴图",
+      "mud",
+      "leaves",
+      "泥地",
+      "落叶",
+      "Rob Tuytel"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Rob Tuytel",
+        "url": "https://polyhaven.com/a/brown_mud_leaves_01"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-forest-ground-04",
+      "ph-fern-02"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 1.3 m across. Set the UV scale to the area covered. Read roughness and normal maps as data.",
+          "zh": "原页标注宽1.3 米。按实际覆盖范围定 UV 比例，粗糙度和法线按数据读取。",
+          "ja": "配布元によると幅は 1.3 m。貼る範囲の実寸に合わせて UV の縮尺を調整する。ラフネスと法線のマップは非カラーデータとして読み込む。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Scale against a loose leaf. Disable the colour map and check whether grazing reflections still distinguish wet soil from dry leaves.",
+          "zh": "放一片独立叶片校准尺寸，关掉颜色图只看掠射反光，确认湿泥与枯叶能区分。",
+          "ja": "葉を 1 枚置いて大きさを合わせる。カラーマップを外し、浅い角度での反射だけで湿った土と乾いた葉を見分けられるか確かめる。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-chinese-cedar-bark",
+    "kind": "catalog",
+    "type": "texture",
+    "title": {
+      "en": "Chinese Cedar Bark",
+      "zh": "杉树皮",
+      "ja": "チャイニーズシダーの樹皮"
+    },
+    "summary": {
+      "en": "Long bark furrows for medium close views of a trunk. Follow the main stem and branch directions.",
+      "zh": "树干中近景的纵向树皮纹理。让纹理顺着主干和分枝走向生长。",
+      "ja": "幹に寄ったときに見える縦長の溝。主幹と枝の伸びる方向に樹皮の筋を沿わせる。"
+    },
+    "categories": [
+      "materials",
+      "asset-libraries"
+    ],
+    "tags": [
+      "Poly Haven",
+      "PBR",
+      "贴图",
+      "bark",
+      "cedar",
+      "树皮",
+      "杉木",
+      "Charlotte Baglioni"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Charlotte Baglioni",
+        "url": "https://polyhaven.com/a/chinese_cedar_bark"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-dead-tree-trunk",
+      "ph-fir-tree-01"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 2.3 m across. Set the UV scale to the area covered. Read roughness and normal maps as data.",
+          "zh": "原页标注宽2.3 米。按实际覆盖范围定 UV 比例，粗糙度和法线按数据读取。",
+          "ja": "配布元によると幅は 2.3 m。貼る範囲の実寸に合わせて UV の縮尺を調整する。ラフネスと法線のマップは非カラーデータとして読み込む。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Orbit the trunk and a fork. Inspect the back seam and look for stretched fissures on the outside of the fork.",
+          "zh": "在圆柱和分叉处做一圈环拍。检查背缝有无跳变，分叉外侧裂纹有无被横向撑开。",
+          "ja": "幹と枝の分かれ目を一周する。裏側の継ぎ目を調べ、分岐の外側でひび割れが引き伸ばされていないかを見る。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-clay-roof-tiles-02",
+    "kind": "catalog",
+    "type": "texture",
+    "title": {
+      "en": "Clay Roof Tiles 02",
+      "zh": "陶土屋瓦 02",
+      "ja": "粘土瓦 02"
+    },
+    "summary": {
+      "en": "Clay tile courses for medium or wide roof views. A row of individual profiles at the eaves can carry the outline.",
+      "zh": "中远景屋坡上的陶瓦行列。沿檐口补一排立体瓦片，可兼顾屋面和轮廓。",
+      "ja": "中景や遠景で屋根の瓦の列を表現する。軒先に 1 列だけ立体の瓦を並べると輪郭が出る。"
+    },
+    "categories": [
+      "materials",
+      "asset-libraries"
+    ],
+    "tags": [
+      "Poly Haven",
+      "PBR",
+      "贴图",
+      "clay",
+      "roof",
+      "瓦片",
+      "屋顶",
+      "Amal Kumar"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Amal Kumar",
+        "url": "https://polyhaven.com/a/clay_roof_tiles_02"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-clay-roof-tiles",
+      "sketchfab-old-tiles-01"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 2.5 m across. Set the UV scale to the area covered. Read roughness and normal maps as data.",
+          "zh": "原页标注宽2.5 米。按实际覆盖范围定 UV 比例，粗糙度和法线按数据读取。",
+          "ja": "配布元によると幅は 2.5 m。貼る範囲の実寸に合わせて UV の縮尺を調整する。ラフネスと法線のマップは非カラーデータとして読み込む。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Count rows from ridge to eaves on equal roof runs. Inspect overlap shadows from the side to catch a reversed tile direction.",
+          "zh": "从屋脊数到檐口，检查两坡同一进深的瓦行数。侧看搭接阴影，避免上下倒铺。",
+          "ja": "奥行きの等しい屋根面で棟から軒までの段数を比べる。横から重なりの影を見て、瓦を逆向きに葺いていないか確認する。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-coast-rocks-03",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Coast Rocks 03",
+      "zh": "海岸岩石 03",
+      "ja": "海岸の岩場 03"
+    },
+    "summary": {
+      "en": "A rocky turn in the coast for medium and wide shots. Exposed ridges can separate near and distant water.",
+      "zh": "中远景海岸转折处的礁群。让几块突出水面的石脊划分前后水域。",
+      "ja": "海岸線の曲がり角を中景や遠景で捉えるときの岩場。水面から突き出す岩の稜線で手前と奥の水域を分ける。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling",
+      "environments"
+    ],
+    "tags": [
+      "Poly Haven",
+      "3D",
+      "模型",
+      "岩石",
+      "岸礁",
+      "shore",
+      "coast",
+      "Rico Cilliers",
+      "Rob Tuytel"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Rico Cilliers, Rob Tuytel",
+        "url": "https://polyhaven.com/a/coast_rocks_03"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-coastal-cliff-01",
+      "ph-rock-07"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 28.3 m across. Check import units and the bounds of the set before measuring any one part.",
+          "zh": "原页标注宽28.3 米。先核导入单位与整组边界，再量单件。",
+          "ja": "配布元によると幅は 28.3 m。個々の部品を測る前に、読み込み時の単位とセット全体の外寸を確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Set low and high tide levels and track along the shore. Check for light leaks, exposed undersides and water cutting through thin rims.",
+          "zh": "把水面分别升至低潮与高潮位置，沿岸横移。检查岩缝漏光、裸露底面和水面穿过薄边的情况。",
+          "ja": "干潮と満潮の水位で、海岸に沿ってカメラを移動する。隙間からの光漏れ、露出した底面、薄い縁を突き抜ける水面を確認する。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-concrete-road-barrier-02",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Concrete Road Barrier 02",
+      "zh": "混凝土隔离墩",
+      "ja": "コンクリート製の道路分離柵 02"
+    },
+    "summary": {
+      "en": "A road divider for medium street views. Gaps between sections help establish passing speed and distance.",
+      "zh": "街道中景的道路分隔物。用间断排列给过往车辆提供速度和距离参照。",
+      "ja": "街路を中景で捉えるときの分離柵。区間ごとの切れ目が通過速度と距離の目安になる。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "Poly Haven",
+      "3D",
+      "模型",
+      "road",
+      "barrier",
+      "隔离墩",
+      "交通",
+      "Amal Kumar"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Amal Kumar",
+        "url": "https://polyhaven.com/a/concrete_road_barrier_02"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-worn-asphalt",
+      "tevy-hatchback"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 1.6 m across. Check import units and the bounds of the set before measuring any one part.",
+          "zh": "原页标注宽1.6 米。先核导入单位与整组边界，再量单件。",
+          "ja": "配布元によると幅は 1.6 m。個々の部品を測る前に、読み込み時の単位とセット全体の外寸を確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Place three sections on a cambered lane and inspect ground contact from below eye level. Pass a proxy car through the narrowest gap to test clearance.",
+          "zh": "沿有横坡的车道排列三段，贴地检查底面接触。让代理车通过最窄缺口，确认净宽。",
+          "ja": "横断勾配のある車線に 3 区間並べ、目線より低い位置から接地を確認する。一番狭い隙間に仮の車両モデルを通し、余裕を測る。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-corrugated-iron-03",
+    "kind": "catalog",
+    "type": "texture",
+    "title": {
+      "en": "Corrugated Iron 03",
+      "zh": "波纹铁皮 03",
+      "ja": "波トタン 03"
+    },
+    "summary": {
+      "en": "Corrugated iron for shed roofs and temporary fencing in medium shots. Blend rust along runoff paths.",
+      "zh": "中景棚顶或围挡的波纹铁皮，可与锈蚀版混合表现雨水流痕。",
+      "ja": "中景に映る小屋の屋根や仮囲いに。雨水が流れる筋に沿って錆を重ねる。"
+    },
+    "categories": [
+      "materials",
+      "asset-libraries"
+    ],
+    "tags": [
+      "Poly Haven",
+      "PBR",
+      "贴图",
+      "corrugation",
+      "metal",
+      "铁皮",
+      "波纹",
+      "Charlotte Baglioni"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Charlotte Baglioni",
+        "url": "https://polyhaven.com/a/corrugated_iron_03"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-rusty-corrugated-iron",
+      "ph-box-profile-metal-sheet"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 2 m across. Set the UV scale to the area covered. Read roughness and normal maps as data.",
+          "zh": "原页标注宽2 米。按实际覆盖范围定 UV 比例，粗糙度和法线按数据读取。",
+          "ja": "配布元によると幅は 2 m。貼る範囲の実寸に合わせて UV の縮尺を調整する。ラフネスと法線のマップは非カラーデータとして読み込む。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Run the corrugations downslope and pan slowly. Inspect texture filtering and normal strength if moving bands appear in the distance.",
+          "zh": "先让波纹顺坡排水，再做慢速平移。若远端出现移动条带，检查纹理过滤和法线细节强度。",
+          "ja": "波目を屋根の傾斜に沿わせ、ゆっくりパンする。遠くで帯状の模様が動き出したら、テクスチャのフィルタリングと法線マップの強さを見直す。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-dark-rock",
+    "kind": "catalog",
+    "type": "texture",
+    "title": {
+      "en": "Dark Rock",
+      "zh": "深色岩石",
+      "ja": "暗色の岩肌"
+    },
+    "summary": {
+      "en": "A dark rock finish for medium close shots. Use the rock form for broad tonal changes and the material for fine cracks.",
+      "zh": "暗色岩面的中近景覆盖层。把大块明暗交给岩体转折，细裂纹交给材质。",
+      "ja": "やや近くから撮る暗い岩の表面に。大きな明暗の変化は岩の形で、細いひびはマテリアルで表す。"
+    },
+    "categories": [
+      "materials",
+      "asset-libraries"
+    ],
+    "tags": [
+      "Poly Haven",
+      "PBR",
+      "贴图",
+      "rock",
+      "stone",
+      "岩石",
+      "暗色石材",
+      "Amal Kumar"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Amal Kumar",
+        "url": "https://polyhaven.com/a/dark_rock"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-rock-face-01",
+      "ph-rock-boulder-dry"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 2.4 m in height. Set the UV scale to the area covered. Read roughness and normal maps as data.",
+          "zh": "原页标注高2.4 米。按实际覆盖范围定 UV 比例，粗糙度和法线按数据读取。",
+          "ja": "配布元によると高さは 2.4 m。貼る範囲の実寸に合わせて UV の縮尺を調整する。ラフネスと法線のマップは非カラーデータとして読み込む。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Light a tilted rock from the side. Lock exposure, disable the colour map and compare the direction of grooves with cast shadows.",
+          "zh": "在一块倾斜岩面上用侧光拍摄。锁定曝光后关闭颜色图，确认凹槽朝向与投影一致。",
+          "ja": "傾けた岩に横から光を当てる。露出を固定してカラーマップを外し、溝の向きと落ちる影の向きを比べる。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-dead-tree-trunk",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Dead Tree Trunk",
+      "zh": "枯树干",
+      "ja": "枯れ木の幹"
+    },
+    "summary": {
+      "en": "A fallen or standing dead trunk for a medium close forest edge. Use it to interrupt the ground plane.",
+      "zh": "林缘的倒木或枯干，适合中近景横向构图和地面遮挡。",
+      "ja": "森の縁をやや近くから撮るときの倒木や立ち枯れの幹。平坦な地面の見え方に変化をつける。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling",
+      "environments"
+    ],
+    "tags": [
+      "Poly Haven",
+      "3D",
+      "模型",
+      "deadwood",
+      "vegetation",
+      "树干",
+      "枯木",
+      "Rob Tuytel"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Rob Tuytel",
+        "url": "https://polyhaven.com/a/dead_tree_trunk"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-root-cluster-01",
+      "ph-chinese-cedar-bark"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 3.1 m across. Check import units and the bounds of the set before measuring any one part.",
+          "zh": "原页标注宽3.1 米。先核导入单位与整组边界，再量单件。",
+          "ja": "配布元によると幅は 3.1 m。個々の部品を測る前に、読み込み時の単位とセット全体の外寸を確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Dolly low along the trunk and inspect gaps at each support point. Seat it in soil or small branches so it bears weight somewhere.",
+          "zh": "沿树干低位推镜，核对每个支撑点与地表的空隙。补土或小枝，避免主干全长悬空。",
+          "ja": "幹に沿って低い位置からカメラを走らせ、支点ごとに地面との隙間を見る。土や小枝に幹を載せ、重みを支える箇所を作る。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-exterior-aircon-unit",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Exterior Aircon Unit",
+      "zh": "空调室外机",
+      "ja": "エアコンの室外機"
+    },
+    "summary": {
+      "en": "A scale cue on apartment facades in medium shots. Stagger the units and leave space for service lines.",
+      "zh": "住宅立面的中景尺度参照。错开楼层上的外机位置，给管线留出走向。",
+      "ja": "集合住宅の外壁を中景で撮る際の大きさの目安。各階の設置位置をずらし、配管を通す余白を残す。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling",
+      "environments"
+    ],
+    "tags": [
+      "Poly Haven",
+      "3D",
+      "模型",
+      "air conditioner",
+      "architecture",
+      "空调",
+      "空调外机",
+      "Monsta3D"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Monsta3D",
+        "url": "https://polyhaven.com/a/exterior_aircon_unit"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-modular-urban-apartments-facade",
+      "ph-modular-pipes-plastic-01"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 1.8 m across. Check import units and the bounds of the set before measuring any one part.",
+          "zh": "原页标注宽1.8 米。先核导入单位与整组边界，再量单件。",
+          "ja": "配布元によると幅は 1.8 m。個々の部品を測る前に、読み込み時の単位とセット全体の外寸を確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "View from street level. Check that the feet rest on brackets and the fan faces out. Trace the pipe shadow to its wall entry.",
+          "zh": "从楼下斜看，确认机脚压在托架上，风扇朝外。将管线接入墙体后检查阴影有没有断开。",
+          "ja": "通りから見上げ、脚が架台に載り、ファンが外を向いているか確かめる。配管の影を壁の引き込み口までたどる。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-fern-02",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Fern 02",
+      "zh": "蕨类植物 02",
+      "ja": "シダ 02"
+    },
+    "summary": {
+      "en": "Foreground ferns for near-camera parallax. Let fronds of different lengths pass the frame edge.",
+      "zh": "近景林下前景遮挡。让不同长度的蕨叶从画面边缘掠过，增强移动视差。",
+      "ja": "カメラの近くを横切るシダで視差を出す。長さの異なる葉が画面の縁をかすめるように置く。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling",
+      "environments"
+    ],
+    "tags": [
+      "Poly Haven",
+      "3D",
+      "模型",
+      "fern",
+      "vegetation",
+      "蕨类",
+      "林下",
+      "Rico Cilliers",
+      "Rob Tuytel"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Rico Cilliers, Rob Tuytel",
+        "url": "https://polyhaven.com/a/fern_02"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-forest-ground-04",
+      "ph-periwinkle-plant"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 2 m across. Check import units and the bounds of the set before measuring any one part.",
+          "zh": "原页标注宽2 米。先核导入单位与整组边界，再量单件。",
+          "ja": "配布元によると幅は 2 m。個々の部品を測る前に、読み込み時の単位とセット全体の外寸を確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "View frond backs against a bright sky. Compare a still and a motion-blurred frame for dark backs, rectangular borders or flickering leaflets.",
+          "zh": "在亮天背景前观察叶背，比较静帧与运动模糊。检查细叶是否变黑、露出矩形边或逐帧闪烁。",
+          "ja": "明るい空を背に葉の裏を見る。静止画とモーションブラーをかけたフレームを見比べ、裏面の黒ずみ、矩形の縁、小葉のちらつきを探す。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-fir-tree-01",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Fir Tree 01",
+      "zh": "冷杉 01",
+      "ja": "モミの木 01"
+    },
+    "summary": {
+      "en": "An evergreen for medium and wide hillsides. Vary height and heading while keeping small gaps in the canopy.",
+      "zh": "山坡中远景常绿乔木。混合树高和朝向，保留林冠与天空之间的细小缺口。",
+      "ja": "丘陵を中景や遠景で撮るときの常緑樹。高さと向きにばらつきを持たせ、樹冠には小さな隙間を残す。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling",
+      "environments"
+    ],
+    "tags": [
+      "Poly Haven",
+      "3D",
+      "模型",
+      "fir",
+      "evergreen",
+      "vegetation",
+      "冷杉",
+      "针叶林",
+      "Rico Cilliers",
+      "Rob Tuytel"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Rico Cilliers, Rob Tuytel",
+        "url": "https://polyhaven.com/a/fir_tree_01"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-pine-tree-01",
+      "ph-pine-sapling-small"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 26.7 m across. Check import units and the bounds of the set before measuring any one part.",
+          "zh": "原页标注宽26.7 米。先核导入单位与整组边界，再量单件。",
+          "ja": "配布元によると幅は 26.7 m。個々の部品を測る前に、読み込み時の単位とセット全体の外寸を確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Measure one tree from root to tip. At the farthest planned distance, track against the light and check the needles for black clumps or bright speckles.",
+          "zh": "单独量一株从根到梢的高度。放到预计最远位置，逆光横移，观察针叶是否结成黑团或闪成亮点。",
+          "ja": "木を 1 本選び、根元から梢までの高さを測る。予定している最遠の距離で逆光を受けながらカメラを移動し、針葉が黒い塊や光の粒に見えないか確かめる。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-forest-ground-04",
+    "kind": "catalog",
+    "type": "texture",
+    "title": {
+      "en": "Forest Ground 04",
+      "zh": "林地落叶层 04",
+      "ja": "森の地表 04"
+    },
+    "summary": {
+      "en": "A woodland floor for medium close views. Fade leaf litter into bare ground near roots and along footpaths.",
+      "zh": "中近景林地的落叶与腐殖层。可在树根周围渐变为裸土，留出脚步路径。",
+      "ja": "やや寄ったカット向きの林床。木の根の周りや小道に沿って落ち葉を薄くし、地面をのぞかせる。"
+    },
+    "categories": [
+      "materials",
+      "asset-libraries"
+    ],
+    "tags": [
+      "Poly Haven",
+      "PBR",
+      "贴图",
+      "leaf litter",
+      "soil",
+      "林地",
+      "落叶",
+      "Rico Cilliers",
+      "Rob Tuytel"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Rico Cilliers, Rob Tuytel",
+        "url": "https://polyhaven.com/a/forest_ground_04"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-pine-roots",
+      "ph-brown-mud-leaves-01"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 3.2 m across. Set the UV scale to the area covered. Read roughness and normal maps as data.",
+          "zh": "原页标注宽3.2 米。按实际覆盖范围定 UV 比例，粗糙度和法线按数据读取。",
+          "ja": "配布元によると幅は 3.2 m。貼る範囲の実寸に合わせて UV の縮尺を調整する。ラフネスと法線のマップは非カラーデータとして読み込む。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Track through three repeats along a path. Mark any recurring bright leaves, offset the mapping in patches and recheck the root transitions.",
+          "zh": "沿小径平移三个重复周期，标记反复出现的亮叶。分区改变贴图偏移，复查根部过渡。",
+          "ja": "小道に沿ってテクスチャ 3 回分を移動する。繰り返し現れる明るい葉に印を付け、区画ごとにマッピングをずらして根元のなじみを再確認する。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-grass-medium-02",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Grass Medium 02",
+      "zh": "中等草丛 02",
+      "ja": "中丈の草むら 02"
+    },
+    "summary": {
+      "en": "Clumps for a grassy slope in medium shots. Thin them towards the shoulder to reveal the path.",
+      "zh": "中景草坡上的局部草簇。沿路肩降低密度，比均匀铺满更容易读出小径。",
+      "ja": "中景の草地の斜面に置く草の株。路肩に近づくにつれてまばらにし、小道を際立たせる。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling",
+      "environments"
+    ],
+    "tags": [
+      "Poly Haven",
+      "3D",
+      "模型",
+      "grass",
+      "vegetation",
+      "草丛",
+      "草地",
+      "Rico Cilliers"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Rico Cilliers",
+        "url": "https://polyhaven.com/a/grass_medium_02"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-grass-medium-01",
+      "ph-shrub-01"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 3.6 m across. Check import units and the bounds of the set before measuring any one part.",
+          "zh": "原页标注宽3.6 米。先核导入单位与整组边界，再量单件。",
+          "ja": "配布元によると幅は 3.6 m。個々の部品を測る前に、読み込み時の単位とセット全体の外寸を確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Distribute clumps across a break in slope and inspect roots from the side. Check an overhead frame for repeated rows of identical headings.",
+          "zh": "把草簇沿坡折处排开，侧看根部是否离地。用俯视图排查成排重复的方向。",
+          "ja": "斜面の傾きが変わるところに株を散らし、横から根元を見る。真上からも確認し、同じ向きの株が列になっていないか調べる。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-industrial-pastic-container",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Industrial Plastic Container",
+      "zh": "工业塑料容器",
+      "ja": "工業用プラスチック容器"
+    },
+    "summary": {
+      "en": "An industrial container for medium close workshop shots. A broad reflection card helps compare plastic against nearby metal.",
+      "zh": "车间中近景的塑料容器。用大面积反射卡检查塑料与旁边金属的光泽差异。",
+      "ja": "工場内でやや寄って撮る容器。幅広い反射板を映し込み、プラスチックと隣の金属の光沢を比べる。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "Poly Haven",
+      "3D",
+      "模型",
+      "plastic",
+      "container",
+      "工业容器",
+      "道具",
+      "Galo Benivegna"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Galo Benivegna",
+        "url": "https://polyhaven.com/a/industrial_pastic_container"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-plastic-crate-01",
+      "ph-modular-industrial-pipes-01"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 0.6 m across. Check import units and the bounds of the set before measuring any one part.",
+          "zh": "原页标注宽0.6 米。先核导入单位与整组边界，再量单件。",
+          "ja": "配布元によると幅は 0.6 m。個々の部品を測る前に、読み込み時の単位とセット全体の外寸を確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Move a softbox and follow the highlight across the handle and corners. Check the base orientation when placing the container on the floor.",
+          "zh": "转动柔光箱，观察高光通过把手和转角时有没有突然断开。摆在地上时检查底部朝向。",
+          "ja": "ソフトボックスを動かし、取っ手や角を渡るハイライトを追う。床に置くときは底面の向きも確認する。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-island-tree-01",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Island Tree 01",
+      "zh": "海岛树木 01",
+      "ja": "島の木 01"
+    },
+    "summary": {
+      "en": "A coastal canopy for medium or long views. Hide a terrain join behind the trunk and frame branches against bright water.",
+      "zh": "海岸中远景的孤立树冠。用树干遮住地表拼接处，在亮水面前读出枝隙。",
+      "ja": "海辺の中景や遠景に広がる樹冠。幹で地形の継ぎ目を隠し、明るい水面を背景に枝を見せる。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling",
+      "environments"
+    ],
+    "tags": [
+      "Poly Haven",
+      "3D",
+      "模型",
+      "island",
+      "vegetation",
+      "海岛",
+      "树木",
+      "Rico Cilliers",
+      "Rob Tuytel"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Rico Cilliers, Rob Tuytel",
+        "url": "https://polyhaven.com/a/island_tree_01"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-coast-rocks-03",
+      "ph-tree-small-02"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 12.5 m across. Check import units and the bounds of the set before measuring any one part.",
+          "zh": "原页标注宽12.5 米。先核导入单位与整组边界，再量单件。",
+          "ja": "配布元によると幅は 12.5 m。個々の部品を測る前に、読み込み時の単位とセット全体の外寸を確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Inspect the canopy from the front and side. Orbit the camera and watch for leaves disappearing from backface culling.",
+          "zh": "在正面和侧面各检查一次树冠剪影。偏转镜头时留意同一叶片会不会因单面剔除突然消失。",
+          "ja": "正面と側面から樹冠を確かめる。カメラで木の周りを回り、背面カリングで葉が消えないか見る。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-kloofendal-48d-partly-cloudy-puresky",
+    "kind": "catalog",
+    "type": "hdri",
+    "title": {
+      "en": "Kloofendal 48d Partly Cloudy (Pure Sky)",
+      "zh": "多云天空 · Kloofendal",
+      "ja": "Kloofendal 48d · 晴れ時々曇り（空のみ）"
+    },
+    "summary": {
+      "en": "A clouded sky for medium product shots and exterior reflections. Add local surroundings below the horizon.",
+      "zh": "无地面多云天光，适合中景产品和外景反射测试。地平线以内另布景。",
+      "ja": "中景の商品撮影や屋外の映り込みに使う雲のある空。地平線より下には周囲の風景を別に配置する。"
+    },
+    "categories": [
+      "rendering",
+      "environments",
+      "asset-libraries"
+    ],
+    "tags": [
+      "Poly Haven",
+      "HDRI",
+      "环境光",
+      "sky",
+      "lighting",
+      "日光",
+      "天空",
+      "Greg Zaal",
+      "Jarod Guest"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Greg Zaal, Jarod Guest",
+        "url": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-wooden-crate-01"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listed range is 21 EV and the white balance is 5400 K. Use the floating-point environment map to preserve highlights.",
+          "zh": "原页标注 21 EV、白平衡 5400 K。选浮点环境图，保留高光范围。",
+          "ja": "公称ダイナミックレンジは 21 EV、ホワイトバランスは 5400 K。ハイライトの階調を保つため、浮動小数点の環境マップを使う。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Place grey and chrome spheres on a plane at fixed exposure. Rotate the sky and compare the cloud break, specular highlight and cast shadow directions.",
+          "zh": "固定曝光，把灰球和铬球放在同一地面。转动天空，确认云隙亮部、镜面高光和地面投影方向相符。",
+          "ja": "露出を固定し、同じ平面にグレーボールとクロームボールを置く。空を回転させ、雲の切れ間、鏡面ハイライト、地面に落ちる影の方向を比べる。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-modular-chainlink-fence",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Modular Chainlink Fence",
+      "zh": "铁丝网围栏",
+      "ja": "組み合わせ式の金網フェンス"
+    },
+    "summary": {
+      "en": "A chain-link screen for medium industrial views. Foreground posts give a strong speed cue.",
+      "zh": "中景工地的网状遮挡。利用近处的立柱交代运动速度。",
+      "ja": "工業地帯を中景で撮るときの透ける仕切り。手前の支柱が通り過ぎる速さで移動感を出せる。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling",
+      "environments"
+    ],
+    "tags": [
+      "Poly Haven",
+      "3D",
+      "模型",
+      "fence",
+      "wire",
+      "architecture",
+      "铁丝网",
+      "围栏",
+      "Amal Kumar",
+      "James Ray Cock"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Amal Kumar, James Ray Cock",
+        "url": "https://polyhaven.com/a/modular_chainlink_fence"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-modular-electricity-poles",
+      "ph-concrete-road-barrier-02"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 8.1 m across. Check import units and the bounds of the set before measuring any one part.",
+          "zh": "原页标注宽8.1 米。先核导入单位与整组边界，再量单件。",
+          "ja": "配布元によると幅は 8.1 m。個々の部品を測る前に、読み込み時の単位とセット全体の外寸を確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Join two straight sections at a corner and check for duplicate posts. Track sideways at delivery resolution to catch moiré and broken wires.",
+          "zh": "拼接两段直线和一个拐角，检查重复立柱。按交付分辨率侧移，寻找网格摩尔纹与断线。",
+          "ja": "直線部を 2 本、角でつなぎ、支柱が重複していないか見る。納品解像度で横移動を再生し、モアレや線の途切れを確認する。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-modular-electric-cables",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Modular Electric Cables",
+      "zh": "电力线缆",
+      "ja": "組み合わせ式の架空電線"
+    },
+    "summary": {
+      "en": "Cable modules to connect successive utility poles in a medium street view.",
+      "zh": "街道中景的架空线组，适合串联前后两排线杆。",
+      "ja": "街路の中景に並ぶ電柱をつなぐ電線パーツ。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "Poly Haven",
+      "3D",
+      "模型",
+      "cables",
+      "power",
+      "电缆",
+      "架空线",
+      "Kuutti Siitonen"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Kuutti Siitonen",
+        "url": "https://polyhaven.com/a/modular_electric_cables"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-modular-electricity-poles",
+      "ph-power-box-01"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 2.1 m across. Check import units and the bounds of the set before measuring any one part.",
+          "zh": "原页标注宽2.1 米。先核导入单位与整组边界，再量单件。",
+          "ja": "配布元によると幅は 2.1 m。個々の部品を測る前に、読み込み時の単位とセット全体の外寸を確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Raise one attachment and check that cable ends stay on the insulators. Replay against the light for intermittent loss of the thinnest lines.",
+          "zh": "移高一端挂点，观察线头是否仍贴住绝缘子。逆光回放时检查最细的线是否间歇消失。",
+          "ja": "片方の取付点を上げても線の端ががいしから外れないか確かめる。逆光で再生し、最も細い線が断続的に消えないか見る。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-modular-electricity-poles",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Modular Electricity Poles",
+      "zh": "输电线杆",
+      "ja": "組み合わせ式の電柱"
+    },
+    "summary": {
+      "en": "Repeated vertical landmarks for a wide road view. Spacing and perspective establish depth.",
+      "zh": "道路远景的重复竖向标志。用杆间距离和透视收束表现路的纵深。",
+      "ja": "道路の遠景に規則的に立つ縦の目印。間隔と遠近感で道の奥行きを示す。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "Poly Haven",
+      "3D",
+      "模型",
+      "power",
+      "utility pole",
+      "输电",
+      "电杆",
+      "James Ray Cock"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · James Ray Cock",
+        "url": "https://polyhaven.com/a/modular_electricity_poles"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-modular-electric-cables",
+      "tevy-power-pylon"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 13.1 m across. Check import units and the bounds of the set before measuring any one part.",
+          "zh": "原页标注宽13.1 米。先核导入单位与整组边界，再量单件。",
+          "ja": "配布元によると幅は 13.1 m。個々の部品を測る前に、読み込み時の単位とセット全体の外寸を確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Place three poles along a grade. Check footing and plumb for each pole, then inspect cable continuity across both spans.",
+          "zh": "按道路坡度布三根杆，逐根核对底座与垂直方向。检查两跨之间的电线端点是否连续。",
+          "ja": "坂道に沿って電柱を 3 本置く。1 本ずつ接地と鉛直を確かめ、2 区間にわたって電線が途切れずにつながるか確認する。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-modular-factory-facade",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Modular Factory Facade",
+      "zh": "厂房立面",
+      "ja": "組み合わせ式の工場ファサード"
+    },
+    "summary": {
+      "en": "An industrial frontage for medium and wide views. Alternate bays and doors and allow space for interior dressing.",
+      "zh": "工业街区中远景的厂房外墙。交替开间与门洞，保留室内补景空间。",
+      "ja": "中景や遠景の工場正面に。柱間の壁と出入口を交互に配置し、内部に小道具を置く余地を残す。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling",
+      "environments"
+    ],
+    "tags": [
+      "Poly Haven",
+      "3D",
+      "模型",
+      "architecture",
+      "factory",
+      "厂房",
+      "工业建筑",
+      "James Ray Cock"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · James Ray Cock",
+        "url": "https://polyhaven.com/a/modular_factory_facade"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-box-profile-metal-sheet",
+      "ph-modular-industrial-pipes-01",
+      "tevy-factory-hall"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 53.3 m across. Check import units and the bounds of the set before measuring any one part.",
+          "zh": "原页标注宽53.3 米。先核导入单位与整组边界，再量单件。",
+          "ja": "配布元によると幅は 53.3 m。個々の部品を測る前に、読み込み時の単位とセット全体の外寸を確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Assemble two storeys and one corner. Look for coplanar flicker in side light and inspect the view through the widest doorway for a missing interior.",
+          "zh": "组装两层和一个转角，侧光下检查重面闪烁。通过最宽门洞确认后方有墙体或内部遮挡。",
+          "ja": "2 階分と角を 1 か所組む。側光で重なった面のちらつきを探し、最も幅の広い開口部から空っぽの内部が見えないか確かめる。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-modular-industrial-pipes-01",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Modular Industrial Pipes 01",
+      "zh": "工业管道 01",
+      "ja": "組み合わせ式の工業用配管 01"
+    },
+    "summary": {
+      "en": "Industrial pipe parts for medium close views. Bends and flanges lead the eye around a factory corner.",
+      "zh": "中近景的管廊零件。用弯头和法兰把视线带过厂房转角。",
+      "ja": "やや近くから撮る工場の配管部品。曲管やフランジで建物の角の先へ視線を導く。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "Poly Haven",
+      "3D",
+      "模型",
+      "pipe",
+      "industrial",
+      "管道",
+      "工业",
+      "Jorge Camacho"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Jorge Camacho",
+        "url": "https://polyhaven.com/a/modular_industrial_pipes_01"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-modular-factory-facade",
+      "ph-rusty-metal-02"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 2 m in height. Check import units and the bounds of the set before measuring any one part.",
+          "zh": "原页标注高2 米。先核导入单位与整组边界，再量单件。",
+          "ja": "配布元によると高さは 2 m。個々の部品を測る前に、読み込み時の単位とセット全体の外寸を確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Join a straight run and two elbows. Sight along the bore to check diameter, normals and seams. Look for floating flanges from the side.",
+          "zh": "拼一段直管和两个弯头，沿轴向检查内径、法线和接缝。侧看法兰有没有悬空。",
+          "ja": "直管 1 本とエルボ 2 個をつなぐ。管の軸に沿って内径、法線、継ぎ目を確かめ、横からフランジが浮いていないか見る。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-modular-pipes-plastic-01",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Modular Pipes Plastic 01",
+      "zh": "塑料管道 01",
+      "ja": "組み合わせ式の樹脂配管 01"
+    },
+    "summary": {
+      "en": "Plastic fittings for exterior drainage in a medium shot. Connect eaves or air-conditioning units to ground level.",
+      "zh": "中景外墙的排水管和转接件，可把空调、檐沟与地面连起来。",
+      "ja": "中景で外壁の排水を表す樹脂継手。軒どいやエアコンから地面まで管を通す。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "Poly Haven",
+      "3D",
+      "模型",
+      "pipe",
+      "plastic",
+      "水管",
+      "塑料管",
+      "Amal Kumar"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Amal Kumar",
+        "url": "https://polyhaven.com/a/modular_pipes_plastic_01"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-exterior-aircon-unit",
+      "ph-modular-urban-apartments-facade"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 0.9 m across. Check import units and the bounds of the set before measuring any one part.",
+          "zh": "原页标注宽0.9 米。先核导入单位与整组边界，再量单件。",
+          "ja": "配布元によると幅は 0.9 m。個々の部品を測る前に、読み込み時の単位とセット全体の外寸を確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Build an offset around a wall corner. Check fitting diameter, clearance from the wall and clamp placement.",
+          "zh": "在墙转角做一段高低差，检查接头口径、离墙间隙与支架落点。",
+          "ja": "壁の角を回り込むように管をずらしてつなぐ。継手の口径、壁との間隔、固定金具の位置を確かめる。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-modular-urban-apartments-facade",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Modular Urban Apartments Facade",
+      "zh": "城市住宅楼立面",
+      "ja": "組み合わせ式の集合住宅ファサード"
+    },
+    "summary": {
+      "en": "Apartment facades for medium or wide streetscapes. Vary bay combinations and dress nearby windows and balconies.",
+      "zh": "中远景城市街墙。用不同开间组合，另加近处窗内遮挡和阳台物件。",
+      "ja": "街並みを中景や遠景で捉えるときの集合住宅の外壁。間口の組み合わせを変え、手前の窓辺やバルコニーには小物を置く。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling",
+      "environments"
+    ],
+    "tags": [
+      "Poly Haven",
+      "3D",
+      "模型",
+      "architecture",
+      "facade",
+      "住宅",
+      "公寓",
+      "James Ray Cock"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · James Ray Cock",
+        "url": "https://polyhaven.com/a/modular_urban_apartments_facade"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-exterior-aircon-unit",
+      "ph-modular-pipes-plastic-01"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 51.5 m across. Check import units and the bounds of the set before measuring any one part.",
+          "zh": "原页标注宽51.5 米。先核导入单位与整组边界，再量单件。",
+          "ja": "配布元によると幅は 51.5 m。個々の部品を測る前に、読み込み時の単位とセット全体の外寸を確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Check storey height against a person. Move down the street to inspect hollow windows, floor seams and repeating facade details.",
+          "zh": "按人高核对单层高度。沿街慢推，检查窗后穿帮、楼层接缝及重复过强的外墙细节。",
+          "ja": "人の身長を基準に階高を確かめる。通りを進みながら、窓の奥の空洞、階ごとの継ぎ目、外壁の細部の繰り返しを見る。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-moon-rock-02",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Moon Rock 02",
+      "zh": "月岩 02",
+      "ja": "月の石 02"
+    },
+    "summary": {
+      "en": "A small rock for close relief studies. Rake it with a hard light and establish scene scale independently.",
+      "zh": "小型岩块的近景形体参考。用低角度硬光展示凹凸，场景尺寸另行标定。",
+      "ja": "近くで凹凸を観察するための小さな岩。低い角度から硬い光を当て、シーンの縮尺は別の基準で決める。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling",
+      "environments"
+    ],
+    "tags": [
+      "Poly Haven",
+      "3D",
+      "模型",
+      "stone",
+      "rock",
+      "岩石",
+      "石块",
+      "Greg Zaal",
+      "Jenelle van Heerden",
+      "Rico Cilliers"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Greg Zaal, Jenelle van Heerden, Rico Cilliers",
+        "url": "https://polyhaven.com/a/moon_rock_02"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-rock-07",
+      "ph-dark-rock"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 0.3 m across. Check import units and the bounds of the set before measuring any one part.",
+          "zh": "原页标注宽0.3 米。先核导入单位与整组边界，再量单件。",
+          "ja": "配布元によると幅は 0.3 m。個々の部品を測る前に、読み込み時の単位とセット全体の外寸を確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Orbit halfway at a low camera height. Inspect the back and base before exposing them. The asset name alone cannot establish geological composition.",
+          "zh": "绕低机位做半圈观察，检查背面与底部是否适合入镜。不要凭素材名称推断地质成分。",
+          "ja": "低いカメラ位置で半周し、背面や底面を画面に出せるか事前に確かめる。素材名だけでは岩石の組成は判断できない。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-painted-concrete",
+    "kind": "catalog",
+    "type": "texture",
+    "title": {
+      "en": "Painted Concrete",
+      "zh": "涂漆混凝土",
+      "ja": "塗装したコンクリート"
+    },
+    "summary": {
+      "en": "A painted finish for medium close views of piers or garage walls. Expose the substrate with a wear mask.",
+      "zh": "中近景桥墩或车库墙面的涂漆层，可用遮罩渐次露出基底。",
+      "ja": "橋脚や車庫の壁をやや近くから撮るときの塗装面。摩耗マスクを使って下地をのぞかせる。"
+    },
+    "categories": [
+      "materials",
+      "asset-libraries"
+    ],
+    "tags": [
+      "Poly Haven",
+      "PBR",
+      "贴图",
+      "paint",
+      "concrete",
+      "涂层",
+      "混凝土",
+      "Dario Barresi",
+      "Dimitrios Savva"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Dario Barresi, Dimitrios Savva",
+        "url": "https://polyhaven.com/a/painted_concrete"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-rough-plaster-broken",
+      "ph-concrete-road-barrier-02"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 2 m across. Set the UV scale to the area covered. Read roughness and normal maps as data.",
+          "zh": "原页标注宽2 米。按实际覆盖范围定 UV 比例，粗糙度和法线按数据读取。",
+          "ja": "配布元によると幅は 2 m。貼る範囲の実寸に合わせて UV の縮尺を調整する。ラフネスと法線のマップは非カラーデータとして読み込む。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Reflect the same window across two adjacent walls. Check that colour, roughness and relief line up around paint loss.",
+          "zh": "在相邻两面投射同一扇窗的反光。检查涂层破损处的颜色、粗糙度与凹凸能否对齐。",
+          "ja": "隣り合う壁に同じ窓を映し込み、塗装が剥がれた縁で色、ラフネス、凹凸の位置がそろうかを見る。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-periwinkle-plant",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Periwinkle Plant",
+      "zh": "蔓长春花",
+      "ja": "ツルニチニチソウ"
+    },
+    "summary": {
+      "en": "Close foreground groundcover to break sharp boundaries between stone, walls and soil.",
+      "zh": "近景地被植物，用小簇划开石缝、墙脚与裸土之间的硬边。",
+      "ja": "カメラのすぐ手前に置く地被植物。石と壁と土のくっきりした境目を和らげる。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling",
+      "environments"
+    ],
+    "tags": [
+      "Poly Haven",
+      "3D",
+      "模型",
+      "flower",
+      "vegetation",
+      "花草",
+      "地被",
+      "Amal Kumar"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Amal Kumar",
+        "url": "https://polyhaven.com/a/periwinkle_plant"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-rock-moss-set-01",
+      "ph-fern-02"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 1.2 m across. Check import units and the bounds of the set before measuring any one part.",
+          "zh": "原页标注宽1.2 米。先核导入单位与整组边界，再量单件。",
+          "ja": "配布元によると幅は 1.2 m。個々の部品を測る前に、読み込み時の単位とセット全体の外寸を確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Place three plants in a crack. Check stem contact and intersecting leaves, then backlight them to reveal white fringes.",
+          "zh": "在石缝里放三株，检查茎根接地和叶片穿插。背光拍一帧，观察叶缘有无白边。",
+          "ja": "隙間に 3 株置き、茎の根元が地面に付き、葉が互いに突き抜けていないか確かめる。逆光にして白い縁取りが出ないか見る。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-pine-roots",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Pine Roots",
+      "zh": "松树根",
+      "ja": "松の根"
+    },
+    "summary": {
+      "en": "Exposed roots for medium close shots. Follow the slope to suggest the depth of soil.",
+      "zh": "中近景的浅露树根。沿坡向伸出，可帮助观众读出土层厚度。",
+      "ja": "地面からのぞく、やや寄ったカット向きの木の根。斜面に沿って伸ばし、土の層の厚みを感じさせる。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling",
+      "environments"
+    ],
+    "tags": [
+      "Poly Haven",
+      "3D",
+      "模型",
+      "roots",
+      "vegetation",
+      "松根",
+      "树根",
+      "Rob Tuytel"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Rob Tuytel",
+        "url": "https://polyhaven.com/a/pine_roots"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-pine-tree-01",
+      "ph-forest-ground-04"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 1.9 m across. Check import units and the bounds of the set before measuring any one part.",
+          "zh": "原页标注宽1.9 米。先核导入单位与整组边界，再量单件。",
+          "ja": "配布元によると幅は 1.9 m。個々の部品を測る前に、読み込み時の単位とセット全体の外寸を確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Trace each root away from the trunk and taper it into the terrain. Side light reveals bright gaps beneath unsupported roots.",
+          "zh": "从树干向外逐段检查根系，确保末端逐渐没入地表。用侧光排查根下悬空亮缝。",
+          "ja": "幹から外に向けて 1 本ずつ根をたどり、先を徐々に地面へ潜らせる。側光を当て、浮いた根の下から光が漏れていないか探す。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-pine-sapling-small",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Pine Sapling Small",
+      "zh": "幼松",
+      "ja": "松の幼木"
+    },
+    "summary": {
+      "en": "A young pine layer for medium woodland views, bridging shrubs and mature trees.",
+      "zh": "中景林缘的低龄树层，可在灌木和高大松树间形成高度梯度。",
+      "ja": "森の中景で低木と成木の間をつなぐ若い松。高さに段階をつけられる。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling",
+      "environments"
+    ],
+    "tags": [
+      "Poly Haven",
+      "3D",
+      "模型",
+      "sapling",
+      "vegetation",
+      "松树",
+      "幼苗",
+      "Rico Cilliers",
+      "Rob Tuytel"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Rico Cilliers, Rob Tuytel",
+        "url": "https://polyhaven.com/a/pine_sapling_small"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-pine-tree-01",
+      "ph-shrub-01"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 2.6 m across. Check import units and the bounds of the set before measuring any one part.",
+          "zh": "原页标注宽2.6 米。先核导入单位与整组边界，再量单件。",
+          "ja": "配布元によると幅は 2.6 m。個々の部品を測る前に、読み込み時の単位とセット全体の外寸を確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Set one sapling before a mature pine and compare trunk width and branching. Check that branch tips remain distinct in a distant playback.",
+          "zh": "把一株放在成年松树前，比较树干粗细与分枝密度。远景回放时核对枝端不会熔成一团。",
+          "ja": "松の成木の前に 1 本立て、幹の太さと枝分かれを比べる。遠景で再生し、枝先が重なってつぶれずに見えるか確かめる。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-plastic-crate-01",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Plastic Crate 01",
+      "zh": "塑料箱 01",
+      "ja": "プラスチック製の通い箱 01"
+    },
+    "summary": {
+      "en": "Reusable crates for medium close shots. Stacked rims and bases can imply weight through contact.",
+      "zh": "中近景周转箱。成摞排列时，箱口与底部的接触能体现重量。",
+      "ja": "やや寄ったカットに使う通い箱。積み重ねたときに箱の縁と上の箱の底を接触させて重みを出す。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "Poly Haven",
+      "3D",
+      "模型",
+      "plastic",
+      "crate",
+      "塑料箱",
+      "仓储",
+      "PierreB3D"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · PierreB3D",
+        "url": "https://polyhaven.com/a/plastic_crate_01"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-industrial-pastic-container",
+      "ph-wooden-crate-01"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 0.4 m across. Check import units and the bounds of the set before measuring any one part.",
+          "zh": "原页标注宽0.4 米。先核导入单位与整组边界，再量单件。",
+          "ja": "配布元によると幅は 0.4 m。個々の部品を測る前に、読み込み時の単位とセット全体の外寸を確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Stack three crates. Frame the lowest rim closely to check gaps, intersections and contact shadows.",
+          "zh": "竖直堆三层，在最低层箱沿贴近拍摄，检查间隙、相互穿透和接触阴影。",
+          "ja": "3 箱積み、最下段の縁にカメラを寄せる。隙間、食い込み、接触影を点検する。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-power-box-01",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Power Box 01",
+      "zh": "配电箱 01",
+      "ja": "配電盤 01"
+    },
+    "summary": {
+      "en": "A wall-mounted electrical prop for close views of a hinged door in a tight space.",
+      "zh": "近景墙面配电道具，可用箱门开启表现狭小空间和铰链运动。",
+      "ja": "壁掛け式の配電盤。狭い空間で扉の開閉を近くから捉えるのに向く。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "Poly Haven",
+      "3D",
+      "模型",
+      "electrical",
+      "cabinet",
+      "配电箱",
+      "五金",
+      "Rico Cilliers",
+      "Yann Kervran"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Rico Cilliers, Yann Kervran",
+        "url": "https://polyhaven.com/a/power_box_01"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-modular-electric-cables",
+      "ph-modular-factory-facade"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 0.5 m in height. Check import units and the bounds of the set before measuring any one part.",
+          "zh": "原页标注高0.5 米。先核导入单位与整组边界，再量单件。",
+          "ja": "配布元によると高さは 0.5 m。個々の部品を測る前に、読み込み時の単位とセット全体の外寸を確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Identify surviving rig controls after import. Swing the door partway around its hinge and check clearance from the casing, wall and cables.",
+          "zh": "先确认导入后保留了哪些控制器。以铰链为轴试开半扇门，核对内壁、墙面与线缆净空。",
+          "ja": "読み込み後も使えるリグのコントローラーを確認する。ちょうつがいを軸に扉を途中まで開け、筐体、壁、ケーブルと干渉しないか見る。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-rock-07",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Rock 07",
+      "zh": "岩块 07",
+      "ja": "岩 07"
+    },
+    "summary": {
+      "en": "A foreground stone for path edges. Use its silhouette where the ground texture runs out of relief.",
+      "zh": "前景孤石或路径边缘的点缀。让实物轮廓接替地面纹理的细节。",
+      "ja": "小道の縁に置く前景の石。地表のテクスチャだけでは起伏が見えにくいところに石の輪郭を加える。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling",
+      "environments"
+    ],
+    "tags": [
+      "Poly Haven",
+      "3D",
+      "模型",
+      "rock",
+      "stone",
+      "岩石",
+      "碎石",
+      "Jenelle van Heerden"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Jenelle van Heerden",
+        "url": "https://polyhaven.com/a/rock_07"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-rock-ground-02",
+      "ph-rock-moss-set-01"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 0.3 m across. Check import units and the bounds of the set before measuring any one part.",
+          "zh": "原页标注宽0.3 米。先核导入单位与整组边界，再量单件。",
+          "ja": "配布元によると幅は 0.3 m。個々の部品を測る前に、読み込み時の単位とセット全体の外寸を確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Mark a ground line and rotate the stone onto stable contacts. Compare flat and grazing light to find leaks at the base.",
+          "zh": "标记一条地面线，旋转石块找到稳定支点。用平光与侧光对照，检查底边有没有漏光。",
+          "ja": "地面の高さに目印を付け、石を回転させて安定する支点を探す。平坦な照明とすれすれから差す光を比べ、底の光漏れを確認する。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-rock-boulder-dry",
+    "kind": "catalog",
+    "type": "texture",
+    "title": {
+      "en": "Rock Boulder Dry",
+      "zh": "干燥巨岩",
+      "ja": "乾いた大岩の表面"
+    },
+    "summary": {
+      "en": "Dry stone shading for medium close views of existing boulder geometry.",
+      "zh": "干燥岩面的中近景材质。用于给已有巨石几何增加纹理层次。",
+      "ja": "やや寄ったカットで、既存の大岩の形状に乾いた石の質感を与えるマテリアル。"
+    },
+    "categories": [
+      "materials",
+      "asset-libraries"
+    ],
+    "tags": [
+      "Poly Haven",
+      "PBR",
+      "贴图",
+      "rock",
+      "dry",
+      "岩石",
+      "干岩",
+      "Dimitrios Savva",
+      "Rico Cilliers"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Dimitrios Savva, Rico Cilliers",
+        "url": "https://polyhaven.com/a/rock_boulder_dry"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-rock-face-01",
+      "ph-dark-rock"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 1.8 m in height. Set the UV scale to the area covered. Read roughness and normal maps as data.",
+          "zh": "原页标注高1.8 米。按实际覆盖范围定 UV 比例，粗糙度和法线按数据读取。",
+          "ja": "配布元によると高さは 1.8 m。貼る範囲の実寸に合わせて UV の縮尺を調整する。ラフネスと法線のマップは非カラーデータとして読み込む。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Project onto an angular boulder. Sweep a light across both sides and check for jumps in cracks or normals at the join.",
+          "zh": "把贴图投到一块有转角的石体上。让光源扫过两面，检查裂纹方向和法线在接缝处是否突变。",
+          "ja": "角のある大岩に投影する。光を両面にわたって動かし、継ぎ目でひびや法線の向きが急に変わらないか見る。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-rock-face-01",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Rock Face 01",
+      "zh": "岩壁 01",
+      "ja": "岩壁 01"
+    },
+    "summary": {
+      "en": "A close rock face with a relief profile for lateral camera moves.",
+      "zh": "近景岩壁的轮廓与凹槽，适合贴壁平移展示视差。",
+      "ja": "近くを横移動するカメラで凹凸の輪郭を見せられる岩壁。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling",
+      "environments"
+    ],
+    "tags": [
+      "Poly Haven",
+      "3D",
+      "模型",
+      "rock",
+      "cliff",
+      "岩石",
+      "岩壁",
+      "Dario Barresi"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Dario Barresi",
+        "url": "https://polyhaven.com/a/rock_face_01"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-namaqualand-cliff-02",
+      "ph-rock-boulder-dry"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 7.1 m across. Check import units and the bounds of the set before measuring any one part.",
+          "zh": "原页标注宽7.1 米。先核导入单位与整组边界，再量单件。",
+          "ja": "配布元によると幅は 7.1 m。個々の部品を測る前に、読み込み時の単位とセット全体の外寸を確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Embed the rear in a hillside and inspect both ends of the camera move. Recess or cap any visible cut edges.",
+          "zh": "将背面埋入山体，从两个极端机位检查外沿。一旦看见截口，调整嵌入深度或补侧面。",
+          "ja": "背面を山肌に埋め、カメラ移動の始点と終点から両端を見る。切り口が見えたら、さらに埋め込むか面を張ってふさぐ。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-rock-ground-02",
+    "kind": "catalog",
+    "type": "texture",
+    "title": {
+      "en": "Rock Ground 02",
+      "zh": "碎岩地面 02",
+      "ja": "石混じりの地面 02"
+    },
+    "summary": {
+      "en": "A stony track for medium views. Scatter distinct rocks to preserve parallax at a lower camera height.",
+      "zh": "中景碎石路基，可与少量独立岩块混排，让贴地机位保留视差。",
+      "ja": "中景の石だらけの道に。カメラを下げても視差が残るよう、独立した石を散らす。"
+    },
+    "categories": [
+      "materials",
+      "asset-libraries"
+    ],
+    "tags": [
+      "Poly Haven",
+      "PBR",
+      "贴图",
+      "gravel",
+      "rock",
+      "岩石",
+      "碎石路",
+      "Rob Tuytel"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Rob Tuytel",
+        "url": "https://polyhaven.com/a/rock_ground_02"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-rock-07",
+      "ph-brick-gravel"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 3 m across. Set the UV scale to the area covered. Read roughness and normal maps as data.",
+          "zh": "原页标注宽3 米。按实际覆盖范围定 UV 比例，粗糙度和法线按数据读取。",
+          "ja": "配布元によると幅は 3 m。貼る範囲の実寸に合わせて UV の縮尺を調整する。ラフネスと法線のマップは非カラーデータとして読み込む。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Use a footprint or tyre to judge grain size. Roll a proxy wheel over the surface to identify bumps that warrant separate geometry.",
+          "zh": "用脚印或轮胎作标尺，检查地表碎石的粒径。让代理轮子滚过一遍，找出值得单独建模的凸起。",
+          "ja": "足跡かタイヤを基準に粒の大きさを判断する。仮の車輪を転がし、個別にモデリングすべき出っ張りを見つける。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-rock-moss-set-01",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Rock Moss Set 01",
+      "zh": "苔藓岩石组合 01",
+      "ja": "苔むした岩のセット 01"
+    },
+    "summary": {
+      "en": "Mossy stones for medium close views of a shaded bank.",
+      "zh": "中近景潮湿林地的苔藓石组，适合铺在少日照的坡脚。",
+      "ja": "日陰の土手をやや近くから撮るときの苔むした石。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling",
+      "environments"
+    ],
+    "tags": [
+      "Poly Haven",
+      "3D",
+      "模型",
+      "moss",
+      "rock",
+      "岩石",
+      "苔藓",
+      "Kless Gyzen"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Kless Gyzen",
+        "url": "https://polyhaven.com/a/rock_moss_set_01"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-forest-ground-04",
+      "ph-periwinkle-plant"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 8 m across. Check import units and the bounds of the set before measuring any one part.",
+          "zh": "原页标注宽8 米。先核导入单位与整组边界，再量单件。",
+          "ja": "配布元によると幅は 8 m。個々の部品を測る前に、読み込み時の単位とセット全体の外寸を確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Inspect moss orientation after scattering on a slope. Cull flips that bury the moss and break up repeated patches.",
+          "zh": "在坡面散布后逐个检查苔面朝向。避免随机翻转后所有苔藓埋进土里或相同斑点连续重复。",
+          "ja": "斜面に散布してから苔の向きを確認する。裏返って苔が埋もれた石を除き、同じ斑点が続かないよう配置を変える。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-root-cluster-01",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Root Cluster 01",
+      "zh": "树根簇 01",
+      "ja": "木の根のかたまり 01"
+    },
+    "summary": {
+      "en": "Exposed roots for a close eroded bank where soil meets fallen timber.",
+      "zh": "近景冲刷后的裸露根系，可在土坡断面与倒木之间形成过渡。",
+      "ja": "侵食された土手を近くから撮るための露出した根。土と倒木が接する場所に使える。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling",
+      "environments"
+    ],
+    "tags": [
+      "Poly Haven",
+      "3D",
+      "模型",
+      "roots",
+      "vegetation",
+      "树根",
+      "根簇",
+      "Jenelle van Heerden",
+      "Rico Cilliers"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Jenelle van Heerden, Rico Cilliers",
+        "url": "https://polyhaven.com/a/root_cluster_01"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-dead-tree-trunk",
+      "ph-tree-stump-01"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 4.1 m across. Check import units and the bounds of the set before measuring any one part.",
+          "zh": "原页标注宽4.1 米。先核导入单位与整组边界，再量单件。",
+          "ja": "配布元によると幅は 4.1 m。個々の部品を測る前に、読み込み時の単位とセット全体の外寸を確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Look through gaps in the roots for abruptly cut ends. Bury clipped sections while retaining some openings for light.",
+          "zh": "从根间空隙向后看，检查细根末端是否突然截平。把切口藏入土层，保留几处透光间隙。",
+          "ja": "根の隙間をのぞき、不自然に切れた端を探す。切り口を土に埋め、光の通る隙間を何か所か残す。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-rough-plaster-broken",
+    "kind": "catalog",
+    "type": "texture",
+    "title": {
+      "en": "Rough Plaster Broken",
+      "zh": "破损粗灰泥",
+      "ja": "剥がれた粗塗りのしっくい"
+    },
+    "summary": {
+      "en": "Rough plaster for medium close walls. Pair with exposed brick around damaged skirting or sills.",
+      "zh": "中近景的粗灰泥表面。搭配旧砖纹理，做墙裙和窗下剥落。",
+      "ja": "やや寄った壁面の粗いしっくい。傷んだ幅木や窓台の周りに、露出したレンガと組み合わせて使う。"
+    },
+    "categories": [
+      "materials",
+      "asset-libraries"
+    ],
+    "tags": [
+      "Poly Haven",
+      "PBR",
+      "贴图",
+      "plaster",
+      "wall",
+      "灰泥",
+      "墙面",
+      "Rob Tuytel"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Rob Tuytel",
+        "url": "https://polyhaven.com/a/rough_plaster_broken"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-broken-brick-wall",
+      "ph-painted-concrete"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 1.5 m across. Set the UV scale to the area covered. Read roughness and normal maps as data.",
+          "zh": "原页标注宽1.5 米。按实际覆盖范围定 UV 比例，粗糙度和法线按数据读取。",
+          "ja": "配布元によると幅は 1.5 m。貼る範囲の実寸に合わせて UV の縮尺を調整する。ラフネスと法線のマップは非カラーデータとして読み込む。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Sweep light across the peeling edge. Check for inverted height where raised plaster should sit above the brick.",
+          "zh": "让一束侧光跨过剥落边缘。检查灰泥层应高于砖面的位置有没有因高度反转变成凹坑。",
+          "ja": "剥がれた縁を横切るように光を動かす。レンガより高くなるはずのしっくいが、高さの反転でくぼんでいないか見る。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-rubble",
+    "kind": "catalog",
+    "type": "texture",
+    "title": {
+      "en": "Rubble",
+      "zh": "瓦砾",
+      "ja": "がれきの地表"
+    },
+    "summary": {
+      "en": "A rubble bed for overhead medium shots. Separate chunks can carry occlusion and rolling motion.",
+      "zh": "俯拍中景的瓦砾底层，独立碎块负责遮挡和翻滚。",
+      "ja": "真上からの中景に使う、がれきの層。手前を遮る破片や転がる塊は別の立体で表す。"
+    },
+    "categories": [
+      "materials",
+      "asset-libraries"
+    ],
+    "tags": [
+      "Poly Haven",
+      "PBR",
+      "贴图",
+      "debris",
+      "ground",
+      "废墟",
+      "瓦砾",
+      "Amal Kumar"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Amal Kumar",
+        "url": "https://polyhaven.com/a/rubble"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-brick-gravel",
+      "ph-rock-07"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 2 m across. Set the UV scale to the area covered. Read roughness and normal maps as data.",
+          "zh": "原页标注宽2 米。按实际覆盖范围定 UV 比例，粗糙度和法线按数据读取。",
+          "ja": "配布元によると幅は 2 m。貼る範囲の実寸に合わせて UV の縮尺を調整する。ラフネスと法線のマップは非カラーデータとして読み込む。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Lower the camera from overhead to eye level. Note the distance at which the surface looks flat and replace prominent pieces closer than that.",
+          "zh": "把机位从俯视压低到平视，记录底层开始显平的距离，近于该距离时替换突出碎块。",
+          "ja": "カメラを真上から目線の高さまで下げる。表面が平らに見え始める距離を記録し、それより手前の目立つ破片を立体に置き換える。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-rusty-corrugated-iron",
+    "kind": "catalog",
+    "type": "texture",
+    "title": {
+      "en": "Rusty Corrugated Iron",
+      "zh": "生锈波纹铁皮",
+      "ja": "錆びた波トタン"
+    },
+    "summary": {
+      "en": "Corroded roofing for medium views. Keep ribs aligned and concentrate rust around panel joints.",
+      "zh": "中景旧棚顶的锈蚀层。保持波纹方向一致，让锈斑集中在板缝附近。",
+      "ja": "中景に映る腐食した屋根材。波目をそろえ、板の継ぎ目付近に錆を集中させる。"
+    },
+    "categories": [
+      "materials",
+      "asset-libraries"
+    ],
+    "tags": [
+      "Poly Haven",
+      "PBR",
+      "贴图",
+      "rust",
+      "corrugation",
+      "锈蚀",
+      "铁皮",
+      "Charlotte Baglioni"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Charlotte Baglioni",
+        "url": "https://polyhaven.com/a/rusty_corrugated_iron"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-corrugated-iron-03",
+      "ph-rusty-metal-02"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 2 m across. Set the UV scale to the area covered. Read roughness and normal maps as data.",
+          "zh": "原页标注宽2 米。按实际覆盖范围定 UV 比例，粗糙度和法线按数据读取。",
+          "ja": "配布元によると幅は 2 m。貼る範囲の実寸に合わせて UV の縮尺を調整する。ラフネスと法線のマップは非カラーデータとして読み込む。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Overlay the clean and rusty sheets at half opacity. If rib pitch differs, isolate the rust to avoid doubled ridges.",
+          "zh": "先把锈版和干净版叠成半透明对照。若波距不同，单独提取锈斑再混合，避免双重波峰。",
+          "ja": "きれいな板と錆びた板を不透明度 50% で重ねる。波の間隔が異なる場合は、山が二重に見えないように錆だけを取り出す。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-rusty-metal-02",
+    "kind": "catalog",
+    "type": "texture",
+    "title": {
+      "en": "Rusty Metal 02",
+      "zh": "锈蚀金属 02",
+      "ja": "錆びた金属 02"
+    },
+    "summary": {
+      "en": "Local rust on steel in close view. Place wear around welds, drains and connections.",
+      "zh": "近景钢构件的局部锈斑。沿焊缝、排水口和连接件分布可交代使用痕迹。",
+      "ja": "鋼材の近景に部分的な錆を加える。溶接部、排水口、継手の周りに傷みを配置する。"
+    },
+    "categories": [
+      "materials",
+      "asset-libraries"
+    ],
+    "tags": [
+      "Poly Haven",
+      "PBR",
+      "贴图",
+      "metal",
+      "rust",
+      "金属",
+      "锈迹",
+      "Rob Tuytel"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Rob Tuytel",
+        "url": "https://polyhaven.com/a/rusty_metal_02"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-modular-industrial-pipes-01",
+      "ph-rusty-corrugated-iron"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 1 m across. Set the UV scale to the area covered. Read roughness and normal maps as data.",
+          "zh": "原页标注宽1 米。按实际覆盖范围定 UV 比例，粗糙度和法线按数据读取。",
+          "ja": "配布元によると幅は 1 m。貼る範囲の実寸に合わせて UV の縮尺を調整する。ラフネスと法線のマップは非カラーデータとして読み込む。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Move a broad window reflection over a rust boundary. Check that bare metal and oxide respond differently without a uniform mirror sheen.",
+          "zh": "用大面积亮窗扫过锈斑边缘，检查裸露金属和氧化层反光是否分离，避免全表面呈镜面。",
+          "ja": "大きな窓の映り込みを錆の境目に沿って動かす。地金と酸化した部分で反射が異なり、全面が一様に鏡のように光っていないか確かめる。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-shrub-01",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Shrub 01",
+      "zh": "灌木 01",
+      "ja": "低木 01"
+    },
+    "summary": {
+      "en": "A midground shrub layer to separate a roadside barrier from distant trees.",
+      "zh": "中景路肩的灌木层，把护栏与远处树冠分开。",
+      "ja": "道路脇の防護柵と奥の木々の間に置き、前後を分ける中景の低木。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling",
+      "environments"
+    ],
+    "tags": [
+      "Poly Haven",
+      "3D",
+      "模型",
+      "shrub",
+      "vegetation",
+      "灌木",
+      "绿篱",
+      "Rico Cilliers"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Rico Cilliers",
+        "url": "https://polyhaven.com/a/shrub_01"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-shrub-03",
+      "ph-grass-medium-02"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 2.6 m across. Check import units and the bounds of the set before measuring any one part.",
+          "zh": "原页标注宽2.6 米。先核导入单位与整组边界，再量单件。",
+          "ja": "配布元によると幅は 2.6 m。個々の部品を測る前に、読み込み時の単位とセット全体の外寸を確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Place three clumps along the shoulder and move to window height. Check for breaks in the screen of leaves and roots that meet the ground.",
+          "zh": "沿路肩摆三簇，移动到车窗高度，确认枝叶遮挡有间断且底部贴地。",
+          "ja": "路肩に 3 株置き、車窓の高さから見る。葉の隙間から奥が見えるか、根元が地面に付いているか確認する。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-shrub-03",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Shrub 03",
+      "zh": "灌木 03",
+      "ja": "低木 03"
+    },
+    "summary": {
+      "en": "A smaller shrub for medium close views. Stagger it with larger bushes to frame a path entrance.",
+      "zh": "中近景较小的灌木丛。与较大的灌木错层，留出步道入口。",
+      "ja": "やや近くから撮る小ぶりな低木。大きな茂みと前後にずらして配置し、小道の入口を縁取る。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling",
+      "environments"
+    ],
+    "tags": [
+      "Poly Haven",
+      "3D",
+      "模型",
+      "shrub",
+      "vegetation",
+      "灌木",
+      "园林",
+      "Rico Cilliers"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Rico Cilliers",
+        "url": "https://polyhaven.com/a/shrub_03"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-shrub-01",
+      "ph-periwinkle-plant"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 1.4 m across. Check import units and the bounds of the set before measuring any one part.",
+          "zh": "原页标注宽1.4 米。先核导入单位与整组边界，再量单件。",
+          "ja": "配布元によると幅は 1.4 m。個々の部品を測る前に、読み込み時の単位とセット全体の外寸を確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Halve and restore the backlight to inspect dark fringes in the gaps. Vary instances if silhouettes repeat across views.",
+          "zh": "把逆光强度减半再恢复，观察枝隙有无黑边。如果不同角度呈相同轮廓，换用不同实例。",
+          "ja": "逆光の強さを半分にしてから戻し、枝葉の隙間に黒い縁が出ないか見る。別の角度からも同じ輪郭が続く場合は、個体ごとに変化をつける。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-snow-field-aerial",
+    "kind": "catalog",
+    "type": "texture",
+    "title": {
+      "en": "Snow Field Aerial",
+      "zh": "航拍雪地",
+      "ja": "空撮用の雪原"
+    },
+    "summary": {
+      "en": "Snow cover for very wide aerials. Blend with rock by slope and expose ridges to suggest wind.",
+      "zh": "雪原大远景的明暗底层。与裸岩按坡度分布，给风口和山脊留白。",
+      "ja": "上空からの大遠景で雪面を覆う。傾斜に応じて岩肌と混ぜ、尾根の岩を露出させて風の跡を示す。"
+    },
+    "categories": [
+      "materials",
+      "asset-libraries"
+    ],
+    "tags": [
+      "Poly Haven",
+      "PBR",
+      "贴图",
+      "snow",
+      "aerial",
+      "雪原",
+      "航拍",
+      "Rob Tuytel"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Rob Tuytel",
+        "url": "https://polyhaven.com/a/snow_field_aerial"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-aerial-rocks-04",
+      "ph-kloofendal-48d-partly-cloudy-puresky"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 80 m across. Set the UV scale to the area covered. Read roughness and normal maps as data.",
+          "zh": "原页标注宽80 米。按实际覆盖范围定 UV 比例，粗糙度和法线按数据读取。",
+          "ja": "配布元によると幅は 80 m。貼る範囲の実寸に合わせて UV の縮尺を調整する。ラフネスと法線のマップは非カラーデータとして読み込む。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Compare sun-facing and backlit slopes at one exposure. Check for relief in bright snow and continuity across tile borders.",
+          "zh": "用同一曝光比较顺光与逆光坡面，检查亮部是否仍保留起伏。沿重复边界检查雪纹是否连贯。",
+          "ja": "同じ露出で日向と逆光の斜面を比べる。明るい雪にも起伏が残り、タイルの境界で模様が途切れないか確認する。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-street-lamp-02",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Street Lamp 02",
+      "zh": "路灯 02",
+      "ja": "街路灯 02"
+    },
+    "summary": {
+      "en": "A lamp detail for medium close shots. Separate the visible emitter from illumination to balance the fixture and ground.",
+      "zh": "中近景的灯具细节参考。独立布置发光面与照明光源，分别控制灯罩和地面。",
+      "ja": "やや近くから見る照明器具。画面に映る発光面と照明用の光源を分け、灯具と地面の明るさを調整する。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "Poly Haven",
+      "3D",
+      "模型",
+      "streetlight",
+      "lighting",
+      "路灯",
+      "照明",
+      "Josh Dean"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Josh Dean",
+        "url": "https://polyhaven.com/a/street_lamp_02"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-modular-electricity-poles",
+      "tevy-street-lamp"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 1.7 m in height. Check import units and the bounds of the set before measuring any one part.",
+          "zh": "原页标注高1.7 米。先核导入单位与整组边界，再量单件。",
+          "ja": "配布元によると高さは 1.7 m。個々の部品を測る前に、読み込み時の単位とセット全体の外寸を確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Measure the fixture before adding a post. At night, disable emission and the light separately to catch double lighting.",
+          "zh": "先量灯具本身，再决定是否补支柱。夜景分别关闭发光面和光源，检查地面有没有重复照明。",
+          "ja": "支柱を足す前に灯具を測る。夜景で発光面と光源を別々に切り、二重に照らされていないか調べる。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-tree-small-02",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Tree Small 02",
+      "zh": "小树 02",
+      "ja": "小さな木 02"
+    },
+    "summary": {
+      "en": "A small tree for medium views of courtyards or streets. Compare its crown to upper windows to establish scale.",
+      "zh": "中景街道或院落的小树。用树冠与二层窗的位置关系建立建筑比例。",
+      "ja": "中庭や街路の中景に置く小さな木。樹冠と上階の窓の位置を比べて縮尺を定める。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling",
+      "environments"
+    ],
+    "tags": [
+      "Poly Haven",
+      "3D",
+      "模型",
+      "tree",
+      "vegetation",
+      "行道树",
+      "树木",
+      "Rico Cilliers"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Rico Cilliers",
+        "url": "https://polyhaven.com/a/tree_small_02"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-modular-urban-apartments-facade",
+      "ph-shrub-03"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 4.6 m in height. Check import units and the bounds of the set before measuring any one part.",
+          "zh": "原页标注高4.6 米。先核导入单位与整组边界，再量单件。",
+          "ja": "配布元によると高さは 4.6 m。個々の部品を測る前に、読み込み時の単位とセット全体の外寸を確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Track past a backlit window and inspect flicker between branches. Try a simplified version in the back row and compare crown silhouettes.",
+          "zh": "放到窗前逆光平移，检查枝隙闪烁和遮挡变化。远排树先试简化版，比较树梢外轮廓。",
+          "ja": "逆光の窓の前をカメラで通り過ぎ、枝の隙間のちらつきを確認する。奥の列には簡略版を試し、樹冠の輪郭を比べる。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-tree-stump-01",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Tree Stump 01",
+      "zh": "树桩 01",
+      "ja": "切り株 01"
+    },
+    "summary": {
+      "en": "A foreground stump to anchor a close view of a clearing and expose end grain.",
+      "zh": "近景树桩，适合在林间空地提供坚硬的前景和断面纹理。",
+      "ja": "森の開けた場所を近くから撮るときの前景に。構図を引き締め、木口の模様を見せる。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling",
+      "environments"
+    ],
+    "tags": [
+      "Poly Haven",
+      "3D",
+      "模型",
+      "stump",
+      "vegetation",
+      "树桩",
+      "伐木",
+      "Rob Tuytel"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Rob Tuytel",
+        "url": "https://polyhaven.com/a/tree_stump_01"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-root-cluster-01",
+      "ph-dead-tree-trunk"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 1.6 m across. Check import units and the bounds of the set before measuring any one part.",
+          "zh": "原页标注宽1.6 米。先核导入单位与整组边界，再量单件。",
+          "ja": "配布元によると幅は 1.6 m。個々の部品を測る前に、読み込み時の単位とセット全体の外寸を確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Inspect from overhead and ground level to judge cut-face detail and whether the root flare meets the soil.",
+          "zh": "依次从顶面和地面查看，检查断口是否适合近拍、根部是否与土层相交。",
+          "ja": "真上と地面の高さから見て、切り口の細かさと、根元の張り出しが土に接しているかを確かめる。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-wooden-crate-01",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Wooden Crate 01",
+      "zh": "木箱 01",
+      "ja": "木箱 01"
+    },
+    "summary": {
+      "en": "A storage prop for close shots. Its slats, grain and corners reveal contact shadows and grazing highlights.",
+      "zh": "近景仓储道具。用板缝、木纹和棱边同时观察接触阴影与掠射高光。",
+      "ja": "倉庫の近景に使う小道具。板の隙間、木目、角で接触影や浅い角度のハイライトを観察できる。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "Poly Haven",
+      "3D",
+      "模型",
+      "wood",
+      "木材",
+      "木箱",
+      "道具",
+      "crate",
+      "James Ray Cock"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · James Ray Cock",
+        "url": "https://polyhaven.com/a/wooden_crate_01"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-plastic-crate-01"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 0.8 m across. Check import units and the bounds of the set before measuring any one part.",
+          "zh": "原页标注宽0.8 米。先核导入单位与整组边界，再量单件。",
+          "ja": "配布元によると幅は 0.8 m。個々の部品を測る前に、読み込み時の単位とセット全体の外寸を確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Frame one corner and move an area light without resizing it. Check that grain stays fixed as highlights travel and that all four bottom corners touch the floor.",
+          "zh": "让木箱的一角正对镜头。固定柔光面积转动灯位，逐帧检查木纹有没有随高光滑动，箱底四角是否接地。",
+          "ja": "角を 1 つ画面に収め、エリアライトの大きさを変えずに動かす。ハイライトが移動しても木目がずれず、底の四隅がすべて床に接しているか見る。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": [],
+    "thumbnail": "benchmarks/images/ph-wooden-crate-01.png"
+  },
+  {
+    "id": "ph-worn-asphalt",
+    "kind": "catalog",
+    "type": "texture",
+    "title": {
+      "en": "Worn Asphalt",
+      "zh": "磨损沥青",
+      "ja": "擦り減ったアスファルト"
+    },
+    "summary": {
+      "en": "Worn asphalt for medium close road views. Place patches along tyre tracks and layer markings separately.",
+      "zh": "中近景磨损路面。按车辙方向布置补丁，另铺车道标线。",
+      "ja": "道路をやや近くから撮るときの傷んだ舗装。タイヤの通り道に沿って補修跡を置き、路面標示を別の層にする。"
+    },
+    "categories": [
+      "materials",
+      "asset-libraries"
+    ],
+    "tags": [
+      "Poly Haven",
+      "PBR",
+      "贴图",
+      "asphalt",
+      "road",
+      "路面",
+      "沥青",
+      "Amal Kumar"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Amal Kumar",
+        "url": "https://polyhaven.com/a/worn_asphalt"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-concrete-road-barrier-02",
+      "ph-brick-gravel"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and scale",
+          "zh": "取用与比例",
+          "ja": "配布元の仕様とスケール"
+        },
+        "body": {
+          "en": "The listing gives 2 m across. Set the UV scale to the area covered. Read roughness and normal maps as data.",
+          "zh": "原页标注宽2 米。按实际覆盖范围定 UV 比例，粗糙度和法线按数据读取。",
+          "ja": "配布元によると幅は 2 m。貼る範囲の実寸に合わせて UV の縮尺を調整する。ラフネスと法線のマップは非カラーデータとして読み込む。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Judge aggregate scale against a tyre. Dolly forward under a low sun and inspect bright specks or floating lane stripes.",
+          "zh": "放车轮校准颗粒尺度，在低太阳角下前推。检查沥青颗粒是否过亮、标线是否悬浮。",
+          "ja": "タイヤを基準に骨材の大きさを見る。太陽が低い状態でカメラを前進させ、光る点や浮いて見える区画線を探す。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "glb-aircraft-carrier",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Aircraft Carrier · Mint",
+      "zh": "航空母舰 · Mint",
+      "ja": "航空母艦 · Mint"
+    },
+    "summary": {
+      "en": "A distant carrier silhouette with an offset island as a heading cue.",
+      "zh": "远景航母轮廓，利用偏置舰岛辨认舰首方向。",
+      "ja": "遠景の空母のシルエット。片側に寄った艦橋が進行方向の手掛かりになる。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "Mint",
+      "GLB",
+      "船舶",
+      "aircraft carrier",
+      "航母",
+      "甲板"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Aircraft Carrier · Mint",
+        "url": "https://mint.gg/free-3d-models/aircraft-carrier"
+      },
+      {
+        "label": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    ],
+    "related": [
+      "mint",
+      "glb-vinish-aircraft-carrier",
+      "gltf-validator"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Acquisition",
+          "zh": "取用",
+          "ja": "入手と読み込み"
+        },
+        "body": {
+          "en": "Choose GLB on Mint. Record its imported dimensions and orientation, then calibrate scale against an independent reference.",
+          "zh": "在 Mint 选择 GLB。先登记原始尺寸和朝向，放入场景时按外部参照校准比例。",
+          "ja": "Mint で GLB を選ぶ。読み込んだ時点の寸法と向きを記録し、別の資料を基準にスケールを合わせる。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Arrange two aircraft proxies at a known scale and inspect usable deck width. Check the side view for separation between deck and water.",
+          "zh": "在甲板上排两个按比例制作的飞机代理，检查可用甲板宽度。侧看水线，确认甲板没有与水面平行重叠。",
+          "ja": "縮尺の分かる仮の航空機を 2 機並べ、甲板の有効幅を測る。側面から甲板と水面の間隔を見る。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "glb-cargo-container-ship",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Cargo Container Ship · Mint",
+      "zh": "集装箱货轮 · Mint",
+      "ja": "コンテナ船 · Mint"
+    },
+    "summary": {
+      "en": "A container vessel for medium and wide shots. Cargo rows and a white stern structure help read turns and roll.",
+      "zh": "中远景彩色集装箱船。用箱列与船尾白色上层建筑辨认转向和横摇。",
+      "ja": "中景や遠景に使うコンテナ船。貨物の列と船尾の白い上部構造が、旋回や横揺れを読み取る目印になる。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "Mint",
+      "GLB",
+      "船舶",
+      "freighter",
+      "container",
+      "集装箱",
+      "货船"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Cargo Container Ship · Mint",
+        "url": "https://mint.gg/free-3d-models/cargo-container-ship"
+      },
+      {
+        "label": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    ],
+    "related": [
+      "mint",
+      "tevy-shipping-container-40ft",
+      "gltf-validator"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Acquisition",
+          "zh": "取用",
+          "ja": "入手と読み込み"
+        },
+        "body": {
+          "en": "Choose GLB on Mint. Record its imported dimensions and orientation, then calibrate scale against an independent reference.",
+          "zh": "在 Mint 选择 GLB。先登记原始尺寸和朝向，放入场景时按外部参照校准比例。",
+          "ja": "Mint で GLB を選ぶ。読み込んだ時点の寸法と向きを記録し、別の資料を基準にスケールを合わせる。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Compare stack spacing with a separate container. Before animating a cargo slide, check whether individual boxes can be isolated on a copy.",
+          "zh": "用独立货柜比对箱列间距。若要做货物滑动，先在副本中检查货柜能否逐个分离。",
+          "ja": "独立したコンテナを基準に積み荷の間隔を比べる。積み荷が滑る動きを付ける前に、コピー上でコンテナを個別に切り離せるか確かめる。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "glb-cargo-freighter-ship",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Cargo Freighter Ship · Mint",
+      "zh": "货轮 · Mint",
+      "ja": "一般貨物船 · Mint"
+    },
+    "summary": {
+      "en": "A general cargo vessel for wide shots. Masts and derricks help distinguish it from a container ship.",
+      "zh": "远景传统货轮，可用桅杆和吊杆的剪影区别于集装箱船。",
+      "ja": "遠景に使う一般貨物船。マストとデリックの形でコンテナ船と見分けられる。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "Mint",
+      "GLB",
+      "船舶",
+      "freighter",
+      "cargo",
+      "货轮",
+      "船桅"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Cargo Freighter Ship · Mint",
+        "url": "https://mint.gg/free-3d-models/cargo-freighter-ship"
+      },
+      {
+        "label": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    ],
+    "related": [
+      "mint",
+      "glb-cargo-container-ship",
+      "gltf-validator"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Acquisition",
+          "zh": "取用",
+          "ja": "入手と読み込み"
+        },
+        "body": {
+          "en": "Choose GLB on Mint. Record its imported dimensions and orientation, then calibrate scale against an independent reference.",
+          "zh": "在 Mint 选择 GLB。先登记原始尺寸和朝向，放入场景时按外部参照校准比例。",
+          "ja": "Mint で GLB を選ぶ。読み込んだ時点の寸法と向きを記録し、別の資料を基準にスケールを合わせる。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Replay a backlit roll at the longest camera distance. Check mast continuity and occlusion of the lower hull stripe at the chosen draft.",
+          "zh": "把船放在最远机位，逆光回放一次横摇，检查桅杆是否断续、下部色带是否随吃水合理遮挡。",
+          "ja": "最も遠いカメラ位置で逆光の横揺れを再生する。マストが途切れないか、設定した喫水で船体下部の帯が自然に水に隠れるか確認する。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "glb-modern-fighter-jet",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Modern Fighter Jet · Mint",
+      "zh": "现代喷气战斗机 · Mint",
+      "ja": "現代のジェット戦闘機 · Mint"
+    },
+    "summary": {
+      "en": "A twin-tail jet for medium and wide shots. Contrast between nose and fins can clarify banking motion.",
+      "zh": "中远景双尾翼飞机，可用机鼻和尾翼的明暗差交代滚转。",
+      "ja": "中景や遠景に使う双垂直尾翼のジェット機。機首と尾翼に明暗差をつけると、機体の傾きが読み取りやすい。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "Mint",
+      "GLB",
+      "飞机",
+      "aircraft",
+      "fighter",
+      "喷气机",
+      "战斗机"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Modern Fighter Jet · Mint",
+        "url": "https://mint.gg/free-3d-models/modern-fighter-jet"
+      },
+      {
+        "label": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    ],
+    "related": [
+      "mint",
+      "glb-stealth-fighter-jet",
+      "gltf-validator"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Acquisition",
+          "zh": "取用",
+          "ja": "入手と読み込み"
+        },
+        "body": {
+          "en": "Choose GLB on Mint. Record its imported dimensions and orientation, then calibrate scale against an independent reference.",
+          "zh": "在 Mint 选择 GLB。先登记原始尺寸和朝向，放入场景时按外部参照校准比例。",
+          "ja": "Mint で GLB を選ぶ。読み込んだ時点の寸法と向きを記録し、別の資料を基準にスケールを合わせる。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Check forward orientation along the nose-to-exhaust line. Bank in both directions to catch wings disappearing from bad normals.",
+          "zh": "用机鼻和尾喷口连线检查俯仰轴向。做一次左右倾斜试镜，确认机翼不因法线问题消失。",
+          "ja": "機首と排気口を結ぶ線を基準に前方の向きを確認する。左右に機体を傾け、法線の不具合で翼が消えないかを見る。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "glb-stealth-bomber-flying-wing",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Stealth Bomber Flying Wing · Mint",
+      "zh": "飞翼隐身轰炸机 · Mint",
+      "ja": "全翼型ステルス爆撃機 · Mint"
+    },
+    "summary": {
+      "en": "A broad-wing silhouette for high, wide views. The listing shows canted fins, so compare the outline before casting it.",
+      "zh": "高空远景的宽翼虚构外形。上游模型带倾斜尾翼，选用前先核轮廓。",
+      "ja": "上空からの遠景に使う幅広い翼のシルエット。掲載画像には傾いた垂直尾翼があるため、採用前に輪郭を見比べる。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "Mint",
+      "GLB",
+      "飞机",
+      "aircraft",
+      "flying wing",
+      "翼身融合",
+      "轰炸机"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Stealth Bomber Flying Wing · Mint",
+        "url": "https://mint.gg/free-3d-models/stealth-bomber-flying-wing"
+      },
+      {
+        "label": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    ],
+    "related": [
+      "mint",
+      "sketchfab-b2-immersive3d",
+      "gltf-validator"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Acquisition",
+          "zh": "取用",
+          "ja": "入手と読み込み"
+        },
+        "body": {
+          "en": "Choose GLB on Mint. Record its imported dimensions and orientation, then calibrate scale against an independent reference.",
+          "zh": "在 Mint 选择 GLB。先登记原始尺寸和朝向，放入场景时按外部参照校准比例。",
+          "ja": "Mint で GLB を選ぶ。読み込んだ時点の寸法と向きを記録し、別の資料を基準にスケールを合わせる。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Render solid black top and rear silhouettes. If the brief calls for a tailless wing, choose the correct outline before shading.",
+          "zh": "输出纯黑顶视和后视剪影。若要求无垂尾飞翼，换用符合参考的轮廓再做贴图。",
+          "ja": "真上と真後ろから黒一色のシルエットを出す。無尾翼が要件なら、マテリアルを設定する前に条件に合う輪郭を選ぶ。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "glb-stealth-fighter-jet",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Stealth Fighter Jet · Mint",
+      "zh": "隐身战斗机 · Mint",
+      "ja": "ステルス戦闘機 · Mint"
+    },
+    "summary": {
+      "en": "A faceted jet for medium or distant views. A canopy glint can signal its heading against bright clouds.",
+      "zh": "中远景棱面飞机，在亮云前用座舱罩高光指示机头朝向。",
+      "ja": "中景や遠景に使う、平面を組み合わせた形のジェット機。明るい雲を背景に、キャノピーのきらめきで機首の向きを示せる。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "Mint",
+      "GLB",
+      "飞机",
+      "aircraft",
+      "fighter",
+      "隐身",
+      "战斗机"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Stealth Fighter Jet · Mint",
+        "url": "https://mint.gg/free-3d-models/stealth-fighter-jet"
+      },
+      {
+        "label": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    ],
+    "related": [
+      "mint",
+      "tevy-stealth-fighter",
+      "gltf-validator"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Acquisition",
+          "zh": "取用",
+          "ja": "入手と読み込み"
+        },
+        "body": {
+          "en": "Choose GLB on Mint. Record its imported dimensions and orientation, then calibrate scale against an independent reference.",
+          "zh": "在 Mint 选择 GLB。先登记原始尺寸和朝向，放入场景时按外部参照校准比例。",
+          "ja": "Mint で GLB を選ぶ。読み込んだ時点の寸法と向きを記録し、別の資料を基準にスケールを合わせる。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Sweep a strip light around the fuselage. Check separation of canopy glints from hard wing edges and inspect both fins in backlight.",
+          "zh": "绕机身转动条形光，检查机翼前缘的硬边和座舱罩高光是否分开。逆光拍一帧核对双尾翼。",
+          "ja": "帯状の照明を機体の周りで動かす。キャノピーの反射と翼の鋭い稜線を見分けられるか確かめ、逆光で両方の垂直尾翼を見る。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "glb-vinish-aircraft-carrier",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Aircraft Carrier · vinish.dev",
+      "zh": "航空母舰 · Vinish",
+      "ja": "航空母艦 · vinish.dev"
+    },
+    "summary": {
+      "en": "An angled-deck carrier for wide views that establish scale beside smaller vessels.",
+      "zh": "远景斜角甲板航母，适合与较小船只同框建立尺度。",
+      "ja": "斜めの着艦帯を持つ空母。遠景で小型の艦船と並べ、大きさを伝える。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "vinish.dev",
+      "GLB",
+      "aircraft carrier",
+      "航母",
+      "船舶"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Aircraft Carrier · vinish.dev",
+        "url": "https://vinish.dev/free-3d-models/warships#aircraft-carrier"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "related": [
+      "gltf-validator",
+      "glb-aircraft-carrier"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Acquisition and credit",
+          "zh": "取用与署名",
+          "ja": "入手とクレジット表記"
+        },
+        "body": {
+          "en": "Select Aircraft Carrier on the source page and choose GLB. Check the supplied credit in asset.copyright or CREDITS.txt. Keep the source and license URLs with the credit and describe any changes you made.",
+          "zh": "在原页选择 Aircraft Carrier 的 GLB。按 asset.copyright 或 CREDITS.txt 核对原署名。署名中保留作品和许可链接，有修改时另加实际改动说明。",
+          "ja": "配布ページで「Aircraft Carrier」の GLB を選ぶ。asset.copyright または CREDITS.txt で配布元の表記を確認する。クレジットには作品とライセンスへのリンクを残し、変更した場合はその内容を追記する。"
+        },
+        "code": "“Aircraft Carrier” by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0\nhttps://vinish.dev/free-3d-models/warships#aircraft-carrier\nhttps://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Compare the imported length with the listed 326 m. Track low over the deck and check markings for flicker and island orientation.",
+          "zh": "按原页 326 米船长核单位。沿甲板低角度平移，检查标线闪烁和舰岛方向。",
+          "ja": "読み込んだ全長を配布元記載の 326 m と照合する。甲板上を低く移動し、標示のちらつきと艦橋の向きを確認する。"
+        }
+      }
+    ],
+    "license": "CC BY 4.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "glb-vinish-guided-missile-destroyer",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Guided Missile Destroyer · vinish.dev",
+      "zh": "导弹驱逐舰 · Vinish",
+      "ja": "ミサイル駆逐艦 · vinish.dev"
+    },
+    "summary": {
+      "en": "A destroyer for medium or wide views, with twin funnels and an aft deck as heading cues.",
+      "zh": "中远景驱逐舰，利用双烟囱和尾部甲板辨认艏艉。",
+      "ja": "中景や遠景に使う駆逐艦。2 本の煙突と後部甲板が艦首の向きを見分ける目印になる。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "vinish.dev",
+      "GLB",
+      "destroyer",
+      "驱逐舰",
+      "船舶"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Guided Missile Destroyer · vinish.dev",
+        "url": "https://vinish.dev/free-3d-models/warships#guided-missile-destroyer"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "related": [
+      "gltf-validator",
+      "glb-vinish-stealth-frigate"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Acquisition and credit",
+          "zh": "取用与署名",
+          "ja": "入手とクレジット表記"
+        },
+        "body": {
+          "en": "Select Guided Missile Destroyer on the source page and choose GLB. Check the supplied credit in asset.copyright or CREDITS.txt. Keep the source and license URLs with the credit and describe any changes you made.",
+          "zh": "在原页选择 Guided Missile Destroyer 的 GLB。按 asset.copyright 或 CREDITS.txt 核对原署名。署名中保留作品和许可链接，有修改时另加实际改动说明。",
+          "ja": "配布ページで「Guided Missile Destroyer」の GLB を選ぶ。asset.copyright または CREDITS.txt で配布元の表記を確認する。クレジットには作品とライセンスへのリンクを残し、変更した場合はその内容を追記する。"
+        },
+        "code": "“Guided Missile Destroyer” by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0\nhttps://vinish.dev/free-3d-models/warships#guided-missile-destroyer\nhttps://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Calibrate to the listed 154 m length. Compare bridge scale and waterline height alongside another ship.",
+          "zh": "按原页 154 米船长校准后与同场舰艇并排，检查舰桥比例和水线高度。",
+          "ja": "記載の全長 154 m に合わせて縮尺を調整する。別の艦船と並べ、艦橋の大きさと喫水線の高さを比べる。"
+        }
+      }
+    ],
+    "license": "CC BY 4.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "glb-vinish-stealth-frigate",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Stealth Frigate · vinish.dev",
+      "zh": "隐身护卫舰 · Vinish",
+      "ja": "ステルスフリゲート · vinish.dev"
+    },
+    "summary": {
+      "en": "A faceted frigate for wide views. The pyramidal mast distinguishes it from similar hulls.",
+      "zh": "远景棱面护卫舰，适合用塔形桅杆区分相似水面舰艇。",
+      "ja": "遠景用の多面体状のフリゲート。角錐形のマストで似た船体と見分けられる。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "vinish.dev",
+      "GLB",
+      "frigate",
+      "护卫舰",
+      "船舶"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Stealth Frigate · vinish.dev",
+        "url": "https://vinish.dev/free-3d-models/warships#stealth-frigate"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "related": [
+      "gltf-validator",
+      "glb-vinish-guided-missile-destroyer"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Acquisition and credit",
+          "zh": "取用与署名",
+          "ja": "入手とクレジット表記"
+        },
+        "body": {
+          "en": "Select Stealth Frigate on the source page and choose GLB. Check the supplied credit in asset.copyright or CREDITS.txt. Keep the source and license URLs with the credit and describe any changes you made.",
+          "zh": "在原页选择 Stealth Frigate 的 GLB。按 asset.copyright 或 CREDITS.txt 核对原署名。署名中保留作品和许可链接，有修改时另加实际改动说明。",
+          "ja": "配布ページで「Stealth Frigate」の GLB を選ぶ。asset.copyright または CREDITS.txt で配布元の表記を確認する。クレジットには作品とライセンスへのリンクを残し、変更した場合はその内容を追記する。"
+        },
+        "code": "“Stealth Frigate” by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0\nhttps://vinish.dev/free-3d-models/warships#stealth-frigate\nhttps://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "heading": {
+          "en": "Suggested check",
+          "zh": "试用时检查",
+          "ja": "確認のポイント"
+        },
+        "body": {
+          "en": "Compare scale with the listed 136 m length. Watch for deckhouse edges lost to excessive smoothing in a slow turn.",
+          "zh": "按原页 136 米船长核对大小。缓慢转向时检查舰桥棱线是否因过度平滑消失。",
+          "ja": "記載の全長 136 m を基準に縮尺を確認する。ゆっくり旋回させ、過度のスムージングで甲板室の稜線が消えていないか確認する。"
+        }
+      }
+    ],
+    "license": "CC BY 4.0",
+    "cost": "free",
+    "platforms": []
+  }
+]

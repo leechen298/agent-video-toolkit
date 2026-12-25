@@ -1,0 +1,931 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src blob:; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>Frame review · Agent Video Toolkit</title>
+<style>
+:root {
+  color-scheme:dark;
+  --bg:#0e1014;--panel:#171b21;--line:#2c323a;--border:#38404a;
+  --text:#f3f5f8;--quiet:#a6b0bd;--hot:#ff8b56;--cool:#90d9cc;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans CJK SC",sans-serif;
+  background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,p,ul,li{margin:0;padding:0}
+button,input,textarea,select{font:inherit;color:inherit}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;border:1px solid transparent;background:transparent;padding:7px 10px;min-height:36px;border-radius:7px;font-weight:540;font-size:13px;white-space:nowrap}
+button:hover:not(:disabled){background:#292f38}
+button:disabled{cursor:default;opacity:.4}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+button.primary{background:var(--hot);color:#20150f;font-weight:650}
+button.primary:hover:not(:disabled){background:#ffa676}
+button.outline{border-color:var(--border);background:#20252e}
+input,textarea{display:block;border:1px solid var(--border);border-radius:7px;background:#10141a;min-width:0;padding:8px 10px;width:100%;font-size:13px;outline:0}
+input:disabled,textarea:disabled{opacity:.55}
+input::placeholder,textarea::placeholder{color:#8b95a3}
+svg.icon{width:17px;height:17px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.75;flex:none}
+.mono,time{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.header,header,.wordmark,.actions,.row,.gridbox,.transport,.pair,.context-head,.tabs,.composer-head,.rail-entry,.metrics,footer,.keyboard,.rate,.seek-form,.change,.legend{display:flex;align-items:center}
+header{min-height:65px;border-bottom:1px solid var(--line);background:#13171d}
+.shell{width:min(100%,1780px);margin:auto;padding-inline:clamp(14px,2.3vw,38px)}
+.header,.wordmark,.actions,.pair,.change{gap:10px}
+.wordmark{font-size:17px;letter-spacing:-.01em;line-height:1.3;font-weight:650}
+.mark{width:32px;height:32px}
+.brand{margin-left:3px;padding-left:13px;border-left:1px solid var(--border);font-size:13px;color:var(--quiet);font-weight:500}
+.actions{margin-left:auto}
+#lang{padding:6px 3px;color:#d4deea;background:#13171d;border:0;font-size:13px;max-width:90px}
+section,aside,main{min-width:0}
+main{display:grid;gap:20px;grid-template-columns:minmax(0,1fr) clamp(323px,26vw,400px);margin-top:22px}
+.board,.rail{border:1px solid var(--line);border-radius:13px;background:var(--panel);min-width:0}
+.board{overflow:hidden}
+.row{gap:14px;justify-content:space-between;padding:13px 16px;min-height:60px}
+.source{min-width:0}
+#clip-name{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:580;font-size:14px}
+#spec{font:12px/1.65 var(--mono);color:var(--quiet);margin-top:3px}
+.rate{gap:7px;color:var(--quiet);font-size:12px;white-space:nowrap}
+#fps{width:116px;padding:6px 8px;color:var(--text);font:13px/20px var(--mono)}
+#apply{padding-inline:8px}
+#stage{position:relative;isolation:isolate;display:grid;place-items:center;width:100%;aspect-ratio:16 / 9;max-height:max(230px,calc(100dvh - 437px));min-height:205px;background:#05070a;border-block:1px solid #272d35}
+video{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:black}
+#empty{width:100%;height:100%;display:grid;place-content:center;justify-items:center;text-align:center;position:relative;padding:16px;background:radial-gradient(ellipse 62% 85% at 50% 48%,#1f262e,transparent),radial-gradient(#a5b6ce1e .7px,transparent 1px) 0 0/16px 16px}
+#empty::before,#empty::after{content:"";position:absolute;inset:17px;pointer-events:none;opacity:.6;background:linear-gradient(#657182,#657182) left top/16px 1px no-repeat,linear-gradient(#657182,#657182) left top/1px 16px no-repeat,linear-gradient(#657182,#657182) right top/16px 1px no-repeat,linear-gradient(#657182,#657182) right top/1px 16px no-repeat}
+#empty::after{transform:rotate(180deg)}
+.illustration{display:block;width:min(90%,258px);height:clamp(68px,11vh,110px);margin:0 auto 14px}
+#empty h2{font-size:20px;line-height:1.5;font-weight:620}
+#empty p{margin:7px 14px 15px;color:var(--quiet);font-size:13px}
+.ruler{padding:15px 17px 0}
+.legend{gap:9px;color:var(--quiet);font-size:12px;white-space:nowrap}
+.legend span:nth-child(2){color:var(--cool);font-weight:580;overflow:hidden;text-overflow:ellipsis;min-width:0;margin:auto}
+.legend time{font-size:12px}
+.track{position:relative;padding:0;margin:4px 0;height:35px;display:flex;align-items:center}
+.track::before{content:"";position:absolute;inset:2px 6px auto;height:6px;background:repeating-linear-gradient(to right,#434c59 0 1px,transparent 1px 2.5%)}
+#markers{position:absolute;inset:0 6px;pointer-events:none}
+#markers i{position:absolute;width:2px;height:10px;top:1px;background:var(--cool);margin-left:-1px}
+#markers i.note{height:5px;top:25px;width:5px;background:var(--hot);border-radius:50%;margin-left:-2px}
+#timeline{appearance:none;background:transparent;height:18px;margin:0;padding:0;border:0;position:relative;cursor:pointer}
+#timeline::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(to right,var(--hot) var(--at,0%),#444d59 var(--at,0%))}
+#timeline::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(to right,var(--hot) var(--at,0%),#444d59 var(--at,0%))}
+#timeline::-webkit-slider-thumb{appearance:none;border-radius:50%;background:#ff9a68;box-shadow:0 0 0 3px #171b2177;width:12px;height:12px;margin-top:-4px}
+#timeline::-moz-range-thumb{border:0;border-radius:50%;background:#ff9a68;width:12px;height:12px}
+.transport{justify-content:space-between;gap:10px;padding:1px 15px 14px;flex-wrap:wrap}
+.change{gap:5px}
+.change button{min-width:36px;height:36px;padding:5px}
+.change button.step{font:600 13px/1.4 var(--mono);gap:1px;padding-inline:4px}
+#play{width:42px;height:42px;border-radius:50%;margin-inline:3px}
+#play svg{width:20px;height:20px}
+#mute{margin-left:9px;color:#bdc7d4}
+.seek-form{gap:7px;color:var(--quiet);font-size:12px}
+#frame{max-width:100px;color:var(--text);text-align:center;padding:7px;font:13px/19px var(--mono)}
+#last{white-space:nowrap}
+#jump{padding-inline:8px}
+.metrics{border-top:1px solid var(--line);background:#14181e;justify-content:space-between;padding:12px 18px;gap:9px}
+.metrics div{flex:1;min-width:0}
+.metrics div + div{padding-left:18px;border-left:1px solid var(--line)}
+.metrics small{display:block;color:var(--quiet);font-size:12px;margin-bottom:3px}
+.metrics output{display:block;font:14px/1.4 var(--mono);white-space:nowrap}
+#shown{color:var(--cool)}
+#delta.offset{color:var(--hot)}
+#timing{font-size:12px;line-height:1.6;color:var(--quiet);margin:11px 3px 0}
+.rail{display:flex;flex-direction:column;align-self:stretch;overflow:hidden}
+.rail-head,.composer,.files{padding:15px 16px}
+.rail-head{border-bottom:1px solid var(--line)}
+.context-head,.composer-head{justify-content:space-between;gap:10px;margin-bottom:8px;color:#d6dce5;font-size:13px}
+#dirty{color:var(--hot);font-size:12px}
+.tabs{padding-inline:16px;gap:20px;border-bottom:1px solid var(--line)}
+.tabs button{border-radius:0;height:46px;border-bottom:2px solid transparent;padding:0 3px;font-size:14px;color:var(--quiet)}
+.tabs button[aria-pressed=true]{color:var(--text);border-bottom-color:var(--hot)}
+.tabs b{font:12px/1.5 var(--mono);border-radius:5px;padding:1px 6px;background:#292f37;color:#cdd6e2}
+.composer{border-bottom:1px solid var(--line)}
+.composer-head{font-size:12px;color:var(--quiet)}
+#anchor{color:var(--hot)}
+textarea{resize:vertical;min-height:75px}
+#save{width:100%;margin-top:10px;min-height:35px}
+#entries{position:relative;flex:1;min-height:118px}
+#scroll{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:4px 10px 8px}
+#blank-list{text-align:center;color:var(--quiet);font-size:13px;padding:26px 10px}
+.rail-entry{padding:8px 2px;border-bottom:1px solid var(--line);gap:2px}
+.rail-entry:last-child{border-bottom:none}
+.rail-entry.active{background:#242831;border-radius:7px;border-color:transparent}
+.locate{display:block;min-width:0;flex:1;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;padding:7px}
+.locate time{display:block;font-size:11.5px;color:var(--hot);margin-bottom:4px}
+.locate span{display:block;font-size:13px;font-weight:450;line-height:1.6}
+.cue .locate time{color:var(--cool)}
+.remove{padding:6px;color:var(--quiet)}
+.remove:hover:not(:disabled){color:var(--hot)}
+.files{gap:8px;border-top:1px solid var(--line)}
+.files button{flex:1;min-width:0}
+#notice{min-height:23px;padding:0 16px 11px;color:var(--cool);font-size:12px;overflow-wrap:anywhere}
+#notice.error{color:#ffb597}
+#board-error{display:none;color:#ffb597;margin-top:8px}
+footer{justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--quiet);padding-block:18px}
+.keyboard{gap:12px;flex-wrap:wrap}
+.keyboard span{display:flex;gap:5px;align-items:center}
+kbd{font:12px/1.5 var(--mono);color:#d9e0e9;padding:1px 5px;border:1px solid var(--border);border-radius:4px}
+@media(max-width:1100px){
+  .shell{padding-inline:16px}main{gap:14px}.transport{gap:7px}.change{gap:2px}#mute{margin-left:2px}
+  .seek-form{gap:5px}#frame{max-width:74px}.metrics{padding-inline:12px}.metrics div+div{padding-left:9px}
+  .metrics output{font-size:13px}
+}
+@media(max-width:940px){
+  main{grid-template-columns:minmax(0,1fr);margin-top:15px}#entries{min-height:220px}.brand{display:none}
+  #stage{max-height:65dvh}.rail-head,.composer,.files{padding-block:12px}
+  #board-error:not(:empty){display:block}
+}
+@media(max-width:580px){
+  .shell{padding-inline:10px}header{min-height:57px}.wordmark{font-size:15px;gap:7px}.mark{width:26px;height:26px}
+  .actions{gap:3px}.actions button{font-size:12px;padding-inline:7px}.header{gap:5px}
+  .row{flex-wrap:wrap;padding:10px 12px;gap:8px}.source{flex:auto;max-width:100%}
+  .rate{width:100%;gap:8px}#fps{flex:auto}
+  #stage{min-height:195px}#empty::before,#empty::after{inset:9px}
+  #empty h2{font-size:16px}#empty p{font-size:12px;margin:4px 10px 9px}.illustration{height:54px;margin-bottom:7px}
+  .transport{justify-content:center;padding:0 8px 11px;gap:9px}.change{gap:6px}
+  .seek-form{gap:8px}.ruler{padding:10px 12px 0}
+  .metrics{flex-wrap:wrap;gap:7px}.metrics div{flex:1 0 41%}
+  .metrics div:last-child{display:flex;flex-basis:100%;gap:8px;border:0;padding:0}
+  .metrics small{margin:0}
+  .files{padding-inline:11px;gap:6px}.files button{padding-inline:4px;font-size:12px}
+  #timing{font-size:11.5px}.keyboard{display:none}
+}
+@media(max-width:360px){.change{gap:2px}.header .icon{display:none}.rate{font-size:11px}.wordmark{font-size:14px}.row{padding-block:8px}.mark{width:23px;height:23px}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" hidden aria-hidden="true">
+  <symbol id="i-open" viewBox="0 0 24 24"><path d="M3 18V6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v2M3 19l2-7h17l-2 7a2 2 0 0 1-2 1H5a2 2 0 0 1-2-1z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5v14m10-14v14" stroke-width="4"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4l13 8-13 8z"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M5 5v14M19 5L9 12l10 7z"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M19 5v14M5 5l10 7-10 7z"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-audio" viewBox="0 0 24 24"><path d="M11 4L5 9H2v6h3l6 5zM15 8q4 4 0 8M18 5q7 7 0 14"/></symbol>
+  <symbol id="i-muted" viewBox="0 0 24 24"><path d="M11 4L5 9H2v6h3l6 5zM16 9l6 6m0-6l-6 6"/></symbol>
+  <symbol id="i-add" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><path d="M3 15v4a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-4M12 15V3m-5 5l5-5 5 5"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M3 15v4a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-4M12 3v12m-5-5l5 5 5-5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18"/></symbol>
+</svg>
+<header>
+  <div class="shell header">
+    <h1 class="wordmark">
+      <svg class="mark" viewBox="0 0 34 34" aria-hidden="true">
+        <rect width="34" height="34" rx="8" fill="#252d38"/>
+        <path d="M6 10h8l-5 14H5zm18 0h5l-1 14h-8z" fill="#eff3f9"/>
+        <path d="M17 6l5 0-8 22h-5z" fill="#ff8b56"/>
+      </svg>
+      <span data-t="title">Frame review</span>
+      <span class="brand">Agent Video Toolkit</span>
+    </h1>
+    <div class="actions">
+      <select id="lang" aria-label="Language">
+        <option value="en">English</option><option value="zh-CN">简体中文</option><option value="ja">日本語</option>
+      </select>
+      <button id="open" class="outline"><svg class="icon" aria-hidden="true"><use href="#i-open"/></svg><span data-t="open"></span></button>
+    </div>
+  </div>
+</header>
+<div class="shell">
+  <main>
+    <section>
+      <div class="board">
+        <div class="row">
+          <div class="source">
+            <span id="clip-name"></span>
+            <p id="spec" hidden></p>
+          </div>
+          <form class="rate" id="rate">
+            <label for="fps" data-t="rate"></label>
+            <input id="fps" value="24" list="rates" maxlength="18" autocomplete="off" spellcheck="false" placeholder="24000/1001">
+            <datalist id="rates">
+              <option value="24000/1001">23.976</option><option value="24"></option>
+              <option value="25"></option><option value="30000/1001">29.97</option>
+              <option value="30"></option><option value="48"></option><option value="50"></option>
+              <option value="60000/1001">59.94</option><option value="60"></option><option value="120"></option>
+            </datalist>
+            <button id="apply" class="outline" data-t="apply"></button>
+          </form>
+        </div>
+        <div id="stage">
+          <div id="empty">
+            <svg viewBox="0 0 254 110" class="illustration" aria-hidden="true">
+              <defs>
+                <linearGradient id="slope" x2="0" y2="1"><stop stop-color="#8caec1"/><stop offset="1" stop-color="#425867"/></linearGradient>
+                <g id="land">
+                  <rect x="0" y="0" width="78" height="54" rx="4" fill="#35434e"/>
+                  <circle cx="55" cy="18" r="8" fill="#ffad83"/>
+                  <path d="M0 45L23 12l15 19 8-8 32 23v6H0z" fill="url(#slope)"/>
+                  <path d="M0 49l17-10 15 3 13-7 33 12v5q0 2-3 2H3q-3 0-3-2z" fill="#24303c"/>
+                </g>
+              </defs>
+              <g fill="none" stroke="#647381">
+                <path d="M0 15h254M0 95h254" opacity=".65"/>
+                <path d="M6 22h242M6 88h242" stroke-dasharray="6 6" stroke-width="3"/>
+              </g>
+              <use href="#land" x="3" y="28" opacity=".34"/><use href="#land" x="88" y="28"/>
+              <use href="#land" x="173" y="28" opacity=".34"/>
+              <path d="M129 9v96" fill="none" stroke="#ff9362" stroke-width="2"/>
+              <path d="M123 4v8l6 6 6-6V4z" fill="#ff9362"/>
+            </svg>
+            <h2 data-t="welcome"></h2>
+            <p data-t="local"></p>
+            <button id="choose" class="primary" data-t="choose"></button>
+          </div>
+        </div>
+        <div class="ruler">
+          <div class="legend"><time id="now">00:00:00.000</time><span id="cue"></span><time id="duration">00:00:00.000</time></div>
+          <div class="track"><div id="markers" aria-hidden="true"></div><input type="range" id="timeline" min="0" max="0" value="0" step="1" data-tip="seek" disabled></div>
+        </div>
+        <div class="transport">
+          <div class="change">
+            <button id="previous" data-tip="previous" disabled><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg></button>
+            <button class="step" id="back" data-tip="back" disabled><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg>−1</button>
+            <button id="play" class="primary" disabled><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
+            <button class="step" id="forward" data-tip="forward" disabled>+1<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
+            <button id="next" data-tip="next" disabled><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
+            <button id="mute" disabled><svg class="icon" aria-hidden="true"><use href="#i-audio"/></svg></button>
+          </div>
+          <form class="seek-form" id="position">
+            <label for="frame" data-t="frame"></label><input id="frame" class="mono" inputmode="numeric" maxlength="10" value="0" autocomplete="off" disabled>
+            <span id="last" class="mono">/ —</span><button id="jump" class="outline" data-t="jump" disabled></button>
+          </form>
+        </div>
+        <div class="metrics">
+          <div><small data-t="planned"></small><output aria-live="off" id="target">—</output></div>
+          <div><small data-t="presented"></small><output aria-live="off" id="shown">—</output></div>
+          <div><small data-t="difference"></small><output aria-live="off" id="delta">—</output></div>
+        </div>
+      </div>
+      <p id="board-error" aria-hidden="true"></p>
+      <p id="timing" data-t="timing"></p>
+    </section>
+    <aside class="rail">
+      <div class="rail-head">
+        <div class="context-head"><label for="context" data-t="context"></label><span id="dirty" data-t="dirty" hidden></span></div>
+        <input id="context" maxlength="120" autocomplete="off" data-hint="contextHint" disabled>
+      </div>
+      <div class="tabs">
+        <button id="notes" aria-pressed="true"><span data-t="notes"></span><b id="note-count">0</b></button>
+        <button id="cues" aria-pressed="false"><span data-t="cues"></span><b id="cue-count">0</b></button>
+      </div>
+      <form class="composer" id="composer">
+        <div class="composer-head"><label for="draft" id="draft-label"></label><span id="anchor" class="mono"># —</span></div>
+        <textarea id="draft" rows="2" maxlength="1000" disabled></textarea>
+        <button class="outline" id="save" disabled><svg class="icon" aria-hidden="true"><use href="#i-add"/></svg><span></span></button>
+      </form>
+      <div id="entries">
+        <div id="scroll">
+          <p id="blank-list"></p>
+          <ul id="list"></ul>
+        </div>
+      </div>
+      <div class="pair files">
+        <button id="import" class="outline" disabled><svg class="icon" aria-hidden="true"><use href="#i-in"/></svg><span data-t="import"></span></button>
+        <button id="export" class="primary" disabled><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg><span data-t="export"></span></button>
+      </div>
+      <p id="notice" role="status" aria-live="polite"></p>
+    </aside>
+  </main>
+  <footer>
+    <div class="keyboard">
+      <span><kbd>Space</kbd><span data-t="playPause"></span></span>
+      <span><kbd>←</kbd><kbd>→</kbd><span data-t="step"></span></span>
+      <span><kbd>Shift</kbd> + <kbd>← →</kbd><span data-t="shots"></span></span>
+      <span><kbd>N</kbd><span data-t="newNote"></span></span>
+      <span><kbd>M</kbd><span data-t="newCue"></span></span>
+    </div>
+    <span data-t="memory"></span>
+  </footer>
+</div>
+<input type="file" id="video-file" accept="video/*" hidden>
+<input type="file" id="review-file" accept=".json,application/json" hidden>
+<noscript>Enable JavaScript to review a local clip. 请启用 JavaScript。JavaScript を有効にしてください。</noscript>
+<script>
+'use strict'
+const copy = {
+  title: ['Frame review', '离线审片', '映像レビュー'],
+  open: ['Open clip', '打开视频', '動画を開く'],
+  choose: ['Choose a local video', '选择本机视频', '端末の動画を選ぶ'],
+  none: ['No clip selected', '尚未打开视频', '動画が選択されていません'],
+  welcome: ['Step through a clip and leave notes', '逐帧查看，把意见留在对应画面', '映像をコマ送りしながらメモを残す'],
+  local: ['Your video stays on this device.', '视频只在本机打开。', '動画はこの端末内でのみ開きます。'],
+  rate: ['Frame rate', '帧率', 'フレームレート'],
+  apply: ['Apply', '应用', '適用'],
+  previous: ['Previous shot', '上一镜', '前のカット'],
+  next: ['Next shot', '下一镜', '次のカット'],
+  back: ['Back one frame', '前一帧', '1 コマ戻る'],
+  forward: ['Forward one frame', '后一帧', '1 コマ進む'],
+  play: ['Play', '播放', '再生'],
+  pause: ['Pause', '暂停', '一時停止'],
+  mute: ['Mute', '静音', 'ミュート'],
+  unmute: ['Unmute', '取消静音', 'ミュート解除'],
+  frame: ['Frame', '帧号', 'フレーム'],
+  frames: ['frames', '帧', 'フレーム'],
+  languages: ['Language', '语言', '言語'],
+  seek: ['Frame position', '时间轴', '再生位置'],
+  jump: ['Go', '定位', '移動'],
+  planned: ['Target time', '目标时间', '目標時刻'],
+  presented: ['Presented time', '画面呈现时间', '表示時刻'],
+  difference: ['Shown − target', '呈现与目标之差', '表示と目標の差'],
+  missing: ['Unavailable', '未报告', '未取得'],
+  timing: [
+    'Frames start at 0. Set the clip’s constant rate, such as 24000/1001. Frame count is estimated from duration. Presented time comes from the browser. Use a decoder to verify exact frames.',
+    '帧号从 0 开始。请填视频的恒定帧率，例如 24000/1001。总帧数由时长估算，呈现时间取自浏览器。精确核帧请用解码器。',
+    'フレームは 0 から数えます。24000/1001 などの固定フレームレートを設定してください。総数は尺からの推定値で、表示時刻はブラウザの報告値です。厳密な確認にはデコーダを使ってください。'
+  ],
+  context: ['Review context', '审片说明', '確認条件'],
+  contextHint: ['Edit version, screen or focus', '剪辑版本、设备或关注点', '編集版、再生環境、確認ポイント'],
+  dirty: ['Not exported', '尚未导出', '未出力'],
+  notes: ['Notes', '意见', 'メモ'],
+  cues: ['Shots', '镜头', 'カット'],
+  noteTitle: ['Note at this frame', '当前帧意见', 'このフレームのメモ'],
+  shotTitle: ['Shot starting here', '从当前帧开始的镜头', 'ここから始まるカット'],
+  noteHint: ['Describe the action and the change you want.', '描述画面中的动作和希望调整的地方。', '動きと修正したい点を記入します。'],
+  shotHint: ['Give this shot a short name.', '为这段镜头写个简短的名称。', '短いカット名を入力します。'],
+  addNote: ['Add note', '添加意见', 'メモを追加'],
+  addCue: ['Add shot', '添加镜头', 'カットを追加'],
+  noNotes: ['Notes will appear in frame order.', '意见会按帧号排序。', 'メモはフレーム順に並びます。'],
+  noCues: ['Mark where each shot begins.', '在各个镜头的起始帧添加标记。', 'カットの先頭に印を付けてください。'],
+  remove: ['Remove', '移除', '削除'],
+  confirmRemove: ['Remove this entry?', '移除这一项？', 'この項目を削除しますか？'],
+  import: ['Import JSON', '导入 JSON', 'JSON 読込'],
+  export: ['Export JSON', '导出 JSON', 'JSON 出力'],
+  playPause: ['Play or pause', '播放或暂停', '再生と停止'],
+  step: ['Step', '逐帧', 'コマ送り'],
+  shots: ['Change shots', '切换镜头', 'カット移動'],
+  newNote: ['New note', '写意见', 'メモ入力'],
+  newCue: ['New shot', '标镜头', 'カット入力'],
+  memory: ['Export before closing. Nothing is saved automatically.', '关页前请导出，页面不会自动保存。', '自動保存されません。閉じる前に出力してください。'],
+  invalidRate: ['Use 1–480 fps. Enter a number or a fraction such as 24000/1001.', '请输入 1–480 之间的帧率，支持 24000/1001 等分数。', '1～480 fps の数値または 24000/1001 などの分数を指定してください。'],
+  rateSet: ['Frame rate applied.', '已应用帧率。', 'フレームレートを適用しました。'],
+  rateLock: ['Apply the rate before writing notes or shots. Reopen the clip to start a new review.', '请在添加意见和镜头前设置帧率。如需更换，先导出再重新打开视频。', 'メモやカットの追加前に設定してください。変更する場合は出力後に動画を開き直してください。'],
+  invalidFrame: ['Enter a whole frame number between 0 and', '请输入整数帧号，范围 0 至', '0 以上、次の番号以下の整数を指定してください'],
+  replace: ['Replace the current review? Any unexported changes, including drafts, will be lost.', '替换当前审片记录？未导出的修改和草稿会丢失。', '現在のレビューを置き換えますか？未出力の変更と下書きは失われます。'],
+  badVideo: ['Cannot open this clip. Check the file and codec.', '无法打开视频，请检查文件和编码。', '動画を開けません。ファイルとコーデックを確認してください。'],
+  loading: ['Opening clip…', '正在打开视频…', '動画を開いています…'],
+  ready: ['Paused. Check the frame rate before marking.', '已暂停，请先确认帧率。', '一時停止中です。フレームレートを確認してください。'],
+  badFile: ['Invalid review file. Check the format, times and frame numbers.', '审片文件无效，请检查格式、时间和帧号。', '形式、時刻またはフレーム番号が無効です。'],
+  otherClip: ['The clip dimensions or estimated length do not match this review.', '画面尺寸或估算的片长与记录不符。', '映像の寸法または推定尺が記録と一致しません。'],
+  size: ['Review files are limited to 2 MiB and 4,096 entries per list.', '文件上限 2 MiB，意见和镜头各限 4096 条。', '上限は 2 MiB、各リスト 4,096 件です。'],
+  text: ['Use short plain text without local paths.', '请使用简短文字，不要填写本机路径。', 'ローカルパスを含まない短い文章にしてください。'],
+  duplicate: ['A shot already starts here.', '这一帧已有镜头标记。', 'このフレームには既にカットがあります。'],
+  pending: ['Add or clear your draft before exporting.', '请先添加或清空草稿再导出。', '出力前に下書きを追加するか消去してください。'],
+  imported: ['Loaded. Verify the edit version before reviewing.', '已导入，复看前请核对剪辑版本。', '読み込みました。編集版を確認してください。'],
+  exported: ['Download requested. Check the saved file before closing.', '已发起下载。关闭前请确认文件已保存。', '保存を要求しました。閉じる前にファイルを確認してください。']
+}
+const $ = id => document.getElementById(id)
+const tr = key => copy[key][$('lang').selectedIndex]
+const put = (id, value) => { $(id).textContent = value }
+function label(el, text) {
+  el.title = text
+  el.setAttribute('aria-label', text)
+}
+let notification = ''
+function notice(key = '', error = false, extra = '') {
+  notification = key
+  $('notice').classList.toggle('error', error)
+  put('notice', key ? tr(key) + extra : '')
+  put('board-error', error && ['rateLock','invalidFrame','invalidRate','badVideo'].includes(key) ? tr(key) + extra : '')
+}
+function translate() {
+  document.documentElement.lang = $('lang').value
+  label($('lang'), tr('languages'))
+  document.title = tr('title') + ' · Agent Video Toolkit'
+  document.querySelectorAll('[data-t]').forEach(el => { el.textContent = tr(el.dataset.t) })
+  document.querySelectorAll('[data-tip]').forEach(el => label(el, tr(el.dataset.tip)))
+  document.querySelectorAll('[data-hint]').forEach(el => { el.placeholder = tr(el.dataset.hint) })
+  if (notification) notice(notification, $('notice').classList.contains('error'),
+    notification === 'invalidFrame' ? ' ' + (doc.frames - 1) : '')
+  setMode(mode)
+  refresh()
+}
+
+const FORMAT = 'avt-review/1'
+const LIMIT = 2 * 1024 * 1024
+const exactKeys = (value, names) => value && typeof value === 'object' && !Array.isArray(value) &&
+  Object.keys(value).length === names.length && names.every(name => Object.hasOwn(value, name))
+const integer = (n, max, min = 1) => Number.isSafeInteger(n) && n >= min && n <= max
+const validRate = fps => Array.isArray(fps) && fps.length === 2 && fps.every(x => integer(x, 1000000)) &&
+  fps[0] >= fps[1] && fps[0] <= 480 * fps[1]
+const validText = (s, max, optional = false) => typeof s === 'string' && [...s].length <= max &&
+  (optional || !!s.trim()) && !/[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff]/u.test(s) &&
+  !/file:|(?:^|\s)(?:[a-z]:[\\/]|\\\\|[~.]?\/[^\s/])/i.test(s)
+const inRange = (x, end) => Number.isFinite(x) && x >= 0 && x <= end
+const timeFor = (n, fps) => n * fps[1] / fps[0]
+const rounded = x => Math.round(x * 1000000) / 1000000
+function check(ok, key = 'badFile') {
+  if (!ok) throw new Error(key)
+}
+function parseRate(value) {
+  const s = value.trim()
+  check(/^\d+(?:\/\d+|\.\d{1,6})?$/.test(s), 'invalidRate')
+  const parts = s.split('.')
+  const [n, d = 1] = parts.length === 2 ? [Number(parts.join('')), 10 ** parts[1].length] : s.split('/').map(Number)
+  check(Number.isSafeInteger(n) && Number.isSafeInteger(d) && d && n, 'invalidRate')
+  let a = n, b = d
+  while (b) [a, b] = [b, a % b]
+  const fps = [n / a, d / a]
+  check(validRate(fps), 'invalidRate')
+  return fps
+}
+function validate(data) {
+  check(exactKeys(data, ['format', 'context', 'fps', 'frames', 'width', 'height', 'cues', 'notes']))
+  check(data.format === FORMAT && validRate(data.fps) && integer(data.frames, 2147483647))
+  check(integer(data.width, 65536) && integer(data.height, 65536))
+  check(validText(data.context, 120, true), 'text')
+  const end = timeFor(data.frames + 1, data.fps)
+  for (const key of ['cues', 'notes']) {
+    const rows = data[key], cue = key === 'cues'
+    check(Array.isArray(rows))
+    check(rows.length <= 4096, 'size')
+    let previous = -1
+    for (const row of rows) {
+      check(exactKeys(row, cue ? ['frame', 'title'] : ['frame', 'target', 'presented', 'text']))
+      check(integer(row.frame, data.frames - 1, 0) && (cue ? row.frame > previous : row.frame >= previous))
+      previous = row.frame
+      if (cue) check(validText(row.title, 80), 'text')
+      else {
+        check(validText(row.text, 1000), 'text')
+        check(inRange(row.target, end) && Math.abs(row.target - timeFor(row.frame, data.fps)) <= 0.000002)
+        check(row.presented === null || inRange(row.presented, end))
+      }
+    }
+  }
+  return data
+}
+function readReview(raw) {
+  const data = validate(JSON.parse(raw))
+  // JSON.parse keeps the last duplicate key. Compare the count of key tokens
+  // against this closed schema before replacing anything in the active review.
+  let keys = 0
+  for (const token of raw.matchAll(/"(?:[^"\\]|\\.)*"\s*(:?)/g)) if (token[1]) keys++
+  check(keys === 8 + 2 * data.cues.length + 4 * data.notes.length)
+  return data
+}
+const clock = value => {
+  const ms = Math.round(value * 1000)
+  const pad = (n, len = 2) => String(n).padStart(len, '0')
+  return pad(Math.floor(ms / 3600000)) + ':' + pad(Math.floor(ms / 60000) % 60) + ':' +
+    pad(Math.floor(ms / 1000) % 60) + '.' + pad(ms % 1000, 3)
+}
+function estimate(duration, fps) {
+  const frames = Math.max(1, Math.round(duration * fps[0] / fps[1]))
+  check(Number.isFinite(duration) && duration > 0 && integer(frames, 2147483647), 'badVideo')
+  return frames
+}
+function dataError(error) {
+  const key = ['text', 'size', 'invalidRate', 'badVideo', 'duplicate', 'otherClip'].includes(error.message)
+    ? error.message : 'badFile'
+  notice(key, true)
+}
+
+let video = null, doc = null, fps = [24, 1], frame = 0, shown = null
+let dirty = false, mode = 'notes', ticket = 0, generation = 0
+const drafts = { notes: '', cues: '' }
+const target = () => timeFor(frame, fps)
+const lastFrame = () => doc ? doc.frames - 1 : 0
+const limitFrame = n => Math.max(0, Math.min(lastFrame(), n))
+const playing = () => !!video && !video.paused && !video.ended
+const rateText = () => fps[1] === 1 ? String(fps[0]) : fps.join('/')
+const pending = () => !!(drafts.notes.trim() || drafts.cues.trim())
+const modified = () => dirty || pending()
+const mark = value => { dirty = value; $('dirty').hidden = !modified() }
+const canReplace = () => !modified() || window.confirm(tr('replace'))
+function rateReady() {
+  try {
+    const next = parseRate($('fps').value)
+    if (next.join('/') === fps.join('/')) return true
+    applyRate(next)
+    return true
+  } catch (error) {
+    if (error.message === 'rateLock') notice('rateLock', true)
+    else dataError(error)
+    return false
+  }
+}
+function applyRate(next) {
+  check(!doc || !(doc.notes.length || doc.cues.length), 'rateLock')
+  if (video) {
+    const frames = estimate(video.duration, next)
+    const newFrame = Math.round(target() * next[0] / next[1])
+    fps = next
+    doc.fps = fps
+    doc.frames = frames
+    $('timeline').max = lastFrame()
+    moveTo(newFrame)
+    refresh()
+  } else fps = next
+  $('fps').value = rateText()
+  notice('rateSet')
+}
+function neighboring() {
+  const cues = doc?.cues || []
+  const next = cues.findIndex(cue => cue.frame > frame)
+  const current = (next < 0 ? cues.length : next) - 1
+  return { current, next, previous: cues[current]?.frame === frame ? current - 1 : current }
+}
+function icon(id, name, title) {
+  const use = $(id).querySelector('use')
+  const href = '#i-' + name
+  if (use.getAttribute('href') !== href) use.setAttribute('href', href)
+  label($(id), tr(title))
+}
+let highlighted = null
+function paint() {
+  const last = lastFrame()
+  const { current, next, previous } = neighboring()
+  const isPlaying = playing()
+  $('back').disabled = frame <= 0
+  $('forward').disabled = frame >= last
+  $('previous').disabled = previous < 0
+  $('next').disabled = next < 0
+  $('timeline').value = String(frame)
+  $('timeline').style.setProperty('--at', (last ? frame * 100 / last : 0) + '%')
+  if (document.activeElement !== $('frame')) $('frame').value = String(frame)
+  put('last', doc ? '/ ' + last : '/ —')
+  put('now', clock(target()))
+  put('cue', doc?.cues[current]?.title || '')
+  put('anchor', doc ? '# ' + frame : '# —')
+  put('target', doc ? clock(target()) : '—')
+  put('shown', shown === null ? (doc ? tr('missing') : '—') : clock(shown))
+  const delta = shown === null ? null : (shown - target()) * 1000
+  put('delta', delta === null ? '—' : (delta > 0 ? '+' : '') + delta.toFixed(2) + ' ms')
+  $('delta').classList.toggle('offset', delta !== null && Math.abs(delta) >= timeFor(1, fps) * 500)
+  icon('play', isPlaying ? 'pause' : 'play', isPlaying ? 'pause' : 'play')
+  icon('mute', video?.muted ? 'muted' : 'audio', video?.muted ? 'unmute' : 'mute')
+  const active = mode === 'cues' ? current : doc?.notes.findIndex(n => n.frame === frame)
+  const row = $('list').children[active]
+  if (highlighted !== row) {
+    highlighted?.classList.remove('active')
+    row?.classList.add('active')
+    highlighted = row
+  }
+}
+function refresh() {
+  const ready = !!doc
+  for (const id of ['play', 'mute', 'frame', 'jump', 'timeline', 'context', 'draft', 'save', 'import', 'export']) $(id).disabled = !ready
+  if (!ready) put('clip-name', tr('none'))
+  $('spec').hidden = !ready
+  if (ready) put('spec', doc.width + ' × ' + doc.height + '  ·  ' + rateText() + ' fps  ·  ≈ ' + doc.frames + ' ' + tr('frames'))
+  put('duration', clock(video?.duration || 0))
+  $('timeline').max = lastFrame()
+  drawList()
+  paint()
+}
+
+function sample(element) {
+  if (!element.requestVideoFrameCallback) return
+  if (ticket) element.cancelVideoFrameCallback(ticket)
+  ticket = element.requestVideoFrameCallback((_, info) => {
+    if (element !== video) return
+    ticket = 0
+    // currentTime is the player clock. Only a presentation callback can fill this field.
+    shown = inRange(info.mediaTime, timeFor(doc.frames + 1, fps)) ? rounded(info.mediaTime) : null
+    if (playing() && shown !== null) frame = limitFrame(Math.round(shown * fps[0] / fps[1]))
+    paint()
+    if (playing()) sample(element)
+  })
+}
+function moveTo(n) {
+  if (!video) return
+  const next = limitFrame(n)
+  const wasPlaying = playing()
+  video.pause()
+  if (frame === next && shown !== null && !wasPlaying && !video.ended && !video.seeking) {
+    paint()
+    return
+  }
+  frame = next
+  shown = null
+  sample(video)
+  // Seek just inside the frame to tolerate rounded container timestamps.
+  // Display and record the planned frame start, never the seek offset.
+  video.currentTime = frame === 0 ? 0 : Math.min(target() + timeFor(1, fps) * 0.25, video.duration)
+  paint()
+}
+function togglePlay() {
+  if (!video) return
+  if (playing()) video.pause()
+  else {
+    if (video.ended) moveTo(0)
+    const current = video
+    current.play().catch(error => {
+      if (current === video && error.name !== 'AbortError') notice('badVideo', true)
+    })
+  }
+}
+function changeCue(direction) {
+  if (!doc) return
+  const neighbors = neighboring()
+  const entry = doc.cues[direction < 0 ? neighbors.previous : neighbors.next]
+  if (entry) moveTo(entry.frame)
+}
+function dispose(element) {
+  element.pause()
+  URL.revokeObjectURL(element.src)
+  element.removeAttribute('src')
+  element.load()
+  element.remove()
+}
+function reset(data) {
+  doc = data
+  fps = doc.fps
+  $('context').value = data.context
+  $('fps').value = rateText()
+  drafts.notes = drafts.cues = ''
+  mark(false)
+  setMode(data.notes.length || !data.cues.length ? 'notes' : 'cues')
+  refresh()
+}
+function openClip(file) {
+  if (!file) return
+  let requestedRate
+  try { requestedRate = parseRate($('fps').value) } catch (e) { dataError(e); return }
+  video?.pause()
+  const seq = ++generation
+  const el = document.createElement('video')
+  el.playsInline = true
+  el.preload = 'auto'
+  el.muted = !!video?.muted
+  el.disableRemotePlayback = true
+  notice('loading')
+  const rejectClip = () => {
+    if (seq === generation) notice('badVideo', true)
+    el.onerror = null
+    dispose(el)
+  }
+  el.onerror = rejectClip
+  // Some browsers submit the first frame before loadedmetadata is delivered.
+  let first = null
+  el.requestVideoFrameCallback?.((_, info) => {
+    if (seq !== generation || !Number.isFinite(info.mediaTime)) return
+    first = rounded(info.mediaTime)
+    if (el === video && frame === 0 && !el.seeking && el.paused && shown === null) {
+      shown = first
+      paint()
+    }
+  })
+  el.onloadedmetadata = () => {
+    el.onloadedmetadata = null
+    if (seq !== generation) { dispose(el); return }
+    let data
+    try {
+      data = validate({
+        format: FORMAT, context: '', fps: requestedRate,
+        frames: estimate(el.duration, requestedRate), width: el.videoWidth, height: el.videoHeight,
+        cues: [], notes: []
+      })
+    } catch { rejectClip(); return }
+    if (!canReplace()) { dispose(el); notice(); return }
+    const prior = video
+    video = el
+    if (prior) {
+      if (ticket) prior.cancelVideoFrameCallback(ticket)
+      dispose(prior)
+    }
+    ticket = 0
+    frame = 0
+    shown = first
+    el.onerror = () => { if (el === video) notice('badVideo', true) }
+    el.onplay = () => {
+      if (el !== video) return
+      $('frame').blur()
+      sample(el)
+      paint()
+    }
+    el.onpause = () => { if (el === video) paint() }
+    el.ontimeupdate = () => {
+      if (el !== video || !playing() || el.requestVideoFrameCallback) return
+      frame = limitFrame(Math.floor(el.currentTime * fps[0] / fps[1]))
+      paint()
+    }
+    el.onended = () => {
+      if (el !== video) return
+      frame = lastFrame()
+      paint()
+    }
+    $('empty').hidden = true
+    $('stage').appendChild(el)
+    put('clip-name', file.name)
+    reset(data)
+    sample(el)
+    notice('ready')
+  }
+  el.src = URL.createObjectURL(file)
+}
+function setMode(key, focus = false) {
+  mode = key
+  const notes = mode === 'notes'
+  $('notes').setAttribute('aria-pressed', notes)
+  $('cues').setAttribute('aria-pressed', !notes)
+  put('draft-label', tr(notes ? 'noteTitle' : 'shotTitle'))
+  $('draft').maxLength = notes ? 1000 : 80
+  $('draft').placeholder = tr(notes ? 'noteHint' : 'shotHint')
+  $('draft').value = drafts[mode]
+  $('save').querySelector('span').textContent = tr(notes ? 'addNote' : 'addCue')
+  drawList()
+  paint()
+  if (focus) $('draft').focus()
+}
+function drawList() {
+  const list = $('list')
+  list.replaceChildren()
+  highlighted = null
+  const notes = mode === 'notes'
+  const entries = doc?.[mode] || []
+  $('blank-list').hidden = !!entries.length
+  put('blank-list', tr(notes ? 'noNotes' : 'noCues'))
+  put('note-count', doc?.notes.length || 0)
+  put('cue-count', doc?.cues.length || 0)
+  for (const entry of entries) {
+    const li = document.createElement('li')
+    li.className = 'rail-entry' + (notes ? '' : ' cue')
+    const button = document.createElement('button')
+    button.className = 'locate'
+    const when = document.createElement('time')
+    when.textContent = '# ' + entry.frame + '  ·  ' + clock(timeFor(entry.frame, fps))
+    const body = document.createElement('span')
+    body.textContent = notes ? entry.text : entry.title
+    button.append(when, body)
+    button.onclick = () => {
+      moveTo(entry.frame)
+      if (matchMedia('(max-width:940px)').matches) $('stage').scrollIntoView({ block: 'start' })
+    }
+    const remove = document.createElement('button')
+    remove.className = 'remove'
+    label(remove, tr('remove') + ' · # ' + entry.frame)
+    remove.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>'
+    remove.onclick = () => {
+      if (!window.confirm(tr('confirmRemove'))) return
+      entries.splice(entries.indexOf(entry), 1)
+      mark(true)
+      notice()
+      refresh()
+    }
+    li.append(button, remove)
+    list.append(li)
+  }
+  $('markers').replaceChildren()
+  if (!doc) return
+  const markers = document.createDocumentFragment()
+  for (const key of ['cues', 'notes']) for (const entry of doc[key]) {
+    const mark = document.createElement('i')
+    mark.className = key === 'cues' ? 'cue' : 'note'
+    mark.style.left = entry.frame * 100 / (lastFrame() || 1) + '%'
+    markers.append(mark)
+  }
+  $('markers').appendChild(markers)
+}
+function addEntry() {
+  if (!doc || !rateReady()) return
+  video.pause()
+  const text = drafts[mode].trim()
+  try {
+    const notes = mode === 'notes'
+    check(validText(text, notes ? 1000 : 80), 'text')
+    check(notes || !doc.cues.some(entry => entry.frame === frame), 'duplicate')
+    const entry = notes ? { frame, target: rounded(target()), presented: shown, text } : { frame, title: text }
+    const rows = [...doc[mode], entry].sort((a, b) => a.frame - b.frame)
+    check(rows.length <= 4096, 'size')
+    check(new Blob([JSON.stringify({ ...doc, [mode]: rows })]).size <= LIMIT, 'size')
+    doc[mode] = rows
+    $('draft').value = drafts[mode] = ''
+    mark(true)
+    notice()
+    refresh()
+    const active = $('list').children[rows.indexOf(entry)]
+    $('scroll').scrollTop = active.offsetTop - 12
+  } catch (error) { dataError(error) }
+}
+function exportReview() {
+  if (!doc || !rateReady()) return
+  if (pending()) { notice('pending', true); return }
+  try {
+    const json = JSON.stringify(validate(doc))
+    const blob = new Blob([json], { type: 'application/json' })
+    check(blob.size <= LIMIT, 'size')
+    const link = document.createElement('a')
+    link.download = 'avt-review.json'
+    link.href = URL.createObjectURL(blob)
+    document.body.appendChild(link)
+    link.click()
+    link.remove()
+    setTimeout(() => URL.revokeObjectURL(link.href), 30000)
+    mark(false)
+    notice('exported')
+  } catch (error) { dataError(error) }
+}
+async function importReview(file) {
+  if (!file || !doc) return
+  video.pause()
+  const seq = ++generation
+  try {
+    check(file.size <= LIMIT, 'size')
+    const raw = new TextDecoder('utf-8', { fatal: true }).decode(await file.arrayBuffer())
+    if (seq !== generation) return
+    const incoming = readReview(raw)
+    check(incoming.width === video.videoWidth && incoming.height === video.videoHeight &&
+      incoming.frames === estimate(video.duration, incoming.fps), 'otherClip')
+    if (!canReplace()) return
+    reset(incoming)
+    shown = null
+    moveTo(doc.notes[0]?.frame ?? doc.cues[0]?.frame ?? 0)
+    notice('imported')
+  } catch (error) { if (seq === generation) dataError(error) }
+}
+
+$('open').onclick = $('choose').onclick = () => $('video-file').click()
+$('video-file').onchange = e => {
+  const file = e.target.files[0]
+  e.target.value = ''
+  openClip(file)
+}
+$('lang').onchange = translate
+$('rate').onsubmit = e => {
+  e.preventDefault()
+  if (rateReady()) {
+    $('fps').value = rateText()
+    notice('rateSet')
+  } else $('fps').value = rateText()
+}
+$('position').onsubmit = e => {
+  e.preventDefault()
+  if (!doc) return
+  const raw = $('frame').value.trim()
+  if (!/^\d+$/.test(raw) || !integer(Number(raw), lastFrame(), 0)) {
+    notice('invalidFrame', true, ' ' + lastFrame())
+    $('frame').value = String(frame)
+    return
+  }
+  $('frame').blur()
+  moveTo(Number(raw))
+  notice()
+}
+$('frame').onfocus = $('draft').onfocus = () => video?.pause()
+$('context').oninput = () => {
+  if (!doc) return
+  doc.context = $('context').value
+  mark(true)
+  notice()
+}
+$('draft').oninput = () => {
+  drafts[mode] = $('draft').value
+  mark(dirty)
+  notice()
+}
+$('draft').onkeydown = event => {
+  if (event.key === 'Enter' && (event.ctrlKey || event.metaKey) && !event.isComposing) {
+    event.preventDefault()
+    addEntry()
+  }
+}
+$('composer').onsubmit = e => { e.preventDefault(); addEntry() }
+$('play').onclick = togglePlay
+$('mute').onclick = () => { if (video) { video.muted = !video.muted; paint() } }
+$('previous').onclick = () => changeCue(-1)
+$('next').onclick = () => changeCue(1)
+$('back').onclick = () => moveTo(frame - 1)
+$('forward').onclick = () => moveTo(frame + 1)
+$('timeline').oninput = () => moveTo(Number($('timeline').value))
+$('notes').onclick = () => setMode('notes')
+$('cues').onclick = () => setMode('cues')
+$('import').onclick = () => $('review-file').click()
+$('review-file').onchange = e => {
+  const file = e.target.files[0]
+  e.target.value = ''
+  importReview(file)
+}
+$('export').onclick = exportReview
+window.addEventListener('beforeunload', e => {
+  if (modified()) {
+    e.preventDefault()
+    e.returnValue = ''
+  }
+})
+window.addEventListener('keydown', event => {
+  if (!doc || event.ctrlKey || event.metaKey || event.altKey || event.isComposing ||
+      event.target.closest('input, textarea, select, [contenteditable]')) return
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    const direction = event.key === 'ArrowLeft' ? -1 : 1
+    if (event.shiftKey) changeCue(direction)
+    else moveTo(frame + direction)
+  } else if (event.code === 'Space' && !event.target.closest('button')) {
+    if (!event.repeat) togglePlay()
+  } else if (['n', 'm'].includes(event.key.toLowerCase())) {
+    setMode(event.key.toLowerCase() === 'n' ? 'notes' : 'cues', true)
+  } else return
+  event.preventDefault()
+})
+const language = new URLSearchParams(location.search).get('lang')
+$('lang').value = language === 'zh' || language === 'zh-CN' ? 'zh-CN' : language === 'ja' ? 'ja' : 'en'
+translate()
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+import type { Localized, Locale, RecordItem } from './library.ts'
+
+export const groups = {
+  production: { en: 'Getting started', zh: '开始制作', ja: 'はじめに' },
+  tools: { en: 'Tool manuals', zh: '工具手册', ja: 'ツールの手引き' },
+  contributing: { en: 'For contributors', zh: '参与维护', ja: '開発と参加' },
+} as const
+
+export type Manual = { id: string; group: keyof typeof groups; title: Localized; source: Localized }
+
+const def = (group: Manual['group'], id: string, base: string, en: string, zh: string, ja: string): Manual => ({
+  id, group, title: { en, zh, ja },
+  source: { en: base + '.md', zh: base + '.zh-CN.md', ja: base + '.ja.md' },
+})
+
+export const manuals: Manual[] = [
+  def('production', 'production', 'production-guide/README', 'Plan a short sequence', '用两镜练习制片', '2 ショットで学ぶ映像制作'),
+  def('production', 'first-animation', 'templates/series-project/START-HERE', 'Your first animation', '从零制作第一段动画', '初めてのアニメ制作'),
+  def('production', 'project-starter', 'guides/project-starter', 'Choose a template', '选择工程模板', 'テンプレートを選ぶ'),
+  def('production', 'series-project', 'templates/series-project/README', 'Start a series', '多集动画工程', 'シリーズを始める'),
+  def('production', 'series-format', 'templates/series-project/FORMAT', 'Shot and release files', '镜头清单与定稿恢复', 'カットの管理と復元'),
+  def('production', 'cli', 'guides/cli', 'Search from the CLI', '命令行检索', 'コマンドライン検索'),
+  def('tools', 'asset-ledger', 'tools/asset-ledger/README', 'Asset ledger', '素材台账', '素材台帳'),
+  def('tools', 'gltf-inspector', 'tools/gltf-inspector/README', 'glTF inspector', 'glTF 模型检查', 'glTF 検査'),
+  def('tools', 'render-queue', 'tools/render-queue/README', 'Render queue', '渲染队列', 'レンダーキュー'),
+  def('tools', 'exr-check', 'tools/exr-check/README', 'EXR check', 'EXR 图层检查', 'EXR チャンネル検査'),
+  def('tools', 'media-packager', 'tools/media-packager/README', 'Media packager', '多语封装', '多言語パッケージ化'),
+  def('tools', 'video-qc', 'tools/video-qc/README', 'Video QC', '视频质检', '映像の品質検査'),
+  def('tools', 'video-review', 'tools/video-review/README', 'Frame review', '逐帧审片', '映像レビュー'),
+  def('tools', 'test-report', 'guides/test-report', 'Reproduction reports', '生成实测报告', 'テスト報告の生成'),
+  def('contributing', 'contribute', 'CONTRIBUTING', 'Contribute', '贡献指南', '参加方法'),
+  def('contributing', 'architecture', 'guides/architecture', 'Catalog format', '资料格式', 'カタログの仕様'),
+  def('contributing', 'adapters', 'guides/adapters', 'Portable tools', '工具接入', 'ツールの接続'),
+  def('contributing', 'languages', 'guides/languages', 'Language review', '语言复核', '翻訳の確認'),
+  def('contributing', 'implementation', 'guides/implementation', 'Acceptance checks', '验收清单', '検証項目'),
+  def('contributing', 'web', 'web/README', 'Website', '前端工程', 'ウェブ開発'),
+]
+
+export function manualHref(lang: Locale, id = 'production') {
+  if (!['en','zh','ja'].includes(lang) || !manuals.some(m => m.id === id)) {
+    throw Error('Unknown manual or locale')
+  }
+  return './manuals/' + lang + '.html#' + id
+}
+
+type Subject = Pick<RecordItem, 'id' | 'kind'> & Partial<Pick<RecordItem, 'related'>>
+
+export function manualForItem({id, kind, related}: Subject) {
+  if (kind === 'guide') return 'production'
+  if (kind === 'recipe' && id === 'project-starter') return 'project-starter'
+  if (kind === 'recipe' && id === 'series-project') return 'series-project'
+  if (kind === 'benchmark' && id === 'series-recovery') return 'series-format'
+  const hasToolManual = (key: string) => manuals.some(m => m.group === 'tools' && m.id === key)
+  if (kind === 'recipe') return related?.find(hasToolManual)
+  return kind === 'tool' && hasToolManual(id) ? id : undefined
+}

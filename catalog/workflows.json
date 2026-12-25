@@ -1,0 +1,730 @@
+[
+  {
+    "id": "flamenco",
+    "kind": "catalog",
+    "type": "software",
+    "title": {
+      "en": "Flamenco render farm",
+      "zh": "Flamenco · 分布式渲染",
+      "ja": "Flamenco · 分散レンダリング"
+    },
+    "summary": {
+      "en": "Distribute Blender frames across worker machines with a common job and shared storage.",
+      "zh": "让多台机器通过同一套任务和共享存储分摊 Blender 帧。",
+      "ja": "複数のワーカーと共有ストレージを使い、Blender のフレームを分担する。"
+    },
+    "categories": [
+      "rendering",
+      "pipeline"
+    ],
+    "tags": [
+      "Blender",
+      "渲染队列",
+      "render-farm",
+      "多机",
+      "任务",
+      "调度",
+      "农场"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Flamenco",
+        "url": "https://flamenco.blender.org/"
+      },
+      {
+        "label": "Quick start",
+        "url": "https://flamenco.blender.org/usage/quickstart/"
+      },
+      {
+        "label": "Storage",
+        "url": "https://flamenco.blender.org/usage/shared-storage/"
+      },
+      {
+        "label": "Source",
+        "url": "https://projects.blender.org/studio/flamenco/"
+      }
+    ],
+    "related": [
+      "blender",
+      "production-render"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Get started",
+          "zh": "从哪里开始",
+          "ja": "導入"
+        },
+        "body": {
+          "en": "Follow the quick start for the Manager, Worker and Blender add-on. First connect them on one machine, then put the project and its dependencies on storage that every worker can resolve.",
+          "zh": "按官方快速入门安装 Manager、Worker 和 Blender 插件。先在一台机器上打通流程，再把工程与依赖放在每台工作机都能解析的共享位置。",
+          "ja": "クイックスタートに従って Manager、Worker、Blender アドオンを用意する。まず1台で接続を試し、プロジェクトと依存素材を全ワーカーから参照できる共有場所に置く。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Check two frames",
+          "zh": "上机前试两帧",
+          "ja": "2フレームで確認"
+        },
+        "body": {
+          "en": "Choose two frames with linked textures and caches. Run one on each worker. Compare add-ons, Blender versions, output permissions, cache paths and color configuration. Practice recovery with a copy.",
+          "zh": "选含外链纹理和缓存的两帧，分别在两台工作机运行。核对插件、Blender 版本、输出权限、缓存路径及色彩配置。先用副本演练中断后的恢复。",
+          "ja": "外部テクスチャとキャッシュを使う2フレームを別々のワーカーで描く。アドオン、Blender の版、出力権限、キャッシュパス、カラー設定を比べる。中断後の復旧はコピーで練習する。"
+        }
+      }
+    ],
+    "license": "GPL-3.0 · check each component",
+    "cost": "free",
+    "platforms": [
+      "macOS",
+      "Linux",
+      "Windows"
+    ]
+  },
+  {
+    "id": "openrv",
+    "kind": "catalog",
+    "type": "software",
+    "title": {
+      "en": "Open RV",
+      "zh": "Open RV · 序列审片",
+      "ja": "Open RV · 映像レビュー"
+    },
+    "summary": {
+      "en": "Open-source media playback and review for image sequences, frame ranges and comparing versions.",
+      "zh": "面向图像序列和影片回放的开源审片工具，适合核对帧范围、版本和显示。",
+      "ja": "オープンソースのメディア再生・確認ツール。連番やフレーム範囲の確認、版の比較に使える。"
+    },
+    "categories": [
+      "post-production",
+      "quality-control",
+      "compositing"
+    ],
+    "tags": [
+      "review",
+      "审片",
+      "帧序列",
+      "版本对比",
+      "RV",
+      "色彩",
+      "EXR"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Source",
+        "url": "https://github.com/AcademySoftwareFoundation/OpenRV"
+      },
+      {
+        "label": "Installation",
+        "url": "https://aswf-openrv.readthedocs.io/en/latest/rv-manuals/rv-user-manual/rv-user-manual-chapter-two.html"
+      },
+      {
+        "label": "License",
+        "url": "https://github.com/AcademySoftwareFoundation/OpenRV/blob/main/LICENSE"
+      }
+    ],
+    "related": [
+      "production-review",
+      "openexr",
+      "video-qc"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Setup",
+          "zh": "获取",
+          "ja": "準備"
+        },
+        "body": {
+          "en": "Check release availability for your platform. If building from source, read the platform setup, codec and third-party component notes before provisioning a build.",
+          "zh": "按所选发行版的指南确认有没有适合平台的成品。自行编译前先读各平台依赖、编解码器和第三方组件说明，再决定是否值得搭建。",
+          "ja": "対象 OS 向けの配布状況を確認する。ソースからビルドする場合は、各 OS の準備手順、コーデック、外部コンポーネントの注意点を先に読む。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Pilot",
+          "zh": "短测",
+          "ja": "短い再生テスト"
+        },
+        "body": {
+          "en": "Compare a short numbered sequence with its movie proxy. Verify starting frame, measured playback rate, color and the action used to align versions. Measure full-resolution playback separately.",
+          "zh": "用标有连续帧号的短序列和同剪辑代理，分别核对起始帧、实际播放帧率、色彩和对齐点。代理可播不保证源序列能实时播放。",
+          "ja": "フレーム番号を入れた連番とそのプロキシを比較する。開始フレーム、実測再生速度、色、版を合わせる動作を確認する。原寸での再生性能も別に測る。"
+        }
+      }
+    ],
+    "license": "Apache-2.0 with exceptions · check codecs and dependencies",
+    "cost": "free",
+    "platforms": [
+      "macOS",
+      "Linux",
+      "Windows"
+    ]
+  },
+  {
+    "id": "davinci-resolve",
+    "kind": "catalog",
+    "type": "software",
+    "title": {
+      "en": "DaVinci Resolve",
+      "zh": "DaVinci Resolve · 剪辑与调色",
+      "ja": "DaVinci Resolve · 編集とカラーグレーディング"
+    },
+    "summary": {
+      "en": "Edit, composite, grade and mix against a shared timeline. Pilot the round trip with your intended delivery format.",
+      "zh": "在一个时间线工程中剪辑、合成、调色和混音。先用交付格式做一段往返检查。",
+      "ja": "一つのタイムラインで編集、合成、カラー調整、ミキシングを行う。短い素材を納品形式で往復させてみる。"
+    },
+    "categories": [
+      "post-production",
+      "audio",
+      "compositing"
+    ],
+    "tags": [
+      "达芬奇",
+      "剪辑",
+      "调色",
+      "混音",
+      "Fusion",
+      "Fairlight",
+      "Resolve",
+      "Studio"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Resolve",
+        "url": "https://www.blackmagicdesign.com/products/davinciresolve"
+      },
+      {
+        "label": "Studio",
+        "url": "https://www.blackmagicdesign.com/products/davinciresolve/studio"
+      }
+    ],
+    "related": [
+      "ffprobe",
+      "video-qc",
+      "production-sound",
+      "otio"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Setup",
+          "zh": "按需安装",
+          "ja": "必要な版を選ぶ"
+        },
+        "body": {
+          "en": "Choose your OS and edition on the Blackmagic Design site. Check codec, resolution and feature availability for the free and Studio editions. Back up project libraries before upgrading.",
+          "zh": "从 Blackmagic Design 选择系统和版本。核查免费版与 Studio 版在编解码器、分辨率及所需功能上的差别。先备份工程库，再迁移旧工程。",
+          "ja": "Blackmagic Design で OS と製品を選ぶ。無償版と Studio 版のコーデック、解像度、機能の違いを確認する。更新前にプロジェクトライブラリをバックアップする。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Test a round trip",
+          "zh": "验证往返",
+          "ja": "往復を検証"
+        },
+        "body": {
+          "en": "Import and export a two-shot sequence with timecode, grayscale steps and a sound cue. Compare the cut, frame count, audio layout and range flags. Check the viewing transform separately.",
+          "zh": "用含有时间码、色阶和声音标记的两镜短片导入再导出。比对每个切点、帧数、音频布局和范围标记，单独复看显示变换。",
+          "ja": "タイムコード、グレースケール、音の目印を含む2ショットを読み込み、書き出す。カット位置、フレーム数、音声配置、信号レンジ指定を比較する。表示変換は別に確かめる。"
+        }
+      }
+    ],
+    "license": "Blackmagic Design · proprietary, edition-specific",
+    "cost": "mixed",
+    "platforms": [
+      "macOS",
+      "Linux",
+      "Windows"
+    ]
+  },
+  {
+    "id": "rife-ncnn-vulkan",
+    "kind": "catalog",
+    "type": "software",
+    "title": {
+      "en": "RIFE ncnn Vulkan",
+      "zh": "RIFE ncnn Vulkan · 局部补帧",
+      "ja": "RIFE ncnn Vulkan · 部分的なフレーム補間"
+    },
+    "summary": {
+      "en": "Estimate intermediate frames between source images. Withhold known frames to check occlusion and fast motion.",
+      "zh": "在已有帧之间预测中间帧。用原始画面做留出测试，检查遮挡与快速运动。",
+      "ja": "元の画像の間に中間フレームを予測する。既知のフレームを抜き、遮蔽や高速動作の再現性を調べる。"
+    },
+    "categories": [
+      "post-production",
+      "generative-ai",
+      "animation",
+      "quality-control"
+    ],
+    "tags": [
+      "补帧",
+      "插帧",
+      "motion",
+      "interpolation",
+      "timing",
+      "Vulkan",
+      "RIFE",
+      "遮挡"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Source",
+        "url": "https://github.com/nihui/rife-ncnn-vulkan"
+      },
+      {
+        "label": "Downloads",
+        "url": "https://github.com/nihui/rife-ncnn-vulkan/releases"
+      }
+    ],
+    "related": [
+      "production-motion",
+      "protect-keyframes",
+      "video-qc"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Obtain and run",
+          "zh": "获取与运行",
+          "ja": "取得と実行"
+        },
+        "body": {
+          "en": "Review executable, compute backend and model version on the release page. Copy numbered frames from one continuous shot into an input directory and reserve a new output directory.",
+          "zh": "从 nihui 项目发行页核对可执行文件、硬件后端和模型版本。准备只有一个连续镜头的编号帧副本，输出目录单独新建。",
+          "ja": "nihui のリリースページで実行ファイル、計算環境、モデルの版を確認する。連続する1ショットの番号付き画像を入力フォルダーにコピーし、新しい出力先を用意する。"
+        },
+        "code": "rife-ncnn-vulkan -i input_frames/ -o output_frames/"
+      },
+      {
+        "heading": {
+          "en": "Hold back real frames",
+          "zh": "留下真帧",
+          "ja": "元のコマを残す"
+        },
+        "body": {
+          "en": "Take every other frame of a native high-rate shot. Compare predictions to the withheld originals, especially on fingers, fine wires, reflections and smoke. Split at every cut before interpolation.",
+          "zh": "从一段原生高帧率镜头里隔一帧抽一帧，预测跳过的帧，与原帧逐对比对。手指、细线、反光、烟和切点最容易暴露问题。跨剪接点禁插。",
+          "ja": "高フレームレートで撮った素材を1コマおきに抜き、予測結果を抜いた原画と比較する。指、細い線、反射、煙を重点的に見る。カットごとに分けてから補間する。"
+        }
+      }
+    ],
+    "license": "MIT code · verify weights and binaries separately",
+    "cost": "free",
+    "platforms": [
+      "macOS",
+      "Linux",
+      "Windows"
+    ]
+  },
+  {
+    "id": "grease-pencil",
+    "kind": "catalog",
+    "type": "software",
+    "title": {
+      "en": "Blender Grease Pencil",
+      "zh": "Blender Grease Pencil · 二维动画",
+      "ja": "Blender Grease Pencil · 2Dアニメーション"
+    },
+    "summary": {
+      "en": "Draw animated strokes in 3D space to plan camera placement, occlusion and action timing.",
+      "zh": "在三维空间里画逐帧笔触，先把机位、遮挡和动作节奏对好。",
+      "ja": "3D 空間にアニメーションの線を描き、カメラ位置、遮蔽、動きのタイミングを組み立てる。"
+    },
+    "categories": [
+      "2d-animation",
+      "cinematography",
+      "animation"
+    ],
+    "tags": [
+      "二维",
+      "手绘",
+      "分镜",
+      "描线",
+      "strokes",
+      "animatic",
+      "Grease",
+      "Pencil"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Manual",
+        "url": "https://docs.blender.org/manual/en/latest/grease_pencil/introduction.html"
+      },
+      {
+        "label": "Blender",
+        "url": "https://www.blender.org/download/"
+      }
+    ],
+    "related": [
+      "blender",
+      "krita",
+      "protect-keyframes"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Try two layers",
+          "zh": "试做两层",
+          "ja": "2レイヤーで試す"
+        },
+        "body": {
+          "en": "Add a Grease Pencil object in Blender. Separate the background guide from the action layer. Block poses with keys and add in-betweens in the camera view.",
+          "zh": "在 Blender 中添加 Grease Pencil 对象，分别画背景参照和动作层。用关键帧锁定姿态，在相机视图内补中间动作。",
+          "ja": "Blender で Grease Pencil オブジェクトを作り、背景のガイドと動作を別レイヤーにする。ポーズにキーを打ち、カメラビューで中割りを加える。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Inspect depth",
+          "zh": "检查深度",
+          "ja": "奥行きを確認"
+        },
+        "body": {
+          "en": "Nudge the camera for a few frames to inspect the stroke plane, parallax, occlusion and line width. Try two transparent frames through compositing.",
+          "zh": "让相机轻移几帧，确认笔触所在平面、视差、前后遮挡和线宽。用两帧透明输出测试合成。",
+          "ja": "数フレームだけカメラを動かし、描画面、視差、前後の隠れ方、線幅を確認する。透過画像を2フレームだけ合成してみる。"
+        }
+      }
+    ],
+    "license": "GPL · included with Blender",
+    "cost": "free",
+    "platforms": [
+      "macOS",
+      "Linux",
+      "Windows"
+    ]
+  },
+  {
+    "id": "ambientcg",
+    "kind": "catalog",
+    "type": "asset-library",
+    "title": {
+      "en": "ambientCG",
+      "zh": "ambientCG · 扫描材质与环境",
+      "ja": "ambientCG · スキャン素材と環境"
+    },
+    "summary": {
+      "en": "Choose surfaces, models and environments by capture method, real-world coverage and map type.",
+      "zh": "按原始采集方式、真实覆盖尺度和贴图类型挑选表面、模型和环境光。",
+      "ja": "収録方法、実寸の範囲、マップの種類から表面、モデル、環境素材を選ぶ。"
+    },
+    "categories": [
+      "asset-libraries",
+      "materials",
+      "rendering"
+    ],
+    "tags": [
+      "PBR",
+      "材质",
+      "纹理",
+      "扫描",
+      "置换",
+      "HDRI",
+      "粗糙度",
+      "normal",
+      "roughness",
+      "CC0"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Assets",
+        "url": "https://ambientcg.com/"
+      },
+      {
+        "label": "Creation methods",
+        "url": "https://docs.ambientcg.com/creation-methods/"
+      },
+      {
+        "label": "License",
+        "url": "https://docs.ambientcg.com/license/"
+      }
+    ],
+    "related": [
+      "material-lookdev",
+      "poly-haven"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Read provenance",
+          "zh": "先看来源",
+          "ja": "出典を読む"
+        },
+        "body": {
+          "en": "Check real-world scale, method and resolution on the asset page. Distinguish scans, procedural sources and maps approximated from color. Test a low-resolution version first.",
+          "zh": "在资源页核对覆盖尺寸、制作方式和分辨率。扫描、程序化和仅据颜色近似的材质分开记录。先取低分辨率版本做检查。",
+          "ja": "素材ページで実際の寸法、作成方法、解像度を確かめる。スキャン、プロシージャル、色から推定したマップを区別する。まず低解像度で試す。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Compare",
+          "zh": "对照",
+          "ja": "比較"
+        },
+        "body": {
+          "en": "Fix the camera and a grazing light on a beveled sample. Check color, roughness, normal orientation and height separately. Choose final resolution using the projected size.",
+          "zh": "在同一块带倒角的样板上固定镜头与掠射光，单独检查颜色、粗糙度、法线方向和高度比例。按投影大小决定最终分辨率。",
+          "ja": "面取りした同じ試験片に対してカメラと斜光を固定し、色、粗さ、法線の向き、高さを個別に調べる。画面上の大きさから必要な解像度を決める。"
+        }
+      }
+    ],
+    "license": "CC0 1.0 · downloadable assets covered by site license",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "blenderkit",
+    "kind": "catalog",
+    "type": "asset-library",
+    "title": {
+      "en": "BlenderKit",
+      "zh": "BlenderKit · Blender 内选材",
+      "ja": "BlenderKit · Blender 内での素材選び"
+    },
+    "summary": {
+      "en": "Try existing models and materials in Blender. Record individual terms and external dependencies.",
+      "zh": "在 Blender 中试放现有模型和材质，记录单件许可及外部依赖。",
+      "ja": "既存のモデルやマテリアルを Blender 内で試し、個々の条件と外部依存を記録する。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling",
+      "materials"
+    ],
+    "tags": [
+      "场景布置",
+      "道具",
+      "素材库",
+      "Blender",
+      "插件",
+      "CC0",
+      "Royalty-free"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Installation",
+        "url": "https://www.blenderkit.com/get-blenderkit/"
+      },
+      {
+        "label": "License",
+        "url": "https://www.blenderkit.com/docs/licenses/"
+      }
+    ],
+    "related": [
+      "material-lookdev",
+      "blender",
+      "production-assets",
+      "asset-ledger"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Review each item",
+          "zh": "先核对单件许可",
+          "ja": "各素材の条件を確認"
+        },
+        "body": {
+          "en": "Check the add-on version and installation route on the vendor site. Inspect the asset author, license and cost. Review use in a rendered film separately from shipping editable source files.",
+          "zh": "从官网核对插件版本及获取方式，再查看具体条目的作者、使用许可和费用。将可用于成片和可随源码分发分开判断。",
+          "ja": "公式サイトでアドオンの版と導入経路を調べ、各素材の作者、ライセンス、費用を確認する。完成映像への利用と編集可能な元ファイルの配布を分けて判断する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Try a separate scene",
+          "zh": "隔离试装",
+          "ja": "別のシーンで試す"
+        },
+        "body": {
+          "en": "Place one asset in a clean scene, check scale, origin, materials and external links. Save a separate test copy, reopen it offline and render one frame.",
+          "zh": "在空场景放入一件资产，检查尺度、原点、材质和外链。另存试验副本，关掉网络后重开并试渲一帧。",
+          "ja": "空のシーンに1点だけ置き、縮尺、原点、マテリアル、外部リンクを確認する。テスト用コピーを別名保存し、オフラインで開き直して1フレーム描画する。"
+        }
+      }
+    ],
+    "license": "Per asset · CC0 or Royalty Free, check distribution terms",
+    "cost": "mixed",
+    "platforms": [
+      "macOS",
+      "Linux",
+      "Windows"
+    ]
+  },
+  {
+    "id": "opencolorio",
+    "kind": "catalog",
+    "type": "library",
+    "title": {
+      "en": "OpenColorIO",
+      "zh": "OpenColorIO · 跨软件色彩管理",
+      "ja": "OpenColorIO · アプリ間の色管理"
+    },
+    "summary": {
+      "en": "Track input, working, display and delivery transforms in a shared color configuration.",
+      "zh": "把输入色彩空间、工作空间、查看方式和交付变换记录到同一份配置里。",
+      "ja": "入力色空間、作業空間、表示変換、納品用変換を共通設定で管理する。"
+    },
+    "categories": [
+      "compositing",
+      "rendering",
+      "quality-control"
+    ],
+    "tags": [
+      "色彩管理",
+      "OCIO",
+      "显示变换",
+      "线性",
+      "color",
+      "space",
+      "色偏"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "OpenColorIO",
+        "url": "https://opencolorio.org/"
+      },
+      {
+        "label": "Source",
+        "url": "https://github.com/AcademySoftwareFoundation/OpenColorIO"
+      },
+      {
+        "label": "License",
+        "url": "https://github.com/AcademySoftwareFoundation/OpenColorIO/blob/main/LICENSE"
+      }
+    ],
+    "related": [
+      "openexr",
+      "oiio",
+      "production-render",
+      "davinci-resolve"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Align configurations",
+          "zh": "先对配置",
+          "ja": "設定をそろえる"
+        },
+        "body": {
+          "en": "Inventory OCIO versions, configurations and available views in each application. Pin the config and every referenced LUT when sharing it. Log the input color space, display and view.",
+          "zh": "先列出各软件自带的 OCIO 版本、配置文件和可用视图。需要统一时固定配置版本及全部外链 LUT，记录输入空间、显示器和视图。",
+          "ja": "各アプリの OCIO 版、設定ファイル、利用できる表示を調べる。共有時は設定と参照する全 LUT の版を固定し、入力色空間、ディスプレイ、ビューを記録する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Look for a double transform",
+          "zh": "排查双重变换",
+          "ja": "二重変換を探す"
+        },
+        "body": {
+          "en": "Open the same linear EXR with matching viewing settings in two applications. Compare grays, skin tones and highlights separately. Record whether each output is scene-linear or has a baked viewing transform.",
+          "zh": "把同一份线性 EXR 在两处以同一查看设置打开。分开比较灰阶、肤色和高光，确认输出到底保留线性数据还是已经烘焙视图。",
+          "ja": "同じリニア EXR を二つのアプリで同じ表示設定で開く。無彩色、肌色、ハイライトを分けて比較する。各出力がシーンリニアのままか、表示変換を適用済みかを記す。"
+        }
+      }
+    ],
+    "license": "BSD-3-Clause · configurations and LUTs may differ",
+    "cost": "free",
+    "platforms": [
+      "macOS",
+      "Linux",
+      "Windows"
+    ]
+  },
+  {
+    "id": "open-image-denoise",
+    "kind": "catalog",
+    "type": "library",
+    "title": {
+      "en": "Open Image Denoise",
+      "zh": "Open Image Denoise · 渲染降噪",
+      "ja": "Open Image Denoise · レンダー画像のノイズ除去"
+    },
+    "summary": {
+      "en": "Compare beauty-only and guided denoising on low-sample renders. Inspect fine detail and temporal stability.",
+      "zh": "在低采样试渲上比较彩色图与辅助通道降噪，检查细节损失和帧间跳动。",
+      "ja": "低サンプル画像でカラーのみの処理と補助情報を使う処理を比べ、細部の欠落やフレーム間の変化を確認する。"
+    },
+    "categories": [
+      "rendering",
+      "compositing",
+      "quality-control"
+    ],
+    "tags": [
+      "OIDN",
+      "降噪",
+      "法线",
+      "反照率",
+      "渲染",
+      "denoise",
+      "albedo",
+      "normal"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Documentation",
+        "url": "https://www.openimagedenoise.org/documentation.html"
+      },
+      {
+        "label": "Source",
+        "url": "https://github.com/RenderKit/oidn"
+      }
+    ],
+    "related": [
+      "openexr",
+      "exr-check",
+      "blender",
+      "production-render"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Prepare",
+          "zh": "准备",
+          "ja": "準備"
+        },
+        "body": {
+          "en": "Check the host application for a bundled version. For standalone use choose a release and device described upstream. Fix the camera, exposure and samples. Retain linear color, normals and albedo.",
+          "zh": "先检查宿主是否自带，再按官方文档选择匹配的发行包和设备。固定同一相机、曝光与采样，保留线性原图、法线和反照率。",
+          "ja": "まずホストへの同梱状況を確かめる。単独利用では公式資料に従って版とデバイスを選ぶ。カメラ、露出、サンプル数を固定し、リニアカラー、法線、アルベドを残す。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Check motion too",
+          "zh": "不能只看一帧",
+          "ja": "動きも確認"
+        },
+        "body": {
+          "en": "Choose a short motion with thin edges and highlights. Compare untreated, color-only and guided results with a higher-sample reference. Step through missing detail, then play at speed to catch flicker.",
+          "zh": "取带细线和高光的短运动。对照未处理图、只用彩色图、启用匹配辅助通道和高采样参考。逐帧看擦除，再以原速看闪动。",
+          "ja": "細い輪郭とハイライトがある短い動きを選ぶ。未処理、カラーのみ、補助情報ありの各結果を高サンプルの基準と比べる。コマ送りで欠落を調べ、等速再生でちらつきを確かめる。"
+        }
+      }
+    ],
+    "license": "Apache-2.0 · check distributed components",
+    "cost": "free",
+    "platforms": [
+      "macOS",
+      "Linux",
+      "Windows"
+    ]
+  }
+]

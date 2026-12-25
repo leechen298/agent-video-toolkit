@@ -1,0 +1,816 @@
+[
+  {
+    "id": "blender-ocean",
+    "kind": "catalog",
+    "type": "technique",
+    "title": {
+      "en": "Blender · open ocean and foam",
+      "zh": "Blender · 远洋水面与白沫",
+      "ja": "Blender · 外洋の波と泡"
+    },
+    "summary": {
+      "en": "Build a distant sea with the Ocean modifier and bake displacement, normals and a foam mask.",
+      "zh": "用 Ocean 修改器铺远海，输出波面位移、法线和泡沫遮罩。",
+      "ja": "Ocean モディファイアで遠くの海を作り、変位、法線、泡のマスクをベイクする。"
+    },
+    "categories": [
+      "simulation",
+      "vfx",
+      "rendering"
+    ],
+    "tags": [
+      "海面",
+      "浪花",
+      "海洋",
+      "波谱",
+      "Ocean Modifier",
+      "foam",
+      "OpenEXR"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Ocean Modifier",
+        "url": "https://docs.blender.org/manual/id/5.0/modeling/modifiers/physics/ocean.html"
+      },
+      {
+        "label": "License",
+        "url": "https://www.blender.org/about/license/"
+      }
+    ],
+    "related": [
+      "blender",
+      "openexr",
+      "blender-fluid"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Where to start",
+          "zh": "取用方法",
+          "ja": "はじめに"
+        },
+        "body": {
+          "en": "Add the Ocean modifier to a separate plane. Generate replaces the incoming mesh. Consider Displace to retain its layout. Set spatial size and preview resolution, then keyframe Time at two frames.",
+          "zh": "在独立平面上添加 Ocean 修改器。Generate 会替换前面的网格，保留形状时评估 Displace 模式。先设海面尺度和视口分辨率，给 Time 加两枚关键帧。",
+          "ja": "独立した平面に Ocean モディファイアを追加する。Generate は入力メッシュを置き換える。元の配置を残すなら Displace を検討する。海面の広さとプレビュー解像度を設定し、2 つのフレームで Time にキーを打つ。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested trial",
+          "zh": "建议试做",
+          "ja": "試し方"
+        },
+        "body": {
+          "en": "Review one second from an oblique view and at water level. Enable Foam, name its data layer and read that color attribute in the material. Tune crest coverage, then inspect tiling and normal seams.",
+          "zh": "用斜俯和贴水两台相机看同一秒。启用 Foam 并给数据层命名，在材质中读取同名颜色属性。先调浪尖覆盖率，再检查重复铺面和法线接缝。",
+          "ja": "斜めからと水面の高さから、同じ 1 秒間を見る。Foam を有効にし、データレイヤーに名前を付け、同名のカラー属性をマテリアルで読み込む。波頭を覆う泡の量を調整し、タイルの繰り返しと法線の継ぎ目を確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Scope and limits",
+          "zh": "适用范围",
+          "ja": "適用範囲と制約"
+        },
+        "body": {
+          "en": "Bake to a dedicated directory and inspect the EXR sequence. This modifier models deep-water waves. Shore backwash, hull displacement and spray need a separate interaction layer.",
+          "zh": "烘焙到专用目录，查看逐帧 EXR。该修改器描绘深水波。岸线回流、船体排水与飞沫需要单独的交互层。",
+          "ja": "専用フォルダーにベイクし、EXR 連番を確認する。このモディファイアが表すのは深い海の波。岸の引き波、船体が押しのける水、しぶきは相互作用を扱う別のレイヤーで作る。"
+        }
+      }
+    ],
+    "license": "GPL · Blender",
+    "cost": "free",
+    "platforms": [
+      "macOS",
+      "Linux",
+      "Windows"
+    ]
+  },
+  {
+    "id": "blender-curves",
+    "kind": "catalog",
+    "type": "technique",
+    "title": {
+      "en": "Blender · growing paths and profiles",
+      "zh": "Blender · 曲线生长与截面",
+      "ja": "Blender · 伸びるパスと断面形状"
+    },
+    "summary": {
+      "en": "Reveal a path with Geometry Nodes for cable runs, drawn outlines and growth animation.",
+      "zh": "用几何节点让线条沿现有路径延展，做电缆布放、图形描边或生长动画。",
+      "ja": "Geometry Nodes でパスに沿って線を伸ばし、ケーブルの敷設、輪郭線を描く動き、成長のアニメーションに使う。"
+    },
+    "categories": [
+      "animation",
+      "3d-modeling",
+      "vfx"
+    ],
+    "tags": [
+      "curve",
+      "Geometry Nodes",
+      "Trim Curve",
+      "Curve to Mesh",
+      "Hook",
+      "Displace",
+      "生长",
+      "曲线",
+      "置换",
+      "路径",
+      "拖尾"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Trim Curve",
+        "url": "https://docs.blender.org/manual/en/5.1/modeling/geometry_nodes/curve/operations/trim_curve.html"
+      },
+      {
+        "label": "Curve to Mesh",
+        "url": "https://docs.blender.org/manual/en/5.2/modeling/geometry_nodes/curve/operations/curve_to_mesh.html"
+      },
+      {
+        "label": "Hook",
+        "url": "https://docs.blender.org/manual/en/latest/modeling/modifiers/deform/hooks.html"
+      },
+      {
+        "label": "Displace",
+        "url": "https://docs.blender.org/manual/en/5.0/modeling/modifiers/deform/displace.html"
+      },
+      {
+        "label": "License",
+        "url": "https://www.blender.org/about/license/"
+      }
+    ],
+    "related": [
+      "blender"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Where to start",
+          "zh": "取用方法",
+          "ja": "はじめに"
+        },
+        "body": {
+          "en": "Add Geometry Nodes to an open curve. Connect the curve through Trim Curve and Curve to Mesh to the output. Feed a Curve Circle into Profile Curve. Use a fixed radius for the first inspection.",
+          "zh": "给一条开放曲线添加几何节点。把曲线依次接入 Trim Curve、Curve to Mesh 和输出。用 Curve Circle 接 Profile Curve，先以固定半径检查截面。",
+          "ja": "開いたカーブに Geometry Nodes を追加する。カーブを Trim Curve、Curve to Mesh の順につなぎ、出力へ送る。Curve Circle を Profile Curve に接続する。最初の確認では半径を固定する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested trial",
+          "zh": "建议试做",
+          "ja": "試し方"
+        },
+        "body": {
+          "en": "Use Factor mode with Start at 0. Animate End from 0.02 to 1 in one second. Choose linear interpolation and check the advancing end at one quarter, half and full length. Trimming operates per spline. Stagger the timing for sequential reveals.",
+          "zh": "把 Trim Curve 设为 Factor，Start 保持 0，End 在一秒内从 0.02 动到 1。调成线性插值，在四分之一、二分之一和末尾查看前缘。多条样条会分别裁切，顺序出现需错开时间。",
+          "ja": "Factor モードで Start を 0 に固定し、End を 1 秒間で 0.02 から 1 まで動かす。線形補間を選び、全長の 4 分の 1、半分、全長に達したときの先端を見る。トリミングはスプラインごとに働く。順番に見せるには開始時刻をずらす。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Scope and limits",
+          "zh": "适用范围",
+          "ja": "適用範囲と制約"
+        },
+        "body": {
+          "en": "Use Hook on the original curve for moving anchors before generating geometry. Try Displace on the mesh for surface variation. Inspect tight bends for self-intersection and check distant lines for flicker.",
+          "zh": "需要移动锚点时，在生成网格前用 Hook 控制原曲线。额外起伏可在成网后试 Displace。贴近转弯看截面自交，拉远看细线有无断续。",
+          "ja": "固定点を動かす場合は、形状を生成する前に元のカーブに Hook を使う。表面に変化を付けるにはメッシュに Displace を試す。急な曲がりでの自己交差と、遠景での細い線のちらつきを確認する。"
+        }
+      }
+    ],
+    "license": "GPL · Blender",
+    "cost": "free",
+    "platforms": [
+      "macOS",
+      "Linux",
+      "Windows"
+    ]
+  },
+  {
+    "id": "blender-tracking",
+    "kind": "catalog",
+    "type": "technique",
+    "title": {
+      "en": "Blender · target tracking and parenting",
+      "zh": "Blender · 跟随目标与交接父级",
+      "ja": "Blender · ターゲットの追跡と親の切り替え"
+    },
+    "summary": {
+      "en": "Aim with Damped Track and switch references with Child Of. Check for transform jumps around the handoff.",
+      "zh": "用 Damped Track 控制朝向，用 Child Of 切换运动参照，查清交接前后的跳帧。",
+      "ja": "Damped Track で向きを制御し、Child Of で動きの基準を切り替える。切り替えの前後で位置や回転などが飛ばないか調べる。"
+    },
+    "categories": [
+      "cinematography",
+      "animation",
+      "quality-control"
+    ],
+    "tags": [
+      "Damped Track",
+      "Child Of",
+      "Set Inverse",
+      "朝向",
+      "跟拍",
+      "父子约束",
+      "tracking",
+      "roll"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Damped Track",
+        "url": "https://docs.blender.org/manual/en/latest/animation/constraints/tracking/damped_track.html"
+      },
+      {
+        "label": "Child Of",
+        "url": "https://docs.blender.org/manual/en/3.6/animation/constraints/relationship/child_of.html"
+      },
+      {
+        "label": "glTF 2.0",
+        "url": "https://docs.blender.org/manual/en/latest/addons/scene_gltf2.html"
+      },
+      {
+        "label": "License",
+        "url": "https://www.blender.org/about/license/"
+      }
+    ],
+    "related": [
+      "blender",
+      "blender-curves",
+      "gltf-intake",
+      "gltf-validator"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Check an imported target",
+          "zh": "导入前的检查",
+          "ja": "読み込んだ追跡対象の確認"
+        },
+        "body": {
+          "en": "For imported targets, validate a copy locally with glTF-Validator. Import into the intended Blender build and check extensions, dimensions, axes and origin. Aim the constraint at an Empty aligned with the object.",
+          "zh": "若要跟拍外部模型，先在本地用 glTF-Validator 检查副本，再用目标 Blender 版本导入，核对支持的扩展、单位、坐标轴和原点。约束优先指向对齐后的空物体。",
+          "ja": "外部モデルを追跡する場合は、コピーを glTF-Validator でローカル検証する。使用予定の Blender ビルドに読み込み、拡張、寸法、軸、原点を確認する。モデルに合わせた Empty をコンストレイントのターゲットにする。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Where to start",
+          "zh": "取用方法",
+          "ja": "はじめに"
+        },
+        "body": {
+          "en": "Use an Empty as the tracking target. Give the camera a Damped Track constraint along local negative Z. On a separate moving object, target a parent with Child Of and set its inverse to retain the current offset.",
+          "zh": "把目标放在一个空物体上，给相机加 Damped Track 并指定本地负 Z 轴。在另一个运动物体上用 Child Of 指向其父级，通过 Set Inverse 保持已有偏移。",
+          "ja": "追跡対象を Empty にする。カメラに Damped Track を設定し、ローカルの負の Z 軸で追う。別の動くオブジェクトでは Child Of で親を指定し、Set Inverse で今のオフセットを保つ。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested trial",
+          "zh": "建议试做",
+          "ja": "試し方"
+        },
+        "body": {
+          "en": "Record the world transform at the handoff. Set other parent influences to zero while establishing each inverse. Keyframe Influence and compare silhouettes and the horizon one frame before, at and after the switch.",
+          "zh": "在交接点记录世界变换。逐个设置父级逆矩阵时先把其余参照影响降为零。给 Influence 打关键帧，检查切换前一帧、当帧和后一帧的轮廓位置与地平线。",
+          "ja": "切り替え時点のワールド変換を記録する。各親の逆行列を設定する間は、ほかの親の影響度をゼロにする。Influence にキーを打ち、切り替えの 1 フレーム前、当該フレーム、1 フレーム後の輪郭と水平線を比べる。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Scope and limits",
+          "zh": "适用范围",
+          "ja": "適用範囲と制約"
+        },
+        "body": {
+          "en": "Damped Track minimizes twist around the tracking axis. It does not lock the horizon. Avoid a coincident target and camera. Use a separate parent for framing and roll where needed.",
+          "zh": "Damped Track 尽量减少绕跟踪轴的旋转，不能保证地平线始终水平。避免目标与相机重合。必要时用独立父级控制构图和横滚。",
+          "ja": "Damped Track は追跡軸周りのねじれを抑えるが、水平線は固定しない。ターゲットとカメラを同じ位置に置かない。必要に応じて、構図とロールを制御する別の親を用意する。"
+        }
+      }
+    ],
+    "license": "GPL · Blender",
+    "cost": "free",
+    "platforms": [
+      "macOS",
+      "Linux",
+      "Windows"
+    ]
+  },
+  {
+    "id": "cycles-metal",
+    "kind": "catalog",
+    "type": "technique",
+    "title": {
+      "en": "Blender Cycles · Metal rendering",
+      "zh": "Blender Cycles · Metal 渲染",
+      "ja": "Blender Cycles · Metal でのレンダリング"
+    },
+    "summary": {
+      "en": "Verify GPU participation on Apple silicon. Compare device timing and glare compositing separately on the same frame.",
+      "zh": "在 Apple 芯片上核实 GPU 是否真正参与渲染。用同一画面分开比较设备耗时与辉光合成。",
+      "ja": "Apple シリコン上で GPU が実際に使われているかを確かめる。同じフレームで、デバイス別の処理時間とグレア合成の効果を別々に比較する。"
+    },
+    "categories": [
+      "rendering",
+      "compositing",
+      "quality-control"
+    ],
+    "tags": [
+      "Metal",
+      "Cycles",
+      "Apple Silicon",
+      "GPU Compute",
+      "OpenEXR",
+      "Glare",
+      "多层",
+      "辉光",
+      "渲染",
+      "降噪"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "GPU rendering",
+        "url": "https://docs.blender.org/manual/en/5.0/render/cycles/gpu_rendering.html"
+      },
+      {
+        "label": "Render Layers",
+        "url": "https://docs.blender.org/manual/en/latest/compositing/types/input/scene/render_layers.html"
+      },
+      {
+        "label": "Glare",
+        "url": "https://docs.blender.org/manual/en/5.2/compositing/types/filter/glare.html"
+      },
+      {
+        "label": "CLI",
+        "url": "https://docs.blender.org/manual/en/5.0/advanced/command_line/arguments.html"
+      },
+      {
+        "label": "Command order",
+        "url": "https://docs.blender.org/manual/en/latest/advanced/command_line/render.html"
+      },
+      {
+        "label": "License",
+        "url": "https://www.blender.org/about/license/"
+      }
+    ],
+    "related": [
+      "blender",
+      "openexr",
+      "material-lookdev"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Where to start",
+          "zh": "取用方法",
+          "ja": "はじめに"
+        },
+        "body": {
+          "en": "In System preferences for Blender, select Metal in Cycles Render Devices and enable the target GPU. Choose Cycles and GPU Compute in the scene’s render properties. Check device and OS support for your installed release.",
+          "zh": "在偏好设置的系统页找到 Cycles Render Devices，选择 Metal 并勾选目标 GPU。在场景的渲染属性中选择 Cycles 和 GPU Compute。按安装版本检查系统与设备支持。",
+          "ja": "Blender のプリファレンスでシステム（System）を開き、Cycles Render Devices で Metal を選んで対象 GPU を有効にする。シーンのレンダープロパティで Cycles と GPU Compute を選ぶ。インストール済みのバージョンがデバイスと OS に対応しているか調べる。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested trial",
+          "zh": "建议试做",
+          "ja": "試し方"
+        },
+        "body": {
+          "en": "Hold camera, samples, seed, denoising and color settings fixed. Run the same three frames on CPU and Metal, using the first frame to warm each device. Log device, startup cost, subsequent times and memory. Compare thin edges, glass and volumes.",
+          "zh": "固定相机、采样、随机种子、降噪和色彩设置。分别预热 CPU 和 Metal，然后各渲染相同的三帧，记录设备、首帧编译时间、后两帧耗时及内存。对比细线、玻璃和体积边缘。",
+          "ja": "カメラ、サンプル数、乱数シード、デノイズ、カラー設定を固定する。CPU と Metal で同じ 3 フレームを処理し、それぞれ最初のフレームをウォームアップに使う。デバイス名、初回とその後の各フレームの所要時間、メモリ使用量を記録する。細い輪郭、ガラス、ボリュームを見比べる。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Scope and limits",
+          "zh": "适用范围",
+          "ja": "適用範囲と制約"
+        },
+        "body": {
+          "en": "Keep a multilayer OpenEXR without glare. Use Render Layers to isolate highlights and toggle Glare separately in compositing. Thresholds and view transforms affect contrast, so keep them out of the device comparison.",
+          "zh": "保留未经辉光处理的多层 OpenEXR。用 Render Layers 分离待处理的亮部，在合成中单独比较 Glare 开关。阈值和显示变换会改变对比度，不应混入设备测试。",
+          "ja": "グレアを加えていないマルチレイヤーの OpenEXR を残す。Render Layers でハイライトを切り分け、コンポジットで Glare を個別にオン・オフする。しきい値やビュー変換はコントラストに影響するため、デバイスの比較中は変更しない。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Render a test frame",
+          "zh": "从命令行拍一帧",
+          "ja": "テストフレームをレンダリング"
+        },
+        "body": {
+          "en": "Save a trusted small scene with a camera as probe.blend. Use a fresh output folder and select the backend explicitly on a supported Mac. Repeat with CPU and a different output folder. Inspect the device log and errors. This is a command example.",
+          "zh": "先将可信、已设相机的小场景保存成 probe.blend，选一个全新的输出目录。在已支持 Metal 的设备上按下例强制指定后端，另以 CPU 和不同目录复拍。检查日志中的设备和错误。此处只提供命令。",
+          "ja": "カメラを設定した信頼できる小さなシーンを probe.blend として保存する。対応する Mac で新しい出力先を用意し、バックエンドを明示する。CPU でも別の出力先に対して繰り返す。ログで使用デバイスとエラーを調べる。以下はコマンド例。"
+        },
+        "code": "blender -b probe.blend -E CYCLES -o //metal-probe/frame_#### -F PNG -f 1 -- --cycles-device METAL"
+      }
+    ],
+    "license": "GPL · Blender",
+    "cost": "free",
+    "platforms": [
+      "macOS"
+    ]
+  },
+  {
+    "id": "blender-rigidbody",
+    "kind": "catalog",
+    "type": "technique",
+    "title": {
+      "en": "Blender · rigid-body joints and baking",
+      "zh": "Blender · 刚体约束与烘焙",
+      "ja": "Blender · 剛体のジョイントとベイク"
+    },
+    "summary": {
+      "en": "Inspect anchors and breakable joints, then convert body motion to ordinary keyframes.",
+      "zh": "先检查连接点和可断约束，再把物体运动转成常规关键帧。",
+      "ja": "固定点と破断可能なジョイントを確認してから、剛体の動きを通常のキーフレームに変換する。"
+    },
+    "categories": [
+      "simulation",
+      "animation",
+      "quality-control"
+    ],
+    "tags": [
+      "刚体",
+      "碰撞",
+      "断裂",
+      "Rigid Body",
+      "constraint",
+      "Breakable",
+      "Bake to Keyframes",
+      "Bullet"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Rigid Body Constraints",
+        "url": "https://docs.blender.org/manual/en/5.0/physics/rigid_body/constraints/introduction.html"
+      },
+      {
+        "label": "Bake to Keyframes",
+        "url": "https://docs.blender.org/manual/en/5.0/physics/rigid_body/tips.html"
+      },
+      {
+        "label": "License",
+        "url": "https://www.blender.org/about/license/"
+      }
+    ],
+    "related": [
+      "blender",
+      "houdini-guided-fracture"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Where to start",
+          "zh": "取用方法",
+          "ja": "はじめに"
+        },
+        "body": {
+          "en": "Make a joint with two bodies and a constraint object. Anchor one end and inspect the local axes and pivot. Compare fixed and hinged connections on identical geometry to verify freedom of motion.",
+          "zh": "用两个独立刚体和一个约束物体搭接头。先固定一端，检查局部轴与锚点。将同一组几何分别设为固定连接和铰接，验证自由度。",
+          "ja": "2 つの剛体とコンストレイント用のオブジェクトでジョイントを作る。一端を固定し、ローカル軸とピボットを確認する。同じ形状で固定接合とヒンジ接合を比べ、動きの自由度を確かめる。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested trial",
+          "zh": "建议试做",
+          "ja": "試し方"
+        },
+        "body": {
+          "en": "Remove initial overlap with an unbreakable joint first. Enable Breakable and compare two thresholds at fixed mass and impact speed. Note first contact, joint release and secondary impacts frame by frame.",
+          "zh": "先用不可断版本消除初始穿插，再打开 Breakable。保持质量和碰撞速度不变，对比两个断裂阈值。逐帧记录第一次接触、约束断开和二次碰撞。",
+          "ja": "まず破断しないジョイントで初期状態の食い込みを解消する。Breakable を有効にし、質量と衝突速度を固定して 2 つのしきい値を比べる。最初の接触、拘束の解除、二次衝突をフレームごとに記録する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Scope and limits",
+          "zh": "适用范围",
+          "ja": "適用範囲と制約"
+        },
+        "body": {
+          "en": "Preserve the constrained scene and run Object → Rigid Body → Bake to Keyframes on a copy. Recheck pivots and contact frames at the original rate. Baking transfers the motion with its existing collision errors.",
+          "zh": "保留原约束工程，在副本中用 Object 菜单内的 Rigid Body → Bake to Keyframes。按原帧率复查铰接点和接触帧。烘焙仅转移现有动作，不能修正碰撞误差。",
+          "ja": "拘束のある元のシーンを残し、コピーで Object → Rigid Body → Bake to Keyframes を実行する。元のフレームレートでピボットと接触フレームを再確認する。ベイクすると衝突の誤差もそのまま動きに引き継がれる。"
+        }
+      }
+    ],
+    "license": "GPL · Blender",
+    "cost": "free",
+    "platforms": [
+      "macOS",
+      "Linux",
+      "Windows"
+    ]
+  },
+  {
+    "id": "cell-fracture",
+    "kind": "catalog",
+    "type": "plugin",
+    "title": {
+      "en": "Cell Fracture · preparing rigid pieces",
+      "zh": "Cell Fracture · 刚体预切块",
+      "ja": "Cell Fracture · 剛体の破片をあらかじめ作る"
+    },
+    "summary": {
+      "en": "Prepare a small fracture test and inspect interior faces, initial gaps and piece size.",
+      "zh": "为刚体试片先做小批碎块，检查内部面、初始间隙和碎片尺寸。",
+      "ja": "小規模な破砕テストを用意し、内側の面、初期状態の隙間、破片の大きさを調べる。"
+    },
+    "categories": [
+      "3d-modeling",
+      "simulation",
+      "vfx"
+    ],
+    "tags": [
+      "Blender",
+      "Cell Fracture",
+      "碎块",
+      "预破碎",
+      "fracture",
+      "Quick Effects",
+      "rigid body"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Cell Fracture",
+        "url": "https://extensions.blender.org/add-ons/cell-fracture/"
+      }
+    ],
+    "related": [
+      "blender",
+      "blender-rigidbody"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Where to start",
+          "zh": "取用方法",
+          "ja": "はじめに"
+        },
+        "body": {
+          "en": "Check the compatible Blender version on the community extension page. Install through Extensions or from disk, then locate it in Object → Quick Effects. The listing notes limited support.",
+          "zh": "在 Blender Extensions 查看社区维护的 Cell Fracture，确认兼容版本。通过扩展入口或从磁盘安装后，在 Object → Quick Effects 找到工具。页面注明维护支持有限。",
+          "ja": "コミュニティが提供する拡張機能のページで、対応する Blender のバージョンを確認する。Extensions から、またはディスクからインストールし、Object → Quick Effects でツールを探す。配布ページにはサポートが限定的と記載されている。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested trial",
+          "zh": "建议试做",
+          "ja": "試し方"
+        },
+        "body": {
+          "en": "Fracture a copy of a closed cube into a few pieces. Use contrasting materials to inspect outer and cut faces. Look for disconnected slivers and overlaps. Set collision proxies, constraints and release timing separately.",
+          "zh": "对闭合立方体副本少量切块。用对比材质检查外皮和切面，排除悬空小片或初始交叠。再单独设置碰撞代理、约束和断裂时机。",
+          "ja": "閉じた立方体のコピーを少数の破片に分ける。外側と切断面のマテリアルを変えて見分けやすくし、離れた細片や重なりを探す。衝突判定用プロキシ、拘束、解除のタイミングは別途設定する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Scope and limits",
+          "zh": "适用范围",
+          "ja": "適用範囲と制約"
+        },
+        "body": {
+          "en": "The tool creates geometry. It does not establish material strength or loading history. Test wood grain and metal bending separately.",
+          "zh": "预切块只生成几何，尚无材料强度或受力历史。木材顺纹和金属弯折应另做对照。",
+          "ja": "このツールが生成するのは形状で、材料の強度や荷重の履歴は決まらない。木目に沿った割れ方や金属の曲がり方は個別に試す。"
+        }
+      }
+    ],
+    "license": "GPL-3.0-or-later",
+    "cost": "free",
+    "platforms": [
+      "macOS",
+      "Linux",
+      "Windows"
+    ]
+  },
+  {
+    "id": "blender-cloth-pin",
+    "kind": "catalog",
+    "type": "technique",
+    "title": {
+      "en": "Blender · cloth pinning",
+      "zh": "Blender · 布料边缘固定",
+      "ja": "Blender · クロスのピン留め"
+    },
+    "summary": {
+      "en": "Control attachment strength with vertex weights and check stretch, collision and recovery separately.",
+      "zh": "用顶点组权重控制布料跟随固定边的程度，分别检查拉扯、碰撞和回弹。",
+      "ja": "頂点ウェイトで固定の強さを変え、布の伸び、衝突、元に戻る動きを別々に調べる。"
+    },
+    "categories": [
+      "simulation",
+      "animation",
+      "characters"
+    ],
+    "tags": [
+      "布料",
+      "帆布",
+      "旗帜",
+      "固定组",
+      "Pin Group",
+      "cloth",
+      "vertex weight",
+      "fabric"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Cloth Shape",
+        "url": "https://docs.blender.org/manual/en/latest/physics/cloth/settings/shape.html"
+      },
+      {
+        "label": "License",
+        "url": "https://www.blender.org/about/license/"
+      }
+    ],
+    "related": [
+      "blender",
+      "houdini-wire"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Where to start",
+          "zh": "取用方法",
+          "ja": "はじめに"
+        },
+        "body": {
+          "en": "Assign one edge of a subdivided plane to a vertex group at weight 1 and give the adjacent row a lower weight. Add Cloth and select the group under Shape → Pin Group.",
+          "zh": "把细分平面的一条边放入顶点组，边缘权重设为 1，邻近一行给较低权重。添加 Cloth，在 Shape 中把 Pin Group 指向该组。",
+          "ja": "細分化した平面の一辺をウェイト 1 で頂点グループに割り当て、隣の列のウェイトは低くする。Cloth を追加し、Shape → Pin Group でそのグループを選ぶ。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested trial",
+          "zh": "建议试做",
+          "ja": "試し方"
+        },
+        "body": {
+          "en": "Move the pinned edge sideways and stop with material, mesh and gravity unchanged. Compare a hard weight boundary with a gradient. Inspect edge stretch and the first swing after stopping.",
+          "zh": "保持材质、网格和重力不变，让固定边横向移动再停下。比较一版硬边权重和一版渐变权重，记录边缘拉伸和骤停后的第一摆。",
+          "ja": "素材、メッシュ、重力を変えず、固定した辺を横に動かして止める。ウェイトを境界で急に切り替えた場合と徐々に変えた場合を比べる。縁の伸びと停止直後の最初の揺れを見る。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Scope and limits",
+          "zh": "适用范围",
+          "ja": "適用範囲と制約"
+        },
+        "body": {
+          "en": "For slipping pins inspect group membership and modifier order. Weights control attachment strength. Tears and severed fibers require separate topology or constraint work.",
+          "zh": "若固定点滑动先检查组成员和变形顺序。权重控制约束强弱，撕裂与真实断线需要另外的拓扑或约束方案。",
+          "ja": "固定点が滑るときは、グループに含まれる頂点とモディファイアの順序を調べる。ウェイトが決めるのは固定の強さ。布の裂けや繊維の断裂には、別途トポロジーや拘束の設定が必要。"
+        }
+      }
+    ],
+    "license": "GPL · Blender",
+    "cost": "free",
+    "platforms": [
+      "macOS",
+      "Linux",
+      "Windows"
+    ]
+  },
+  {
+    "id": "blender-fluid",
+    "kind": "catalog",
+    "type": "technique",
+    "title": {
+      "en": "Blender · built-in FLIP liquid domain",
+      "zh": "Blender · 内建 FLIP 液体域",
+      "ja": "Blender · 内蔵 FLIP の液体ドメイン"
+    },
+    "summary": {
+      "en": "Check entry and flow around obstacles in the built-in fluid system before baking the mesh, foam and spray.",
+      "zh": "在内建流体系统里先核实入水和绕流，再烘焙液面、泡沫和飞溅。",
+      "ja": "内蔵の流体システムで入水と障害物への回り込みを確認してから、水面メッシュ、泡、しぶきをベイクする。"
+    },
+    "categories": [
+      "simulation",
+      "vfx"
+    ],
+    "tags": [
+      "Mantaflow",
+      "FLIP",
+      "APIC",
+      "流体",
+      "液体域",
+      "黏度",
+      "白水",
+      "粒子",
+      "喷溅",
+      "foam",
+      "spray",
+      "bubbles",
+      "cache"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Domain",
+        "url": "https://docs.blender.org/manual/en/latest/physics/fluid/type/domain/settings.html?highlight=fire"
+      },
+      {
+        "label": "Flow",
+        "url": "https://docs.blender.org/manual/en/latest/physics/fluid/type/flow.html?highlight=sampling+substeps"
+      },
+      {
+        "label": "Effector",
+        "url": "https://docs.blender.org/manual/en/latest/physics/fluid/type/effector.html"
+      },
+      {
+        "label": "Cache",
+        "url": "https://docs.blender.org/manual/en/5.3/physics/fluid/type/domain/cache.html"
+      },
+      {
+        "label": "Particles",
+        "url": "https://docs.blender.org/manual/en/5.0/physics/fluid/type/domain/liquid/particles.html"
+      },
+      {
+        "label": "Diffusion",
+        "url": "https://docs.blender.org/manual/en/latest/physics/fluid/type/domain/liquid/diffusion.html"
+      },
+      {
+        "label": "Mesh",
+        "url": "https://docs.blender.org/manual/en/5.0/physics/fluid/type/domain/liquid/mesh.html"
+      },
+      {
+        "label": "License",
+        "url": "https://www.blender.org/about/license/"
+      }
+    ],
+    "related": [
+      "blender",
+      "blender-ocean",
+      "blender-flip-fluids"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Where to start",
+          "zh": "取用方法",
+          "ja": "はじめに"
+        },
+        "body": {
+          "en": "Create a box domain set to Liquid. Inside it, configure a Liquid flow with Geometry behavior for the initial volume. Set obstacles to Effector and inspect overlaps, scale and domain boundaries.",
+          "zh": "用包围盒建立 Liquid 类型的 Domain。在内部创建 Flow，选择 Liquid 和 Geometry 来填充一次初始水体。碰撞物设为 Effector。先核对网格相交、比例和液体边界。",
+          "ja": "箱形のドメインを作り、種類を Liquid にする。内部に最初の液体の形を決めるため、フローの種類を Liquid、挙動を Geometry にする。障害物を Effector にし、重なり、スケール、ドメインの境界を調べる。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested trial",
+          "zh": "建议试做",
+          "ja": "試し方"
+        },
+        "body": {
+          "en": "Start with FLIP at coarse resolution. Use the Modular cache to bake main data first, then inspect the surface mesh and secondary particles separately. Check for spray above the surface, foam on it and bubbles below.",
+          "zh": "从 FLIP 和粗分辨率开始。用 Modular 缓存先烘焙主数据，再分别检查液面网格和二次粒子。把喷溅、泡沫和气泡分层看，确认它们出现在水上、水面及水下。",
+          "ja": "最初は低解像度の FLIP で試す。Modular キャッシュで主データからベイクし、水面メッシュと二次粒子を別々に確認する。水面より上にしぶき、水面に泡、水中に気泡が出ているかを見る。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Scope and limits",
+          "zh": "适用范围",
+          "ja": "適用範囲と制約"
+        },
+        "body": {
+          "en": "Keep geometry and time scale fixed for viscosity or APIC comparisons. Use separate cache folders. Replay requires playing every frame. Recompute the base data after changing colliders, the domain or sources.",
+          "zh": "比较黏度或 APIC 时保持几何和时间尺度不变，各用独立缓存目录。Replay 要逐帧播放。改动碰撞、域或液源后从主数据重算，不能只换表面。",
+          "ja": "粘度の違いや APIC との比較では、形状と時間スケールを固定し、キャッシュフォルダーを分ける。Replay は全フレームを順に再生する必要がある。衝突物、ドメイン、発生源を変更したら、基礎データから再計算する。"
+        }
+      }
+    ],
+    "license": "GPL · Blender",
+    "cost": "free",
+    "platforms": [
+      "macOS",
+      "Linux",
+      "Windows"
+    ]
+  }
+]

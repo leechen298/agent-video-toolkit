@@ -1,0 +1,10 @@
+{
+  "sky-v1": {
+    "path": "Materials/Skies/sky-v1/palette.json",
+    "sha256": "9e244f62c22c3099ebd0a6100676b628d570e3a92b0e25045c974e63499eb4d7"
+  },
+  "blue-v1": {
+    "path": "Materials/Paper/blue-v1/palette.json",
+    "sha256": "f381588298d633de3d398e666eadb93a09c3cd039f9b4ff72f8662f3a8b4b021"
+  }
+}

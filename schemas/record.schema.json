@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agent Video Toolkit v1 record",
+  "description": "One entry from a public collection. The CLI also checks paths, reference integrity, URL safety and filenames.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id", "kind", "type", "title", "summary", "categories", "tags",
+    "evidence", "links", "related", "sections"
+  ],
+  "$defs": {
+    "text": {"type": "string", "pattern": "\\S"},
+    "slug": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+    "localized": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["en", "zh", "ja"],
+      "properties": {
+        "en": {"$ref": "#/$defs/text"},
+        "zh": {"$ref": "#/$defs/text"},
+        "ja": {"$ref": "#/$defs/text"}
+      }
+    },
+    "stage": {
+      "enum": [
+        "pre-production", "generative-ai", "3d-modeling", "asset-libraries",
+        "materials", "environments", "characters", "animation", "simulation", "vfx",
+        "2d-animation", "cinematography", "rendering", "compositing", "audio",
+        "post-production", "quality-control", "pipeline"
+      ]
+    },
+    "https": {"type": "string", "format": "uri", "pattern": "^https://[^\\s/\\\\]+[^\\s\\\\]*$"},
+    "link": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "url"],
+      "properties": {
+        "label": {"$ref": "#/$defs/text"},
+        "url": {"$ref": "#/$defs/https"}
+      }
+    },
+    "section": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["heading", "body"],
+      "properties": {
+        "heading": {"$ref": "#/$defs/localized"},
+        "body": {"$ref": "#/$defs/localized"},
+        "code": {"$ref": "#/$defs/text"}
+      }
+    },
+    "download": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "bytes", "sha256"],
+      "properties": {
+        "url": {"$ref": "#/$defs/https"},
+        "bytes": {"type": "integer", "minimum": 1},
+        "sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"}
+      }
+    }
+  },
+  "properties": {
+    "id": {"$ref": "#/$defs/slug"},
+    "kind": {"enum": ["catalog", "tool", "recipe", "benchmark", "showcase", "guide"]},
+    "type": {"$ref": "#/$defs/slug"},
+    "title": {"$ref": "#/$defs/localized"},
+    "summary": {"$ref": "#/$defs/localized"},
+    "categories": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/stage"}},
+    "tags": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/text"}},
+    "evidence": {"enum": ["research", "official", "community", "local", "production"]},
+    "links": {"type": "array", "items": {"$ref": "#/$defs/link"}},
+    "related": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/slug"}},
+    "sections": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/section"}},
+    "license": {"$ref": "#/$defs/text"},
+    "cost": {"enum": ["free", "paid", "mixed", "unknown"]},
+    "platforms": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/text"}},
+    "version": {"$ref": "#/$defs/text"},
+    "date": {"type": "string", "format": "date", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "thumbnail": {"type": "string", "pattern": "^benchmarks/images/[a-z0-9-]+\\.(?:png|webp)$"},
+    "download": {"$ref": "#/$defs/download"},
+    "entry": {"type": "string", "pattern": "^(?!\\.)[^/:\\\\\\r\\n]+(?:/(?!\\.)[^/:\\\\\\r\\n]+)*$"},
+    "command": {"$ref": "#/$defs/text"},
+    "verdict": {"enum": ["pass", "conditional", "fail", "inconclusive"]}
+  },
+  "dependentRequired": {"download": ["version"]},
+  "allOf": [
+    {
+      "if": {"properties": {"tags": {"contains": {"const": "manual-review"}}}},
+      "then": {"not": {"required": ["download"]}}
+    },
+    {
+      "if": {"properties": {"kind": {"const": "catalog"}}},
+      "then": {
+        "required": ["license", "cost", "platforms"],
+        "properties": {"links": {"minItems": 1}}
+      }
+    },
+    {
+      "if": {"properties": {"evidence": {"enum": ["official", "community"]}}},
+      "then": {"properties": {"links": {"minItems": 1}}}
+    },
+    {
+      "if": {"properties": {"evidence": {"enum": ["local", "production"]}}},
+      "then": {
+        "required": ["date", "verdict"],
+        "properties": {
+          "kind": {"const": "benchmark"},
+          "related": {"minItems": 1}
+        }
+      }
+    },
+    {
+      "if": {"required": ["verdict"]},
+      "then": {"properties": {"kind": {"const": "benchmark"}}}
+    }
+  ]
+}

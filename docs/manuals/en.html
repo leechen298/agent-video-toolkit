@@ -1,0 +1,1636 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Docs · Agent Video Toolkit</title>
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./reader.css">
+  <script defer src="./reader.js"></script>
+<meta name="avt-review" content="96ba53ec6c3167f3a3456d0dffc46cac8eeee8bbbfc25f962b1bff6cb4b4635e">
+</head>
+<body>
+<a class="skip" href="#reading">Skip to the manual</a>
+<header>
+  <div class="bar">
+    <a href="../index.html?lang=en" class="brand" aria-label="Agent Video Toolkit"><img src="../assets/mark.svg" width="36" height="36" alt=""><span>Agent Video Toolkit</span></a>
+    <strong>Docs</strong>
+    <nav class="languages" aria-label="Language"><span aria-current="page">English</span><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#production">简体中文</a><a hreflang="ja" lang="ja" href="./ja.html#production">日本語</a></nav>
+    <a class="back" href="../index.html?lang=en"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>Library</a>
+  </div>
+</header>
+<div class="layout">
+  <details class="topics" open>
+    <summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></svg><b>All manuals</b><span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <nav aria-label="All manuals"><section><h2>Getting started</h2><a href="#production"><span aria-hidden="true">01</span>Plan a short sequence</a>
+<a href="#first-animation"><span aria-hidden="true">02</span>Your first animation</a>
+<a href="#project-starter"><span aria-hidden="true">03</span>Choose a template</a>
+<a href="#series-project"><span aria-hidden="true">04</span>Start a series</a>
+<a href="#series-format"><span aria-hidden="true">05</span>Shot and release files</a>
+<a href="#cli"><span aria-hidden="true">06</span>Search from the CLI</a></section>
+<section><h2>Tool manuals</h2><a href="#asset-ledger"><span aria-hidden="true">07</span>Asset ledger</a>
+<a href="#gltf-inspector"><span aria-hidden="true">08</span>glTF inspector</a>
+<a href="#render-queue"><span aria-hidden="true">09</span>Render queue</a>
+<a href="#exr-check"><span aria-hidden="true">10</span>EXR check</a>
+<a href="#media-packager"><span aria-hidden="true">11</span>Media packager</a>
+<a href="#video-qc"><span aria-hidden="true">12</span>Video QC</a>
+<a href="#video-review"><span aria-hidden="true">13</span>Frame review</a>
+<a href="#test-report"><span aria-hidden="true">14</span>Reproduction reports</a></section>
+<section><h2>For contributors</h2><a href="#contribute"><span aria-hidden="true">15</span>Contribute</a>
+<a href="#architecture"><span aria-hidden="true">16</span>Catalog format</a>
+<a href="#adapters"><span aria-hidden="true">17</span>Portable tools</a>
+<a href="#languages"><span aria-hidden="true">18</span>Language review</a>
+<a href="#implementation"><span aria-hidden="true">19</span>Acceptance checks</a>
+<a href="#web"><span aria-hidden="true">20</span>Website</a></section></nav>
+  </details>
+  <main id="reading" data-table="Reference table"><article id="production">
+    <nav class="languages fallback" aria-label="Language"><span aria-current="page">English</span><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#production">简体中文</a><a hreflang="ja" lang="ja" href="./ja.html#production">日本語</a></nav>
+    <div class="eyebrow">Getting started<span>01 / 20</span></div>
+    <h1>Plan a short sequence</h1>
+    <div class="prose"><p>Use the <a href="#project-starter">project starter</a> with Python 3.11+ to choose a multi-episode production or a compact short. The separate sailboat and kite exercises demonstrate recovery. This card exercise focuses on timing.</p>
+<p><strong>With the sound off, can a viewer see the receiver grip the card before the giver lets go?</strong> Use this six-second exercise to practice planning, handoff and review. It includes a cut sheet and work order. There is no footage to download. Adapt the timing and roles to your project.</p>
+<h2>Run the exercise</h2>
+<p>Start in the repository root with Python 3.10 or newer. These steps use the standard library.</p>
+<pre><code class="language-sh">python3 avt show production-start
+python3 -B examples/production/check_cut.py examples/production/cut.json
+python3 -B examples/production/test_cut.py -v
+</code></pre>
+<p>The <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/production/cut.json" data-checkout="examples/production/cut.json" target="_blank" rel="noopener noreferrer">cut sheet</a> places a wide view before a close view of two hands. Its 144 frames at 24 fps span six seconds. Each shot renders 78 frames, of which 72 reach the edit. The wide shot has 6 extra frames at the end and the hand close-up has 6 at the start.</p>
+<table>
+<thead>
+<tr>
+<th>What happens</th>
+<th style="text-align:right">Edit frame</th>
+<th style="text-align:right">Frame in <code>hands</code></th>
+<th style="text-align:right">Source frame including the leading handle</th>
+<th style="text-align:right">Sample offset at 48 kHz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First contact</td>
+<td style="text-align:right">84</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">168000</td>
+</tr>
+<tr>
+<td>Grip is secure</td>
+<td style="text-align:right">88</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">22</td>
+<td style="text-align:right">176000</td>
+</tr>
+<tr>
+<td>Giver lets go</td>
+<td style="text-align:right">96</td>
+<td style="text-align:right">24</td>
+<td style="text-align:right">30</td>
+<td style="text-align:right">192000</td>
+</tr>
+</tbody>
+</table>
+<p>Frames and sample offsets start at zero. Each range includes its start and excludes its end. The <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/production/check_cut.py" data-checkout="examples/production/check_cut.py" target="_blank" rel="noopener noreferrer">checker</a> accepts one continuous, fixed-rate track. It converts absolute boundaries to the nearest sample, rounding halves up. It checks the planned timing only. Scrub actual picture and sound separately.</p>
+<p>Try a deliberate mistake in a copy. Move <code>touch</code> in <code>hands</code> to 71. Run the checker on that copy. It should reject the event because the shot starts at 72. Restore 84 and rerun.</p>
+<h2>Follow a change through the crew</h2>
+<p>Copy the <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/production/handoff.json" data-checkout="examples/production/handoff.json" target="_blank" rel="noopener noreferrer">handoff sheet</a> into your production workspace. Change the edit and shot IDs, assign a maker and reviewer and mark what the maker can touch. Edit only the finger poses in <code>[84,96)</code>. Preserve the release pose at frame 96. Preview <code>[66,108)</code> across both shots. Keep the decision pending until someone sees that cut. Replace the symbolic prop and pose references with your own versioned inputs.</p>
+<p>On a POSIX host with directory file descriptors and <code>O_NOFOLLOW</code>, try the <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/tools/asset-ledger/manifest.schema.json" data-checkout="tools/asset-ledger/manifest.schema.json" target="_blank" rel="noopener noreferrer">asset ledger</a> from the same checkout.</p>
+<pre><code class="language-sh">python3 -B tools/asset-ledger/asset_ledger.py examples/production/ledger.json --impact grip-brief
+python3 -B tools/asset-ledger/asset_ledger.py examples/production/ledger.json --impact cut
+</code></pre>
+<p>The <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/production/ledger.json" data-checkout="examples/production/ledger.json" target="_blank" rel="noopener noreferrer">sample ledger</a> checks the bytes and SHA-256 of the cut sheet and handoff sheet only. The two shots and the review cut are planned consumers. A change to <code>grip-brief</code> reaches <code>hands</code> and then <code>review</code>. Replacing <code>cut</code> also reaches <code>wide</code>. The rights review covers the exercise text only. The planned work has no approval.</p>
+<p>Keep one <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/production/source-review.json" data-checkout="examples/production/source-review.json" target="_blank" rel="noopener noreferrer">source review sheet</a> per asset or revision. Match its <code>asset_id</code> to the ledger <code>id</code>. Record terms, intended uses and the actual credit as delivered. Give bundled components with different terms separate IDs. Leave unknown decisions pending. This optional worksheet sits beside the ledger and gets a human review.</p>
+<p>For a real inventory, give each original a stable ID and keep separate links to sources and terms. Pin each converted copy or proxy to its parent. Add dependencies for shots, caches and deliverables. Review the bytes and digest of each new revision before pinning it. A match can indicate a duplicate. Inspect all uses and rights before consolidating files. Keep production manifests outside the public library.</p>
+<h2>Choose the next decision</h2>
+<p>In the offline site, open the production guides and start at <code>production-start</code>. Run <code>python3 avt show</code> followed by any ID in the table. English is the default (<code>--lang en</code>). Use <code>--lang zh</code> for Simplified Chinese or <code>--lang ja</code> for Japanese. Each chapter links to its neighbors, tools or supporting evidence.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Guide ID</th>
+<th>What to bring to review</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td><code>production-start</code></td>
+<td>One action a viewer can describe</td>
+</tr>
+<tr>
+<td>02</td>
+<td><code>production-clock</code></td>
+<td>A cut sheet and shared event positions</td>
+</tr>
+<tr>
+<td>03</td>
+<td><code>production-research</code></td>
+<td>Two comparable trials, findings and a fallback</td>
+</tr>
+<tr>
+<td>04</td>
+<td><code>production-assets</code></td>
+<td>Source, use, credits and an import check</td>
+</tr>
+<tr>
+<td>05</td>
+<td><code>production-dependencies</code></td>
+<td>Original, proxy and affected shot list</td>
+</tr>
+<tr>
+<td>06</td>
+<td><code>production-team</code></td>
+<td>Owner, changes allowed, protected frames</td>
+</tr>
+<tr>
+<td>07</td>
+<td><code>production-motion</code></td>
+<td>A muted preview through the cut</td>
+</tr>
+<tr>
+<td>08</td>
+<td><code>production-render</code></td>
+<td>Difficult frames, storage estimate and restart test</td>
+</tr>
+<tr>
+<td>09</td>
+<td><code>production-sound</code></td>
+<td>Stems, language mixes and subtitle plan</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>production-review</code></td>
+<td>A note tied to an event and edit version</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>production-qc</code></td>
+<td>File checks and actual playback observations</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>production-archive</code></td>
+<td>A restored shot and a reviewed retention list</td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>production-report</code></td>
+<td>A reproducible result with cleared inputs and limits</td>
+</tr>
+</tbody>
+</table>
+<h2>Use the guide with an agent</h2>
+<pre><code class="language-sh">python3 avt search --kind guide --json
+python3 avt related production-dependencies --json
+python3 avt show production-qc --json
+</code></pre>
+<p>The JSON results keep all three languages. Read the evidence for each ID and check the proposed commands against the task scope. Keep production paths, budgets and sign-off local. The <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/media/demo.py" data-checkout="examples/media/demo.py" target="_blank" rel="noopener noreferrer">two-second media demo</a> uses FFmpeg and FFprobe in a temporary folder. It tests track packaging and timing independently of this six-second planning exercise.</p>
+</div>
+    <nav class="neighbors">
+      
+      <a rel="next" href="#first-animation"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>Next</span>Your first animation</a>
+    </nav>
+  </article>
+<article id="first-animation">
+    <nav class="languages fallback" aria-label="Language"><span aria-current="page">English</span><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#first-animation">简体中文</a><a hreflang="ja" lang="ja" href="./ja.html#first-animation">日本語</a></nav>
+    <div class="eyebrow">Getting started<span>02 / 20</span></div>
+    <h1>Your first animation</h1>
+    <div class="prose"><p>In <strong>Paper Flight</strong>, an orange paper plane dips over the rooftops and climbs again. Your first goal is to play those five seconds twice in a browser. You can start with a computer, a browser and internet access. No programming, Git or terminal skills required.</p>
+<p>The toolkit helps you find production tools, assets, methods and test results. The template gives your film a home. Codex can make files there in response to your messages. You choose the story, watch each version and decide what to keep.</p>
+<h2>0 · I’m starting from zero</h2>
+<p><strong>I have Codex</strong> — go to step 1 if you can already open a local folder.</p>
+<ol>
+<li>Open the <a href="https://learn.chatgpt.com/docs/app" target="_blank" rel="noopener noreferrer">ChatGPT desktop app guide</a>. Pick the download for your computer, open it and follow the installer. On Windows check Settings → System → About for the processor type. On a <a href="https://help.openai.com/en/articles/9275200-downloading-the-chatgpt-macos-app" target="_blank" rel="noopener noreferrer">Mac</a> check Apple menu → About This Mac for the chip and system version. For the <a href="https://learn.chatgpt.com/docs/linux/linux-app" target="_blank" rel="noopener noreferrer">Linux preview</a>, check your distribution and x64 or ARM64. If setup needs commands or administrator access, ask your administrator to help.</li>
+<li>Open ChatGPT and sign in with your ChatGPT account. Create one if needed. <a href="https://learn.chatgpt.com/docs/quickstart" target="_blank" rel="noopener noreferrer">Select Codex</a> in the sidebar. This local exercise needs no API key. If Codex is missing, check your <a href="https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan" target="_blank" rel="noopener noreferrer">plan and workspace permissions</a> or ask your administrator.</li>
+<li>Find <strong>Open folder</strong> in Codex. Where available, the <a href="https://learn.chatgpt.com/docs/app/commands" target="_blank" rel="noopener noreferrer">shortcut</a> is Ctrl+O or ⌘O on Mac. Once you see a folder chooser, use the route below to pick the right folder. Allow access only where needed.</li>
+</ol>
+<h2>1 · Choose one way to start</h2>
+<h3>A · Just the blank project, quickest for a first try</h3>
+<ol>
+<li>If you already have <code>series-project.zip</code>, skip the download. In the toolkit site choose <strong>Create my animation with Codex → Set up project → I only downloaded the blank project → Download blank series ZIP</strong>.</li>
+<li>Extract the ZIP. On Windows right-click → <strong>Extract All</strong>, on Mac double-click, on Linux use <strong>Extract</strong>. Find the folder containing <code>AGENTS.md</code>, <code>Make/</code>, <code>Materials/</code> and <code>Studio/</code> together. Move that whole folder outside the toolkit and rename it <strong>Paper Flight</strong>. Double-click <code>START-HERE.html</code> to read this guide offline.</li>
+<li>Open <strong>Paper Flight</strong> in Codex. Start a chat in this folder. Paste the following message in the chat box and send it. You should get a first-shot idea. Stay in this folder.</li>
+</ol>
+<blockquote>
+<p>Check that this is my blank series copy outside the toolkit. Read AGENTS.md and Studio/project.json. If the title is blank, set it to Paper Flight. Work here directly, without creating another project. Check available software without using Python first. Suggest an opening shot with an orange paper plane. No installs, downloads or rendering yet.</p>
+</blockquote>
+<h3>B · Full toolkit, for browsing and creating more projects</h3>
+<ol>
+<li>On <a href="https://github.com/leechen298/agent-video-toolkit" target="_blank" rel="noopener noreferrer">GitHub</a>, choose <a href="https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives" target="_blank" rel="noopener noreferrer">Code → Download ZIP</a>. Extract everything. Find the folder with <code>avt</code>, <code>templates/</code> and <code>docs/</code>. In that folder, double-click <code>docs/index.html</code>.</li>
+<li>Outside the toolkit, make a writable folder called <strong>My animations</strong>. Open <strong>My animations</strong> in Codex. Leave the <strong>Paper Flight</strong> folder for Codex to create.</li>
+<li>On the site choose <strong>Create my animation with Codex → I have Codex → I have the full toolkit → Series</strong>. Enter <strong>Paper Flight</strong>. Leave the parent blank to use the open folder. Enter the toolkit folder location if known. You can add a story idea.</li>
+<li>Click <strong>Copy prompt</strong>. If it fails, choose <strong>Select all</strong>, then Ctrl+C or ⌘C. The page only prepares text. Check the locations, paste into the Codex chat for <strong>My animations</strong>, and send. If Python is missing, use step 3 or choose A instead. If the name already exists, choose a fresh name.</li>
+<li>When Codex reports the new folder, open <strong>My animations → Paper Flight</strong> in Codex. Start a chat there. All creative work, originals, caches and exports belong in this personal project. Keep the toolkit read-only.</li>
+</ol>
+<h2>2 · Make your first shot move</h2>
+<p>Send this in <strong>Paper Flight</strong>. You can also use <strong>Preview &amp; deliver → First 5 seconds</strong> on the site.</p>
+<blockquote>
+<p>Read AGENTS.md and the first shot’s status and plan. Make a five-second preview of an orange paper plane gliding over rooftops, dipping and climbing again. Give it Play and Replay buttons. Save one self-contained offline page at Make/S01/EP001/Sequences/SQ010/Shots/SH0010/Processing/v001/Previews/first-look.html. Write only in the empty preview folder. Keep any .gitkeep placeholder. Stop if it holds work. No installs, downloads or overwrites. Check playback and give me the file link.</p>
+</blockquote>
+<p>Open the link or double-click <code>first-look.html</code> in the project. Click <strong>Play</strong>, then <strong>Replay</strong>. Watch the dip and climb both times. If you see text, open the file with a browser. If it stays still, tell Codex what you saw and ask it to check that single file offline. The preview is created on request. The blank ZIP contains no film.</p>
+<p><strong>Try a change.</strong> Watch both versions before choosing.</p>
+<blockquote>
+<p>Make the dip shallower at 2 seconds. Let the plane linger half a second above the last roof. Keep the first preview and show me a second one. Record my feedback, the current version and the next step in the project.</p>
+</blockquote>
+<p><strong>Tomorrow</strong>, open the same film folder in Codex and start a new chat.</p>
+<blockquote>
+<p>Read AGENTS.md, the shot’s Studio/status.json, plan and last notes. Show me the latest preview and where we stopped. Continue only the next agreed step.</p>
+</blockquote>
+<h2>3 · Add software when needed</h2>
+<p>Planning and the ZIP browser preview need no extra production software. The ZIP includes no installers or large models. Before downloading anything, send this.</p>
+<blockquote>
+<p>Check my system, processor and existing versions using the computer’s own tools first. Check common app folders too. Tell me what this step needs, what’s missing and where to get it. Follow existing permissions. Ask before any new download, install or upgrade. Avoid duplicates. After setup, test the tools and record the versions in my project.</p>
+</blockquote>
+<p>Install the needed item yourself or tell Codex “Please help install only the missing item we just agreed on.” Handle system permission prompts yourself. Keep installers outside the library.</p>
+<ul>
+<li><strong>Create or check a project with scripts</strong> — use <a href="https://www.python.org/downloads/" target="_blank" rel="noopener noreferrer">Python 3.11+</a>. On <a href="https://docs.python.org/3/using/windows.html" target="_blank" rel="noopener noreferrer">Windows</a> open the Python install manager installer and choose Install. Have Codex confirm a compatible Python runtime is installed too. On <a href="https://docs.python.org/3/using/mac.html" target="_blank" rel="noopener noreferrer">Mac</a> open the universal2 package. On <a href="https://docs.python.org/3/using/unix.html" target="_blank" rel="noopener noreferrer">Linux</a> use the distribution’s packages. Leave system Python alone. Ask Codex to report the runtime version and run <code>Tools/check.py</code>.</li>
+<li><strong>Model and render in 3D</strong> — choose a compatible stable <a href="https://www.blender.org/download/" target="_blank" rel="noopener noreferrer">Blender</a> build. Use the Windows installer matching the processor, drag the Mac app to Applications or extract the Linux package. Open Blender and check its version. If Codex cannot find it by name on Mac, ask it to check <a href="https://docs.blender.org/manual/en/latest/advanced/command_line/launch/macos.html" target="_blank" rel="noopener noreferrer">inside the app</a> at <code>/Applications/Blender.app/Contents/MacOS/Blender</code>.</li>
+<li><strong>Export and inspect video</strong> — use <a href="https://ffmpeg.org/download.html" target="_blank" rel="noopener noreferrer">FFmpeg’s download page</a>. Choose a Linux package or a linked third-party Windows or Mac build for your processor. Extract both FFmpeg and <a href="https://ffmpeg.org/ffprobe.html" target="_blank" rel="noopener noreferrer">ffprobe</a> and tell Codex where they are. Ask for both versions and a short test export with a duration and track check.</li>
+</ul>
+<h2>4 · From preview to finished episode</h2>
+<p><strong>Make the actual shots.</strong> The HTML was a motion study. Plan the ending and review the whole sequence before spending time on final quality.</p>
+<blockquote>
+<p>Add a second shot where the plane lands on a windowsill. Save our plan and test the cut cheaply. Show me both shots together. After I approve the motion, make the final video shots and show me each version with its name.</p>
+</blockquote>
+<p><strong>After watching the final shot</strong>, approve one exact version at a time. Have Codex name it first if there is any doubt.</p>
+<blockquote>
+<p>I approve the final shot version we just reviewed. Keep its editable Build/ method and settings, asset and tool versions, review record and output. Rehearse rebuilding in an empty location. Show me the result and the proposed Finished/ and status changes before adopting it. Keep drafts and earlier edits.</p>
+</blockquote>
+<p>After checking the result, say “Adopt only the verified version, register it and check the project. Keep existing edits pinned.” The template can prepare and check files. Adoption and the actual rebuild still need your project’s steps.</p>
+<p><strong>Once each shot is approved</strong>, ask for the complete episode.</p>
+<blockquote>
+<p>Use the approved shots in Make/S01/EP001/Editing/. Save the cut order, exact versions, edit-only sources, original sound and subtitle tracks, mix and export settings. Export a new episode to Make/S01/EP001/Delivery/. Check playback and sync. Send me the file link.</p>
+</blockquote>
+<p>Open the new file in <strong>Delivery</strong> and watch through the last frame. Try each soundtrack and subtitle choice you requested. Keep a separate backup of the project and deliveries.</p>
+<h2>5 · Check recovery before considering cleanup</h2>
+<blockquote>
+<p>Keep the original project intact. In a fresh location rebuild each approved shot and the episode using only saved methods, locked inputs and tools, and editing records. Use no Processing/, old exports or caches as inputs. Compare file hashes, pictures, sound, subtitles and timing against the trusted review record. Play the results and list any gaps.</p>
+</blockquote>
+<p>A check alone cannot recreate missing artwork or recordings. Keep shared originals in <code>Materials/</code>, records in <code>Studio/</code>, and the approved methods in each shot’s <code>Finished/</code>. Check hidden links in the edit manually. Never empty <code>Processing/</code> just because a video played.</p>
+<p>Ask Codex to show which episodes still need an edit review (<code>pending_edits</code>). Check each episode’s music, dialogue, subtitles and linked files with it. While any review is open, keep all shared assets. The <a href="#series-format">edit inventory procedure</a> records what you have checked.</p>
+<blockquote>
+<p>List only unused caches proven reproducible. Check active jobs, all shots and edits, releases, archive holds, backups and recovery results. Show sizes and reasons. Keep uncertain items. Delete nothing without my separate approval.</p>
+</blockquote>
+<p><strong>If the toolkit moves</strong>, ask Codex to verify its new folder and reconnect from this project. The full generator sets an optional private link in <code>Studio/toolkit.local.json</code>. Leave it out of shared copies. A ZIP starts unlinked. You can continue without the catalog. Reconnecting preserves locked inputs and tools.</p>
+<p><strong>For another film</strong>, repeat step 1 with a new name and a clean copy. Keep this project intact.</p>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#production"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>Previous</span>Plan a short sequence</a>
+      <a rel="next" href="#project-starter"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>Next</span>Choose a template</a>
+    </nav>
+  </article>
+<article id="project-starter">
+    <nav class="languages fallback" aria-label="Language"><span aria-current="page">English</span><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#project-starter">简体中文</a><a hreflang="ja" lang="ja" href="./ja.html#project-starter">日本語</a></nav>
+    <div class="eyebrow">Getting started<span>03 / 20</span></div>
+    <h1>Choose a template</h1>
+    <div class="prose"><p>Run one path at a time from the toolkit root with Python 3.11+. Choose <strong>series</strong> to organize episodes, including a single pilot. Choose <strong>compact</strong> for the small stand-alone video exercise. Each generator needs a new destination. Existing commands without <code>--layout</code> still create the compact layout.</p>
+<h2>Start a series</h2>
+<pre><code class="language-sh">python3 -B templates/new_project.py --layout series ../MySeries
+(cd ../MySeries &amp;&amp; python3 -B Tools/check.py --json)
+</code></pre>
+<p>Read the <a href="#series-project">series guide</a> in the copy. One blank shot is registered. Plan at the season, episode and sequence levels. Keep the edit and delivery in the episode, and the draft and release in each shot. You can also copy the entire <code>templates/series-project/</code> folder, including hidden files.</p>
+<h2>Rehearse without touching your series</h2>
+<pre><code class="language-sh">python3 -B templates/series_demo.py --json
+</code></pre>
+<p>The two sailboat shots share the same palette. The exercise creates a temporary project, stages a release and rebuilds it in isolation. See <a href="#series-format">the release instructions</a>. To watch both shots, append <code>--preview ../SailboatPreview</code> using a new directory.</p>
+<h2>Compact project with a paper kite</h2>
+<p>The remaining steps use the <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/video-project/README.md" data-checkout="templates/video-project/README.md" target="_blank" rel="noopener noreferrer">compact example</a>. Its segment and shot layout belongs to this exercise.</p>
+<h3>Trace one change</h3>
+<p>A red paper kite lifts off and glides through a sunset. The artist tests blue paper in the second shot. Before changing a shared material, find the edits that still need the red paper. Run these read-only commands.</p>
+<pre><code class="language-sh">python3 -B templates/video-project/Tools/check.py
+python3 -B templates/video-project/Tools/check.py --cache-report
+python3 -B templates/video-project/Tools/kite_v1.py Make/SEQ01/open/Finished/v001
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Consumers to preserve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sky-v1</code></td>
+<td>Both released shots and the revision</td>
+</tr>
+<tr>
+<td><code>red-v1</code></td>
+<td>Both released shots</td>
+</tr>
+<tr>
+<td><code>blue-v1</code></td>
+<td>Only the second shot in progress</td>
+</tr>
+<tr>
+<td><code>gold-v1</code></td>
+<td>Held in <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/video-project/Archive/holds.json" data-checkout="templates/video-project/Archive/holds.json" target="_blank" rel="noopener noreferrer">the archive</a> even though no shot uses it</td>
+</tr>
+</tbody>
+</table>
+<p>The final command recalculates the 96 original RGB frames at 24 fps and compares the digest with <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/video-project/Make/SEQ01/open/Finished/v001/manifest.json" data-checkout="templates/video-project/Make/SEQ01/open/Finished/v001/manifest.json" target="_blank" rel="noopener noreferrer">the locked cut</a>. The <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/benchmarks/starter.json" data-checkout="benchmarks/starter.json" target="_blank" rel="noopener noreferrer">measured run</a> also tested video output. To make your own MP4, work in a separate copy and follow the example's video instructions. FFmpeg with libx264 is optional.</p>
+<h3>Preview a release</h3>
+<pre><code class="language-sh">python3 -B templates/video-project/Tools/stage_release.py Make/SEQ01/open/Shots/drift/Processing/v002
+</code></pre>
+<p>This lists files for a possible release of the blue version. The approved cut stays pinned to the red version. The inventory lists direct dependencies. Inspect embedded paths, authorizations, active jobs and archive holds before retiring any original. A cache report only counts files and logical bytes.</p>
+<h3>Start a blank short</h3>
+<p>Choose a new destination. These commands create a folder next to the toolkit, enter it and check the initial records. The generator refuses an existing destination.</p>
+<pre><code class="language-sh">python3 -B templates/new_project.py --layout compact ../MyFilm
+cd ../MyFilm
+python3 -B Tools/check.py
+</code></pre>
+<ol>
+<li>Read the generated <code>AGENTS.md</code>. Record the action, audience, framing, duration and acceptance test in the first shot's <code>Studio/status.json</code>.</li>
+<li>Under <code>Processing/v001/</code>, put sources in <code>Research/</code>, options in <code>Plans/</code> and the selected procedure in <code>Build/</code>. Replace the placeholder timeline before work begins.</li>
+<li>Give each original an ID in <code>Studio/assets.json</code> and register software in <code>Studio/tools.json</code>. Pin the exact inputs in each version. Keep the public library ID, rights evidence and local location distinct.</li>
+<li>Leave the approved version alone while testing a change. Check <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/video-project/FORMAT.md" data-checkout="templates/video-project/FORMAT.md" target="_blank" rel="noopener noreferrer">the manifest fields</a> and repeat the recovery test before cleanup.</li>
+</ol>
+<p>Use the <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/START.md" data-checkout="templates/START.md" target="_blank" rel="noopener noreferrer">first-shot checklist</a> and the <a href="#asset-ledger">asset ledger</a> when handing over a project.</p>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#first-animation"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>Previous</span>Your first animation</a>
+      <a rel="next" href="#series-project"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>Next</span>Start a series</a>
+    </nav>
+  </article>
+<article id="series-project">
+    <nav class="languages fallback" aria-label="Language"><span aria-current="page">English</span><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#series-project">简体中文</a><a hreflang="ja" lang="ja" href="./ja.html#series-project">日本語</a></nav>
+    <div class="eyebrow">Getting started<span>04 / 20</span></div>
+    <h1>Start a series</h1>
+    <div class="series-download">
+      <a href="../downloads/series-project.zip" download="series-project.zip" aria-describedby="series-unpack">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span>Download template</span> <small>ZIP</small>
+      </a>
+      <p id="series-unpack">Unzip the archive, then open <code>README.md</code> in the extracted folder.</p>
+    </div>
+    <div class="prose"><p><strong><a href="#first-animation">Make a five-second preview with Codex</a></strong> or double-click <code>START-HERE.html</code> in your copy. The guide starts with a new computer and includes software setup, revisions, delivery and recovery.</p>
+<p>Open your extracted, renamed project directly in Codex. If starting from the toolkit, copy the <strong>entire blank folder</strong> including hidden files or use <code>--layout series</code>. Work outside the toolkit. Fill in <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Design/Brief.md" data-checkout="templates/series-project/Design/Brief.md" target="_blank" rel="noopener noreferrer">the creative brief</a> and <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Make/S01/EP001/Studio/script.md" data-checkout="templates/series-project/Make/S01/EP001/Studio/script.md" target="_blank" rel="noopener noreferrer">episode one’s script</a> in your own project. The first shot is in planning and has no approved version.</p>
+<h2>Optional library access</h2>
+<p>The full generator saves a local path and catalog fingerprint in <code>Studio/toolkit.local.json</code>. Git ignores it. Exclude it when sharing a copy. The ZIP starts unlinked. Ask Codex to check or reconnect a moved toolkit after reviewing the new location and version. Catalog access is read-only. You can work without it. A new link leaves locked inputs and tools intact.</p>
+<p>With Python 3.11+, run <code>python3 -B Tools/toolkit.py status</code> in this project. Replace <code>status</code> with <code>link &quot;PATH&quot;</code> to connect or reconnect using the full folder containing <code>avt</code>, <code>search TERM</code> to search, <code>show ID</code> to open a record, or <code>unlink</code> to remove only the local link. Replace PATH, TERM and ID with your own values.</p>
+<h2>Check the copy</h2>
+<p>Run from the copied project root with Python 3.11 or later. Check <code>AGENTS.md</code> and set the title in <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Studio/project.json" data-checkout="templates/series-project/Studio/project.json" target="_blank" rel="noopener noreferrer">the project register</a>. No package installation or connection to the toolkit is required.</p>
+<pre><code class="language-sh">python3 -B Tools/check.py
+python3 -B Tools/check.py --json
+</code></pre>
+<p>Read <code>incomplete</code> and <code>versions.Finished</code> in the JSON report. The first shot should still be planning. Before handoff also run <code>python3 -B Tools/check.py --require-outputs</code>. It checks files for registered releases. Review and a rebuild rehearsal remain separate.</p>
+<h2>Where each decision belongs</h2>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Responsibility</th>
+<th>Open</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Project</td>
+<td>Story, style, assets and tool versions</td>
+<td><a href="https://github.com/leechen298/agent-video-toolkit/tree/main/templates/series-project/Design" data-checkout="templates/series-project/Design" target="_blank" rel="noopener noreferrer">Design</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Materials/AGENTS.md" data-checkout="templates/series-project/Materials/AGENTS.md" target="_blank" rel="noopener noreferrer">Materials</a> · <a href="https://github.com/leechen298/agent-video-toolkit/tree/main/templates/series-project/Studio" data-checkout="templates/series-project/Studio" target="_blank" rel="noopener noreferrer">Studio</a></td>
+</tr>
+<tr>
+<td>Season</td>
+<td>Dramatic arc and cross-episode continuity</td>
+<td><a href="https://github.com/leechen298/agent-video-toolkit/tree/main/templates/series-project/Make/S01" data-checkout="templates/series-project/Make/S01" target="_blank" rel="noopener noreferrer">S01</a> · <a href="https://github.com/leechen298/agent-video-toolkit/tree/main/templates/series-project/Make/S01/Studio" data-checkout="templates/series-project/Make/S01/Studio" target="_blank" rel="noopener noreferrer">Notes</a></td>
+</tr>
+<tr>
+<td>Episode</td>
+<td>Script, storyboard, production, continuity, edit and delivery</td>
+<td><a href="https://github.com/leechen298/agent-video-toolkit/tree/main/templates/series-project/Make/S01/EP001" data-checkout="templates/series-project/Make/S01/EP001" target="_blank" rel="noopener noreferrer">EP001</a> · <a href="https://github.com/leechen298/agent-video-toolkit/tree/main/templates/series-project/Make/S01/EP001/Studio" data-checkout="templates/series-project/Make/S01/EP001/Studio" target="_blank" rel="noopener noreferrer">Notes</a> · <a href="https://github.com/leechen298/agent-video-toolkit/tree/main/templates/series-project/Make/S01/EP001/Editing" data-checkout="templates/series-project/Make/S01/EP001/Editing" target="_blank" rel="noopener noreferrer">Editing</a> · <a href="https://github.com/leechen298/agent-video-toolkit/tree/main/templates/series-project/Make/S01/EP001/Delivery" data-checkout="templates/series-project/Make/S01/EP001/Delivery" target="_blank" rel="noopener noreferrer">Delivery</a></td>
+</tr>
+<tr>
+<td>Sequence</td>
+<td>A connected action that can span several locations</td>
+<td><a href="https://github.com/leechen298/agent-video-toolkit/tree/main/templates/series-project/Make/S01/EP001/Sequences/SQ010" data-checkout="templates/series-project/Make/S01/EP001/Sequences/SQ010" target="_blank" rel="noopener noreferrer">SQ010</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Make/S01/EP001/Sequences/SQ010/Studio/layout.md" data-checkout="templates/series-project/Make/S01/EP001/Sequences/SQ010/Studio/layout.md" target="_blank" rel="noopener noreferrer">Layout</a></td>
+</tr>
+<tr>
+<td>Shot</td>
+<td>A single camera view, its intent and joins</td>
+<td><a href="https://github.com/leechen298/agent-video-toolkit/tree/main/templates/series-project/Make/S01/EP001/Sequences/SQ010/Shots/SH0010" data-checkout="templates/series-project/Make/S01/EP001/Sequences/SQ010/Shots/SH0010" target="_blank" rel="noopener noreferrer">SH0010</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Make/S01/EP001/Sequences/SQ010/Shots/SH0010/Studio/brief.md" data-checkout="templates/series-project/Make/S01/EP001/Sequences/SQ010/Shots/SH0010/Studio/brief.md" target="_blank" rel="noopener noreferrer">Brief</a></td>
+</tr>
+</tbody>
+</table>
+<p>Read the parent rules on the way down. Each level has <code>AGENTS.md</code> for exceptions, <code>README.md</code> for intent and acceptance and <code>Studio/status.json</code> for progress. A blank file adds no instructions. Keep the edit project, timeline, audio, subtitles and color in the episode’s <code>Editing/</code>. Only a shot owns <a href="https://github.com/leechen298/agent-video-toolkit/tree/main/templates/series-project/Make/S01/EP001/Sequences/SQ010/Shots/SH0010/Processing/v001" data-checkout="templates/series-project/Make/S01/EP001/Sequences/SQ010/Shots/SH0010/Processing/v001" target="_blank" rel="noopener noreferrer">work in progress</a> and <a href="https://github.com/leechen298/agent-video-toolkit/tree/main/templates/series-project/Make/S01/EP001/Sequences/SQ010/Shots/SH0010/Finished" data-checkout="templates/series-project/Make/S01/EP001/Sequences/SQ010/Shots/SH0010/Finished" target="_blank" rel="noopener noreferrer">releases</a>.</p>
+<h2>Add shots and episodes</h2>
+<p>The first command adds a second shot to episode one. The second creates episode two and its first sequence and shot. Run only the commands you need, once, in your copy. The full ID allows the same shot number in another episode. Existing shots are never overwritten.</p>
+<pre><code class="language-sh">python3 -B Tools/add_shot.py S01_EP001_SQ010_SH0020
+python3 -B Tools/add_shot.py S01_EP002_SQ010_SH0010
+python3 -B Tools/check.py
+</code></pre>
+<p>If adding a shot is interrupted and <code>Studio/.add_shot.pending</code> remains, first check for an active writer. Compare the pending list with <code>Studio/project.json</code> and the actual folders before resolving it manually. Never overwrite a live register.</p>
+<h2>Start, resume and hand over</h2>
+<ol>
+<li><strong>Start</strong> with the <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Rules/Production.md" data-checkout="templates/series-project/Rules/Production.md" target="_blank" rel="noopener noreferrer">episode and sequence</a>. <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Rules/Research.md" data-checkout="templates/series-project/Rules/Research.md" target="_blank" rel="noopener noreferrer">Research</a> existing methods, sources and limits. Write a <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Rules/ShotPlanning.md" data-checkout="templates/series-project/Rules/ShotPlanning.md" target="_blank" rel="noopener noreferrer">shot plan</a>, compare a small sample and review a low-cost preview of the entire shot with both joins.</li>
+<li><strong>Resume</strong> from the status, plan and last checkpoint. Revisit only new problems. <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Rules/Revision.md" data-checkout="templates/series-project/Rules/Revision.md" target="_blank" rel="noopener noreferrer">Create a revision</a> to change an approved shot.</li>
+<li><strong>Review</strong> the actual result using <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Rules/Review.md" data-checkout="templates/series-project/Rules/Review.md" target="_blank" rel="noopener noreferrer">frame-specific notes</a>. Keep the working method, dependencies, acceptance record and approved outputs together. Follow <a href="#series-format">the manifest and recovery guide</a> before adopting a cut.</li>
+<li><strong>Before cleanup</strong> check <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Archive/README.md" data-checkout="templates/series-project/Archive/README.md" target="_blank" rel="noopener noreferrer">holds</a>, shared inputs, ongoing work and <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Rules/Storage.md" data-checkout="templates/series-project/Rules/Storage.md" target="_blank" rel="noopener noreferrer">storage rules</a>. The checker never authorizes removal. Keep a separate backup of deliveries. Git ignores rendered output.</li>
+</ol>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#project-starter"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>Previous</span>Choose a template</a>
+      <a rel="next" href="#series-format"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>Next</span>Shot and release files</a>
+    </nav>
+  </article>
+<article id="series-format">
+    <nav class="languages fallback" aria-label="Language"><span aria-current="page">English</span><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#series-format">简体中文</a><a hreflang="ja" lang="ja" href="./ja.html#series-format">日本語</a></nav>
+    <div class="eyebrow">Getting started<span>05 / 20</span></div>
+    <h1>Shot and release files</h1>
+    <div class="prose"><p><a href="#series-project">Start here</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Rules/Production.md" data-checkout="templates/series-project/Rules/Production.md" target="_blank" rel="noopener noreferrer">Production rules</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Materials/AGENTS.md" data-checkout="templates/series-project/Materials/AGENTS.md" target="_blank" rel="noopener noreferrer">Asset intake</a></p>
+<h2>Pin the inputs</h2>
+<p>Use UTF-8 JSON, project-relative paths with <code>/</code>, regular files and lowercase SHA-256 of the actual bytes. Give each revision its own ID and path. For a change, register a new revision and repin the working shot. Keep the version used by earlier releases intact.</p>
+<p>Choose machine IDs using <code>[A-Za-z0-9][A-Za-z0-9._-]*</code>. Leave titles and notes in your production language. Assets, versions and edit nodes share an ID space in exports. For example, use <code>sky-v1</code> for the first sky and <code>sky-v2</code> for the revision.</p>
+<ol>
+<li>
+<p><a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Studio/assets.json" data-checkout="templates/series-project/Studio/assets.json" target="_blank" rel="noopener noreferrer">Studio/assets.json</a> is a list. Each row has <code>id</code>, <code>version</code> (string), <code>path</code> under <code>Materials/&lt;category&gt;/&lt;version-folder&gt;/</code>, <code>bytes</code>, <code>sha256</code>, <code>kind</code> and <code>depends_on</code>. An <code>original</code> has an empty list. A <code>derived</code> item names all direct inputs by ID. Document both <code>source</code> and <code>rights</code> as objects with <code>status</code> set to <code>reviewed</code> and a factual <code>note</code> after review. Only mark <code>rebuildable: true</code> after a successful rebuild.</p>
+</li>
+<li>
+<p><a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Studio/tools.json" data-checkout="templates/series-project/Studio/tools.json" target="_blank" rel="noopener noreferrer">Studio/tools.json</a> maps each tool ID to <code>id</code>, <code>version</code>, <code>path</code>, <code>sha256</code>, <code>helpers</code> (path to digest map), <code>environment</code> (nonempty object with runtime versions) and <code>command</code> (for human review). Place trusted scripts and helpers under <code>Tools/</code>. Document external software separately. The package does not install it.</p>
+</li>
+<li>
+<p>Inside <code>Processing/v001/</code>, copy the tool rows you use to <code>tools.json</code> under their IDs. In <code>assets.json</code> map each required ID, including every upstream input, to its exact <code>version</code>, <code>path</code>, <code>sha256</code> and <code>depends_on</code>. At least one tool and one asset are required for a ready version.</p>
+</li>
+</ol>
+<h2>From plan to review</h2>
+<p>Keep only the effective recipe, parameters and editable sources in <code>Build/</code>. Leave experiments, logs and caches outside it. In <code>manifest.json</code> set positive <code>frames</code>, <code>fps</code> as a rational pair, <code>size</code> as width and height, <code>children</code> to an empty list and <code>output</code> to the chosen <code>Output/</code> file. Complete <code>decision</code>, <code>steps</code> and <code>acceptance</code> in <code>Build/recipe.json</code> before setting <code>state</code> to <code>ready</code>.</p>
+<pre><code class="language-sh">shot=Make/S01/EP001/Sequences/SQ010/Shots/SH0010
+draft=$shot/Processing/v001
+python3 -B Tools/check.py --locks &quot;$draft&quot;
+</code></pre>
+<p>After actual sign-off, create <code>Reports/release.json</code> inside the draft. Use the returned <code>locks</code> object unchanged, <code>review</code> set to <code>approved</code>, <code>approval_ref</code> pointing to the decision and <code>outputs</code> mapping only the reviewed <code>Output/...</code> paths to their hashes. Keep that decision separately. A checksum verifies bytes. Human review establishes approval.</p>
+<h2>Rehearse recovery</h2>
+<p>First preview the file list and keep the trusted <code>report_sha256</code> outside the rehearsal. Stage to a <strong>new sibling directory</strong>. Run these commands in the same shell. Use a different destination if <code>Review</code> already exists.</p>
+<pre><code class="language-sh">python3 -B Tools/stage_release.py &quot;$draft&quot;
+python3 -B Tools/stage_release.py &quot;$draft&quot; --to ../Review
+(cd ../Review &amp;&amp; python3 -B Tools/verify_release.py &quot;$shot/Finished/v001&quot;)
+</code></pre>
+<p>Add <code>--report-sha256</code> followed by the trusted digest to verify against your separate record. For a rebuild test use an isolated copy without the output. Verify with <code>--inputs-only</code>, review the code and environment, then rebuild from the released recipe using only the staged files. Run full verification again and inspect the result in motion. A mismatch requires investigation. Never change a lock to hide it.</p>
+<p>Keep each rehearsal to one shot. Store notes, logs and digests outside. Unlisted files, including <code>.DS_Store</code>, fail verification. <code>--inputs-only</code> allows a missing delivery file or directory. Any outputs still present must match. A build should create a missing output directory and refuse to replace existing files.</p>
+<h2>Adopt and retain</h2>
+<p>When approved, bring only the checked <code>Finished/v001/</code> back under its shot without overwriting any version. Add <code>v001</code> to the shot’s <code>Studio/status.json</code> list <code>Finished</code> and set <code>selected</code> if chosen. Keep working versions registered while they exist. Pin each episode edit to its exact shot version. A minimal track inside <code>Editing/timeline.json</code>’s <code>tracks</code> array looks like this.</p>
+<pre><code class="language-json">{&quot;id&quot;:&quot;picture&quot;,&quot;clips&quot;:[{&quot;unit&quot;:&quot;S01_EP001_SQ010_SH0010&quot;,&quot;version&quot;:&quot;v001&quot;}]}
+</code></pre>
+<pre><code class="language-sh">python3 -B Tools/check.py --json
+python3 -B Tools/check.py --require-outputs --json
+python3 -B Tools/check.py --cache-report
+</code></pre>
+<p>Inspect <code>incomplete</code> even when <code>ok</code> is true. Ordinary inventory permits missing releases for recovery. <code>--require-outputs</code> checks every registered Finished output, even alternates. An empty project also passes, so check <code>versions.Finished</code> against the intended cut. Neither check proves that a scene can be rebuilt.</p>
+<h3>Account for editing inputs</h3>
+<p>Work inside the episode’s <code>Editing/</code>. Check the actual edit for dependencies, including music, dialogue, sound effects, captions, fonts, color transforms and external media. Record every additional asset and its upstream inputs in <code>assets.json</code> using the shot pin format. Use <code>{}</code> only after confirming that the edit uses no extra assets. Copy any registered tool rows from <code>Studio/tools.json</code> to the optional <code>tools.json</code>. Keep editable sources under <code>Project/</code>. Check embedded and external links manually.</p>
+<p>From the project root, run <code>python3 -B Tools/check.py --edit-locks S01_EP001</code> for a read-only proposal. Review the paths, hashes and references. Keep open questions as text in the <code>unresolved</code> list. Save the checked record to <code>Editing/inventory.json</code> for this episode. Never redirect the command to that file. It reads the previous record to preserve open questions. Recheck after any change. The inventory covers the timeline, declarations and non-cache inputs, excluding the inventory itself, blank instruction files and placeholder markers. Keep only replaceable cache files in the top-level <code>Editing/Cache/</code>.</p>
+<p>Only a new, empty edit may use <code>{&quot;state&quot;:&quot;unstarted&quot;}</code>. A missing record, an added, removed, renamed or changed input, or an unresolved link can put the episode in <code>pending_edits</code> even when <code>ok</code> is true. Any pending edit pauses shared asset suggestions for the entire project. The ledger still shows known users and protects otherwise unused inputs under <code>Archive.pending-edits</code>. <code>--require-outputs</code> checks shot releases. Verify the episode delivery separately.</p>
+<p><a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Archive/holds.json" data-checkout="templates/series-project/Archive/holds.json" target="_blank" rel="noopener noreferrer">Holds</a> protect inputs and their dependencies. Only unreferenced derivatives explicitly marked rebuildable reach <code>review_candidates</code>. Embedded references and running jobs need manual checks. Unpinning one shot never deletes a file. Cleanup requires separate authorization. For a registered asset list, <code>--ledger</code> exports a read-only dependency view for the toolkit’s <code>asset-ledger</code> at this project root.</p>
+<h2>Recover a stored shot</h2>
+<p>If a draft is gone, start at its surviving <code>Finished</code> version. Keep the pinned <code>Materials/</code> and <code>Tools/</code> at their recorded paths. Use a fresh sibling directory. In the commands below set <code>REVIEW_SHA256</code> from the trusted record you saved during review.</p>
+<pre><code class="language-sh">shot=Make/S01/EP001/Sequences/SQ010/Shots/SH0010
+release=$shot/Finished/v001
+python3 -B Tools/stage_release.py &quot;$release&quot; --inputs-only --to ../Restore --report-sha256 &quot;$REVIEW_SHA256&quot;
+(cd ../Restore &amp;&amp; python3 -B Tools/verify_release.py &quot;$release&quot; --inputs-only --report-sha256 &quot;$REVIEW_SHA256&quot;)
+</code></pre>
+<p>Only reviewed inputs are staged. Check <code>Build/recipe.json</code> and the locked tool configuration before running your own rebuild inside <code>Restore</code>. The verifier never executes commands from manifests. Then verify all output hashes. Keep existing versions intact until the rebuilt film has also passed playback review.</p>
+<pre><code class="language-sh">(cd ../Restore &amp;&amp; python3 -B Tools/verify_release.py &quot;$release&quot; --report-sha256 &quot;$REVIEW_SHA256&quot;)
+</code></pre>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#series-project"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>Previous</span>Start a series</a>
+      <a rel="next" href="#cli"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>Next</span>Search from the CLI</a>
+    </nav>
+  </article>
+<article id="cli">
+    <nav class="languages fallback" aria-label="Language"><span aria-current="page">English</span><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#cli">简体中文</a><a hreflang="ja" lang="ja" href="./ja.html#cli">日本語</a></nav>
+    <div class="eyebrow">Getting started<span>06 / 20</span></div>
+    <h1>Search from the CLI</h1>
+    <div class="prose"><p>From the checkout root, use Python 3.10+ with its standard library. On Unix you can also run <code>./avt</code>. The reader locates the six public collections relative to the launcher and reads them on each query. It needs no database, package installation, download, account or network connection.</p>
+<h2>Start with a production question</h2>
+<p>A model has compressed textures. Can it be used unchanged? Search by format, follow a model’s links to its tests, then compare direct import with conversion.</p>
+<pre><code class="language-sh">python3 avt check
+python3 avt categories
+python3 avt search KTX2 --kind catalog --tested --exclude-manual
+python3 avt show tevy-street-lamp
+python3 avt related tevy-street-lamp --kind benchmark
+python3 avt search 街路灯 --kind benchmark
+python3 avt show raw-street-lamp
+python3 avt show import-street-lamp
+</code></pre>
+<p>The Japanese query <code>街路灯</code> (street lamp) finds the same three reports as the model’s benchmark links. With Blender 5.2.2, the original GLB failed to import even though validation reported zero errors. The validator did not cover two compressed extensions. After conversion the lamp imported, but its base sat about 10 cm below the origin. Night lighting was never tested. Compare the <strong>input, conversion, application version and limits</strong> with your own shot before relying on the result.</p>
+<p>Search checks English, Simplified Chinese and Japanese together, regardless of the display language. It normalizes case and full-width forms, requires all whitespace-separated terms and ranks ID and title matches first. Select a record kind or a stage to find production methods.</p>
+<pre><code class="language-sh">python3 avt search --kind recipe --category post-production
+python3 avt search --category rendering --cost free --platform macOS
+python3 avt search --kind benchmark --verdict fail
+python3 avt search --kind guide --limit 5
+python3 avt search --help
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--kind</code></td>
+<td><code>catalog</code>, <code>tool</code>, <code>recipe</code>, <code>benchmark</code>, <code>showcase</code> or <code>guide</code></td>
+</tr>
+<tr>
+<td><code>--category</code></td>
+<td>One stage ID from <code>avt categories</code>. One record may cover several stages.</td>
+</tr>
+<tr>
+<td><code>--type</code>, <code>--tag</code>, <code>--platform</code></td>
+<td>Subtype, exact tag or named platform. Unknown platform support does not count as a match.</td>
+</tr>
+<tr>
+<td><code>--cost</code></td>
+<td><code>free</code>, <code>paid</code>, <code>mixed</code> or <code>unknown</code>. Recheck the upstream terms and license before use.</td>
+</tr>
+<tr>
+<td><code>--evidence</code></td>
+<td>The record’s own provenance, one of <code>research</code>, <code>official</code>, <code>community</code>, <code>local</code> or <code>production</code>.</td>
+</tr>
+<tr>
+<td><code>--tested</code></td>
+<td>Items named by a local or production benchmark, including unsuccessful attempts.</td>
+</tr>
+<tr>
+<td><code>--exclude-manual</code></td>
+<td>Skip entries tagged <code>manual-review</code>. Keep them out of automatic selection or download. Check rights separately for the intended use of any retained entry.</td>
+</tr>
+<tr>
+<td><code>--verdict</code></td>
+<td>Reports marked <code>pass</code>, <code>conditional</code>, <code>fail</code> or <code>inconclusive</code>.</td>
+</tr>
+<tr>
+<td><code>--limit</code></td>
+<td>A positive maximum result count.</td>
+</tr>
+<tr>
+<td><code>--lang en</code>, <code>--lang zh</code>, <code>--lang ja</code></td>
+<td>Select English (default), Simplified Chinese or Japanese for plain text. JSON keeps all three versions of localized fields.</td>
+</tr>
+</tbody>
+</table>
+<p>Filters combine with AND. An empty result means the catalog has no match. A program outside PATH can still be installed. <code>python3 avt doctor</code> reports the host OS, architecture, Python version and the presence of several command names on PATH without launching them.</p>
+<h2>Read from another project</h2>
+<p>Use the absolute path to the local checkout's <code>avt</code> launcher. A small client can inspect references without copying the library, writing to a shared index or evaluating commands embedded in records.</p>
+<pre><code class="language-python">import json, subprocess, sys
+from pathlib import Path
+
+def read_entry(checkout: Path, record_id: str):
+    result = subprocess.run(
+        [sys.executable, str(checkout / &quot;avt&quot;), &quot;show&quot;, record_id, &quot;--json&quot;],
+        capture_output=True, check=True, encoding=&quot;utf-8&quot;,
+    )
+    return json.loads(result.stdout)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Standard output with <code>--json</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>search</code></td>
+<td>Array of full records. With no query or filters, lists every record in canonical order.</td>
+</tr>
+<tr>
+<td><code>show ID</code></td>
+<td>One record plus <code>backlinks</code>, an array of incoming IDs. Plain text shows outgoing → and incoming ←.</td>
+</tr>
+<tr>
+<td><code>related ID</code></td>
+<td>Unique adjacent records in both directions. Optional <code>--kind</code> narrows the list.</td>
+</tr>
+<tr>
+<td><code>categories</code></td>
+<td>Stage IDs, names in all three languages and counts.</td>
+</tr>
+<tr>
+<td><code>check</code></td>
+<td>Validation status with collection and category counts.</td>
+</tr>
+<tr>
+<td><code>doctor</code></td>
+<td><code>python</code>, <code>os</code>, <code>arch</code> and an <code>on_path</code> map of command names to booleans.</td>
+</tr>
+<tr>
+<td><code>export</code></td>
+<td>Always JSON. The v1 object contains <code>version</code>, <code>categories</code> and <code>items</code>. No computed backlinks.</td>
+</tr>
+</tbody>
+</table>
+<p>Success returns 0. Missing IDs and invalid data return 1. Invalid command arguments return 2. Diagnostics use stderr. Check the status before parsing stdout. The v1 <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/schemas/collection.schema.json" data-checkout="schemas/collection.schema.json" target="_blank" rel="noopener noreferrer">source collection</a>, <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/schemas/record.schema.json" data-checkout="schemas/record.schema.json" target="_blank" rel="noopener noreferrer">record</a> and <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/schemas/export.schema.json" data-checkout="schemas/export.schema.json" target="_blank" rel="noopener noreferrer">export</a> schemas also support offline editor integrations.</p>
+<h2>Before sharing</h2>
+<p>Run <code>python3 avt check</code> and <code>python3 -B -m unittest discover -s tests -p 'test_avt*.py'</code>. The reader validates shape, dates, ID links, relative files, URL syntax and common disclosure mistakes. Limit each collection and referenced entry to 4 MiB and each PNG or WebP preview to 512 KiB. Keep assets upstream. Inspect metadata, evidence, links, rights and screenshots manually before publication. These checks operate offline and cannot confirm that a URL is live, a conclusion is true or a license covers a specific use.</p>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#series-format"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>Previous</span>Shot and release files</a>
+      <a rel="next" href="#asset-ledger"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>Next</span>Asset ledger</a>
+    </nav>
+  </article>
+<article id="asset-ledger">
+    <nav class="languages fallback" aria-label="Language"><span aria-current="page">English</span><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#asset-ledger">简体中文</a><a hreflang="ja" lang="ja" href="./ja.html#asset-ledger">日本語</a></nav>
+    <div class="eyebrow">Tool manuals<span>07 / 20</span></div>
+    <h1>Asset ledger</h1>
+    <div class="prose"><p><strong>1.0.0</strong> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/tools/asset-ledger/manifest.schema.json" data-checkout="tools/asset-ledger/manifest.schema.json" target="_blank" rel="noopener noreferrer">Schema</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/asset-ledger/demo.py" data-checkout="examples/asset-ledger/demo.py" target="_blank" rel="noopener noreferrer">Demo</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/asset-ledger/test_ledger.py" data-checkout="examples/asset-ledger/test_ledger.py" target="_blank" rel="noopener noreferrer">Tests</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/benchmarks/asset-ledger.json" data-checkout="benchmarks/asset-ledger.json" target="_blank" rel="noopener noreferrer">Measured results</a></p>
+<p>Trace the impact of replacing a file, from its immediate derivatives to every declared shot and delivery that uses it. Keep one local manifest per project. This reader does not scan directories, follow links, change files or make deletion decisions.</p>
+<h2>Run</h2>
+<p>Use Python 3.10+ on POSIX with directory descriptors and O_NOFOLLOW. Tested on macOS arm64. No pip packages, setup, network calls or project database. Run from the repository root.</p>
+<pre><code class="language-sh">python3 -B examples/asset-ledger/demo.py
+python3 -B examples/asset-ledger/demo.py --sample
+python3 -B examples/asset-ledger/test_ledger.py -v
+</code></pre>
+<p>The demo creates six records in a temporary project and cleans up. The second command only prints the corresponding sample manifest. For your own inventory, save an adapted manifest in the private project, then replace the example path below.</p>
+<pre><code class="language-sh">python3 -B tools/asset-ledger/asset_ledger.py project/ledger.json --impact palette
+python3 -B tools/asset-ledger/asset_ledger.py project/ledger.json --json
+python3 -B avt export | python3 -B tools/asset-ledger/asset_ledger.py project/ledger.json --catalog - --json
+</code></pre>
+<h2>First inventory</h2>
+<p>Here is a smaller manifest for one local file and one logical shot. Replace the path, origin and review notes. The example deliberately omits the size and digest. The first run prints the actual values and returns 1 so the operator can review the source and record a baseline. Never automatically replace a trusted baseline after an unexpected mismatch.</p>
+<pre><code class="language-json">{
+  &quot;version&quot;: 1,
+  &quot;root&quot;: &quot;.&quot;,
+  &quot;assets&quot;: [
+    {
+      &quot;id&quot;: &quot;palette&quot;,
+      &quot;kind&quot;: &quot;original&quot;,
+      &quot;path&quot;: &quot;palette.txt&quot;,
+      &quot;source&quot;: {&quot;status&quot;: &quot;pending&quot;, &quot;note&quot;: &quot;Confirm the supplied revision&quot;},
+      &quot;rights&quot;: {&quot;status&quot;: &quot;pending&quot;, &quot;note&quot;: &quot;Check allowed uses&quot;},
+      &quot;depends_on&quot;: []
+    },
+    {
+      &quot;id&quot;: &quot;intro&quot;,
+      &quot;kind&quot;: &quot;shot&quot;,
+      &quot;source&quot;: {&quot;status&quot;: &quot;reviewed&quot;, &quot;note&quot;: &quot;Local shot plan&quot;},
+      &quot;rights&quot;: {&quot;status&quot;: &quot;pending&quot;, &quot;note&quot;: &quot;Review input terms&quot;},
+      &quot;depends_on&quot;: [&quot;palette&quot;]
+    }
+  ]
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>version</code>, <code>root</code></td>
+<td>Version 1. Root is the manifest folder (<code>.</code>) or one of its subfolders.</td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td>Unique local key. Start with an ASCII letter or digit. Later characters may also include a period, hyphen or underscore.</td>
+</tr>
+<tr>
+<td><code>kind</code>, <code>depends_on</code></td>
+<td><code>original</code> has no dependencies. For <code>derived</code>, <code>shot</code> and <code>delivery</code>, list at least one direct input ID without duplicates.</td>
+</tr>
+<tr>
+<td><code>path</code></td>
+<td>Unique regular file below root. Required for originals and derivatives. Shots and deliveries may be logical records.</td>
+</tr>
+<tr>
+<td><code>bytes</code>, <code>sha256</code></td>
+<td>For a file, supply both a nonnegative byte count and a 64-character lowercase hexadecimal digest. Omit both for the initial measurement.</td>
+</tr>
+<tr>
+<td><code>source</code>, <code>rights</code></td>
+<td>Each needs a nonempty <code>note</code> and a <code>status</code> of <code>pending</code> or <code>reviewed</code>. Rights can also be <code>restricted</code>.</td>
+</tr>
+<tr>
+<td><code>public_id</code></td>
+<td>Optional AVT record ID. A link is a reference only.</td>
+</tr>
+</tbody>
+</table>
+<h2>Read the results</h2>
+<ul>
+<li><code>--impact ID</code> returns immediate consumers and all other reachable consumers. A node reached directly and indirectly appears once as direct. The tool reports missing dependencies and actual cycle members. Unlisted files or uses inside other formats are unknown.</li>
+<li><code>--catalog FILE</code> or <code>--catalog -</code> checks optional public IDs against one explicit AVT v1 export. Without an export, any such links stay unchecked. A match confirms ID membership only. It cannot establish file identity, license validity, or compatibility.</li>
+<li><code>--json</code> prints a deterministic report. A valid inventory distinguishes <code>errors</code> from <code>reviews</code>. <code>integrity_ok</code> means no detected errors. Exit 0 and <code>ok</code> require no errors or pending reviews. Exit 1 covers findings or unreadable inputs. Argument syntax errors return 2. <code>--version</code> prints the version and exits.</li>
+<li>Duplicate candidates use the measured size and SHA-256 of readable files. Logical bytes count each listed path. Unique content bytes count a size/digest pair once. Clones, hard links, filesystem overhead, distinct rights and unrecorded consumers prevent inferring savings or safe removal.</li>
+</ul>
+<h2>Python API</h2>
+<p>Add <code>tools/asset-ledger</code> to the module path and call <code>asset_ledger.audit(manifest, impact=None, catalog=None)</code>. The last two arguments are keyword-only. Invalid configuration can raise <code>ValueError</code> or <code>OSError</code>.</p>
+<p>Use trusted, stable local directories. Supply physical paths to the manifest and optional export. The reader refuses symlinks in any component, including system aliases. For relative asset names use forward slashes without dot segments. Each JSON input is limited to 32 MiB. Asset bytes are streamed. No project-wide snapshot is taken. Keep reports private because they include relative names, checksums and relationships. Review notes are read for completeness but omitted from reports.</p>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#cli"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>Previous</span>Search from the CLI</a>
+      <a rel="next" href="#gltf-inspector"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>Next</span>glTF inspector</a>
+    </nav>
+  </article>
+<article id="gltf-inspector">
+    <nav class="languages fallback" aria-label="Language"><span aria-current="page">English</span><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#gltf-inspector">简体中文</a><a hreflang="ja" lang="ja" href="./ja.html#gltf-inspector">日本語</a></nav>
+    <div class="eyebrow">Tool manuals<span>08 / 20</span></div>
+    <h1>glTF inspector</h1>
+    <div class="prose"><p><a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/gltf-inspector/triangle.py" data-checkout="examples/gltf-inspector/triangle.py" target="_blank" rel="noopener noreferrer">Offline example</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/benchmarks/gltf-inspector.json" data-checkout="benchmarks/gltf-inspector.json" target="_blank" rel="noopener noreferrer">Measured results</a></p>
+<p>Check local glTF 2.0 assets before importing them. If the importer cannot read Meshopt geometry, quantized vertices or BasisU textures, prepare a separate unpacked GLB. Keep the original for future imports.</p>
+<h2>Install and try it</h2>
+<p>Run these commands from the repository root. Use Python 3.9+ and a recent Node.js with ESM, WebAssembly and synchronous <code>import.meta.resolve</code> on PATH. The measured environment used Python 3.14.7, Node.js 26.0.0 and npm 11.12.1 on arm64 macOS. Other versions and platforms remain unverified.</p>
+<pre><code class="language-sh">npm ci --prefix tools/gltf-inspector --ignore-scripts --no-fund --no-audit
+python3 -B examples/gltf-inspector/triangle.py
+python3 -B tools/gltf-inspector/test_inspector.py -v
+</code></pre>
+<p>The install retrieves the versions in <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/tools/gltf-inspector/package-lock.json" data-checkout="tools/gltf-inspector/package-lock.json" target="_blank" rel="noopener noreferrer">package-lock.json</a> and replaces this tool's local node_modules. No pip packages, renderer or network access are needed for the example or tests. They generate files inside temporary directories and remove them on exit. The example prints JSON with <code>ok</code> set to true and an empty <code>after</code> list. Tests also check decoded coordinates, external buffers, invalid paths, missing dependencies, unsupported materials and overwrite protection.</p>
+<h2>Inspect an asset</h2>
+<p>Replace <code>assets</code> with a local working folder and use model names relative to that folder.</p>
+<pre><code class="language-sh">python3 -B tools/gltf-inspector/inspector.py validate scene.gltf --root assets --json
+python3 -B tools/gltf-inspector/inspector.py validate model.glb --root assets --json
+python3 -B tools/gltf-inspector/inspector.py prepare model.glb --root assets --out expanded --json
+python3 -B tools/gltf-inspector/inspector.py validate expanded/model.glb --root assets --json
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>validate SOURCE</code></td>
+<td>Read a GLB or glTF without creating files. Check structure, declared extensions and local resources.</td>
+</tr>
+<tr>
+<td><code>prepare SOURCE</code></td>
+<td>Expand an eligible compressed GLB, check the result and return a conversion report.</td>
+</tr>
+<tr>
+<td><code>--root DIR</code></td>
+<td>Working directory, default current directory. Both paths resolve under this root. Absolute paths must stay inside it.</td>
+</tr>
+<tr>
+<td><code>--out DIR</code></td>
+<td>Required by prepare. Select a fresh directory. Existing files and directories are refused.</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td>Print one JSON object. Omit for a human-readable summary.</td>
+</tr>
+</tbody>
+</table>
+<p>Exit 0 means <code>ok</code> is true. Exit 1 signals invalid input, unsupported extensions, incomplete checks or a tool error. Exit 2 signals malformed CLI arguments and prints usage to stderr. A validator with zero errors can still lack coverage for an extension. Inspect <code>unsupported</code>, <code>truncated</code> and <code>warnings</code>. Counts cover the validator run and <code>issues</code> lists up to 12 samples, prioritizing errors. Validator collection stops at 400 issues. A truncated run cannot pass.</p>
+<p>A successful preparation creates <code>model.glb</code> and <code>prepare.json</code> inside the new folder. The report includes input and output SHA-256, <code>before</code> and <code>after</code> checks, converted accessors and textures, material extension names and elapsed seconds. A late failure can leave a folder and a failed report. Inspect it and choose a different empty destination name before retrying. Use a copy only when the command succeeds and the report says <code>ok</code>.</p>
+<h2>Python API</h2>
+<pre><code class="language-python">from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(&quot;tools/gltf-inspector&quot;).resolve()))
+from inspector import validate, prepare
+
+root = Path(&quot;assets&quot;)
+result = validate(root, Path(&quot;model.glb&quot;))
+print(result[&quot;ok&quot;], result[&quot;unsupported&quot;], result[&quot;issues&quot;])
+# Only for an eligible compressed asset, with a fresh destination.
+copy = prepare(root, Path(&quot;model.glb&quot;), Path(&quot;expanded-python&quot;))
+print(copy, validate(root, copy)[&quot;ok&quot;])
+</code></pre>
+<p><code>validate</code> returns a dictionary including failures. <code>prepare</code> returns the checked path or raises an exception. The adjacent Node workers are internal interfaces for trusted callers. They accept one JSON object on stdin and emit the result on the final stdout line. Validation takes a canonical absolute source, decoded approved relative dependency names and extension names in <code>{source, dependencies, extensions}</code>. Conversion takes absolute paths in <code>{source, target}</code>. The Python entry point handles preflight, postflight, timeout and output checks.</p>
+<h2>Limits and safe use</h2>
+<ul>
+<li>Use trusted, stable work directories. The checks reject path traversal and symlinks beneath the selected root. Local buffer and image references must stay under the model's own folder. Validation accepts embedded data URIs. Preparation accepts only GLB chunks without URI references. The tool is intended for local input and provides no process sandbox. Large models can use substantial RAM. Each Node worker has a 120-second timeout.</li>
+<li>Preparation requires at least one of <code>EXT_meshopt_compression</code>, <code>KHR_mesh_quantization</code> and <code>KHR_texture_basisu</code>. It rejects unlisted extensions and plain files. Draco is outside scope. A validator coverage gap for a supported compression extension can be resolved by expanding it. Validator errors block conversion.</li>
+<li>Converted attributes include integer POSITION, NORMAL, TANGENT and TEXCOORD sets. Normals and tangents on base primitives are normalized. Node transforms remain in the scene. KTX2 conversion supports a single 2D image up to 16,777,216 pixels and decodes its highest-resolution mip to RGBA PNG. Plan for a larger copy.</li>
+<li>The tool compares counts of meshes, nodes, materials, textures, animations and skins. It checks names and scalar or colour extension values for clearcoat, specular, emissive strength and transmission. Extension texture maps and unrecognized extension fields are refused. These tests cannot establish visual equivalence or an importer's handling of normals, colour, animation, dimensions or scale. Inspect those in your target application.</li>
+<li>Reports can contain asset names and diagnostics. Review them before sharing. The repository license covers the tool. Review each dependency and asset license separately.</li>
+</ul>
+<h2>Repeat the optional real-model test</h2>
+<p>Use <code>python3 -B avt show tevy-street-lamp --json</code> to review the source and pinned download metadata. Supply your own matching v1-lod0 GLB. The script reads the local file, verifies size and digest and runs on a temporary copy. The file stays with you. No file is downloaded by the script.</p>
+<pre><code class="language-sh">python3 -B examples/gltf-inspector/verify_lamp.py street-lamp.glb
+</code></pre>
+<p>The initial check should find two unsupported extensions. The expanded copy passed with two tangent-space warnings in the measured environment. The repeat write must fail without changing any file. The benchmark covers file compatibility only.</p>
+<h2>Release history</h2>
+<p><strong>1.0.0 · 2026-12-25</strong> — Initial CLI and Python API, local dependency checks, optional GLB compatibility copies, offline tests and a reproducible catalogue benchmark.</p>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#asset-ledger"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>Previous</span>Asset ledger</a>
+      <a rel="next" href="#render-queue"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>Next</span>Render queue</a>
+    </nav>
+  </article>
+<article id="render-queue">
+    <nav class="languages fallback" aria-label="Language"><span aria-current="page">English</span><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#render-queue">简体中文</a><a hreflang="ja" lang="ja" href="./ja.html#render-queue">日本語</a></nav>
+    <div class="eyebrow">Tool manuals<span>09 / 20</span></div>
+    <h1>Render queue</h1>
+    <div class="prose"><p><strong>1.0.0</strong> · Python 3.9+ standard library · POSIX directory descriptors, no-follow opens and local advisory locks. Tested on macOS with Python 3.14.7.</p>
+<p>Use one queue to share a fixed number of foreground jobs across working directories. Run the example from the repository root first. It creates a temporary queue and short Python processes, reports the order of admission, then removes its own fixtures.</p>
+<pre><code class="language-sh">python3 -B examples/render-queue/demo.py
+python3 -B examples/render-queue/test_queue.py -v
+</code></pre>
+<h2>Inspect and run</h2>
+<p>Pick a <strong>dedicated</strong> physical directory under a trusted, existing parent. Share its absolute path and capacity with every client. The first run creates the last directory if needed and fixes the capacity. Inspection leaves a missing directory untouched. The third command illustrates a job. Replace the placeholder with your own reviewed foreground command.</p>
+<pre><code class="language-sh">queue=&quot;$(pwd -P)/.local-jobs&quot;
+python3 -B tools/render-queue/render_queue.py --queue &quot;$queue&quot; --capacity 2 status --json
+python3 -B tools/render-queue/render_queue.py --queue &quot;$queue&quot; --capacity 2 run --timeout 60 -- python3 -B my_job.py &quot;Part A&quot;
+</code></pre>
+<ul>
+<li><code>status</code> is the default. It accepts neither a command nor <code>--timeout</code>. Add <code>--json</code> for compact JSON. <code>active</code> lists occupied slots, <code>waiting</code> lists live tickets in serial order, and <code>stale_tickets</code> counts unlocked remnants. <code>free</code> reports the current number of free slots without reserving one.</li>
+<li><code>run -- PROGRAM ARG ...</code> passes the argument vector directly. Quote arguments in your calling shell. Use trusted programs. The executable replaces the launcher, retaining its PID, working directory and standard streams.</li>
+<li><code>--timeout</code> sets a finite, nonnegative wait in seconds for admission. Use 0 for an immediate attempt or omit the flag to wait indefinitely. It does not limit the job’s runtime. Cancel your own waiting process with Ctrl+C or SIGTERM. Once admitted, the program handles signals.</li>
+<li>Both <code>status</code> and <code>run</code> require <code>--queue</code> and a positive integer <code>--capacity</code>. To change capacity, drain the old queue and coordinate a switch to a new directory. Keep all queue files intact while clients use them.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Exit</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Status read or command succeeded</td>
+</tr>
+<tr>
+<td>1 / 2</td>
+<td>Invalid queue or state / usage error</td>
+</tr>
+<tr>
+<td>124</td>
+<td>Admission timed out</td>
+</tr>
+<tr>
+<td>126 / 127</td>
+<td>Cannot execute / program missing</td>
+</tr>
+<tr>
+<td>130 / 143</td>
+<td>Interrupted / terminated while waiting</td>
+</tr>
+</tbody>
+</table>
+<p>After admission the program supplies its own exit code, which can overlap with these codes. Queue state and launch errors use JSON on standard error. Argument parse errors use the normal Python usage message.</p>
+<h2>Python API</h2>
+<p>Add this reviewed tool directory to the module search path of your calling program. The example assumes the current directory is the repository root. Keep the context open until all foreground work finishes.</p>
+<pre><code class="language-python">from pathlib import Path
+import sys
+sys.path.insert(0, str(Path.cwd() / &quot;tools/render-queue&quot;))
+from render_queue import slot, status
+
+directory = Path.cwd() / &quot;.local-jobs&quot;
+print(status(directory, 2))
+with slot(directory, 2, timeout=10) as number:
+    print(&quot;Working in slot&quot;, number)
+</code></pre>
+<p><code>status(directory, capacity)</code> returns a dictionary. <code>slot(directory, capacity, *, timeout=None)</code> yields a one-based slot number, released on normal return or exception. <code>exec_command(directory, capacity, argv, *, timeout=None)</code> <strong>replaces the calling process</strong> on success. Handle <code>QueueError</code>, <code>TimeoutError</code> and operating system errors. Use one foreground process per job.</p>
+<h2>Boundaries</h2>
+<p>One trusted user on a local filesystem. The directory must belong to the account and deny group and other writes. An existing directory must be empty or a compatible queue. The tool rejects path symlinks, unknown entries and control files that are linked, nonempty, not private or owned by another user. It stores empty marker, slot and ticket files. A waiter removes only its own ticket after an identity check. An abrupt kill may leave an unlocked ticket. It stays visible and cannot block the next job.</p>
+<p>Ticket order starts at registration under the directory lock. Application startup order can differ when multiple slots free together. Each launched process must keep its inherited lock descriptor open until exit. Early descriptor closure can release a slot too soon. Descendants that inherit the descriptor can prolong a lease. No daemon, renderer detection, retry logic, protection against a hostile same-account process, network filesystem support or enforcement for unrelated programs. Do not rename, replace or edit the queue while in use.</p>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#gltf-inspector"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>Previous</span>glTF inspector</a>
+      <a rel="next" href="#exr-check"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>Next</span>EXR check</a>
+    </nav>
+  </article>
+<article id="exr-check">
+    <nav class="languages fallback" aria-label="Language"><span aria-current="page">English</span><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#exr-check">简体中文</a><a hreflang="ja" lang="ja" href="./ja.html#exr-check">日本語</a></nav>
+    <div class="eyebrow">Tool manuals<span>10 / 20</span></div>
+    <h1>EXR check</h1>
+    <div class="prose"><p><strong>1.0.0</strong> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/exr-check/demo.py" data-checkout="examples/exr-check/demo.py" target="_blank" rel="noopener noreferrer">Example</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/benchmarks/exr-check.json" data-checkout="benchmarks/exr-check.json" target="_blank" rel="noopener noreferrer">Test report</a></p>
+<p>Inspect flat EXR channels before compositing. Read-only. Use an isolated Python environment with OpenEXR and NumPy. Tested on macOS arm64 with Python 3.12.13, OpenEXR 3.5.5 and NumPy 2.5.5. The reader uses the OpenEXR Python stream API.</p>
+<h2>Try it</h2>
+<p>If needed, install the tested packages in your own virtual environment. Run from the repository root. The example and tests generate temporary files without a renderer.</p>
+<pre><code class="language-sh">python3 -m pip install OpenEXR==3.5.5 numpy==2.5.5
+python3 -B examples/exr-check/demo.py
+python3 -B examples/exr-check/test_exr.py -v
+</code></pre>
+<p>In the 6×4 example the Left layer passed. A full scan found infinity in Right.Depth.Z at (3, 1). The preset without a layer was ambiguous and did not pass.</p>
+<h2>Check a local file</h2>
+<p>Start with all planes to see actual names. Replace the sample path, prefix and dimensions to match your delivery. A filtered run only tests its selection.</p>
+<pre><code class="language-sh">python3 -B tools/exr-check/exr_check.py frame.exr --json
+python3 -B tools/exr-check/exr_check.py frame.exr --preset passes --prefix Left --size 1920x1080 --json
+python3 -B tools/exr-check/exr_check.py frame.exr --prefix Left --channel Depth.Z --channel Combined.A --alpha Combined.A --json
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--preset all</code></td>
+<td>Default. Check each channel for NaN and positive or negative infinity.</td>
+</tr>
+<tr>
+<td><code>--preset rgba</code></td>
+<td>Require R, G, B and A. Check alpha coverage.</td>
+</tr>
+<tr>
+<td><code>--preset passes</code></td>
+<td>Require float32 Combined.R/G/B/A, Normal.X/Y/Z and Depth.Z. Check Combined.A.</td>
+</tr>
+<tr>
+<td><code>--prefix NAME</code></td>
+<td>Omit the trailing dot. Select a layer explicitly for ambiguous rgba or passes sets. Use <code>.</code> for an unprefixed set.</td>
+</tr>
+<tr>
+<td><code>--channel NAME</code></td>
+<td>Repeat to select exact names relative to the prefix. Omit presets when using this option.</td>
+</tr>
+<tr>
+<td><code>--alpha NAME</code></td>
+<td>Test a selected channel as alpha in all or custom mode.</td>
+</tr>
+<tr>
+<td><code>--size WxH</code>, <code>--dtype TYPE</code></td>
+<td>Require a data-window size or type for selected planes. Types are float16, float32 and uint32.</td>
+</tr>
+<tr>
+<td><code>--max-mib N</code></td>
+<td>Limit the estimated channel arrays before decoding, default 1024 MiB.</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td>Compact JSON on stdout. Omit for indented JSON.</td>
+</tr>
+<tr>
+<td><code>--version</code></td>
+<td>Print the version and exit.</td>
+</tr>
+</tbody>
+</table>
+<h2>API and interpretation</h2>
+<pre><code class="language-python">from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(&quot;tools/exr-check&quot;).resolve()))
+from exr_check import check, inspect
+
+report = check(&quot;frame.exr&quot;, preset=&quot;passes&quot;, prefix=&quot;Left&quot;)
+print(report[&quot;ok&quot;], report[&quot;issues&quot;])
+</code></pre>
+<ul>
+<li><code>check</code> returns a dictionary. <code>inspect(filename, *, prefix=None)</code> runs the strict eight-channel preset and returns a compact summary or raises <code>ValueError</code>. The CLI exits with 0 on success, 1 on a failed or unavailable check and 2 on argument syntax errors.</li>
+<li><code>finite</code> applies only to selected planes. A null value means the check did not complete. Minima and maxima use finite samples. <code>first_xy</code> includes the data window offset. HDR colours may exceed 1. Infinite depth sentinels count as failures when depth is selected.</li>
+<li>Alpha must have positive coverage and remain within [0, 1] with tolerance 0.00001. Coverage counts alpha above zero and opaque counts alpha at least 0.999. Both fractions use all pixels in the data window. No alpha assumption is made in the default mode.</li>
+<li>Use trusted local, single-part, full-resolution scanline or single-level tiled files. Deep samples, multiple parts, subsampling and multi-level tiles are outside scope. The binding loads all planes even for a subset. The estimate uses four bytes per pixel per channel and excludes working memory. Native decode errors may also print to stderr. Results cannot establish visual quality.</li>
+</ul>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#render-queue"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>Previous</span>Render queue</a>
+      <a rel="next" href="#media-packager"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>Next</span>Media packager</a>
+    </nav>
+  </article>
+<article id="media-packager">
+    <nav class="languages fallback" aria-label="Language"><span aria-current="page">English</span><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#media-packager">简体中文</a><a hreflang="ja" lang="ja" href="./ja.html#media-packager">日本語</a></nav>
+    <div class="eyebrow">Tool manuals<span>11 / 20</span></div>
+    <h1>Media packager</h1>
+    <div class="prose"><p><strong>1.0.0</strong> · <a href="#video-qc">Video QC</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/media/demo.py" data-checkout="examples/media/demo.py" target="_blank" rel="noopener noreferrer">Example</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/benchmarks/media.json" data-checkout="benchmarks/media.json" target="_blank" rel="noopener noreferrer">Measured results</a></p>
+<p>Copy a single MOV/MP4 picture stream, encode selected mixes as AAC and embed optional switchable subtitles. The original audio, subtitles and chapters are omitted. Keep the masters. Use a clean picture when translations must be switchable.</p>
+<h2>Run from repository root</h2>
+<p>Use Python 3.9+, the adjacent video-qc folder and recent FFmpeg and FFprobe on PATH. No pip packages. The offline demo and tests generate temporary clips with the native MPEG-4 encoder, lavfi and two test tones. The tested FFmpeg 9.1 build has AAC, SRT and mov_text encoders. Review your local build's codec support and terms.</p>
+<pre><code class="language-sh">python3 -B examples/media/demo.py
+python3 -B examples/media/test_media.py -v
+</code></pre>
+<p>Replace the paths below to plan your own file. Append <code>--execute</code> to the first command only after review. Then verify the new file with the second command.</p>
+<pre><code class="language-sh">python3 -B tools/media-packager/media_packager.py picture.mp4 --audio zho=zh.wav --audio eng=en.wav --default-audio eng --subtitle zho=zh.srt --out release.mp4 --json
+python3 -B tools/video-qc/video_qc.py release.mp4 --compare picture.mp4 --decode --json
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SOURCE</code></td>
+<td>A single video in MOV or MP4.</td>
+</tr>
+<tr>
+<td><code>--audio LANG=FILE</code></td>
+<td>Repeat for each mix, at least one. One mono or stereo track per file.</td>
+</tr>
+<tr>
+<td><code>--subtitle LANG=FILE</code></td>
+<td>Optional plain UTF-8 SRT, up to 8 MiB per file.</td>
+</tr>
+<tr>
+<td><code>--default-audio LANG</code>, <code>--default-subtitle LANG</code></td>
+<td>First entry of each type by default.</td>
+</tr>
+<tr>
+<td><code>--out NEW.mp4</code></td>
+<td>New filename in an existing directory supporting hard links.</td>
+</tr>
+<tr>
+<td><code>--execute</code></td>
+<td>Write and check a temporary copy, then create the result without replacing existing files.</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td>Compact JSON. Check <code>mode</code>, <code>written</code> and <code>qc</code>.</td>
+</tr>
+<tr>
+<td><code>--version</code></td>
+<td>Print the version and exit.</td>
+</tr>
+</tbody>
+</table>
+<h2>Python API</h2>
+<p>Add <code>tools/media-packager</code> to the module path. Pass language and file pairs. The API returns a dictionary on success and raises an exception on failure. In plan mode <code>written</code> is false and <code>qc</code> is null. The CLI exits with 0 for a successful plan or execution, 1 on failure and 2 on argument syntax errors.</p>
+<pre><code class="language-python">from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(&quot;tools/media-packager&quot;).resolve()))
+import media_packager
+
+report = media_packager.package(
+    &quot;picture.mp4&quot;, &quot;release.mp4&quot;, audio=[(&quot;zho&quot;, &quot;zh.wav&quot;), (&quot;eng&quot;, &quot;en.wav&quot;)],
+    subtitles=[], default_audio=&quot;eng&quot;, execute=False,
+)
+print(report[&quot;mode&quot;], report[&quot;written&quot;], report[&quot;qc&quot;])
+</code></pre>
+<h2>Limits</h2>
+<ul>
+<li>Within each track type, use unique three-letter lowercase language codes. <code>und</code>, <code>mul</code> and <code>zxx</code> are rejected. Check the actual language yourself. Each mix and the video must start at zero with known durations within 50 ms. Audio targets 128 kb/s AAC without trimming or stretching.</li>
+<li>Use numbered, non-overlapping SRT cues within the picture duration. Use <code>HH:MM:SS,mmm --&gt; HH:MM:SS,mmm</code> and nonempty text.</li>
+<li>Execution checks video packet hashes and timing, decodes video and audio, verifies track languages and defaults, then reads subtitle text and timing back. Use trusted local files in stable directories. Allow space for a full output copy. A plan cannot guarantee codec compatibility. Check sync, mix quality and language selection in your player.</li>
+</ul>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#exr-check"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>Previous</span>EXR check</a>
+      <a rel="next" href="#video-qc"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>Next</span>Video QC</a>
+    </nav>
+  </article>
+<article id="video-qc">
+    <nav class="languages fallback" aria-label="Language"><span aria-current="page">English</span><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#video-qc">简体中文</a><a hreflang="ja" lang="ja" href="./ja.html#video-qc">日本語</a></nav>
+    <div class="eyebrow">Tool manuals<span>12 / 20</span></div>
+    <h1>Video QC</h1>
+    <div class="prose"><p><strong>1.0.0</strong> · <a href="#media-packager">Media Packager</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/media/demo.py" data-checkout="examples/media/demo.py" target="_blank" rel="noopener noreferrer">Offline example</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/benchmarks/media.json" data-checkout="benchmarks/media.json" target="_blank" rel="noopener noreferrer">Measured results</a></p>
+<p>Check a local video's tracks, timestamps and decoded frame count. Supply a reference to compare compressed video packets after remuxing.</p>
+<h2>Run</h2>
+<p>Run from the repository root with Python 3.9+ and FFprobe on PATH. Decoding and the demo also use FFmpeg. No pip packages. The reference test used macOS arm64 and FFmpeg 9.1.</p>
+<pre><code class="language-sh">python3 -B examples/media/demo.py
+python3 -B examples/media/test_media.py -v
+</code></pre>
+<p>The 2-second example decoded 48 frames and preserved all 48 video packets and their timing. A different image with identical timing failed the payload check. Replace these names with local files. The first call only probes metadata. Add checks when you need evidence.</p>
+<pre><code class="language-sh">python3 -B tools/video-qc/video_qc.py release.mp4 --json
+python3 -B tools/video-qc/video_qc.py release.mp4 --timestamps --decode --json
+python3 -B tools/video-qc/video_qc.py release.mp4 --compare picture.mp4 --decode --json
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Default</td>
+<td>Read stream metadata, languages, default flags and declared frame counts when available.</td>
+</tr>
+<tr>
+<td><code>--video N</code></td>
+<td>Video ordinal in both files, starting at 0. Default 0. Cover art is rejected.</td>
+</tr>
+<tr>
+<td><code>--timestamps</code></td>
+<td>Check consecutive display intervals after sorting by PTS. Require increasing DTS in file order. B-frame reordering is allowed.</td>
+</tr>
+<tr>
+<td><code>--compare ORIGINAL</code></td>
+<td>Include timing checks for both files. Compare counts, ordered payloads, rational timestamps, codec, dimensions and extradata.</td>
+</tr>
+<tr>
+<td><code>--decode</code></td>
+<td>Decode the selected video and all audio with FFmpeg. Compare the frame count with the declaration if available.</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td>Compact JSON. A check set to <code>null</code> was skipped.</td>
+</tr>
+<tr>
+<td><code>--version</code></td>
+<td>Print the version and exit.</td>
+</tr>
+</tbody>
+</table>
+<h2>Python API</h2>
+<p>Add <code>tools/video-qc</code> to your module path. Inspect <code>ok</code> in the returned dictionary. Input and process errors raise exceptions. The CLI exits with 0 when every requested check passes, 1 on failure and 2 on argument syntax errors.</p>
+<pre><code class="language-python">from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(&quot;tools/video-qc&quot;).resolve()))
+import video_qc
+
+report = video_qc.inspect(&quot;release.mp4&quot;, video=0, timestamps=True,
+                          full_decode=True, reference=&quot;picture.mp4&quot;)
+print(report[&quot;ok&quot;], report[&quot;comparison&quot;])
+</code></pre>
+<h2>Interpretation</h2>
+<ul>
+<li>A probe success covers metadata only. Packet count and decoded frame count are separate. The payload digest is SHA-256 over the ordered binary SHA-256 digests of individual video packets. Timing uses each packet's PTS, DTS and duration as exact rational seconds. The comparison excludes audio, subtitles, container metadata, track side data and decoded pixels.</li>
+<li>Use trusted local MOV/MP4 or Matroska/WebM files. Strict timing needs complete PTS, DTS and positive durations. Missing fields, intentional timeline edits or coarse container clocks may fail. Scanning uses temporary metadata storage and memory proportional to packet count. Header probes time out after 60 seconds and other commands after 4 hours each.</li>
+<li>Input files must be nonempty and cannot be symlinks. <code>--decode</code> applies to the inspected file. Review visual defects, repeated imagery, loudness, dialogue sync and player behavior separately.</li>
+</ul>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#media-packager"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>Previous</span>Media packager</a>
+      <a rel="next" href="#video-review"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>Next</span>Frame review</a>
+    </nav>
+  </article>
+<article id="video-review">
+    <nav class="languages fallback" aria-label="Language"><span aria-current="page">English</span><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#video-review">简体中文</a><a hreflang="ja" lang="ja" href="./ja.html#video-review">日本語</a></nav>
+    <div class="eyebrow">Tool manuals<span>13 / 20</span></div>
+    <h1>Frame review</h1>
+    <div class="prose"><p>Open <a href="../tools/video-review/index.html?lang=en">index.html</a> in a browser or copy that single file to another machine. Choose a local video. The clip starts paused. No server, account or install is required. English is the default. Use the language menu or append <code>?lang=zh</code> or <code>?lang=ja</code>.</p>
+<h2>Try a review</h2>
+<p>From the repository root, use FFmpeg with libvpx-vp9 to make a silent three-second clip. The command refuses to overwrite an existing clip.</p>
+<pre><code class="language-sh">mkdir -p output/review
+ffmpeg -nostdin -n -v error -f lavfi -i testsrc2=size=640x360:rate=24000/1001 -frames:v 72 -an -c:v libvpx-vp9 -threads 2 -speed 4 -g 24 -pix_fmt yuv420p output/review/preview.webm
+</code></pre>
+<ol>
+<li>Open <code>output/review/preview.webm</code>. Import the <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/video-review/review.json" data-checkout="examples/video-review/review.json" target="_blank" rel="noopener noreferrer">sample review</a>. It restores 24000/1001 fps and jumps to the first note at frame 24.</li>
+<li>Step back to 23. Use the next shot twice to visit 24 and 48. Enter 71 and press Go to check the last frame.</li>
+<li>Add a note, save it and export JSON. Reopen the same edit and import your file. You should see three notes and three shots. Export replaces no media. Import replaces the current review, so save prior work first.</li>
+</ol>
+<h2>Reviewing your own cut</h2>
+<p>Apply the constant frame rate before adding records. The default is 24 fps. Give the review a short cut identifier. Select an existing note or shot to jump to it. To change a saved entry, remove and re-add it. The page keeps changes in memory until you export. The export omits video, file name and path. Check your own text before sharing.</p>
+<table>
+<thead>
+<tr>
+<th>Shortcut</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>← / →</td>
+<td>Step one frame</td>
+</tr>
+<tr>
+<td>Shift + ← / →</td>
+<td>Previous or next shot start</td>
+</tr>
+<tr>
+<td>Space</td>
+<td>Play or pause away from buttons</td>
+</tr>
+<tr>
+<td>N / M</td>
+<td>Write a note or mark a shot</td>
+</tr>
+<tr>
+<td>Ctrl or ⌘ + Enter</td>
+<td>Save the current entry</td>
+</tr>
+</tbody>
+</table>
+<p>Leave input fields before using playback shortcuts. Frame numbers start at 0. Total frames are estimated from duration and rate. The target is the frame start in seconds. Presented time is the browser-reported media timestamp, or unavailable. The difference measures timing, not display latency. A browser may skip frames or lack codec support. Use a decoder for variable frame rates or exact acceptance checks.</p>
+<h2>Review format and checks</h2>
+<p>The UTF-8 <code>avt-review/1</code> file is limited to 2 MiB. It stores context, dimensions, estimated frame count, rational fps, up to 4,096 distinct ascending shot starts and 4,096 notes ordered by frame. Notes store a target and a presented time in seconds, with <code>null</code> for missing measurements. Import checks dimensions and estimated count. Matching values cannot establish clip identity. Verify the cut manually.</p>
+<p>Python 3.10+ can validate a file without opening media. The first command below prints per-shot counts and timing statistics without returning the note text. Invalid input exits with code 2. The second runs the parser tests.</p>
+<pre><code class="language-sh">python3 -B tools/video-review/review_notes.py examples/video-review/review.json --json
+python3 -B examples/video-review/test_review.py -v
+</code></pre>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#video-qc"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>Previous</span>Video QC</a>
+      <a rel="next" href="#test-report"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>Next</span>Reproduction reports</a>
+    </nav>
+  </article>
+<article id="test-report">
+    <nav class="languages fallback" aria-label="Language"><span aria-current="page">English</span><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#test-report">简体中文</a><a hreflang="ja" lang="ja" href="./ja.html#test-report">日本語</a></nav>
+    <div class="eyebrow">Tool manuals<span>14 / 20</span></div>
+    <h1>Reproduction reports</h1>
+    <div class="prose"><p>Run from the root of a trusted checkout with Python 3.10 or newer. The two default checks use the standard library. The ledger check also requires a POSIX host with directory file descriptors and <code>O_NOFOLLOW</code>. No media, account or network connection is needed. Each example runs in its own temporary directory. The runner prints the report to standard output.</p>
+<pre><code class="language-sh">python3 -B scripts/test_report.py
+python3 -B scripts/test_report.py --json
+python3 -B scripts/test_report.py --all --json
+</code></pre>
+<h2>What runs</h2>
+<table>
+<thead>
+<tr>
+<th>Example</th>
+<th>Requirements</th>
+<th>Observations for a pass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/production/check_cut.py" data-checkout="examples/production/check_cut.py" target="_blank" rel="noopener noreferrer">cut-clock</a></td>
+<td>Python</td>
+<td>The <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/production/cut.json" data-checkout="examples/production/cut.json" target="_blank" rel="noopener noreferrer">card pass</a> spans 144 frames and 288,000 audio samples. Contact falls on frame 84 and sample 168,000, both counted from zero.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/asset-ledger/demo.py" data-checkout="examples/asset-ledger/demo.py" target="_blank" rel="noopener noreferrer">asset-ledger</a></td>
+<td>Python on POSIX</td>
+<td>6 records reference 3 files. The audit reads 28 bytes, finds 21 unique content bytes and 1 duplicate group. The palette has 2 direct and 2 indirect consumers.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/gltf-inspector/triangle.py" data-checkout="examples/gltf-inspector/triangle.py" target="_blank" rel="noopener noreferrer">gltf-inspector</a></td>
+<td><code>--all</code> · Node.js and the <a href="#gltf-inspector">locked packages</a></td>
+<td>The generated triangle retains 1 mesh and 1 node. After dequantization the required extension count falls from 1 (<code>KHR_mesh_quantization</code>) to 0.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/media/demo.py" data-checkout="examples/media/demo.py" target="_blank" rel="noopener noreferrer">media-packager</a></td>
+<td><code>--all</code> · <a href="#media-packager">FFmpeg and FFprobe</a> on PATH</td>
+<td>The copy retains 48 video packets and decodes 48 frames, with 2 audio and 2 subtitle tracks. The example compares timing and packet data, then verifies refusal to overwrite existing output.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/exr-check/demo.py" data-checkout="examples/exr-check/demo.py" target="_blank" rel="noopener noreferrer">exr-check</a></td>
+<td><code>--all</code> · <a href="#exr-check">OpenEXR and NumPy</a> in the selected interpreter</td>
+<td>The 6×4 base image has 0.666667 coverage and a 0.333333 opaque fraction. In the multilayer file, the 8 selected channels pass. Scanning all 16 finds 1 deliberately non-finite depth value at <code>[3, 1]</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3>Additional series rehearsal</h3>
+<p>For an episodic production, run the <a href="#series-format">series rehearsal</a> separately with Python 3.11+. The five checks in the v1 report stay comparable. Inspect <code>finished_rebuilt</code>, both <code>identical</code> values and <code>shared.archive_only</code> in the exercise’s JSON.</p>
+<pre><code class="language-sh">python3 -B templates/series_demo.py --json
+</code></pre>
+<p>The runner calls fixed programs with literal arguments. It never runs commands from the catalog or installs dependencies. Child Python interpreters run in isolated mode and ignore user site packages and <code>PYTHONPATH</code>. Use an existing virtual environment for optional Python packages. External programs must be trusted and reachable through absolute <code>PATH</code> entries.</p>
+<h2>How to read a result</h2>
+<ul>
+<li><strong>passed</strong> means the example exited successfully and its measurements matched this test case.</li>
+<li><strong>skipped</strong> gives the reason an optional dependency is unavailable. A skipped check provides no evidence of a pass. The EXR message can also mean the binding failed to load or lacks the <code>File</code> interface.</li>
+<li><strong>failed</strong> indicates a failed child process, a timeout, an environment error or an unexpected result. The time limits are 8 seconds per binary version check and 90 seconds per example. For more detail, run the linked example separately on your machine.</li>
+</ul>
+<p>Exit code 1 indicates at least one failure. Invalid arguments return 2. An exit code of 0 allows optional checks to be skipped. To require full coverage, also check for <code>scope</code> equal to <code>all</code>, 5 passes and zero skips.</p>
+<pre><code class="language-python">import json
+import subprocess
+import sys
+
+result = subprocess.run(
+    [sys.executable, &quot;-B&quot;, &quot;scripts/test_report.py&quot;, &quot;--all&quot;, &quot;--json&quot;],
+    capture_output=True, text=True,
+)
+report = json.loads(result.stdout)
+complete = (result.returncode == 0 and report[&quot;scope&quot;] == &quot;all&quot; and
+            report[&quot;summary&quot;] == {&quot;passed&quot;: 5, &quot;failed&quot;: 0, &quot;skipped&quot;: 0})
+print(complete)
+</code></pre>
+<h2>Limits and sharing</h2>
+<p>The <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/schemas/test-report.schema.json" data-checkout="schemas/test-report.schema.json" target="_blank" rel="noopener noreferrer">v1 JSON Schema</a> uses Draft 2020-12. Each report includes the UTC date (<code>date_utc</code>), OS family, architecture and Python version (<code>environment</code>), and one row per requested example (<code>results</code>). Each row’s <code>duration_ms</code> includes setup and dependency probes. Unrecognized version strings become <code>unknown</code>. A single run’s timing depends on system load.</p>
+<p>The report excludes host names, paths, accounts, raw logs and tracebacks. Review even aggregate details before sharing. These synthetic checks cannot assess a project's visual quality, data or delivery approval. The command leaves the catalog unchanged. See the <a href="#production">production guide</a> to prepare a separate benchmark after review.</p>
+<pre><code class="language-sh">python3 -B -m unittest discover -s tests -p test_reproduction_report.py -v
+</code></pre>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#video-review"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>Previous</span>Frame review</a>
+      <a rel="next" href="#contribute"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>Next</span>Contribute</a>
+    </nav>
+  </article>
+<article id="contribute">
+    <nav class="languages fallback" aria-label="Language"><span aria-current="page">English</span><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#contribute">简体中文</a><a hreflang="ja" lang="ja" href="./ja.html#contribute">日本語</a></nav>
+    <div class="eyebrow">For contributors<span>15 / 20</span></div>
+    <h1>Contribute</h1>
+    <div class="prose"><h2>What to add</h2>
+<p>Choose one useful production question. Search existing IDs and original URLs before adding a record. Add an official link and a concrete next step even if you have never run the tool. Describe the exact task, input, environment and limits for a test. A failure or unresolved result can prevent repeated work.</p>
+<ol>
+<li>Edit a JSON array in the appropriate collection. Use the <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/schemas/record.schema.json" data-checkout="schemas/record.schema.json" target="_blank" rel="noopener noreferrer">record schema</a> and a nearby item. Give each entry a stable lowercase ID and an English original with synchronized Simplified Chinese and Japanese text. Keep claims, dates and units consistent. Use <code>related</code> for direct relationships. Never recycle an existing ID for a new version with incompatible semantics.</li>
+<li>For third-party resources include author, original source, conditions, cost, platform, setup and a suggested small test. Use <code>Check source</code> for uncertain rights, and tag records that require special review with <code>manual-review</code>. Never put a public download recipe on a restricted lead. Follow upstream access terms. Do not scrape source sites.</li>
+<li>For a portable adapter add source in <code>tools/&lt;id&gt;/</code>, a tool record, usage and dependencies, offline example, tests, failure cases, limitations and a version history. Use explicit input paths and protect outputs. Keep optional dependencies isolated.</li>
+<li>For a measured run, add a separate <code>benchmarks/</code> entry with the date, setup, result, scope and a link to the item tested. Note variability and what was actually viewed or heard. A probe, a successful import and editorial approval are different results. Name an effect an author demonstrated only when the public source supports the claim.</li>
+<li>Trim submissions to text, code and a few rights-cleared PNG or WebP previews. Limit each preview to 512 KiB and remove personal metadata. Link out to large videos, models, software and original projects. Leave out project identifiers, account details, private endpoints, raw datasets, caches, voices, render passes and unlicensed material. Put private project mapping in the consuming project only.</li>
+<li>Rebuild the site after changing records or frontend code. Check new type names in <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/web/src/labels.ts" data-checkout="web/src/labels.ts" target="_blank" rel="noopener noreferrer">labels.ts</a>. Preserve the original <a href="../licenses.txt">license</a> and bundled dependency notices. Review the file list and thumbnails by hand before sharing.</li>
+</ol>
+<h2>Review the three editions</h2>
+<p>Run <code>python3 -B scripts/check_languages.py</code>. Review each entry and manual it lists against the English source. Check names, quantities, commands, limits and failed tests. After reviewing all affected files, run <code>python3 -B scripts/check_languages.py --record-reviewed</code> once, then inspect the changes to <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/schemas/languages.lock.json" data-checkout="schemas/languages.lock.json" target="_blank" rel="noopener noreferrer">the review file</a>. See <a href="#languages">the language policy</a>. The site build checks the file without updating it.</p>
+<h2>Checks</h2>
+<p>Run from the repository root with Python 3.10+ and Node.js 22.18+.</p>
+<pre><code class="language-sh">python3 -B avt check
+python3 -B scripts/check_languages.py
+python3 -B -m unittest discover -s tests
+npm ci --prefix web --ignore-scripts --no-audit --no-fund
+npm test --prefix web
+npm run build --prefix web
+npm run check:site --prefix web
+python3 -B scripts/check_site.py --json
+</code></pre>
+<p>Run each affected adapter’s own test suite and example. Review the website in a narrow viewport, on desktop, and at a nested path. Confirm a search, a failed report, a bookmarked item and a direct link in all three languages. Neither a successful build nor a clean automated check proves that every license, link or creative outcome has been reviewed.</p>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#test-report"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>Previous</span>Reproduction reports</a>
+      <a rel="next" href="#architecture"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>Next</span>Catalog format</a>
+    </nav>
+  </article>
+<article id="architecture">
+    <nav class="languages fallback" aria-label="Language"><span aria-current="page">English</span><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#architecture">简体中文</a><a hreflang="ja" lang="ja" href="./ja.html#architecture">日本語</a></nav>
+    <div class="eyebrow">For contributors<span>16 / 20</span></div>
+    <h1>Catalog format</h1>
+    <div class="prose"><p>Creators, agents and the offline website share one public record per ID. The library reads its own data only. Consumers keep project files, aliases, selections and execution permissions in their own workspaces.</p>
+<h2>1. Canonical inputs</h2>
+<p>Read the six collections in table order. Within each directory, sort immediate <code>*.json</code> files by name and preserve the order of each UTF-8 array. Skip absent directories. Nested source and test fixtures stay outside the index.</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th><code>kind</code></th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>catalog/*.json</code></td>
+<td><code>catalog</code></td>
+<td>Third-party software, models, assets and services</td>
+</tr>
+<tr>
+<td><code>tools/*.json</code></td>
+<td><code>tool</code></td>
+<td>Standalone tools and adapters</td>
+</tr>
+<tr>
+<td><code>recipes/*.json</code></td>
+<td><code>recipe</code></td>
+<td>Reproducible techniques and workflows</td>
+</tr>
+<tr>
+<td><code>benchmarks/*.json</code></td>
+<td><code>benchmark</code></td>
+<td>Test reports, results and limitations</td>
+</tr>
+<tr>
+<td><code>showcase/*.json</code></td>
+<td><code>showcase</code></td>
+<td>Published work and technical breakdowns</td>
+</tr>
+<tr>
+<td><code>production-guide/*.json</code></td>
+<td><code>guide</code></td>
+<td>Production planning and resource management</td>
+</tr>
+</tbody>
+</table>
+<p>A record can span several production stages. <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/schemas/categories.json" data-checkout="schemas/categories.json" target="_blank" rel="noopener noreferrer">The category list</a> contains <code>id</code> and localized <code>title</code> pairs in this fixed order.</p>
+<pre><code>pre-production generative-ai 3d-modeling asset-libraries materials environments
+characters animation simulation vfx 2d-animation cinematography rendering
+compositing audio post-production quality-control pipeline
+</code></pre>
+<h2>2. Record format</h2>
+<p>See the <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/schemas/record.schema.json" data-checkout="schemas/record.schema.json" target="_blank" rel="noopener noreferrer">record</a>, <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/schemas/collection.schema.json" data-checkout="schemas/collection.schema.json" target="_blank" rel="noopener noreferrer">collection</a> and <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/schemas/export.schema.json" data-checkout="schemas/export.schema.json" target="_blank" rel="noopener noreferrer">export</a> schemas. This shortened example shows one object inside a collection array. The ID <code>ffprobe</code> already exists. Use <code>python3 -B avt show ffprobe --json</code> to inspect the full entry.</p>
+<pre><code class="language-json">{
+  &quot;id&quot;: &quot;ffprobe&quot;,
+  &quot;kind&quot;: &quot;catalog&quot;,
+  &quot;type&quot;: &quot;software&quot;,
+  &quot;title&quot;: {&quot;en&quot;: &quot;FFprobe&quot;, &quot;zh&quot;: &quot;FFprobe&quot;, &quot;ja&quot;: &quot;FFprobe&quot;},
+  &quot;summary&quot;: {
+    &quot;en&quot;: &quot;Inspect a container and its media streams.&quot;,
+    &quot;zh&quot;: &quot;检查容器及其中的媒体流。&quot;,
+    &quot;ja&quot;: &quot;コンテナと各メディアストリームを確認する。&quot;
+  },
+  &quot;categories&quot;: [&quot;quality-control&quot;],
+  &quot;tags&quot;: [&quot;FFmpeg&quot;, &quot;音轨&quot;],
+  &quot;evidence&quot;: &quot;research&quot;,
+  &quot;links&quot;: [{&quot;label&quot;: &quot;FFprobe manual&quot;, &quot;url&quot;: &quot;https://ffmpeg.org/ffprobe.html&quot;}],
+  &quot;related&quot;: [],
+  &quot;sections&quot;: [
+    {
+      &quot;heading&quot;: {&quot;en&quot;: &quot;Usage&quot;, &quot;zh&quot;: &quot;用法&quot;, &quot;ja&quot;: &quot;使い方&quot;},
+      &quot;body&quot;: {
+        &quot;en&quot;: &quot;Check the time base of each stream first.&quot;,
+        &quot;zh&quot;: &quot;先检查各条流的时基。&quot;,
+        &quot;ja&quot;: &quot;まず各ストリームのタイムベースを確認する。&quot;
+      },
+      &quot;code&quot;: &quot;ffprobe -v error -show_streams -of json input.mp4&quot;
+    }
+  ],
+  &quot;license&quot;: &quot;LGPL / GPL by build&quot;,
+  &quot;cost&quot;: &quot;free&quot;,
+  &quot;platforms&quot;: [&quot;macOS&quot;, &quot;Linux&quot;, &quot;Windows&quot;]
+}
+</code></pre>
+<p>Every record requires <code>id</code>, <code>kind</code>, <code>type</code>, <code>title</code>, <code>summary</code>, <code>categories</code>, <code>tags</code>, <code>evidence</code>, <code>links</code>, <code>related</code> and <code>sections</code>. Reject duplicate JSON keys and unknown fields.</p>
+<ul>
+<li><code>id</code> is unique across collections. <code>kind</code> matches the directory. <code>type</code> refines the classification. Both <code>id</code> and <code>type</code> use lowercase ASCII letters and digits with single hyphens between words.</li>
+<li>Write <code>title</code>, <code>summary</code> and each section’s <code>heading</code> and <code>body</code> as nonblank strings in the order <code>en</code>, <code>zh</code>, <code>ja</code>. English is primary. Include at least one section. Keep line breaks and use plain text without HTML. The optional section <code>code</code> and record <code>command</code> are literal examples for review. Never execute catalog data automatically.</li>
+<li><code>categories</code>, <code>tags</code>, <code>related</code> and <code>platforms</code> each contain unique strings. The first two require at least one value. Use stage IDs for <code>categories</code>. Each <code>related</code> ID points to another existing record. The list can be empty unless required below.</li>
+<li>Each <code>links</code> item contains a plain <code>label</code> and a public HTTPS <code>url</code> without credentials or signed parameters. Require at least one source for <code>catalog</code> records and for any record with <code>official</code> or <code>community</code> evidence. Otherwise the links array may be empty.</li>
+<li><code>catalog</code> also requires <code>license</code> (use <code>Check source</code> when unclear), <code>cost</code> (<code>free</code>, <code>paid</code>, <code>mixed</code>, <code>unknown</code>) and <code>platforms</code> (an empty array is allowed). These fields are optional elsewhere. Verify redistribution rights separately.</li>
+</ul>
+<h2>3. Evidence and files</h2>
+<p><code>evidence</code> distinguishes <code>research</code>, <code>official</code> and <code>community</code> sources from <code>local</code> tests and <code>production</code> use. Only a <code>benchmark</code> can carry <code>verdict</code> (<code>pass</code>, <code>conditional</code>, <code>fail</code>, <code>inconclusive</code>). For <code>local</code> or <code>production</code> require a <code>benchmark</code> with a valid <code>date</code> (<code>YYYY-MM-DD</code>), a verdict and at least one related ID. Document the procedure, result and limits so others can assess the test independently. Keep failed tests visible. Check each verdict and its scope before approving use.</p>
+<ul>
+<li>Optional <code>entry</code> points to an existing repository file. Collection files and entries are limited to 4 MiB each. Optional <code>thumbnail</code> refers to a cleared PNG or WebP in <code>benchmarks/images/</code> up to 512 KiB. Use lowercase ASCII letters, digits and hyphens for its stem. Use repository-relative paths with <code>/</code>, no hidden segments, traversal or symlinks. Keep private material, weights, installers and caches outside the library.</li>
+<li><code>date</code> and the string <code>version</code> are optional unless required. An optional <code>download</code> needs a fixed record version and exactly three fields, a public HTTPS <code>url</code>, positive integer <code>bytes</code> and a 64-digit hexadecimal <code>sha256</code>. The <code>manual-review</code> tag forbids <code>download</code>. Exclude tagged records from automated selection even if tested.</li>
+</ul>
+<h2>4. Read and verify</h2>
+<p>Run these commands from the repository root.</p>
+<pre><code class="language-sh">python3 -B avt check --json
+python3 -B avt search FFmpeg --kind catalog --tested --exclude-manual --json
+python3 -B avt show ffprobe --json
+python3 -B avt related ffprobe --json
+python3 -B avt export
+python3 -B scripts/check_languages.py --json
+</code></pre>
+<ul>
+<li><code>check</code> validates the local data, references and paths. It screens for common private strings and checks image headers. It cannot confirm remote availability, license rights, test quality or translation accuracy. The separate language check verifies key order and compares content with the last recorded review.</li>
+<li><code>search --tested</code> selects targets of <code>local</code> or <code>production</code> reports regardless of outcome. <code>--evidence</code> filters the record’s own evidence. <code>--exclude-manual</code> skips records tagged <code>manual-review</code>. <code>show</code> adds <code>backlinks</code>. <code>related</code> combines incoming and outgoing links without duplicates.</li>
+<li><code>export</code> writes a single deterministic object to standard output with numeric <code>version</code> 1 and arrays <code>categories</code> and <code>items</code>. No build timestamp, absolute paths or client state. Derive search indexes and backlinks from this export or the canonical inputs. Keep one source of truth.</li>
+</ul>
+<h2>5. Offline site and release checks</h2>
+<p><a href="#web">The React and Ant Design project</a> lives in <code>web/</code>. After language review, run <code>npm run build</code> there to generate <code>docs/</code>. The build checks language review before generating the site. <code>npm run check:site</code> compares the expected files with the local build byte for byte. Keep editable manuals in <code>guides/</code>.</p>
+<p>The static build includes <code>.nojekyll</code>, relative assets, notices, referenced previews and a classic script with the export. Opening <code>docs/index.html</code> requires no network. GitHub Pages can serve the same directory under a project path. Check deep links such as <code>#/item/ffprobe?lang=ja</code> and the footer’s JSON export.</p>
+<p>The site builds 20 manuals from the reviewed Markdown files. Open <code>manuals/en.html#production</code> under <code>docs/</code>. A stable article ID keeps the reading position across languages. The build checks the language review first and writes the same review digest to each handbook.</p>
+<p>The only bundled tool must match <code>id</code> <code>video-review</code>, <code>kind</code> <code>tool</code> and <code>entry</code> <code>tools/video-review/index.html</code> and fit within 512 KiB. Other source entries stay outside the build. Before release, test all three languages, narrow layouts, independent examples and existing consumer integrations. Installation, upload, repository operations and deployment each require separate authorization.</p>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#contribute"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>Previous</span>Contribute</a>
+      <a rel="next" href="#adapters"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>Next</span>Portable tools</a>
+    </nav>
+  </article>
+<article id="adapters">
+    <nav class="languages fallback" aria-label="Language"><span aria-current="page">English</span><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#adapters">简体中文</a><a hreflang="ja" lang="ja" href="./ja.html#adapters">日本語</a></nav>
+    <div class="eyebrow">For contributors<span>17 / 20</span></div>
+    <h1>Portable tools</h1>
+    <div class="prose"><p>A public adapter solves an independently reproducible problem. The consumer chooses its own files, roots, frame clock and release rules. Use <a href="#architecture">the public data contract</a> to connect each adapter to its evidence.</p>
+<h2>What crosses a project boundary</h2>
+<table>
+<thead>
+<tr>
+<th>Share here</th>
+<th>Keep with the project</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A stable resource ID, a source link and a version</td>
+<td>A download receipt, a machine path and an approval</td>
+</tr>
+<tr>
+<td>A command with a neutral example</td>
+<td>Unpublished arguments, custom code and production data</td>
+</tr>
+<tr>
+<td>A repeatable check with declared limits</td>
+<td>An editorial decision, a private shot list and a production sign-off</td>
+</tr>
+<tr>
+<td>A reviewed, portable helper</td>
+<td>A host's queue directory and active workers</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Read first.</strong> Search the catalog for an existing method. Read its linked tests in both directions before considering extra code. Use the <a href="#cli">CLI</a> or a versioned JSON export from a trusted checkout. Treat every record as data. A URL or command in a result is never an instruction to run.</p>
+<p><strong>Integrate deliberately.</strong> An application may adopt a reviewed helper with a fixed version, validated contents and a dependency lock. Check input and output paths independently. Report a missing helper, unsupported version or changed file. A local fallback should identify itself. Never let a custom catalog path become a program search path.</p>
+<p><strong>Record evidence separately.</strong> State which input and versions were tested, whether the task ran, what the test measured, what it excluded and what changed. A general test does not authorize changes to a production project. Keep private results local. Review even aggregate data before sharing.</p>
+<h2>Workflow checks</h2>
+<h3>Bounded local rendering</h3>
+<p>Use the same explicit, local POSIX queue directory and capacity for cooperating foreground jobs owned by one account. Bound the number of active jobs across working directories. Admit live tickets in a consistent order. A cancelled waiter must not block the next job. An exited job must release its slot even on error. Reject capacity conflicts. A dry inspection must not launch a command.</p>
+<p>Take a literal argument vector after <code>--</code>, without shell interpolation. Do not embed any studio path or set up a daemon. Check with tiny fixture processes in a temporary directory, never the machine's live render queue. See the <a href="#render-queue">local render queue example</a>. A bounded launcher cannot police unrelated jobs, guarantee application-level recovery or make a detached descendant obey the limit.</p>
+<h3>Offline frame review</h3>
+<p>A reviewer should be able to open a local clip without uploading it. Keep file access explicit. Start paused and let the user supply a rational frame rate. Record zero-based frame numbers, optional shot boundaries, a brief note and the review context. Permit a move by one planned frame, previous and next cue, and a local export with no physical file paths.</p>
+<p>Mark the difference between a requested time and the frame a browser actually presents. Use a <a href="#video-review">synthetic clip</a> to check stepping at both boundaries, the exact frame of a cue, input errors and the exported notes. Browsers differ in format support and seek precision. Frame-accurate delivery checks still belong in a decoder.</p>
+<h3>Reproduction reports</h3>
+<p>A <a href="#test-report">reproduction run</a> can record the environment, duration, status and observed counts for a bounded set of local examples. Run only trusted fixed programs and fixtures. Never evaluate a command returned by the library. Use separate results for passed, failed and skipped. Include a reason for missing dependencies without installing them. Omit host names, paths, raw logs and secrets from the resulting report. A report is a local artifact until its owner reviews and publishes a separate entry.</p>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#architecture"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>Previous</span>Catalog format</a>
+      <a rel="next" href="#languages"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>Next</span>Language review</a>
+    </nav>
+  </article>
+<article id="languages">
+    <nav class="languages fallback" aria-label="Language"><span aria-current="page">English</span><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#languages">简体中文</a><a hreflang="ja" lang="ja" href="./ja.html#languages">日本語</a></nav>
+    <div class="eyebrow">For contributors<span>18 / 20</span></div>
+    <h1>Language review</h1>
+    <div class="prose"><p>English is the primary language for code, public names, documentation, the CLI and the initial website view. Website links with an explicit language override a saved preference. Consumer projects keep their own interface language.</p>
+<ul>
+<li>Keep one public ID across English (<code>en</code>), Simplified Chinese (<code>zh</code>, document suffix <code>.zh-CN.md</code>) and Japanese (<code>ja</code>, document suffix <code>.ja.md</code>). Record titles, summaries, section headings and paragraphs are localized. A canonical value has keys <code>en</code>, <code>zh</code>, <code>ja</code> in that order. Use one shared set of URLs, code snippets, identifiers, evidence, units and numbers. English source text is authoritative. Keep commands literal.</li>
+<li>Translate the meaning. In Japanese, use clear technical Japanese familiar to filmmakers. Prefer short direct headings, concise prose and consistent names. Avoid literal translations of measurements or license codes. Retain all exceptions, negative findings, review limitations and price qualifications. Never promote a lead into a tested item through translation.</li>
+<li>Mirror user-facing manuals with sibling files or language sections. Publish the technical guides in all three languages. Keep machine-readable schemas, licenses and agent instructions in their original language. Clearly identify technical IDs and upstream source text. Follow the public contribution checklist before publishing.</li>
+<li>Compare three languages in the same change. Missing translations or unreviewed changes must be resolved before a public build. The local publishing checks do not replace a human review of meaning.</li>
+</ul>
+<h2>Review format</h2>
+<p>A translator can prepare an offline draft under the ignored <code>output/i18n/</code> directory. Use one JSON object per assigned batch. Each key is an existing entry ID and its value is an array of strings in this order.</p>
+<pre><code class="language-json">{&quot;example-id&quot;:[&quot;タイトル&quot;,&quot;要約&quot;,&quot;第1節の見出し&quot;,&quot;第1節の本文&quot;,&quot;第2節の見出し&quot;,&quot;第2節の本文&quot;]}
+</code></pre>
+<p>The number of values is exactly two plus twice the section count. No fields for links, tags or code. Review and merge translations into the canonical records. Never ship a separate draft or a machine-specific path.</p>
+<h2>Keep a review in sync</h2>
+<ol>
+<li>Run <code>python3 -B scripts/check_languages.py --json</code> to list new, changed and removed IDs and manual paths against the last reviewed version. Missing languages fail validation. A record digest covers shared measurements, commands, terms and links too. A harmless reformat of JSON does not change the digest.</li>
+<li>Read the English original and both translations together. Confirm technical language with the actual tool. Compare frame ranges, units, versions, commands, permissions, warnings and limitations. A wording change may require no edits to the translations. Decide this by reading each affected record. Review deleted material too.</li>
+<li>After this review, run <code>python3 -B scripts/check_languages.py --record-reviewed</code>. This replaces the local checklist for <strong>all</strong> pending changes. Inspect its diff. Missing translations, identical sibling manuals and malformed data cannot be acknowledged. This action records a review decision. It does not evaluate translation quality.</li>
+<li>Run the check without write options, then build the site. The build stops on an unreviewed change. The checklist covers the six public collections, the 18 production stages, the multilingual handoff example, the guides, the project and contributor READMEs and the tool and website manuals. A new standalone tool manual defaults to three sibling files. Shared manuals have all three languages in one file. Extend the checklist for a new type of user guide.</li>
+</ol>
+<p>Review the series download as well. The checklist records the SHA-256 of the exact ZIP built from the blank template. Inspect the changed files, including helper scripts and empty creative documents, before acknowledging that digest. The site build refuses a changed template until review.</p>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#adapters"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>Previous</span>Portable tools</a>
+      <a rel="next" href="#implementation"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>Next</span>Acceptance checks</a>
+    </nav>
+  </article>
+<article id="implementation">
+    <nav class="languages fallback" aria-label="Language"><span aria-current="page">English</span><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#implementation">简体中文</a><a hreflang="ja" lang="ja" href="./ja.html#implementation">日本語</a></nav>
+    <div class="eyebrow">For contributors<span>19 / 20</span></div>
+    <h1>Acceptance checks</h1>
+    <div class="prose"><p>Use these checks with the <a href="#architecture">public data contract</a> and <a href="#contribute">contribution checklist</a>.</p>
+<h2>Canonical data and privacy</h2>
+<p>Maintain six public collections in the source tree. A resource and an observation have different IDs. Reference a technique or an inspection from a report only when it was actually used. Public links, upstream requirements and license notes belong with the resource. Keep local file locations, project-specific settings and approvals with the consumer. The library reads no consumer directory. During import, review each public field manually and relate public IDs to legacy names only on the consumer side. Keep originals outside this repository.</p>
+<table>
+<thead>
+<tr>
+<th>Entry point</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#cli"><code>./avt search</code>, <code>show</code>, <code>related</code>, <code>doctor</code>, <code>check</code>, <code>export</code></a></td>
+<td>Local, scriptable discovery and source checks. No downloads during queries.</td>
+</tr>
+<tr>
+<td><code>web/</code></td>
+<td>Standalone React, TypeScript and Ant Design project with pinned packages and its own tests.</td>
+</tr>
+<tr>
+<td><code>docs/index.html</code></td>
+<td>Prebuilt static search with relative assets and hash links. File URLs and project subpaths both work.</td>
+</tr>
+<tr>
+<td>A local consumer</td>
+<td>Lookup by stable ID, optional digest-checked imports. Disconnecting the catalog preserves the local inventory.</td>
+</tr>
+<tr>
+<td><a href="#production"><code>production-guide/</code></a></td>
+<td>Actionable guidance on planning, acquiring assets, dependency tracking, creative review, release and recovery.</td>
+</tr>
+</tbody>
+</table>
+<h2>Portable adapters</h2>
+<p>Promote tools when they can be explained, run and checked independently. Expose explicit paths and deterministic JSON output. Use argv arrays for child processes. No automatic installation of weights or executables. Never overwrite a source or a prior completed output. Keep commands in catalog records as inert examples. Each adapter has bounded tests, an example and a candid record of what the test covered.</p>
+<ul>
+<li><a href="#gltf-inspector">glTF inspection</a> validates a local file and its dependencies. A separate conversion path can make a compatible copy while preserving material properties. Report unsupported features and never silently discard a material.</li>
+<li><a href="#video-qc">Media inspection</a> reads stream metadata by default. For a selected video stream, <code>--timestamps</code> scans packet timing and <code>--decode</code> decodes the video and all audio tracks. <a href="#media-packager">Packaging</a> maps a single common picture track, explicitly chosen audio tracks and optional subtitles to a new file. A deterministic, short synthetic fixture allows offline reproduction.</li>
+<li><a href="#asset-ledger">Asset tracking</a> can use a small project-local manifest. Validate identifiers, source provenance, file checksums, rights review, dependencies, missing files and cycles. List duplicates and consumers before anyone removes a file. This tool does not delete files.</li>
+<li><a href="#exr-check">Multi-pass image tests</a> can check resolution, channels, numerical values and alpha coverage. Use portable fixtures and refuse ambiguous layer selection.</li>
+</ul>
+<h2>Production workflow</h2>
+<p>For each new task, state the intended effect, search the library and check original sources before planning. Compare alternatives using the same input, scene scale, timing and camera. Record measured cost, result, known limitations and the next smallest discriminating test. Only a scoped production review can approve an actual shot. Publish reusable evidence separately from that private decision.</p>
+<h2>Release review</h2>
+<p>Run <code>python3 -B scripts/check_languages.py --json</code> from the repository root. Review each change against the English source in both Simplified Chinese and Japanese. Check units, commands, permissions and negative findings. After reviewing <strong>all</strong> pending changes, run <code>python3 -B scripts/check_languages.py --record-reviewed</code>, inspect the diff for <code>schemas/languages.lock.json</code> and repeat the read-only check. The <a href="#languages">language review</a> records the reviewer's decision. The site build checks the file without updating it and stops if the review is out of date.</p>
+<p>Check CLI and adapter tests, the compiled website, mobile navigation, direct links, English, Simplified Chinese and Japanese search, failures, empty states and local consumer compatibility. Review file sizes and third-party notices. A build or a link template does not publish the website. Publishing requires a separate explicit decision.</p>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#languages"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>Previous</span>Language review</a>
+      <a rel="next" href="#web"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>Next</span>Website</a>
+    </nav>
+  </article>
+<article id="web">
+    <nav class="languages fallback" aria-label="Language"><span aria-current="page">English</span><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#web">简体中文</a><a hreflang="ja" lang="ja" href="./ja.html#web">日本語</a></nav>
+    <div class="eyebrow">For contributors<span>20 / 20</span></div>
+    <h1>Website</h1>
+    <div class="prose"><p>Open <a href="../index.html?lang=en">the prebuilt library</a> in a browser with JavaScript enabled. Keep the entire <code>docs/</code> directory together. To follow source links offline, keep the rest of the checkout in place too. On a web server the same buttons open the sources on the repository's <code>main</code> branch.</p>
+<p>The interface starts in English. Use the language menu in the header or entry details to choose English, 简体中文 or 日本語. The entry link (e.g. <code>#/item/video-review?lang=ja</code>) takes precedence over the page query (e.g. <code>?lang=zh</code>). Both take precedence over the saved language. Changing language keeps the search, filters and selection. Explicit links alone do not overwrite browser preferences.</p>
+<p>Choose <strong>Create my animation with Codex</strong> on the home page. The <a href="#first-animation">beginner guide</a> explains which folder to open and how to replay the first shot. The folder browser lists the entries in the verified starter download. Your answers stay in the current page. Copy the request into Codex to start work in your own folder.</p>
+<h2>Read the manuals offline</h2>
+<p>Open <strong>Docs</strong> in the header for the 20 manuals, grouped into getting started, tool manuals and contributor information. Follow the manual link from a tool entry to go directly to its instructions. A production guide chapter links to the planning exercise, and the project starter recipe links to the project setup guide.</p>
+<p>The <a href="#series-project">series guide</a> includes an offline download. The build packages only the reviewed template and its license into <code>docs/downloads/series-project.zip</code>. The ZIP has a 256 KiB limit. It excludes demonstration projects, test outputs and any extra files in a working copy.</p>
+<p>The build converts the repository’s Markdown files into one page per language. Use the path <code>manuals/{en,zh,ja}.html#&lt;id&gt;</code> relative to <code>docs/</code>, choosing one language and a document ID. For example, open <code>manuals/en.html#production</code> for the planning exercise, <code>manuals/zh.html#asset-ledger</code> for the Chinese asset ledger manual or <code>manuals/ja.html#video-review</code> for the Japanese frame review manual. Use <code>#web</code> on any of these pages to return to this article.</p>
+<p>Reading the bundled manuals works offline. To open source files locally, keep the full checkout. Links to GitHub or external resources require a network connection.</p>
+<h2>Finding and sharing an entry</h2>
+<ul>
+<li>Use <strong>Export library · JSON</strong> in the footer for a copy of the full public export, without local bookmarks or query history. The <a href="#cli">CLI</a> and website share this format.</li>
+<li>The video-review entry opens a self-contained page in the same language in a new tab. Choose a clip only in that tab. No clip or review data enters the catalog. The build copies this one reviewed HTML file and ignores other tool programs.</li>
+<li>Press <code>/</code> to search. Separate keywords with spaces to require each one. The index covers all three languages, tags, categories, commands and section text. Try <code>Street 街灯 街路灯 KTX2</code>. The reader shows relevant aliases for the current language. Search and export include them all.</li>
+<li>Filter by collection, production stage, type, platform, cost, evidence or result. A linked result means a <strong>directly related local or production test</strong>. A failed test remains searchable. An explicit note identifies entries without a linked test. Open the test to check what was measured and under which conditions.</li>
+<li>Browse <strong>Production guide</strong> in chapter order. Start at chapter one, use <strong>Previous</strong> and <strong>Next</strong>, or expand the chapter count in the reader to jump to another chapter. Search within the guide keeps the matching chapters in reading order.</li>
+<li>Save entries with the bookmark icon. Open <strong>Bookmarks</strong> and pick two to four names or use <strong>Compare first two</strong>. Compare sources, prices, licenses, platforms and tests side by side. On a phone, swipe across the table or use the arrow buttons to see additional columns. Click an entry or a report to read it. <strong>Clear comparison</strong> keeps your bookmarks.</li>
+<li>Test counts describe individual reports. When several apply, the first visible report prioritizes failures and caveats. Expand <strong>More reports</strong> for the others. <strong>Check rights</strong> flags material for manual review. Check the linked terms for your intended use before obtaining an asset.</li>
+<li>Press <code>Enter</code> in search to focus the first result. Open an entry and press <code>Esc</code> to return. The URL preserves your filters and page. The copy button in the title bar shares just the entry and language. Files opened locally copy a portable path relative to the repository.</li>
+<li>A web link ends with <code>#/item/&lt;id&gt;?lang=en</code>, <code>#/item/&lt;id&gt;?lang=zh</code> or <code>#/item/&lt;id&gt;?lang=ja</code>.</li>
+<li>Bookmarks and language preference use this browser's local storage, when available. Opening the page needs no accounts, external fonts, APIs or CDN. External resources and GitHub links require connectivity. Commands are displayed as text and never executed.</li>
+</ul>
+<h2>Development</h2>
+<p>After editing the three <code>templates/series-project/START-HERE*.md</code> guides, run <code>node scripts/starter-page.mjs --write</code> from <code>web/</code>. Open the generated <code>START-HERE.html</code> in each language and check the steps. From the repository root, review the translations and follow <a href="#languages">the language checklist</a> before recording the review. The folder explorer is built from the verified blank ZIP member list. It never scans a creator’s project.</p>
+<p>The optional five-second example lives in <code>web/examples/paper-plane.html</code>. It plays on request with English, Chinese or Japanese controls. Verify the three language links and the local preview before recording a review. The site build checks the file against the review record and keeps it out of the blank ZIP.</p>
+<p>Use Node.js 22.18+ with npm and the Python interpreter required by the root CLI. Run the following commands from <code>web/</code>.</p>
+<pre><code class="language-sh">npm ci --ignore-scripts --no-audit --no-fund
+npm test
+npm run build
+npm run check:site
+</code></pre>
+<p>The build first checks that changes to English, Simplified Chinese and Japanese have been reviewed. Run <code>python3 -B scripts/check_languages.py</code> at the repository root to see pending items. Follow the <a href="#languages">review steps</a> before updating the checklist.</p>
+<p><code>npm run build</code> type-checks the React and Ant Design application, runs <code>python3 -B avt export</code> at the repository root, bundles classic scripts via esbuild and copies only the referenced preview images. Set <code>PYTHON</code> to select a different interpreter. The build reads <a href="#architecture">canonical records</a> with no sample-data fallback. Update Simplified Chinese and Japanese names for new types in <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/web/src/labels.ts" data-checkout="web/src/labels.ts" target="_blank" rel="noopener noreferrer">labels.ts</a>. Keep app markup and styles in <code>web/</code>. Maintain the manual IDs and source paths in <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/web/src/manuals.ts" data-checkout="web/src/manuals.ts" target="_blank" rel="noopener noreferrer">manuals.ts</a>. The build replaces the generated site in <code>../docs/</code>.</p>
+<p><code>npm test</code> uses small fixtures and a fresh CLI export to check search, comparison, type labels, test boundaries, local paths and chapter order. <code>npm run check:site</code> rebuilds in memory and compares every output byte, including the export, manuals, images, <code>.nojekyll</code> and <a href="../licenses.txt">runtime notices</a>.</p>
+<h2>Browser checks and hosting</h2>
+<p>Check all three languages on both an offline checkout and a site under a subpath such as <code>/agent-video-toolkit/</code>. Use desktop, 390 px and 320 px widths.</p>
+<ol>
+<li>Open a direct link, a missing ID and a combined search. Check that the empty state offers a way back.</li>
+<li>Bookmark five entries. Compare two, add the third and fourth, confirm a fifth cannot be selected, and follow a failed report. Press <code>Esc</code>, verify the selection survives, then clear the comparison and verify all five bookmarks remain.</li>
+<li>Search for <code>manual-review</code>. Check the rights notice in both the results and the reader.</li>
+<li>Open the first chapter, advance one chapter, jump to the last chapter and return to the list. The page and reader should fit the screen. Only the table with three or four columns should scroll sideways.</li>
+<li>Change languages in the open entry and return to results. Verify a deep link overrides the saved language. Open the reviewer in each language and compare the JSON download with <code>python3 -B avt export</code>.</li>
+<li>Open <strong>Docs</strong> from the header and a manual from a tool entry. Verify the document and language in each link. Repeat offline with the bundled manuals.</li>
+</ol>
+<p>If the repository owner enables GitHub Pages, the publishing source can be <code>main</code> → <code>/docs</code>. Building the site does not publish it.</p>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#implementation"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>Previous</span>Acceptance checks</a>
+      
+    </nav>
+  </article></main>
+  <aside class="outline" hidden>
+    <h2>On this page</h2>
+    <nav aria-label="On this page"></nav>
+  </aside>
+</div>
+<template id="copy-button"><button type="button" data-success="Copied" data-manual="Text selected. Copy it manually."><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h11v11H9zM15 5V4H4v11h1"/></svg><span aria-live="polite">Copy</span></button></template>
+</body>
+</html>

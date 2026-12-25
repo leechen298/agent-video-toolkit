@@ -1,0 +1,17 @@
+{
+  "format": "avt-review/1",
+  "context": "Pattern v1 · Test monitor",
+  "fps": [24000, 1001],
+  "frames": 72,
+  "width": 640,
+  "height": 360,
+  "cues": [
+    {"frame": 0, "title": "Opening · 开头 · 冒頭"},
+    {"frame": 24, "title": "Middle · 中段 · 中盤"},
+    {"frame": 48, "title": "Ending · 收尾 · 終盤"}
+  ],
+  "notes": [
+    {"frame": 24, "target": 1.001, "presented": null, "text": "Compare with the previous frame. 与前一帧比较。直前のコマと比較。"},
+    {"frame": 71, "target": 2.961292, "presented": null, "text": "Check the last frame. 确认末帧。最終フレームを確認。"}
+  ]
+}

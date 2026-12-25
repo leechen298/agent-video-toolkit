@@ -1,0 +1,371 @@
+[
+  {
+    "id": "qwen3-tts",
+    "kind": "catalog",
+    "type": "ai-model",
+    "title": {
+      "en": "Qwen3-TTS · preset speakers",
+      "zh": "Qwen3-TTS · 预设说话人",
+      "ja": "Qwen3-TTS · プリセット話者"
+    },
+    "summary": {
+      "en": "Keep the speaker fixed and vary the delivery instruction to compare stress and pauses.",
+      "zh": "用固定说话人和表演说明，比较不同语气下的重音与停顿。",
+      "ja": "同じ話者で演技指示を変え、強調と間の違いを聴き比べる。"
+    },
+    "categories": [
+      "audio",
+      "generative-ai",
+      "characters"
+    ],
+    "tags": [
+      "对白",
+      "语音",
+      "配音",
+      "TTS",
+      "voice",
+      "Mandarin",
+      "Japanese",
+      "multilingual"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Model card",
+        "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice"
+      },
+      {
+        "label": "Code & setup",
+        "url": "https://github.com/QwenLM/Qwen3-TTS"
+      }
+    ],
+    "related": [
+      "voxcpm2",
+      "mlx-audio"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Setup",
+          "zh": "取用",
+          "ja": "準備"
+        },
+        "body": {
+          "en": "Select the 12Hz 1.7B CustomVoice checkpoint. Install qwen-tts in an isolated environment following the upstream guide. Try a one-line example from the model card. Log the revision and inference backend.",
+          "zh": "选择 12Hz、1.7B 的 CustomVoice 分支。依官方仓库在隔离环境安装 qwen-tts，先运行模型卡的单句示例。记录检查点与推理后端。",
+          "ja": "12Hz 1.7B CustomVoice を選び、公式手順に従って独立環境に qwen-tts を入れる。モデルカードの短い例を試し、リビジョンと推論環境を記録する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Listening test",
+          "zh": "试听判断",
+          "ja": "試聴"
+        },
+        "body": {
+          "en": "Keep a dry take. Test a whole utterance against segmented input. Mark unnatural spacing, name pronunciation and elongated endings before adding a radio effect.",
+          "zh": "保留人声干轨，分开测试全句和分段输入。标记逐字顿挫、读错的专名、句尾拖音，再决定是否加入通话效果。",
+          "ja": "加工前のテイクを残す。一息で話す文と分割入力を比べ、無線効果を加える前に不自然な間、固有名詞の読み、語尾の伸びを記録する。"
+        }
+      }
+    ],
+    "license": "Apache-2.0",
+    "cost": "free",
+    "platforms": [],
+    "version": "12Hz-1.7B-CustomVoice"
+  },
+  {
+    "id": "voxcpm2",
+    "kind": "catalog",
+    "type": "ai-model",
+    "title": {
+      "en": "VoxCPM2 · multilingual dialogue",
+      "zh": "VoxCPM2 · 多语言对白",
+      "ja": "VoxCPM2 · 多言語の対話"
+    },
+    "summary": {
+      "en": "Test equivalent dialogue in multiple languages. Evaluate timbre and delivery separately.",
+      "zh": "用相同情境测试不同语言的对白，分别评价音色与表演。",
+      "ja": "同じ意味の会話を複数の言語で試し、声質と演技を別々に評価する。"
+    },
+    "categories": [
+      "audio",
+      "generative-ai",
+      "characters"
+    ],
+    "tags": [
+      "语音",
+      "配音",
+      "TTS",
+      "音色",
+      "多语种",
+      "voice",
+      "design",
+      "speech"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Model card",
+        "url": "https://huggingface.co/openbmb/VoxCPM2"
+      },
+      {
+        "label": "Code & setup",
+        "url": "https://github.com/OpenBMB/VoxCPM"
+      },
+      {
+        "label": "Demo",
+        "url": "https://openbmb.github.io/voxcpm2-demopage/"
+      }
+    ],
+    "related": [
+      "qwen3-tts"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Start a trial",
+          "zh": "开始试用",
+          "ja": "試用の準備"
+        },
+        "body": {
+          "en": "Install voxcpm and the VoxCPM2 checkpoint following the upstream instructions. Start with a fictional voice described in text. Check consent and scope before using reference audio.",
+          "zh": "依官方安装说明准备 voxcpm 与 VoxCPM2 权重，先以文字描述设计虚构音色。复用参考录音前确认本人授权和使用范围。",
+          "ja": "公式手順で voxcpm と VoxCPM2 の重みを用意する。まず文章で指定した架空の声を使う。参照音声を使う場合は同意と利用範囲を確かめる。"
+        }
+      },
+      {
+        "heading": {
+          "en": "How to compare",
+          "zh": "如何比较",
+          "ja": "比べ方"
+        },
+        "body": {
+          "en": "Use two turns with an interruption, a hesitation and a readback. Ask speakers of each target language to judge timing, accent and speaker continuity. Treat demos as references.",
+          "zh": "选含打断、迟疑和复诵的两轮对话。请目标语言的听众分别听连贯性、口音和角色一致性。演示页的音色表现只能作参考。",
+          "ja": "ためらい、割り込み、復唱を含む短いやり取りを作る。各言語の話者にタイミング、アクセント、声の一貫性を確認してもらう。デモは参考として扱う。"
+        }
+      }
+    ],
+    "license": "Apache-2.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "mlx-audio",
+    "kind": "catalog",
+    "type": "library",
+    "title": {
+      "en": "MLX Audio · on-device audio on Apple silicon",
+      "zh": "MLX Audio · Apple 芯片本地音频",
+      "ja": "MLX Audio · Apple シリコンでの音声処理"
+    },
+    "summary": {
+      "en": "Check whether a selected speech checkpoint loads, synthesizes and exports locally.",
+      "zh": "检查选定语音模型在本机是否可加载、合成和导出。",
+      "ja": "選んだ音声モデルを手元で読み込み、合成して書き出せるか調べる。"
+    },
+    "categories": [
+      "audio",
+      "generative-ai",
+      "pipeline"
+    ],
+    "tags": [
+      "MLX",
+      "Apple",
+      "Silicon",
+      "Mac",
+      "音频",
+      "语音",
+      "ASR",
+      "TTS",
+      "CLI"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Setup & CLI",
+        "url": "https://github.com/Neywa-Labs/mlx-audio"
+      },
+      {
+        "label": "PyPI",
+        "url": "https://pypi.org/project/mlx-audio/"
+      }
+    ],
+    "related": [
+      "qwen3-tts"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Install and probe",
+          "zh": "安装与探测",
+          "ja": "導入と確認"
+        },
+        "body": {
+          "en": "Install mlx-audio in a dedicated Python environment. Check its CLI help and list of supported models. Match architecture, quantization and checkpoint.",
+          "zh": "在独立 Python 环境安装 mlx-audio。先读该版本的命令帮助和模型清单，确认架构、量化格式与检查点匹配。",
+          "ja": "専用の Python 環境に mlx-audio を入れ、CLI のヘルプと対応モデルを確認する。モデル構成、量子化形式、重みを一致させる。"
+        },
+        "code": "python3 -m pip install mlx-audio\npython3 -m mlx_audio.tts.generate --help"
+      },
+      {
+        "heading": {
+          "en": "Cost log",
+          "zh": "记录成本",
+          "ja": "処理コストの記録"
+        },
+        "body": {
+          "en": "Time the initial download and load separately. For the second take record elapsed time, audio duration, memory peak, sample rate and clipping.",
+          "zh": "把首次下载和加载耗时单列。再测相同台词第二次合成的耗时、音频秒数、内存峰值、采样率和导出是否出现削顶。",
+          "ja": "初回のダウンロード時間と読み込み時間を分ける。2回目は処理時間、音声の長さ、最大メモリ、サンプルレート、クリッピングを記録する。"
+        }
+      }
+    ],
+    "license": "MIT · library",
+    "cost": "free",
+    "platforms": [
+      "macOS"
+    ]
+  },
+  {
+    "id": "moss-soundeffect",
+    "kind": "catalog",
+    "type": "ai-model",
+    "title": {
+      "en": "MOSS-SoundEffect · text-to-sound",
+      "zh": "MOSS-SoundEffect · 文字生成音效",
+      "ja": "MOSS-SoundEffect · 文章から効果音を作る"
+    },
+    "summary": {
+      "en": "Prototype effects by event and duration. Inspect the attack, tail and unwanted ambience.",
+      "zh": "按事件和时长试制短音效，单独检查起音、尾音和背景残留。",
+      "ja": "出来事と長さを指定して効果音を試作し、立ち上がり、余韻、不要な環境音を聴く。"
+    },
+    "categories": [
+      "audio",
+      "generative-ai"
+    ],
+    "tags": [
+      "音效",
+      "拟音",
+      "环境声",
+      "SFX",
+      "foley"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Model card",
+        "url": "https://huggingface.co/OpenMOSS-Team/MOSS-SoundEffect"
+      },
+      {
+        "label": "Code & setup",
+        "url": "https://github.com/OpenMOSS/MOSS-TTS"
+      }
+    ],
+    "related": [
+      "ffprobe"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "On demand",
+          "zh": "按需取用",
+          "ja": "必要なときに準備"
+        },
+        "body": {
+          "en": "Use the OpenMOSS SoundEffect checkpoint with the environment in the card and code example. Render one short event before deciding on a batch.",
+          "zh": "选 OpenMOSS 的 SoundEffect 检查点，按模型卡与仓库示例准备匹配的推理环境。先做单个短事件再决定是否批量生成。",
+          "ja": "モデルカードとコード例に合わせた環境で OpenMOSS SoundEffect の重みを使う。まとめて処理する前に短い音を一つ試す。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Keep a reusable take",
+          "zh": "素材入库",
+          "ja": "再利用できる形で保存"
+        },
+        "body": {
+          "en": "Separate impacts, small rattles and room tails. Check transient position, available tail and unwanted voices. Retain a dry version and prompt.",
+          "zh": "分开制作撞击、碎响和空间余响。逐个核对事件发生点、可剪尾长和非预期人声。保留无混响版本与提示词。",
+          "ja": "衝撃音、小さな振動音、室内の残響を分ける。アタックの位置、余韻の長さ、不要な声の混入を確認し、未加工版と指示文を残す。"
+        }
+      }
+    ],
+    "license": "Apache-2.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ace-step",
+    "kind": "catalog",
+    "type": "ai-model",
+    "title": {
+      "en": "ACE-Step 1.5 · original score sketches",
+      "zh": "ACE-Step 1.5 · 原创配乐试作",
+      "ja": "ACE-Step 1.5 · オリジナル劇伴の試作"
+    },
+    "summary": {
+      "en": "Compare original score sketches by mood, tempo and instrumentation.",
+      "zh": "按情绪、节奏和编制比较原创配乐小样。",
+      "ja": "雰囲気、テンポ、編成を変えてオリジナルの劇伴案を比較する。"
+    },
+    "categories": [
+      "audio",
+      "generative-ai"
+    ],
+    "tags": [
+      "配乐",
+      "作曲",
+      "原创",
+      "节奏",
+      "music",
+      "score"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Upstream",
+        "url": "https://github.com/ACE-Music/ACE-Step-1.5"
+      },
+      {
+        "label": "Model card",
+        "url": "https://huggingface.co/ACE-Music/Ace-Step1.5"
+      }
+    ],
+    "related": [
+      "ffmpeg"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Setup and material",
+          "zh": "环境与素材",
+          "ja": "環境と素材"
+        },
+        "body": {
+          "en": "Select a supported backend and weights from the official project. Download only the variant needed for a short trial. Follow the quick start and assess an original instrumental sketch.",
+          "zh": "从官方工程选择适合本机的推理后端和权重，只取短测所需版本。按官方快速开始准备环境，先核对一段原创无歌词小样。",
+          "ja": "公式プロジェクトで対応する実行環境と重みを確認し、短い試聴に必要な版だけを入手する。クイックスタートに沿ってオリジナルの器楽曲案を評価する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Editorial review",
+          "zh": "回到剪辑",
+          "ja": "編集時の確認"
+        },
+        "body": {
+          "en": "Note the revision, seed, section length and export format. Evaluate transitions with dialogue and ambience present. Record input permissions and the output review separately.",
+          "zh": "记录版本、随机种子、段落长度和导出格式。在对白及环境声下复听段落衔接。分别登记输入授权与输出审查结果。",
+          "ja": "リビジョン、シード、区間の尺、出力形式を記録する。台詞と環境音を重ねてつながりを聴く。入力素材の使用権と出力内容の審査を別々に記録する。"
+        }
+      }
+    ],
+    "license": "MIT · check chosen weights",
+    "cost": "free",
+    "platforms": [],
+    "version": "1.5"
+  }
+]

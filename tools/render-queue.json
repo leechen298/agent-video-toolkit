@@ -1,0 +1,84 @@
+[
+  {
+    "id": "render-queue",
+    "kind": "tool",
+    "type": "cli",
+    "title": {
+      "en": "Local render queue",
+      "zh": "本地渲染排队",
+      "ja": "ローカルレンダーキュー"
+    },
+    "summary": {
+      "en": "Share a foreground job limit across working directories. Queue by ticket order, cancel a wait, set a deadline or inspect the current state.",
+      "zh": "让不同工作目录里的前台任务共用并发名额。按登记顺序排队，支持取消、等待超时和只读状态查询。",
+      "ja": "複数の作業ディレクトリでフォアグラウンドジョブの同時実行数を制限します。受付順に実行を許可し、待機の取り消しや時間制限の設定、状態確認ができます。"
+    },
+    "categories": [
+      "pipeline",
+      "rendering"
+    ],
+    "tags": [
+      "并发",
+      "排队",
+      "前台任务",
+      "队列",
+      "进程",
+      "POSIX",
+      "FIFO",
+      "CLI",
+      "Python"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [],
+    "sections": [
+      {
+        "heading": {
+          "en": "Start with the fixture",
+          "zh": "先跑小样",
+          "ja": "サンプルで試す"
+        },
+        "body": {
+          "en": "Run from the repository root with the Python standard library and local POSIX file locks. The demo uses short Python jobs to trace two slots in a temporary directory and removes its fixtures on exit.",
+          "zh": "在仓库根目录执行。只用 Python 标准库及 POSIX 本地文件锁。小样在临时目录运行短时 Python 任务，观察两个名额如何周转，结束后自动清理。",
+          "ja": "リポジトリのルートで、Python 標準ライブラリと POSIX のローカルファイルロックを使って実行します。一時ディレクトリで短い Python ジョブを動かして二つのスロットの利用状況を追跡し、終了時にテスト用ファイルを削除します。"
+        },
+        "code": "python3 -B examples/render-queue/demo.py"
+      },
+      {
+        "heading": {
+          "en": "Inspect availability",
+          "zh": "先查看名额",
+          "ja": "空き状況を確認する"
+        },
+        "body": {
+          "en": "All clients under one account must agree on an absolute path to a dedicated directory and a positive slot count. Inspection leaves missing directories untouched. It reports occupied slots, live tickets, stale ticket count and free slots. The first run fixes capacity. Conflicting values are rejected.",
+          "zh": "同一账号的各个调用方约定一个专用目录的绝对路径及正整数容量。查询不存在的目录不会创建文件。状态列出正在使用的槽号、等候票、失效票据数和空闲名额。首次执行任务时固定容量，之后不同容量的请求会被拒绝。",
+          "ja": "同一アカウントの全クライアントで、専用ディレクトリの絶対パスと正の整数のスロット数を統一します。状態照会だけではディレクトリを新規作成しません。使用中のスロット、有効な待機票、無効な票の数、空き枠を表示します。同時実行数は初回実行時に固定し、異なる指定は拒否します。"
+        },
+        "code": "python3 -B tools/render-queue/render_queue.py --queue \"$(pwd -P)/.local-jobs\" --capacity 2 status --json"
+      },
+      {
+        "heading": {
+          "en": "Control execution",
+          "zh": "明确执行与退出条件",
+          "ja": "実行を制御する"
+        },
+        "body": {
+          "en": "Replace my_job.py with a reviewed foreground job. Only an explicit run executes the argument vector after the separator. Cancellation and timeout apply to admission. The program retains its exit code and must keep its inherited lock descriptor open. Use with cooperating jobs under one trusted account. Other jobs and detached descendants are outside the limit.",
+          "zh": "将 my_job.py 换成已审核的前台程序。只有显式 run 才会执行分隔符后的参数。等待时可以取消，超时只限制入场。入场后保留程序退出码。程序需保持继承的锁描述符。仅支持同一可信账号的协作任务，无法控制未接入的任务或脱离前台的子进程。",
+          "ja": "my_job.py を内容確認済みのフォアグラウンドジョブに置き換えます。run を明示した場合のみ、区切り記号に続く引数列で実行します。取り消しとタイムアウトの対象は実行開始までの待機です。プログラムの終了コードは保持されます。継承したロック用のファイル記述子は開いたままにしてください。同じ信頼できるアカウントで協調動作するジョブに使用します。キュー外のジョブや切り離された子孫プロセスは制限の対象外です。"
+        },
+        "code": "python3 -B tools/render-queue/render_queue.py --queue \"$(pwd -P)/.local-jobs\" --capacity 2 run --timeout 60 -- python3 -B my_job.py"
+      }
+    ],
+    "version": "1.0.0",
+    "license": "Apache-2.0",
+    "cost": "free",
+    "platforms": [
+      "macOS"
+    ],
+    "entry": "tools/render-queue/render_queue.py",
+    "command": "python3 -B examples/render-queue/demo.py"
+  }
+]

@@ -1,0 +1,90 @@
+[
+  {
+    "id": "multilingual-mp4-test",
+    "kind": "benchmark",
+    "type": "round-trip-test",
+    "title": {
+      "en": "Multilingual MP4 round trip",
+      "zh": "多语言 MP4 封装与解码实测",
+      "ja": "多言語 MP4 の多重化と読み戻し"
+    },
+    "summary": {
+      "en": "All 48 video packets and timings survived a two-second round trip. Both test tones and subtitle tracks mapped correctly. Replacing the picture with a clip of equal length was detected.",
+      "zh": "2 秒合成片的 48 个视频包及时间全部保留。两个测试音、两条字幕分别按预期映射。相同时长的替换画面被检出。",
+      "ja": "2秒間のテスト映像で全 48 パケットとタイミングを保持できました。どちらのテスト音と字幕も正しく割り当てられ、同じ長さの別映像への差し替えも検出しました。"
+    },
+    "categories": [
+      "post-production",
+      "quality-control",
+      "audio"
+    ],
+    "tags": [
+      "FFmpeg",
+      "FFprobe",
+      "AAC",
+      "SRT",
+      "MP4",
+      "时间戳",
+      "解码",
+      "字幕",
+      "language",
+      "B-frame"
+    ],
+    "evidence": "local",
+    "verdict": "pass",
+    "links": [],
+    "related": [
+      "media-packager",
+      "video-qc",
+      "multilingual-mp4",
+      "ffmpeg",
+      "ffprobe"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Inputs and procedure",
+          "zh": "输入与步骤",
+          "ja": "入力と手順"
+        },
+        "body": {
+          "en": "Tested on macOS arm64 with Python 3.14.7, FFmpeg and FFprobe 9.1. The fixture creates a temporary 160×90 MPEG-4 pattern at 24 fps with B frames for two seconds. Mono 48 kHz tones at 330 and 440 Hz represent zho and eng. Two UTF-8 SRT tracks each have two cues. The example plans, packages, decodes and compares against the source.",
+          "zh": "在 macOS arm64、Python 3.14.7、FFmpeg 和 FFprobe 9.1 上运行。临时生成 160×90、24 fps、2 秒、带 B 帧的 MPEG-4 测试图。两个 48 kHz 单声道测试音分别为 330 Hz 和 440 Hz，标为 zho 和 eng。两条 UTF-8 SRT 各有两句。先预演，再封装，随后独立解码并与源视频比对。",
+          "ja": "macOS arm64、Python 3.14.7、FFmpeg と FFprobe 9.1 で検証しました。B フレームを含む 160×90、24 fps、2秒間の MPEG-4 テスト映像を一時的に生成します。48 kHz のモノラル音声を使い、330 Hz を zho、440 Hz を eng に割り当てます。UTF-8 の SRT は2本で、それぞれ字幕が2件あります。計画の確認、多重化、デコードの後、元ファイルと比較します。"
+        },
+        "code": "python3 -B examples/media/demo.py\npython3 -B examples/media/test_media.py -v"
+      },
+      {
+        "heading": {
+          "en": "Results",
+          "zh": "结果",
+          "ja": "結果"
+        },
+        "body": {
+          "en": "The plan wrote nothing. The 162,236-byte MP4 has one picture, two AAC streams and two mov_text streams. Defaults were eng audio and zho captions. All 48 frames decoded. Positive zero crossings in the middle second matched each tone. Four subtitle texts and timings round-tripped. All 48 video packet hashes and rational timings matched. PTS had no gaps or overlaps, DTS increased and originals stayed unchanged.",
+          "zh": "预演无写入。成片 162,236 字节，1 路视频、2 路 AAC、2 路 mov_text。默认音轨 eng，默认字幕 zho。解码视频 48 帧，音频中间一秒过零频率符合各自测试音，字幕的 4 句文字和时间全部回读一致。48 个视频包的内容摘要和有理数时钟均一致，显示时间无缺口或重叠，解码时间递增。原件未变。",
+          "ja": "プレビューによる書き込みはありませんでした。162,236 バイトの MP4 に映像1本、AAC 2本、mov_text 2本が入り、既定は音声が eng、字幕が zho でした。全 48 フレームをデコードし、音声中央の1秒間について負から正へのゼロ交差を数え、各テスト音の周波数と一致することを確認しました。字幕4件の文面とタイミングも一致しました。映像全 48 パケットのハッシュ値と有理数で表した時刻が一致し、PTS に隙間や重なりはなく、DTS は単調に増加しました。元ファイルの変更もありません。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Failure cases and scope",
+          "zh": "失败用例与范围",
+          "ja": "異常系と検証範囲"
+        },
+        "body": {
+          "en": "A blue pattern with the same frame count and timing failed the payload check. Duplicate languages, short audio, overlapping subtitles, an existing destination and a competing writer were rejected. A forced verification failure left no output. The short synthetic test does not evaluate dialogue sync, player controls, long-form performance or subjective quality. Sizes and digests can vary by encoder build.",
+          "zh": "换成相同帧数、相同时间的蓝色测试图，内容核对失败。重复语言、过短的音轨、重叠字幕、已有目标及写入前突然出现的同名文件均被拒绝。强制复验失败后无成片残留。结果仅覆盖合成短片，未验收真实对白同步、不同播放器的选轨功能、长片性能和主观画质。不同编码器版本可改变大小及摘要。",
+          "ja": "同じフレーム数とタイミングの青いテスト映像に替えると、ペイロードの照合で不一致を検出しました。言語の重複、短すぎる音声、表示時間が重なる字幕、既存の出力先、他の処理による同名ファイルの作成はすべて拒否されました。検証を意図的に失敗させても出力ファイルは残りませんでした。短い合成映像を使った検査のため、台詞の同期、プレーヤーでの操作、長尺での性能、主観的な品質は未評価です。サイズとハッシュ値はエンコーダーのビルドによって変わる場合があります。"
+        }
+      }
+    ],
+    "version": "1.0.0",
+    "platforms": [
+      "macOS"
+    ],
+    "date": "2026-12-25",
+    "entry": "examples/media/test_media.py",
+    "command": "python3 -B examples/media/test_media.py -v"
+  }
+]

@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "date_utc": "2026-12-25",
+  "scope": "all",
+  "environment": {
+    "system": "macOS",
+    "arch": "arm64",
+    "python": "3.12.13"
+  },
+  "results": [
+    {
+      "id": "cut-clock",
+      "status": "passed",
+      "versions": {},
+      "measurements": {
+        "frames": 144,
+        "samples": 288000,
+        "touch_frame": 84,
+        "touch_sample": 168000
+      },
+      "duration_ms": 31
+    },
+    {
+      "id": "asset-ledger",
+      "status": "passed",
+      "versions": {
+        "asset-ledger": "1.0.0"
+      },
+      "measurements": {
+        "records": 6,
+        "files": 3,
+        "read_bytes": 28,
+        "unique_bytes": 21,
+        "duplicate_groups": 1,
+        "direct": 2,
+        "indirect": 2
+      },
+      "duration_ms": 39
+    },
+    {
+      "id": "gltf-inspector",
+      "status": "passed",
+      "versions": {
+        "node": "26.0.0",
+        "gltf-validator": "2.0.0-dev.3.10"
+      },
+      "measurements": {
+        "meshes": 1,
+        "nodes": 1,
+        "extensions_before": 1,
+        "extensions_after": 0
+      },
+      "duration_ms": 489
+    },
+    {
+      "id": "media-packager",
+      "status": "passed",
+      "versions": {
+        "ffmpeg": "9.1",
+        "ffprobe": "9.1"
+      },
+      "measurements": {
+        "frames": 48,
+        "packets": 48,
+        "audio_tracks": 2,
+        "subtitle_tracks": 2
+      },
+      "duration_ms": 823
+    },
+    {
+      "id": "exr-check",
+      "status": "passed",
+      "versions": {
+        "openexr": "3.5.5",
+        "numpy": "2.5.5"
+      },
+      "measurements": {
+        "width": 6,
+        "height": 4,
+        "coverage": 0.666667,
+        "opaque": 0.333333,
+        "selected": 8,
+        "channels": 16,
+        "detected_nonfinite": 1
+      },
+      "duration_ms": 73
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0
+  },
+  "limits": "Local synthetic fixtures only. Review before sharing. Visual quality and production approval are out of scope."
+}

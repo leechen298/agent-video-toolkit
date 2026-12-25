@@ -1,0 +1,6 @@
+{
+  "goal": "只换纸色，保持轨迹和接镜。 / Change the paper only. Preserve motion and timing.",
+  "experiments": ["red-v1", "blue-v1"],
+  "budget": {"test_frames": 3},
+  "checkpoints": [0, 24, 47]
+}

@@ -1,0 +1,1089 @@
+[
+  {
+    "id": "jangafx-free-vdb",
+    "kind": "catalog",
+    "type": "asset-library",
+    "title": {
+      "en": "JangaFX · free VDB volumes",
+      "zh": "JangaFX · 免费 VDB 体积序列",
+      "ja": "JangaFX · 無料の VDB ボリューム"
+    },
+    "summary": {
+      "en": "Choose clouds, dust and fire by scale. Check grids and ground contact before simulating anything else.",
+      "zh": "按景别挑云、烟尘和火焰，先核对网格通道和落地位置，减少重复模拟。",
+      "ja": "シーンの規模に合う雲、砂ぼこり、炎を選ぶ。追加でシミュレーションする前に、グリッドの種類と地面への接し方を確かめる。"
+    },
+    "categories": [
+      "vfx",
+      "rendering",
+      "asset-libraries"
+    ],
+    "tags": [
+      "VDB",
+      "EmberGen",
+      "烟尘",
+      "火焰",
+      "爆炸",
+      "云层",
+      "cloud",
+      "smoke",
+      "fire",
+      "explosion",
+      "dust",
+      "shockwave"
+    ],
+    "evidence": "official",
+    "links": [
+      {
+        "label": "JangaFX",
+        "url": "https://jangafx.com/software/embergen/download/free-vdb-animations"
+      },
+      {
+        "label": "Volume Properties",
+        "url": "https://docs.blender.org/manual/en/latest/modeling/volumes/properties.html?highlight=files"
+      },
+      {
+        "label": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    ],
+    "related": [
+      "openvdb",
+      "blender"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Where to start",
+          "zh": "取用方法",
+          "ja": "はじめに"
+        },
+        "body": {
+          "en": "Choose a pack by name on the publisher’s page. Its CC0 statement covers the listed free VDB simulations. Check presets and software separately. The following sizes and counts come from the listing. Allow space for extraction and cache files.",
+          "zh": "在官方页按名称挑单包。页面将这里的免费 VDB 模拟标为 CC0，另附的预设和软件按各自条款处理。下列体积和帧数来自页面，磁盘还要预留解压和缓存空间。",
+          "ja": "配布元のページでパック名から選ぶ。CC0 の適用対象は掲載されている無料の VDB シミュレーション。プリセットとソフトウェアの条件は別に確認する。以下の容量と点数、フレーム数は配布元の記載による。展開用とキャッシュ用の空き容量も見込んでおく。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Clouds and ground dust",
+          "zh": "云和贴地尘浪",
+          "ja": "雲と地表を走る砂ぼこり"
+        },
+        "body": {
+          "en": "The cloud pack lists ten shapes in 104 MB for layering. Compare the building collapse at 994 MB and 116 frames with the radial dust front at 5 GB and 155 frames. Line up the base with the ground and watch for clipping at corners.",
+          "zh": "Cloud Pack 列出 10 种云形，共 104 MB，适合分近远层。建筑内塌烟尘约 994 MB、116 帧，Dust Shockwave 约 5 GB、155 帧。把尘浪底边贴着地面试拍，查看是否穿过墙角。",
+          "ja": "雲のパックは 10 種類の形状で 104 MB。重ねて奥行きを出せる。建物の崩壊で立ち上る粉じん（994 MB、116 フレーム）と放射状に広がる砂ぼこり（5 GB、155 フレーム）を比べる。底を地面に合わせ、建物の角で不自然に切れたり突き抜けたりしないかを見る。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Choose fire by scale",
+          "zh": "按规模选火焰",
+          "ja": "規模に合わせた炎の選び方"
+        },
+        "body": {
+          "en": "Test light spill with the 59 MB, 200-frame campfire. Compare the simpler 64.7 MB fire up close. For wider views choose a ground burst, rising fire, aerial burst or detailed smoke column. Match shader inputs to the actual grid names. Inspect extinction and emission separately.",
+          "zh": "先用 59 MB、200 帧的小营火检查火光。近景可比较 64.7 MB 的简火，远景再选地面爆燃、升腾火柱、空中爆燃或高分辨率烟柱。按源网格名接入材质，单独检查密度与发光。",
+          "ja": "59 MB、200 フレームのたき火で周囲への光の回り込みを試す。寄りでは、より単純な 64.7 MB の炎と比較する。引きでは地上の爆発、立ち上る炎、空中の爆発、細部まで作り込んだ煙柱から選ぶ。実際のグリッド名に合わせてシェーダーの入力をつなぎ、消散と発光を別々に確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Scope and limits",
+          "zh": "适用范围",
+          "ja": "適用範囲と制約"
+        },
+        "body": {
+          "en": "Move the camera to expose any clipped volume edges. A recorded volume cannot flow around newly placed buildings or apply forces to rigid bodies.",
+          "zh": "移动相机查看轮廓是否露出体积边界。预录体积不会自行绕开新放置的建筑，也不能给刚体施力。",
+          "ja": "カメラを動かしてボリュームの端が切れていないか調べる。計算済みのボリュームは、後から置いた建物を回り込んだり、剛体に力を加えたりはできない。"
+        }
+      }
+    ],
+    "license": "CC0-1.0 · listed free VDB simulations",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "blender-flip-fluids",
+    "kind": "catalog",
+    "type": "plugin",
+    "title": {
+      "en": "FLIP Fluids · Blender add-on",
+      "zh": "FLIP Fluids · Blender 液体插件",
+      "ja": "FLIP Fluids · Blender 用アドオン"
+    },
+    "summary": {
+      "en": "Try a separate FLIP solver in Blender. Check collisions and cache growth with the demo first.",
+      "zh": "在 Blender 内使用独立的 FLIP 求解器。用演示版先确认碰撞和缓存规模。",
+      "ja": "Blender 上で独立した FLIP ソルバーを試す。まずデモ版で衝突の挙動とキャッシュの増え方を確認する。"
+    },
+    "categories": [
+      "simulation",
+      "vfx"
+    ],
+    "tags": [
+      "FLIP Fluids",
+      "Blender",
+      "液体插件",
+      "流体",
+      "水花",
+      "foam",
+      "liquid",
+      "whitewater"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Project",
+        "url": "https://github.com/rlguy/Blender-FLIP-Fluids"
+      },
+      {
+        "label": "Demo",
+        "url": "https://github.com/rlguy/Blender-FLIP-Fluids/wiki/FLIP-Fluids-Demo-Addon"
+      },
+      {
+        "label": "Downloads",
+        "url": "https://flipfluids.com/buy/"
+      },
+      {
+        "label": "Limitations",
+        "url": "https://github.com/rlguy/Blender-FLIP-Fluids/wiki/Limitations-of-the-FLIP-Fluids-addon"
+      },
+      {
+        "label": "License",
+        "url": "https://github.com/rlguy/Blender-FLIP-Fluids/blob/master/LICENSE_Standard_Royalty_Free.md"
+      }
+    ],
+    "related": [
+      "blender",
+      "blender-ocean",
+      "blender-fluid"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Where to start",
+          "zh": "取用方法",
+          "ja": "はじめに"
+        },
+        "body": {
+          "en": "Follow the team’s setup guide for a demo or packaged build compatible with your Blender version. Source builds need a suitable compiler, CMake and dependencies. Keep test scenes and caches separate from Blender’s built-in solver.",
+          "zh": "从团队页面取得与 Blender 版本匹配的演示包或成品插件，按安装说明启用。也可从源码构建，先核对 CMake、编译器和依赖。与内建液体域分开建场景和缓存。",
+          "ja": "開発元のセットアップ手順に従い、使用中の Blender に対応するデモ版かビルド済みのパッケージを選ぶ。ソースからビルドするには、対応するコンパイラーと CMake、依存ライブラリが必要。テストシーンとキャッシュは Blender 内蔵ソルバー用のものと分けておく。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested trial",
+          "zh": "建议试做",
+          "ja": "試し方"
+        },
+        "body": {
+          "en": "Put a sloping obstacle and a single water release in a small tank. Bake a short low-resolution test. Check flow around the obstacle, leakage and cache bytes per frame. The demo embeds a watermark in its mesh. Bake again when switching to the full build.",
+          "zh": "在小水槽中加入斜障碍物和一次性水源。低分辨率烘焙短段，检查绕流、底部漏水和每帧缓存大小。演示版把水印写进网格，改用正式版后应重新烘焙。",
+          "ja": "小さな水槽に傾けた障害物を置き、水を一度だけ放出する。短い区間を低解像度でベイクし、水の回り込み、漏れ、1 フレーム分のキャッシュ容量を調べる。デモ版ではメッシュに透かしが入る。製品版に切り替えたらベイクし直す。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Separate licenses",
+          "zh": "分别核对授权",
+          "ja": "構成要素ごとのライセンス"
+        },
+        "body": {
+          "en": "Upstream lists the add-on under GPL and its simulation engine under MIT. Some examples, data and artwork in the paid package carry separate royalty-free terms. Check each component before sharing code or scenes.",
+          "zh": "上游将插件代码列为 GPL，求解引擎为 MIT。付费包中的部分示例、数据及素材受另外的免版税许可约束。复用源代码或分享工程前逐件核对。",
+          "ja": "開発元によると、アドオンは GPL、シミュレーションエンジンは MIT の対象。製品版に含まれる一部の作例、データ、アートワークには別のロイヤリティフリー規約が適用される。コードやシーンを共有する前に構成要素ごとに確認する。"
+        }
+      }
+    ],
+    "license": "GPL-3.0 / MIT / Standard Royalty Free · by component",
+    "cost": "mixed",
+    "platforms": [
+      "macOS",
+      "Linux",
+      "Windows"
+    ]
+  },
+  {
+    "id": "houdini",
+    "kind": "catalog",
+    "type": "software",
+    "title": {
+      "en": "Houdini · procedural simulation and effects",
+      "zh": "Houdini · 程序化仿真与特效",
+      "ja": "Houdini · プロシージャルシミュレーションとエフェクト"
+    },
+    "summary": {
+      "en": "Use distinct node networks for geometry, constraints, fluids and volumes. Check edition, license and cache budget first.",
+      "zh": "用节点分开管理几何、约束、流体和体积。先核对版本、授权与缓存预算。",
+      "ja": "ジオメトリ、拘束、流体、ボリュームにそれぞれ別のノードネットワークを使う。最初にエディション、ライセンス、キャッシュに割ける容量を確認する。"
+    },
+    "categories": [
+      "simulation",
+      "vfx",
+      "pipeline"
+    ],
+    "tags": [
+      "SideFX",
+      "Houdini",
+      "HIP",
+      "RBD",
+      "FLIP",
+      "Pyro",
+      "Vellum",
+      "流体",
+      "破坏",
+      "约束"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Installation",
+        "url": "https://www.sidefx.com/faq/question/how-do-i-install-houdini/"
+      },
+      {
+        "label": "Houdini Indie",
+        "url": "https://www.sidefx.com/products/houdini-indie/"
+      },
+      {
+        "label": "System requirements",
+        "url": "https://www.sidefx.com/support/system-requirements/"
+      },
+      {
+        "label": "Apprentice",
+        "url": "https://www.sidefx.com/faq/question/apprentice-restrictions/"
+      },
+      {
+        "label": "Content Library terms",
+        "url": "https://www.sidefx.com/legal/terms-and-conditions/"
+      },
+      {
+        "label": "Houdini CLI",
+        "url": "https://www.sidefx.com/docs/houdini/hom/commandline.html"
+      }
+    ],
+    "related": [
+      "openvdb"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Where to start",
+          "zh": "取用方法",
+          "ja": "はじめに"
+        },
+        "body": {
+          "en": "Choose an edition on SideFX and check current OS, GPU and licensing requirements. Apprentice is for noncommercial learning and cannot be combined with commercial Houdini in the same pipeline. Review Indie eligibility before adding it to a team project.",
+          "zh": "在 SideFX 产品页按用途选版本，核对当前系统、显卡和许可证要求。Apprentice 用于非商业学习，不能与商业版共用生产流程。Indie 也有资格限制，接入团队项目前查看条款。",
+          "ja": "SideFX でエディションを選び、現行の OS、GPU、ライセンス要件を確認する。Apprentice は非営利の学習用で、同じ制作パイプライン内で商用版 Houdini と併用できない。チームの制作に Indie を導入する場合も、先に利用資格を調べる。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested trial",
+          "zh": "建议试做",
+          "ja": "試し方"
+        },
+        "body": {
+          "en": "Start with a small HIP example that states its authoring version. Review the preview, nodes, external dependencies and cache paths. In a copy, use a fresh output folder and simulate one second at low resolution. Log peak memory, cache size per frame and missing nodes.",
+          "zh": "优先选标明创建版本的小型 HIP 示例，看预览后检查节点、外部引用和缓存位置。在副本中给输出指定空目录，低分辨率计算一秒，再记录峰值内存、每帧缓存和缺失节点。",
+          "ja": "作成時のバージョンが明記された小さな HIP サンプルから始める。プレビュー、ノード、外部依存関係、キャッシュの保存先を確認する。作業用コピーで新しい出力先を指定し、低解像度で 1 秒分を計算する。ピークメモリ使用量、1 フレーム当たりのキャッシュ容量、見つからなかったノードを記録する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Scope and limits",
+          "zh": "适用范围",
+          "ja": "適用範囲と制約"
+        },
+        "body": {
+          "en": "SideFX Content Library terms are separate from software terms. Files under the Standard License allow internal adaptation subject to its conditions and restrict redistribution of the originals and substantially similar copies. Check artist gallery rights separately.",
+          "zh": "内容库的 Standard License 与软件许可分开。标为该许可的工程可按条款内部改造，禁止向第三方转发原件或实质相同的改版。画廊作者的作品另查授权。",
+          "ja": "SideFX Content Library にはソフトウェアとは別の利用規約がある。Standard License の対象ファイルは条件に従って内部で改変できるが、原本や実質的に同じ複製物の再配布には制限がある。アーティストのギャラリー作品は個別に権利を確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Scripting entry point",
+          "zh": "脚本入口",
+          "ja": "スクリプトを実行するには"
+        },
+        "body": {
+          "en": "Set up the supported scripting environment first. Importing hou initializes a Houdini session. Check license availability before scheduling batch jobs.",
+          "zh": "先按官方说明初始化 Houdini 的脚本环境。导入 hou 会初始化宿主会话，检查许可可用性后再把批处理放进队列。",
+          "ja": "まずサポート対象のスクリプト環境を用意する。hou をインポートすると Houdini のセッションが初期化される。バッチ処理を予約する前に、使えるライセンスがあるか確認する。"
+        }
+      }
+    ],
+    "license": "Proprietary · Check source by edition",
+    "cost": "mixed",
+    "platforms": [
+      "macOS",
+      "Linux",
+      "Windows"
+    ]
+  },
+  {
+    "id": "houdini-flip",
+    "kind": "catalog",
+    "type": "technique",
+    "title": {
+      "en": "Houdini · local FLIP tanks and whitewater",
+      "zh": "Houdini · 局部水槽与白水",
+      "ja": "Houdini · 局所 FLIP 水槽とホワイトウォーター"
+    },
+    "summary": {
+      "en": "Solve interactions in a local tank and inspect surface foam, spray and submerged bubbles separately.",
+      "zh": "用局部水槽承担真实交互，再把白沫、飞溅和水下气泡分开检查。",
+      "ja": "水と物体の相互作用を局所的な水槽で計算し、水面の泡、しぶき、水中の気泡を別々に調べる。"
+    },
+    "categories": [
+      "simulation",
+      "vfx"
+    ],
+    "tags": [
+      "FLIP Solver",
+      "Whitewater",
+      "Guided Ocean Layer",
+      "FluidFeedback",
+      "Houdini",
+      "液体",
+      "白沫",
+      "水槽",
+      "反馈"
+    ],
+    "evidence": "official",
+    "links": [
+      {
+        "label": "FLIP Solver DOP",
+        "url": "https://www.sidefx.com/docs/houdini/nodes/dop/flipsolver"
+      },
+      {
+        "label": "FluidFeedback",
+        "url": "https://www.sidefx.com/docs/houdini/examples/nodes/dop/fluidobject/FluidFeedback.html"
+      },
+      {
+        "label": "Guided Ocean Layer",
+        "url": "https://www.sidefx.com/docs/houdini/shelf/guidedoceanlayer.html"
+      },
+      {
+        "label": "Whitewater SOP",
+        "url": "https://www.sidefx.com/docs/houdini/fluid/sopwhitewater.html"
+      },
+      {
+        "label": "Whitewater shelf",
+        "url": "https://www.sidefx.com/docs/houdini/shelf/whitewater.html"
+      },
+      {
+        "label": "Up-ressing",
+        "url": "https://www.sidefx.com/docs/houdini/fluid/sopupressing.html"
+      },
+      {
+        "label": "Houdini Indie",
+        "url": "https://www.sidefx.com/products/houdini-indie/"
+      }
+    ],
+    "related": [
+      "houdini",
+      "blender-flip-fluids"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Where to start",
+          "zh": "取用方法",
+          "ja": "はじめに"
+        },
+        "body": {
+          "en": "Start with FluidFeedback to study how liquid forces affect a ball falling into a tank. For ship shots, compare a stationary tank with one following a moving object using Guided Ocean Layer.",
+          "zh": "先打开 FluidFeedback 说明页，通过球落水槽的例子检查液体对刚体的反馈。做船行镜头时再看 Guided Ocean Layer，比较固定水槽与跟随物体的水槽。",
+          "ja": "FluidFeedback で、水槽に落ちるボールに液体からどんな力が働くかを見る。船のカットでは Guided Ocean Layer を使い、固定した水槽と移動する物体を追う水槽を比較する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested trial",
+          "zh": "建议试做",
+          "ja": "試し方"
+        },
+        "body": {
+          "en": "Choose a FLIP network for your version. Solve and cache the main body first. In the SOP whitewater workflow, inspect the emission volume from Whitewater Source before configuring the whitewater solver. Isolate bubbles below, foam on the surface and spray above.",
+          "zh": "选定对应版本的 FLIP 网络。先只解主水体并缓存。使用 SOP 白水流程时，检查 Whitewater Source 的发射体积，再设白水求解器。逐层显示水下气泡、浪尖泡沫和离水飞溅。",
+          "ja": "使用バージョンに合う FLIP ネットワークを選ぶ。まず水の本体を計算し、キャッシュに保存する。SOP でホワイトウォーターを作る場合は、Whitewater Source の発生領域をボリュームで確認してからソルバーを設定する。水中の気泡、水面の泡、上空へ飛ぶしぶきを分けて表示する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Scope and limits",
+          "zh": "适用范围",
+          "ja": "適用範囲と制約"
+        },
+        "body": {
+          "en": "The DOP node, shelf preset and SOP whitewater workflow each have their own setup. Align transforms, time scale and required fields before exchanging data. A local tank cannot predict regional coastal inundation.",
+          "zh": "DOP 节点、工具架预设和 SOP 白水流程分别查阅。交接前确认使用同一坐标、时间比例和有效字段。局部水槽不能给出大范围的海岸淹没预测。",
+          "ja": "DOP ノード、シェルフのプリセット、SOP のホワイトウォーターは設定方法がそれぞれ異なる。データの受け渡し前に座標変換、時間スケール、必要なフィールドをそろえる。局所的な水槽では、沿岸一帯の浸水を予測できない。"
+        }
+      }
+    ],
+    "license": "Houdini · Check source by edition",
+    "cost": "mixed",
+    "platforms": [
+      "macOS",
+      "Linux",
+      "Windows"
+    ]
+  },
+  {
+    "id": "houdini-fireball",
+    "kind": "catalog",
+    "type": "example",
+    "title": {
+      "en": "SideFX · Fireball Explosion",
+      "zh": "SideFX · 火球、地烟与拖迹",
+      "ja": "SideFX · 火球の爆発（Fireball Explosion）"
+    },
+    "summary": {
+      "en": "Separate a burst, ground smoke and trails to tune timing and lighting by layer.",
+      "zh": "拆开爆发源、贴地烟和高温拖迹，检查每层的时机和光照。",
+      "ja": "爆発、地表を這う煙、尾を引く軌跡を分け、層ごとにタイミングと照明を調整する。"
+    },
+    "categories": [
+      "vfx",
+      "simulation",
+      "rendering"
+    ],
+    "tags": [
+      "Pyro",
+      "Houdini",
+      "烟火",
+      "爆炸",
+      "火球",
+      "火焰",
+      "烟雾",
+      "trails",
+      "HIP"
+    ],
+    "evidence": "official",
+    "links": [
+      {
+        "label": "Fireball Explosion",
+        "url": "https://www.sidefx.com/contentlibrary/fireball-explosion/"
+      },
+      {
+        "label": "License",
+        "url": "https://www.sidefx.com/legal/terms-and-conditions/"
+      }
+    ],
+    "related": [
+      "houdini",
+      "jangafx-free-vdb"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Where to start",
+          "zh": "取用方法",
+          "ja": "はじめに"
+        },
+        "body": {
+          "en": "Review Miguel Pérez Senent’s HIP example in the SideFX Content Library. It was built in Houdini 18.5. Check the ACES setup and node versions, then work on a copy.",
+          "zh": "从 SideFX 内容库查看 Miguel Pérez Senent 的 HIP 示例。工程源于 Houdini 18.5。先核对 ACES 设置和节点版本，保存独立工作副本。",
+          "ja": "SideFX Content Library にある Miguel Pérez Senent の HIP サンプルを見る。Houdini 18.5 で作られている。ACES の設定とノードのバージョンを確かめ、コピーで作業する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested trial",
+          "zh": "建议试做",
+          "ja": "試し方"
+        },
+        "body": {
+          "en": "Inspect the sources for Pyro Burst and Pyro Trails separately. Simulate at coarse voxel size and review a pre-burst frame, peak light and smoke spread. Check occlusion against the ground and highlight retention before reducing voxel size.",
+          "zh": "分别显示 Pyro Burst 和 Pyro Trails 的源。用粗体素跑一段，取爆发前、最亮和烟尘扩散时三帧，检查地面遮挡和天空高光。确认主形体后再缩小体素。",
+          "ja": "Pyro Burst と Pyro Trails の発生源を個別に見る。大きなボクセルで試算し、爆発直前、光が最も強い瞬間、煙が広がる段階を見比べる。地面による遮蔽とハイライトの階調を確認してからボクセルを小さくする。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Scope and limits",
+          "zh": "适用范围",
+          "ja": "適用範囲と制約"
+        },
+        "body": {
+          "en": "The example falls under the library’s Standard License. Running it requires an appropriate Houdini build and license. Share the source link.",
+          "zh": "内容库的工程可按标准许可取用，运行需要相应的 Houdini 版本与许可。只分享来源链接。",
+          "ja": "このサンプルにはライブラリの Standard License が適用される。実行には対応する Houdini のビルドとライセンスが必要。共有には配布元のリンクを使う。"
+        }
+      }
+    ],
+    "license": "SideFX Content Library · Standard License",
+    "cost": "free",
+    "platforms": [],
+    "version": "Houdini 18.5"
+  },
+  {
+    "id": "houdini-multiphase",
+    "kind": "catalog",
+    "type": "example",
+    "title": {
+      "en": "SideFX · FLIP Multiple Phases",
+      "zh": "SideFX · 多相液体与可变黏度",
+      "ja": "SideFX · 複数の液相を扱う FLIP（FLIP Multiple Phases）"
+    },
+    "summary": {
+      "en": "Study liquids of different viscosities in a shared simulation.",
+      "zh": "研究不同流动性的液体如何共用一个求解流程。",
+      "ja": "粘度の異なる液体を 1 つのシミュレーションで扱い、挙動を観察する。"
+    },
+    "categories": [
+      "simulation",
+      "vfx"
+    ],
+    "tags": [
+      "Houdini",
+      "FLIP",
+      "多相",
+      "黏度",
+      "viscosity",
+      "流体",
+      "HIP"
+    ],
+    "evidence": "official",
+    "links": [
+      {
+        "label": "FLIP Multiple Phases",
+        "url": "https://www.sidefx.com/contentlibrary/flip-multiple-phases/"
+      },
+      {
+        "label": "License",
+        "url": "https://www.sidefx.com/legal/terms-and-conditions/"
+      }
+    ],
+    "related": [
+      "houdini",
+      "houdini-flip"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Where to start",
+          "zh": "取用方法",
+          "ja": "はじめに"
+        },
+        "body": {
+          "en": "Open Igor Zanic’s example page, check the HIP version and Standard License, and inspect how attributes travel from source geometry to the solver in a working copy.",
+          "zh": "在 SideFX 内容库找到 Igor Zanic 的 HIP 示例，核对工程版本和标准许可。用副本追踪源几何到液体求解器之间的属性传递。",
+          "ja": "Igor Zanic のサンプルページで HIP のバージョンと Standard License を確認する。作業用コピーで、発生源のジオメトリからソルバーへ属性がどう渡るかを追う。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested trial",
+          "zh": "建议试做",
+          "ja": "試し方"
+        },
+        "body": {
+          "en": "Keep particle spacing and release time fixed. Vary only relative viscosity and compare runout, stretching and breakup time. Repeat with smaller particle spacing to see which features persist.",
+          "zh": "保持粒子间距与注入时间一致，只改变两股流体的相对黏度。比较铺展距离、拉丝和断开时刻，再减小粒子间距检查结果是否稳定。",
+          "ja": "粒子間隔と放出時刻を固定する。液体どうしの粘度比だけを変え、流れの到達距離、伸び方、ちぎれる時刻を比べる。粒子間隔を狭めて再計算し、どの特徴が残るかを見る。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Scope and limits",
+          "zh": "适用范围",
+          "ja": "適用範囲と制約"
+        },
+        "body": {
+          "en": "This example demonstrates adaptive viscosity. Actual cooling, solidification or phase changes require a separately validated thermal and material model.",
+          "zh": "该案例演示可变黏度。要表达真实冷却、凝固或相变，还需要另建热传导和材料模型并验证。",
+          "ja": "この例が示すのは粘度を動的に変える方法。実際の冷却、凝固、相変化まで扱うには、熱と材料のモデルを別途用意し、妥当性を検証する必要がある。"
+        }
+      }
+    ],
+    "license": "SideFX Content Library · Standard License",
+    "cost": "free",
+    "platforms": [],
+    "version": "Houdini 18.5"
+  },
+  {
+    "id": "houdini-guided-fracture",
+    "kind": "catalog",
+    "type": "example",
+    "title": {
+      "en": "SideFX · guided fracture and glass cracks",
+      "zh": "SideFX · 引导破碎与玻璃裂缝",
+      "ja": "SideFX · ガイドを使った破砕とガラスのひび割れ"
+    },
+    "summary": {
+      "en": "Direct the large motion separately from visible cracks. Compare glass separation and wood grain.",
+      "zh": "把整体变形和可见断裂拆开调，分别检查玻璃分离和木材纹理方向。",
+      "ja": "大きな動きと、ひび割れの見え方を別々に調整する。ガラスが割れて離れる様子と、木目に沿った破断を見比べる。"
+    },
+    "categories": [
+      "simulation",
+      "animation",
+      "vfx"
+    ],
+    "tags": [
+      "RBD",
+      "Houdini",
+      "破坏",
+      "木纹",
+      "玻璃",
+      "破裂",
+      "Bullet",
+      "wood",
+      "fracture",
+      "HIP"
+    ],
+    "evidence": "official",
+    "links": [
+      {
+        "label": "RBD Guided Sim",
+        "url": "https://www.sidefx.com/contentlibrary/rbd-guided-sim/"
+      },
+      {
+        "label": "RBD Connected Faces",
+        "url": "https://www.sidefx.com/contentlibrary/rbd-connected-faces/"
+      },
+      {
+        "label": "Wood",
+        "url": "https://www.sidefx.com/docs/houdini/destruction/wood.html"
+      },
+      {
+        "label": "Building destruction",
+        "url": "https://www.sidefx.com/tutorials/building-destruction-rbd-bullet-solver/"
+      },
+      {
+        "label": "License",
+        "url": "https://www.sidefx.com/legal/terms-and-conditions/"
+      }
+    ],
+    "related": [
+      "houdini"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Where to start",
+          "zh": "取用方法",
+          "ja": "はじめに"
+        },
+        "body": {
+          "en": "Jonathan Gaspari’s two SideFX examples cover motion guides and crack visibility in glass. Both list the Standard License. Check the host version before retrieving either. Compare grain-dependent fracture with the separate wood guide.",
+          "zh": "Jonathan Gaspari 的两个 SideFX 示例分别处理动画引导和玻璃裂缝显隐。两项均标注标准许可，下载前核对宿主版本。另有官方木材文档可用来比较不同材质的断裂方向。",
+          "ja": "Jonathan Gaspari による SideFX の作例 2 点では、動きのガイドとガラスの亀裂の表示を扱う。どちらも Standard License と明記されている。入手前に対応するホストのバージョンを確認する。木材については別のガイドを参照し、木目による割れ方の違いを比べる。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested trial",
+          "zh": "建议试做",
+          "ja": "試し方"
+        },
+        "body": {
+          "en": "Drive a few large pieces with a twist animation. Assign flat colors and note when they depart from their guides. Then inspect visible faces on the glass sample for dark seams before separation.",
+          "zh": "先用扭转动画驱动几个大块，把碎片换成纯色，记录它们开始偏离引导的帧。再单独检查玻璃连接面的显隐，逐帧找未分离时就露出的黑缝。",
+          "ja": "大きな破片をいくつか、ねじるアニメーションに追従させる。破片を単色で塗り分け、ガイドから離れる瞬間を記録する。次にガラスの作例で、破片が分離する前に表面に黒い継ぎ目が出ていないか調べる。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Scope and limits",
+          "zh": "适用范围",
+          "ja": "適用範囲と制約"
+        },
+        "body": {
+          "en": "For timber choose Wood in RBD Material Fracture. Use Grains and Cuts to align fibers and crosscuts. Glass settings give no evidence of wood strength.",
+          "zh": "木材另用 RBD Material Fracture 的 Wood 类型。显示 Grains 和 Cuts，对齐长纤维与横断面。玻璃参数不能直接代表木材强度。",
+          "ja": "木材では RBD Material Fracture の Wood を選ぶ。Grains と Cuts で繊維の向きと横断する切れ目を合わせる。ガラスの設定から木材の強度を判断することはできない。"
+        }
+      }
+    ],
+    "license": "SideFX Content Library · Standard License",
+    "cost": "free",
+    "platforms": [],
+    "version": "Houdini 18"
+  },
+  {
+    "id": "houdini-container-rbd",
+    "kind": "catalog",
+    "type": "example",
+    "title": {
+      "en": "SideFX · Metal Container RBD",
+      "zh": "SideFX · 金属箱体凹陷与撕裂",
+      "ja": "SideFX · 金属コンテナの剛体破壊（Metal Container RBD）"
+    },
+    "summary": {
+      "en": "Separate the collision proxy, secondary metal fractures and dust at contact.",
+      "zh": "分开处理碰撞代理、金属二次破碎和接触扬尘。",
+      "ja": "衝突判定用のプロキシ、金属の二次破砕、接触時の砂ぼこりを分けて扱う。"
+    },
+    "categories": [
+      "simulation",
+      "vfx",
+      "3d-modeling"
+    ],
+    "tags": [
+      "RBD",
+      "Houdini",
+      "金属",
+      "约束",
+      "箱体",
+      "破坏",
+      "metal",
+      "proxy",
+      "dust",
+      "COP",
+      "Pyro"
+    ],
+    "evidence": "official",
+    "links": [
+      {
+        "label": "Metal Container RBD",
+        "url": "https://www.sidefx.com/contentlibrary/metal-container-rbd/"
+      },
+      {
+        "label": "License",
+        "url": "https://www.sidefx.com/legal/terms-and-conditions/"
+      }
+    ],
+    "related": [
+      "houdini",
+      "houdini-guided-fracture"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Where to start",
+          "zh": "取用方法",
+          "ja": "はじめに"
+        },
+        "body": {
+          "en": "Review Yash Deshmane’s Houdini 22 example on SideFX. The page credits separate model and texture contributors. Check those assets in addition to the library’s Standard License.",
+          "zh": "在 SideFX 查看 Yash Deshmane 的 Houdini 22 示例。下载页另列模型与贴图作者，复用时除库的标准许可外也要核对这些资产。",
+          "ja": "SideFX で Yash Deshmane の Houdini 22 用サンプルを見る。配布ページにはモデルとテクスチャの提供者も個別に記載されている。ライブラリの Standard License に加え、これらの素材の利用条件も確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested trial",
+          "zh": "建议试做",
+          "ja": "試し方"
+        },
+        "body": {
+          "en": "Inspect the proxy alone at first load, dent and fracture. Turn on the detailed geometry to check deformation transfer. Add the example’s COP Pyro dust pass last.",
+          "zh": "先只看代理网格，记录首次受力、凹陷和断裂三帧。再显示精细网格检查变形传递，最后才接入示例中的 COP Pyro 尘土层。",
+          "ja": "荷重がかかり始めるとき、へこむとき、破断するときをプロキシだけで確認する。詳細なジオメトリを表示し、変形が正しく伝わるかを確かめる。最後に作例の COP Pyro による粉じんのパスを加える。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Scope and limits",
+          "zh": "适用范围",
+          "ja": "適用範囲と制約"
+        },
+        "body": {
+          "en": "Older builds may lack the metal fracture nodes. If the proxy silhouette misses the visible surface, fix collision geometry before judging constraint timing.",
+          "zh": "旧版本可能缺少示例中的金属破碎节点。若代理轮廓与实物差距太大，先修碰撞形状，再判断约束是否失效过早。",
+          "ja": "古いビルドには金属破砕用のノードがない場合がある。プロキシの輪郭が画面に映る表面とずれていたら、拘束が外れるタイミングを評価する前に、衝突判定用の形状を直す。"
+        }
+      }
+    ],
+    "license": "SideFX Content Library · Standard License",
+    "cost": "free",
+    "platforms": [],
+    "version": "Houdini 22"
+  },
+  {
+    "id": "houdini-wire",
+    "kind": "catalog",
+    "type": "technique",
+    "title": {
+      "en": "Houdini · cables and flexible joints",
+      "zh": "Houdini · 绳索、缆线与柔性连接",
+      "ja": "Houdini · ケーブルと柔軟な接合部"
+    },
+    "summary": {
+      "en": "Choose between Vellum and Wire by checking anchors, stretch, bend and twist.",
+      "zh": "先看端点如何固定、线材能否拉伸、弯曲或扭转，再选择 Vellum 或 Wire。",
+      "ja": "固定方法、伸び、曲がり、ねじれを比較し、Vellum と Wire のどちらを使うか決める。"
+    },
+    "categories": [
+      "simulation",
+      "animation"
+    ],
+    "tags": [
+      "Houdini",
+      "Vellum Constraints",
+      "Wire",
+      "柔性",
+      "钢索",
+      "电缆",
+      "绳索",
+      "弯曲",
+      "cable",
+      "wire constraints"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Vellum Constraints",
+        "url": "https://www.sidefx.com/docs/houdini/nodes/sop/vellumconstraints.html"
+      },
+      {
+        "label": "Wire",
+        "url": "https://www.sidefx.com/docs/houdini/dyno/wire.html"
+      },
+      {
+        "label": "Houdini Indie",
+        "url": "https://www.sidefx.com/products/houdini-indie/"
+      }
+    ],
+    "related": [
+      "houdini",
+      "houdini-container-rbd"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Where to start",
+          "zh": "取用方法",
+          "ja": "はじめに"
+        },
+        "body": {
+          "en": "Begin with a polyline anchored at its ends. In Vellum keep point correspondence between display and constraint geometry. In Wire verify that anchored points follow upstream animation.",
+          "zh": "从一条带固定端点的折线开始。走 Vellum 时，保持可见几何和约束几何的点序对应。走 Wire 时，先检查固定点能否跟随上游动画。",
+          "ja": "両端を固定したポリラインから始める。Vellum では表示用と拘束用のジオメトリのポイントを対応させる。Wire では固定点が上流のアニメーションに追従することを確かめる。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested trial",
+          "zh": "建议试做",
+          "ja": "試し方"
+        },
+        "body": {
+          "en": "Move one endpoint and compare sag, oscillation count and edge length. Add an offset stripe to expose twist. Once motion reads clearly, enable self-collision and check intersections during fast swings.",
+          "zh": "只动一个端点，比较中点下垂、回弹次数和边长变化。需要表现扭转时在缆线上加一条偏心色带。确认主运动后开启自碰撞，再检查快速甩动时是否穿透。",
+          "ja": "片方の端点を動かし、たるみ、振動の回数、エッジの長さを比べる。中心からずらした位置に帯を入れ、ねじれを見えるようにする。主な動きが読み取れるようになったら自己衝突を有効にし、素早く振ったときの食い込みを調べる。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Scope and limits",
+          "zh": "适用范围",
+          "ja": "適用範囲と制約"
+        },
+        "body": {
+          "en": "The solvers represent constraints differently. Match length, point spacing and time base for comparison. Retune stiffness for each solver.",
+          "zh": "两套解算器的约束表示不同。只在统一长度、点间距和帧率下比较，不直接互抄刚度。",
+          "ja": "2 つのソルバーでは拘束の表し方が異なる。比較するときは長さ、ポイントの間隔、時間の基準をそろえ、剛性はソルバーごとに調整し直す。"
+        }
+      }
+    ],
+    "license": "Houdini · Check source by edition",
+    "cost": "mixed",
+    "platforms": [
+      "macOS",
+      "Linux",
+      "Windows"
+    ]
+  },
+  {
+    "id": "actionvfx-elements",
+    "kind": "catalog",
+    "type": "asset-library",
+    "title": {
+      "en": "ActionVFX · meteors and filmed embers",
+      "zh": "ActionVFX · 流星与实拍余烬",
+      "ja": "ActionVFX · 流星と実写の火の粉"
+    },
+    "summary": {
+      "en": "Manual rights review. No model training, fine-tuning or validation. Check the license for conventional meteor and ember composites.",
+      "zh": "手动核权。禁止训练、微调和验证模型。传统合成可按授权选取流星和实拍余烬。",
+      "ja": "利用権は担当者が直接確認する。モデルの学習、ファインチューニング、検証への使用は禁止。流星や火の粉を通常の合成に使う場合もライセンスを確認する。"
+    },
+    "categories": [
+      "asset-libraries",
+      "vfx",
+      "compositing"
+    ],
+    "tags": [
+      "ActionVFX",
+      "Meteors",
+      "余烬",
+      "火星",
+      "流星",
+      "stock footage",
+      "fire embers",
+      "EXR",
+      "授权",
+      "手动核权",
+      "manual-review",
+      "no-ai-training",
+      "no-ai-finetuning",
+      "no-ai-validation",
+      "ai-derivatives-restricted",
+      "no-stock-redistribution"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Meteors",
+        "url": "https://www.actionvfx.com/collections/meteors-stock-footage"
+      },
+      {
+        "label": "Fire Embers",
+        "url": "https://www.actionvfx.com/collections/fire-embers-stock-footage"
+      },
+      {
+        "label": "License",
+        "url": "https://www.actionvfx.com/license"
+      },
+      {
+        "label": "License tiers",
+        "url": "https://www.actionvfx.com/licenses"
+      }
+    ],
+    "related": [
+      "ffprobe",
+      "openexr"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Where to start",
+          "zh": "取用方法",
+          "ja": "はじめに"
+        },
+        "body": {
+          "en": "The customer chooses a license for their organization. The meteor listing gives 24 fps with an EXR option at 4K. The embers page distinguishes 100 fps capture from a 59.94 fps file time base. Review format and resolution before purchase.",
+          "zh": "由使用者按项目主体选许可。Meteors 集合标示 24 fps，4K 版本另有 EXR。Fire Embers 页区分 100 fps 拍摄和 59.94 fps 文件时基。购买前查看相应分辨率和格式。",
+          "ja": "購入者が所属組織に合ったライセンスを選ぶ。流星素材は 24 fps と記載されており、4K では EXR も選べる。火の粉のページでは、撮影時の 100 fps とファイルの時間基準である 59.94 fps を区別している。購入前に形式と解像度を確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested trial",
+          "zh": "建议试做",
+          "ja": "試し方"
+        },
+        "body": {
+          "en": "Test direction and speed first with your own bright dots. For a licensed conventional composite, inspect the actual frame rate, alpha and motion blur before matching occlusion and focus.",
+          "zh": "可先用自制亮点测试同样的入画方向和速度。取得相应授权后，在传统合成软件核实实际帧率、透明度与运动模糊，再比较遮挡和景深。",
+          "ja": "まず自作の光点で動きの向きと速さを試す。通常の合成に必要な許諾を得たら、実際のフレームレート、アルファ、モーションブラーを調べてから、遮蔽とピントを合わせる。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Scope and limits",
+          "zh": "适用范围",
+          "ja": "適用範囲と制約"
+        },
+        "body": {
+          "en": "The agreement restricts standalone distribution, stock repackaging and AI creation of entirely new media or stock. Section 4 prohibits training, fine-tuning or validating models with the files. Check the intended workflow for other uses. Links only.",
+          "zh": "协议限制单独分发、素材库再包装，以及利用 AI 制成全新媒体或素材。第 4 节禁止用素材训练、微调或验证模型。其他用途按拟采用的具体流程核查。这里只收录链接。",
+          "ja": "契約では素材単体での配布、ストック素材への再パッケージ化、AI による全く新しいメディアやストック素材の作成に制限がある。第 4 節は、これらのファイルをモデルの学習、ファインチューニング、検証に使うことを禁じている。その他の用途も予定している工程に照らして確認する。ここではリンクのみを掲載する。"
+        }
+      }
+    ],
+    "license": "ActionVFX license · Check source",
+    "cost": "paid",
+    "platforms": []
+  },
+  {
+    "id": "productioncrate-atmosphere",
+    "kind": "catalog",
+    "type": "asset",
+    "title": {
+      "en": "ProductionCrate · atmospheric entry restrictions",
+      "zh": "ProductionCrate · 入气元素的使用限制",
+      "ja": "ProductionCrate · 大気圏突入素材の利用制限"
+    },
+    "summary": {
+      "en": "Manual review. No automated access. AI-assisted and automated creation require separate written permission.",
+      "zh": "手动核权。禁止自动访问。未取得另行书面授权时禁用 AI 辅助制作和自动生成。",
+      "ja": "利用条件は担当者が直接確認する。自動アクセスは禁止。AI を活用した制作や自動生成には別途書面による許諾が必要。"
+    },
+    "categories": [
+      "asset-libraries",
+      "vfx",
+      "compositing"
+    ],
+    "tags": [
+      "ProductionCrate",
+      "FootageCrate",
+      "Asteroid Entering Atmosphere 1",
+      "合成",
+      "使用限制",
+      "license",
+      "入气",
+      "alpha",
+      "手动核权",
+      "manual-review",
+      "ai-assisted-use-restricted",
+      "no-automated-access",
+      "no-stock-redistribution"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Terms",
+        "url": "https://www.productioncrate.com/terms.html"
+      },
+      {
+        "label": "Asset page",
+        "url": "https://vfx.productioncrate.com/video-effects/3a637d7c-51c8-4dc4-8b86-3f26642e42f5"
+      }
+    ],
+    "related": [
+      "actionvfx-elements"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Where to start",
+          "zh": "取用方法",
+          "ja": "はじめに"
+        },
+        "body": {
+          "en": "A person should check account eligibility and current terms first. The listing describes 30 fps ProRes, a PNG sequence and MP4 options with a background. Item price, access and file channels remain unverified.",
+          "zh": "由人先读使用条款并核对账户适用范围。产品页列出 30 fps 的 ProRes、PNG 序列和带背景的 MP4 选项。尚未核实单项费用、实际下载权限和各格式通道。",
+          "ja": "まず担当者がアカウントの利用資格と最新の規約を確認する。配布ページには 30 fps の ProRes、PNG 連番、背景付き MP4 の選択肢がある。個別の価格、実際のアクセス権、各ファイルのチャンネル構成は未確認。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Suggested trial",
+          "zh": "建议试做",
+          "ja": "試し方"
+        },
+        "body": {
+          "en": "Use an independently made translucent streak and checkerboard to study 30 fps motion on the target timeline. Do not use this provider’s previews or media as test inputs.",
+          "zh": "只用自制的透明光带和棋盘底图，比较 30 fps 动作在目标时间线的节奏。不要将该供应商的样片或文件作为测试输入。",
+          "ja": "自作の半透明の光跡と市松模様の背景を使い、使用先のタイムラインで 30 fps の動きを確かめる。この配布元のプレビューや素材をテストに使わない。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Scope and limits",
+          "zh": "适用范围",
+          "ja": "適用範囲と制約"
+        },
+        "body": {
+          "en": "Platform terms restrict automated access and redistribution. AI-assisted creation, automated generation and model use require separate written rights. Agents should not fetch, cache or process this asset.",
+          "zh": "平台条款限制自动访问和单独分发，并对 AI 辅助制作、生成系统及模型用途另有书面许可要求。Agent 不应抓取、下载、缓存或处理该素材。",
+          "ja": "プラットフォームの規約は自動アクセスと再配布を制限している。AI を活用した制作、自動生成、モデルでの利用には別途書面による許諾が必要。エージェントによるこの素材の取得、キャッシュ保存、処理は行わない。"
+        }
+      }
+    ],
+    "license": "Check source",
+    "cost": "unknown",
+    "platforms": []
+  }
+]

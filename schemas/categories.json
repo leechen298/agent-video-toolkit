@@ -1,0 +1,146 @@
+[
+  {
+    "id": "pre-production",
+    "title": {
+      "en": "Pre-production",
+      "zh": "前期策划",
+      "ja": "企画・制作準備"
+    }
+  },
+  {
+    "id": "generative-ai",
+    "title": {
+      "en": "Generative AI",
+      "zh": "生成式 AI",
+      "ja": "生成AI"
+    }
+  },
+  {
+    "id": "3d-modeling",
+    "title": {
+      "en": "3D modeling",
+      "zh": "三维建模",
+      "ja": "3Dモデリング"
+    }
+  },
+  {
+    "id": "asset-libraries",
+    "title": {
+      "en": "Asset libraries",
+      "zh": "模型与素材库",
+      "ja": "モデル・素材集"
+    }
+  },
+  {
+    "id": "materials",
+    "title": {
+      "en": "Materials",
+      "zh": "材质与贴图",
+      "ja": "マテリアル・テクスチャ"
+    }
+  },
+  {
+    "id": "environments",
+    "title": {
+      "en": "Environments",
+      "zh": "环境与地理",
+      "ja": "環境・地理"
+    }
+  },
+  {
+    "id": "characters",
+    "title": {
+      "en": "Characters",
+      "zh": "角色与生命体",
+      "ja": "キャラクター・生物"
+    }
+  },
+  {
+    "id": "animation",
+    "title": {
+      "en": "Animation",
+      "zh": "动画与运动",
+      "ja": "アニメーション"
+    }
+  },
+  {
+    "id": "simulation",
+    "title": {
+      "en": "Simulation",
+      "zh": "物理模拟",
+      "ja": "物理シミュレーション"
+    }
+  },
+  {
+    "id": "vfx",
+    "title": {
+      "en": "Visual effects",
+      "zh": "影视特效",
+      "ja": "視覚効果"
+    }
+  },
+  {
+    "id": "2d-animation",
+    "title": {
+      "en": "2D animation",
+      "zh": "二维动画",
+      "ja": "2Dアニメーション"
+    }
+  },
+  {
+    "id": "cinematography",
+    "title": {
+      "en": "Cinematography",
+      "zh": "摄影与运镜",
+      "ja": "撮影・カメラワーク"
+    }
+  },
+  {
+    "id": "rendering",
+    "title": {
+      "en": "Lighting & rendering",
+      "zh": "灯光与渲染",
+      "ja": "ライティング・レンダリング"
+    }
+  },
+  {
+    "id": "compositing",
+    "title": {
+      "en": "Compositing & color",
+      "zh": "合成与调色",
+      "ja": "合成・カラーグレーディング"
+    }
+  },
+  {
+    "id": "audio",
+    "title": {
+      "en": "Audio",
+      "zh": "音频制作",
+      "ja": "音声制作"
+    }
+  },
+  {
+    "id": "post-production",
+    "title": {
+      "en": "Post-production",
+      "zh": "剪辑与交付",
+      "ja": "編集・納品"
+    }
+  },
+  {
+    "id": "quality-control",
+    "title": {
+      "en": "Quality control",
+      "zh": "质量检测",
+      "ja": "品質管理"
+    }
+  },
+  {
+    "id": "pipeline",
+    "title": {
+      "en": "Pipeline",
+      "zh": "自动化与工程",
+      "ja": "制作パイプライン"
+    }
+  }
+]

@@ -1,0 +1,16 @@
+.DS_Store
+__pycache__/
+*.pyc
+**/Processing/*/Cache/**
+!**/Processing/*/Cache/**/
+!**/Processing/*/Cache/**/.gitkeep
+**/Processing/*/Logs/*
+!**/Processing/*/Logs/.gitkeep
+**/Processing/*/Previews/*
+!**/Processing/*/Previews/.gitkeep
+/ledger.generated.json
+!**/Output/
+**/Output/*
+!**/Output/.gitkeep
+/Studio/toolkit.local.json
+/Studio/.toolkit.pending

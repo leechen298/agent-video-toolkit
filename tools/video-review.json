@@ -1,0 +1,104 @@
+[
+  {
+    "id": "video-review",
+    "kind": "tool",
+    "type": "quality-control",
+    "title": {
+      "en": "Frame review · local notes and shot cues",
+      "zh": "离线审片 · 逐帧意见与镜头跳转",
+      "ja": "コマ送りで映像を確認し、メモとショットマーカーをローカルに保存"
+    },
+    "summary": {
+      "en": "Open a local clip, set its frame rate and step between frames or shots. Compare planned and presented times. Export a small review file and reopen it alongside the same edit.",
+      "zh": "在本机打开视频，按帧或镜头跳转，对照目标时间和呈现时间。导出带帧号的意见，下次配合同版视频复看。",
+      "ja": "手元のクリップを開き、フレームレートを指定してフレーム単位またはショット単位で移動できます。指定した時刻と実際の表示時刻を比較できます。レビュー内容は軽量なファイルに書き出し、同じ編集版と一緒に開き直せます。"
+    },
+    "categories": [
+      "post-production",
+      "quality-control",
+      "animation"
+    ],
+    "tags": [
+      "frame review",
+      "offline",
+      "shot markers",
+      "notes",
+      "JSON",
+      "CFR",
+      "审片",
+      "镜头表",
+      "逐帧",
+      "批注",
+      "离线",
+      "映像レビュー",
+      "コマ送り"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "production-review",
+      "openrv",
+      "video-qc"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Open the review desk",
+          "zh": "打开审片页",
+          "ja": "レビューページを開く"
+        },
+        "body": {
+          "en": "Open tools/video-review/index.html directly and choose a local clip. The page starts paused and runs without a server. Select English, Simplified Chinese or Japanese. Set a constant rate such as 24000/1001 before adding notes or shots. The default is 24 fps.",
+          "zh": "双击 tools/video-review/index.html，选择本机视频，默认暂停。可切换英文、简体中文和日文，无需服务器。添加记录前将默认的 24 帧改为片源的恒定帧率，例如 24000/1001。",
+          "ja": "tools/video-review/index.html を直接開き、ローカルのクリップを選びます。サーバーは不要で、初期状態は一時停止です。英語、簡体字中国語、日本語を選べます。メモやショットを追加する前に、素材の固定フレームレートを 24000/1001 などの値で設定してください。既定は 24 fps です。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Try a 72-frame clip",
+          "zh": "用 72 帧样片试用",
+          "ja": "72 フレームのクリップで試す"
+        },
+        "body": {
+          "en": "From the repository root, generate a silent test pattern with FFmpeg and libvpx-vp9. Open the new WebM, then import examples/video-review/review.json. The first note targets frame 24. Step back to 23, then jump to shots 24 and 48.",
+          "zh": "从仓库根目录使用带 libvpx-vp9 的 FFmpeg 生成静音测试片。选择新建的 WebM，再导入 examples/video-review/review.json。首条意见定位到第 24 帧，向前退到第 23 帧，试着跳到第 24 和 48 帧的镜头。",
+          "ja": "リポジトリのルートで FFmpeg と libvpx-vp9 を使って無音のテスト映像を生成します。作成した WebM を開き、examples/video-review/review.json を読み込みます。最初のメモはフレーム 24 を指定しています。フレーム 23 に戻り、フレーム 24 と 48 から始まるショットへ移動してみてください。"
+        },
+        "code": "ffmpeg -nostdin -n -v error -f lavfi -i testsrc2=size=640x360:rate=24000/1001 -frames:v 72 -an -c:v libvpx-vp9 -threads 2 -speed 4 -g 24 -pix_fmt yuv420p preview.webm"
+      },
+      {
+        "heading": {
+          "en": "Keep an edit-specific review",
+          "zh": "把意见留在对应的剪辑版本",
+          "ja": "編集版ごとにレビューを残す"
+        },
+        "body": {
+          "en": "Record a short edit label and the action you want to check. Use N for notes and M for shots. Export before closing. The review omits media and file names. Inspect your own text before sharing. Python 3.10+ can validate the file and count notes per shot without opening the clip.",
+          "zh": "用简短文字注明版本和要核对的动作。N 写意见，M 标镜头。关闭前导出，文件不含视频及源文件名，分享前请检查手写的内容。Python 3.10 以上可独立校验记录并按镜头汇总意见，无需打开视频。",
+          "ja": "編集版を識別する短い名前と、確認したい動きを記録します。N でメモを、M でショットを追加します。閉じる前に書き出してください。レビューファイルには映像やファイル名は含まれません。共有前に自分で入力した文章も確認してください。Python 3.10 以上なら映像を開かずにファイルを検証し、ショットごとのメモ数を集計できます。"
+        },
+        "code": "python3 -B tools/video-review/review_notes.py examples/video-review/review.json --json"
+      },
+      {
+        "heading": {
+          "en": "Limits",
+          "zh": "使用限制",
+          "ja": "利用上の制約"
+        },
+        "body": {
+          "en": "The count is estimated from duration and a constant frame rate. Matching dimensions and frame counts cannot prove clip identity. Presentation timestamps may be unavailable. Verify variable-rate timing, individual decoded frames and final delivery in a decoder.",
+          "zh": "总帧数按时长和恒定帧率估算。尺寸和总帧数相符仍需人工确认剪辑版本。浏览器可能不报告呈现时间。可变帧率、准确帧位置及交片验证请另用解码器核对。",
+          "ja": "総フレーム数は尺と固定フレームレートからの推定です。画面サイズとフレーム数が一致しても、同じクリップとは断定できません。表示タイムスタンプが得られないこともあります。可変フレームレートのタイミング、個別のデコード済みフレーム、最終納品物はデコーダーで検証してください。"
+        }
+      }
+    ],
+    "version": "1.0.0",
+    "license": "Apache-2.0",
+    "cost": "free",
+    "platforms": [
+      "Browser"
+    ],
+    "entry": "tools/video-review/index.html",
+    "command": "python3 -B tools/video-review/review_notes.py examples/video-review/review.json --json"
+  }
+]

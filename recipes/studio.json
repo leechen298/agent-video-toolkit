@@ -1,0 +1,430 @@
+[
+  {
+    "id": "material-lookdev",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Diagnose plastic surfaces in four controlled passes",
+      "zh": "排查塑料感 · 同机位分四次试拍",
+      "ja": "プラスチックのように見える原因を4段階で切り分ける"
+    },
+    "summary": {
+      "en": "Isolate silhouette, surface, lighting and display decisions to see where a prop loses its material cues.",
+      "zh": "把轮廓、表面、照明和显示变换拆开测试，定位哪一步让道具失去材质感。",
+      "ja": "輪郭、表面、照明、表示変換を個別に検証し、小道具の材質感がどこで失われるかを見極めます。"
+    },
+    "categories": [
+      "materials",
+      "rendering",
+      "cinematography"
+    ],
+    "tags": [
+      "lookdev",
+      "粗糙度",
+      "塑料感",
+      "反射",
+      "PBR",
+      "贴图",
+      "阴影",
+      "AgX"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "blender",
+      "openexr",
+      "sprite-fright-lighting"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Lock the comparison",
+          "zh": "先锁定可比较的条件",
+          "ja": "比較条件を固定する"
+        },
+        "body": {
+          "en": "Pick a reference showing both an edge and a reflection. Fix camera, motion, focus, lighting, exposure and output size. Save a baseline frame and a short motion crossing a highlight.",
+          "zh": "找一张能同时看见边缘和倒影的实物参考。保留原机位、运动、景深、光线、曝光和输出尺寸。拍基线静帧，再选一个会掠过高光的短动作。",
+          "ja": "縁と映り込みを同時に確認できる参考資料を選びます。カメラ、動き、フォーカス、照明、露出、出力サイズを固定します。基準の静止画とハイライトが横切る短い動画を保存します。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Passes 1 and 2",
+          "zh": "第一轮和第二轮",
+          "ja": "第1段階と第2段階"
+        },
+        "body": {
+          "en": "Start with neutral diffuse shading to inspect thickness, bevels, seams and contact. Restore base color, normals and roughness only after the silhouette reads. Check map scale, normal convention and data-map color spaces.",
+          "zh": "先用中灰漫反射检查厚度、倒角、接缝与接地。如果轮廓成立，再恢复底色、法线和粗糙度。核对贴图实际覆盖面积、法线方向和数据贴图色彩空间。",
+          "ja": "まず無彩色の拡散反射だけで、厚み、面取り、継ぎ目、接地を確認します。輪郭が意図どおりに見えてから、ベースカラー、法線、ラフネスを戻します。テクスチャの縮尺、法線マップの規約、データマップの色空間を確認してください。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Passes 3 and 4",
+          "zh": "第三轮和第四轮",
+          "ja": "第3段階と第4段階"
+        },
+        "body": {
+          "en": "Keep the light direction fixed and vary its size or add a flag. Check that highlights follow curvature. Finally compare shadows and highlights from the same linear frame through named display transforms.",
+          "zh": "在光源方向不变的前提下改变面积或加画外挡板，观察高光是否随曲率移动。最后比较同一线性帧在不同显示变换下的暗部和亮部，记录变换名称。",
+          "ja": "光の方向を一定に保ったまま光源の大きさを変えるか、遮光用のフラッグを加えます。曲面に沿ってハイライトが変化するか確認します。最後に、同じリニア画像に複数の表示変換を適用して暗部と明部を比較し、それぞれの変換名を記録します。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Retain the useful comparison",
+          "zh": "保留能说明原因的结果",
+          "ja": "判断に役立つ比較を残す"
+        },
+        "body": {
+          "en": "Save the baseline, the best single change, a crop and the clip ID. Play at normal speed to catch shimmer and texture swimming. Record a still-only improvement as conditional.",
+          "zh": "保存原图和只改一项的最佳候选、差异部位裁切与短片编号。正常速度检查闪烁和贴图漂移。如果只有静帧改善，记为有条件。",
+          "ja": "基準の画像、単一の変更で最も改善した画像、比較箇所の切り抜き、クリップ ID を保存します。通常速度で再生し、ちらつきやテクスチャの滑りを確認します。静止画だけで改善した場合は条件付きと記録してください。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "gltf-intake",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Model intake beyond a zero-error report",
+      "zh": "模型导入 · 零错误后仍要检查什么",
+      "ja": "モデルの受け入れ時にエラーがゼロでも確認すること"
+    },
+    "summary": {
+      "en": "Check files, extensions, materials and pivots before replacing an existing asset.",
+      "zh": "从文件、扩展、材质到支点，逐层判断能否替换已有模型。",
+      "ja": "既存のアセットを差し替える前に、ファイル、拡張機能、マテリアル、ピボットを確認します。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling",
+      "quality-control"
+    ],
+    "tags": [
+      "KTX2",
+      "glTF",
+      "GLB",
+      "材质",
+      "适配",
+      "替换",
+      "兼容",
+      "轮距"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "gltf-inspector",
+      "tevy-street-lamp",
+      "raw-street-lamp",
+      "import-street-lamp",
+      "crane-footprint"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Register the input",
+          "zh": "记录原件",
+          "ja": "入力を登録する"
+        },
+        "body": {
+          "en": "Record the source, creator, revision, size, digest and permission. Track external textures and buffers too. Use the isolated example to verify the installation.",
+          "zh": "保留来源、作者、版本、原包字节数、摘要和许可。将外置纹理和缓冲也纳入清单。在空目录或临时目录用独立例子确认工具已装好。",
+          "ja": "入手元、制作者、リビジョン、サイズ、ハッシュ値、利用許諾を記録します。外部テクスチャとバッファも管理対象に含めてください。独立したサンプルを使って、ツールが正しくインストールされたことを確認します。"
+        },
+        "code": "python3 -B examples/gltf-inspector/triangle.py"
+      },
+      {
+        "heading": {
+          "en": "Identify the failure",
+          "zh": "判断失败位置",
+          "ja": "失敗の原因を特定する"
+        },
+        "body": {
+          "en": "Read errors, warnings, unsupported and truncated together. Missing UVs call for mesh or material repair. For skipped compressed extensions make a compatible copy and retain both reports.",
+          "zh": "先读 errors、warnings、unsupported 与 truncated。缺 UV 要修网格或材质。若验证器跳过压缩扩展，则另做可读副本并分别保留两次结果。",
+          "ja": "errors、warnings、unsupported、truncated を併せて読みます。UV が欠落している場合は、メッシュまたはマテリアルの修正が必要です。圧縮拡張が検査されなかった場合は、互換性のあるコピーを作成し、変換前後の両レポートを残します。"
+        },
+        "code": "python3 -B tools/gltf-inspector/inspector.py validate asset.glb --json"
+      },
+      {
+        "heading": {
+          "en": "Check fit",
+          "zh": "检查是否可替换",
+          "ja": "差し替えが可能か確認する"
+        },
+        "body": {
+          "en": "In the target importer check meshes, textures, metallic, roughness, alpha and transforms. Fit scale using one pair of supports and test with another. Check contact and intersections at the start, extremes and end.",
+          "zh": "在目标软件中核对网格、贴图、金属度、粗糙度、透明材质及变换。选一对支点匹配尺度，另一对留作独立检查。用起点、极值和终点姿态检查接地与穿插。",
+          "ja": "使用先のインポーターでメッシュ、テクスチャ、メタリック、ラフネス、アルファ、トランスフォームを確認します。一対の支点でスケールを合わせ、もう一対で精度を確かめます。開始時、動きが最大になる時点、終了時の各ポーズで接地とめり込みを確認します。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "radio-dialogue",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Radio dialogue · stage the exchange before processing",
+      "zh": "无线电对白 · 先排练，再处理通话音色",
+      "ja": "無線の会話は音を加工する前に掛け合いを作る"
+    },
+    "summary": {
+      "en": "Stage responsive exchanges. Retain clean speech for comparison.",
+      "zh": "让说话人听起来能接住对方的话，保留一份清晰干声供比较。",
+      "ja": "相手の言葉に反応して聞こえるように演出します。比較用に、加工前のクリアな音声を保存してください。"
+    },
+    "categories": [
+      "audio",
+      "characters",
+      "post-production"
+    ],
+    "tags": [
+      "对白",
+      "人声",
+      "无线电",
+      "通话",
+      "配音",
+      "演技",
+      "TTS",
+      "radio",
+      "dialogue"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "FFmpeg filters",
+        "url": "https://ffmpeg.org/ffmpeg-filters.html"
+      }
+    ],
+    "related": [
+      "qwen3-tts",
+      "voxcpm2",
+      "mlx-audio",
+      "ffmpeg"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Write a two-turn exchange",
+          "zh": "排两轮有目的的对白",
+          "ja": "一往復の会話を書く"
+        },
+        "body": {
+          "en": "Give the first speaker a question that needs an immediate answer. Give the second new information. Try “Is the light on?” followed by “Went out. Wait… it’s back.” Vary urgency and distance.",
+          "zh": "让第一句提出一个此刻必须回答的问题，第二句带来新的信息。例如“灯还亮吗？”接“刚灭，等等……又亮了。”给两个人不同的距离感和急迫程度。",
+          "ja": "一人目にすぐ答えが必要な質問をさせ、二人目が新しい情報を返す構成にします。例えば「明かり、ついてる？」「消えた。待って……またついた」。切迫感や距離感に変化をつけて試します。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Compare dry takes",
+          "zh": "先比较干声",
+          "ja": "加工前のテイクを比べる"
+        },
+        "body": {
+          "en": "Keep the words fixed across continuous, responsive and interrupted takes. Check stress, pace, breath and identity. Use fictional or authorized voices. Time a natural adaptation in each language.",
+          "zh": "保持台词相同，分别尝试整句、接话和打断版本。逐句听重音、语速、气口和人物连续性。用虚构或已获准使用的声音。每种语言都以自然复述来计时。",
+          "ja": "台詞は変えず、通して話す、相手を受けて話す、途中で割り込む、といったテイクを比較します。強調する言葉、テンポ、息継ぎ、同じ人物に聞こえるかを確認します。架空の声か許諾を得た声を使います。各言語で自然な言い回しに調整してから尺を測ります。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Build the transmission",
+          "zh": "处理通话感",
+          "ja": "無線らしい音を作る"
+        },
+        "body": {
+          "en": "Keep the dry track. The filter below is a narrow-band comparison. Once consonants are clear, add compression, switch noise and perspective-matched ambience separately. Log the dry and processed results.",
+          "zh": "另存一份副本。下方频带只作窄带对照。听清辅音后，再单独加入轻微压缩、开关声和与机位一致的环境声。记录原始和处理后听感。",
+          "ja": "ドライ音声を残します。下のフィルターは狭帯域での比較用です。子音が聞き取れることを確認してから、コンプレッション、スイッチ音、カメラ位置に合う環境音を一つずつ加えます。加工前と加工後の結果を記録します。"
+        },
+        "code": "ffmpeg -nostdin -n -i dry.wav -af \"highpass=f=300,lowpass=f=3400\" -c:a pcm_s24le radio-test.wav"
+      },
+      {
+        "heading": {
+          "en": "Review",
+          "zh": "验收",
+          "ja": "聞き直す"
+        },
+        "body": {
+          "en": "Listen without picture for the exchange. Add picture and ambience, then hide captions. If essential words disappear, reduce filtering or revisit the performance.",
+          "zh": "闭眼听两人是否在交流，再叠入画面和环境声。若静音字幕后听不清关键词，回退滤波或修改表演。",
+          "ja": "映像を見ずに聴き、会話が成立しているかを確かめます。次に映像と環境音を加え、字幕を隠します。大事な言葉が聞こえなくなった場合は、フィルターを弱めるか演技を見直してください。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "city-base",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "From regional terrain to a city block",
+      "zh": "从区域地形搭到街区",
+      "ja": "広域の地形から街区を作る"
+    },
+    "summary": {
+      "en": "Align terrain, buildings, vegetation masks and reference imagery in one metric scene.",
+      "zh": "将地形、建筑、植被遮罩和现场参照放进同一套米制坐标。",
+      "ja": "地形、建物、植生マスク、参考画像をメートル単位の同じシーンに位置合わせします。"
+    },
+    "categories": [
+      "environments",
+      "3d-modeling",
+      "pre-production"
+    ],
+    "tags": [
+      "城市",
+      "地形",
+      "岸线",
+      "OSM",
+      "GIS",
+      "相机",
+      "高程",
+      "DEM",
+      "buildings",
+      "terrain"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "geo-osm",
+      "geo-sentinel",
+      "geo-worldcover",
+      "geo-skadi",
+      "geo-noaa",
+      "geo-etopo",
+      "blender"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Establish the area",
+          "zh": "建立工作范围",
+          "ja": "対象範囲を決める"
+        },
+        "body": {
+          "en": "Start with one intersection, ridge or harbour. Select spacing for the expected framing. Record bounds, projection, height datum, units, date and a local origin.",
+          "zh": "先选一个路口、山脊或港口做小样。按镜头远近决定网格间隔。记录地理边界、水平坐标系、垂直基准、单位、日期和范围中心原点。",
+          "ja": "まず一つの交差点、尾根、港などを選びます。予定する画角や被写体の大きさに合わせてグリッド間隔を決めます。対象範囲、投影法、標高の基準、単位、日付、ローカル座標の原点を記録します。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Assemble in layers",
+          "zh": "分层组装",
+          "ja": "レイヤーごとに組み立てる"
+        },
+        "body": {
+          "en": "Use continuous values for terrain and nearest-neighbour sampling for labels. Project building outlines into the same plane and extrude from the local ground. Mark surveyed, storey-based and default heights separately.",
+          "zh": "地形用连续高度，分类遮罩用最近邻采样。将建筑轮廓投影到同一平面，从本地地面高度向上建体块。把实测高度、楼层估高与默认值分开标记。",
+          "ja": "地形には連続的な標高値を使い、分類ラベルには最近傍サンプリングを使います。建物の輪郭を同じ平面に投影し、各地点の地表から押し出します。実測値、階数から推定した高さ、既定の高さを区別して記録します。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Match photographs",
+          "zh": "对照照片",
+          "ja": "写真と照合する"
+        },
+        "body": {
+          "en": "Reserve at least one control point outside the camera fit. Compare shoreline, ridge and roof positions in frame. Check units, field of view and cropping before moving geometry.",
+          "zh": "至少留一个未参与机位拟合的控制点。比较岸线、山脊和屋顶在画面的位置。先排查单位、视场角和取景偏移，再改模型。",
+          "ja": "少なくとも一点はカメラの位置合わせに使わず、検証用の基準点として残します。画面内の海岸線、尾根、屋根の位置を比較します。形状を動かす前に、単位、画角、トリミングを確認してください。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Deliver",
+          "zh": "交付",
+          "ja": "引き渡す"
+        },
+        "body": {
+          "en": "Retain the data manifest, coordinate transform and a proxy. Refine roads, facades and vegetation only where the shot resolves them.",
+          "zh": "保留数据清单、坐标变换和一份低精度代理。只在能看出差别的近景增加道路、立面和植被。",
+          "ja": "データのマニフェスト、座標変換、簡略モデルを残します。道路、建物の外壁、植生の作り込みは、ショット内で細部を見分けられる箇所に絞ります。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "protect-keyframes",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "2D animation · preserve approved poses",
+      "zh": "二维动画 · 保护已通过的关键帧",
+      "ja": "2D アニメーションの承認済みポーズを守る"
+    },
+    "summary": {
+      "en": "Constrain revisions by time and layer to preserve approved poses elsewhere.",
+      "zh": "限定局部修订的时间区间和图层，防止返工带动已确认的其他部分。",
+      "ja": "修正する時間範囲とレイヤーを限定し、ほかの箇所で承認済みのポーズを維持します。"
+    },
+    "categories": [
+      "2d-animation",
+      "animation",
+      "quality-control"
+    ],
+    "tags": [
+      "Krita",
+      "二维",
+      "关键帧",
+      "动画",
+      "重绘",
+      "动作",
+      "timing",
+      "逐帧"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "krita",
+      "otio"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Define the change",
+          "zh": "定义允许变化的范围",
+          "ja": "変更範囲を定義する"
+        },
+        "body": {
+          "en": "Use zero-based half-open frame ranges. List editable layers, held layers and anchors. Keep approved poses as read-only references.",
+          "zh": "把起止边界写成以零为首帧的左闭右开区间，列出可编辑图层、保护图层和锚点。把已通过的姿态作为只读参照。",
+          "ja": "フレームはゼロから数え、開始フレームを含み終了フレームを含まない半開区間で指定します。編集可能なレイヤー、固定するレイヤー、基準点を列挙します。承認済みのポーズは読み取り専用の参照として残します。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Run a small trial",
+          "zh": "做一段短试验",
+          "ja": "短い区間で試す"
+        },
+        "body": {
+          "en": "Duplicate the action layer and change only in-betweens in the stated range. Loop with handles on both sides to review speed, balance and occlusion.",
+          "zh": "复制动作图层，只替换指定区间的中间画。带上边界两侧各几帧循环检查速度、重心和遮挡。",
+          "ja": "動きのレイヤーを複製し、指定範囲内の中割りだけを変更します。前後に数フレームの余裕を持たせてループ再生し、速度、重心、遮蔽を確認します。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Compare and revert",
+          "zh": "核对与回退",
+          "ja": "比較して変更を戻す"
+        },
+        "body": {
+          "en": "Compare decoded pixels outside the edit range and on protected layers. If export introduces color differences, inspect color management. Trace any spillover to its layer before merging.",
+          "zh": "对未授权区间及保护图层比较解码后的像素。如果导出引入颜色差异，先核对色彩管理。任何越界变化都要定位到具体图层再合回。",
+          "ja": "編集範囲外と保護したレイヤーで、デコード後のピクセルを比較します。書き出し時に色の差が生じた場合はカラーマネジメントを確認します。範囲外に及んだ変更は、統合する前にどのレイヤーに起因するかを突き止めてください。"
+        }
+      }
+    ]
+  }
+]

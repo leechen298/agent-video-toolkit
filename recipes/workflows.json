@@ -1,0 +1,167 @@
+[
+  {
+    "id": "project-starter",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Reuse originals and recover a locked edit",
+      "zh": "用风筝练习原件复用与版本恢复",
+      "ja": "原本の再利用と確定版の復元"
+    },
+    "summary": {
+      "en": "Try a two-shot project. Change the paper in the second shot and see whether the locked edit can still be rebuilt.",
+      "zh": "一个可复制的两镜工程。试着替换第二镜的纸色，核对旧版还能否按原样重建。",
+      "ja": "二つのショットで構成したプロジェクトを試します。二番目のショットで紙を差し替え、確定した編集版を再構築できるか確認します。"
+    },
+    "categories": [
+      "pre-production",
+      "pipeline",
+      "2d-animation",
+      "quality-control"
+    ],
+    "tags": [
+      "项目模板",
+      "项目管理",
+      "制片",
+      "资源",
+      "文件夹",
+      "版本",
+      "存储",
+      "归档",
+      "starter",
+      "template",
+      "workflow",
+      "recovery"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "production-start",
+      "production-dependencies",
+      "production-archive",
+      "asset-ledger",
+      "series-project"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Inspect the worked project",
+          "zh": "先看演示工程",
+          "ja": "作成済みのプロジェクトを確認する"
+        },
+        "body": {
+          "en": "Use Python 3.11 or later. Work in a separate copy of this starter. Both shots share the sky. The locked cut uses red paper. Blue paper is confined to the second shot in progress. Check who uses which version.",
+          "zh": "使用 Python 3.11 以上版本。把工具库中的演示工程复制到隔离位置。在模板里，天空由两镜共用，红纸属于已定稿版本，蓝纸仅用于第二镜的返工。先查谁用了哪个版本。",
+          "ja": "Python 3.11 以上を使い、スターターの作業用コピーを別の場所に作ります。両ショットで同じ空の背景素材を使います。確定版には赤い紙、作業中の二番目のショットだけに青い紙を使っています。各バージョンをどのショットが参照しているか調べます。"
+        },
+        "code": "python3 -B templates/video-project/Tools/check.py"
+      },
+      {
+        "heading": {
+          "en": "Reproduce the old cut",
+          "zh": "复验原版本",
+          "ja": "元の編集版を再現する"
+        },
+        "body": {
+          "en": "From the example root, read the locked cut manifest. Keep approved originals pinned even when new work is available. This checks a digest of 96 raw frames without writing a movie.",
+          "zh": "进入示例工程，直接读取定稿清单，不用最新试做替换已确认的原件。以下命令核对 96 帧的原始像素摘要，不写交付视频。",
+          "ja": "サンプルのルートから確定版のマニフェストを読みます。新しい作業版があっても、承認済みの原本への参照は固定しておきます。動画ファイルを書き出さずに、96 フレーム分の生の画素データのハッシュ値を照合します。"
+        },
+        "code": "cd templates/video-project\npython3 -B Tools/kite_v1.py Make/SEQ01/open/Finished/v001"
+      },
+      {
+        "heading": {
+          "en": "Start a compact short",
+          "zh": "创建精简短片工程",
+          "ja": "短編のプロジェクトを作る"
+        },
+        "body": {
+          "en": "Return to the toolkit root. Choose a new destination in place of the example MyFilm directory. Review the generated README.md and AGENTS.md before starting the first shot.",
+          "zh": "回到工具库根目录。下例会在旁边新建 MyFilm 目录，请改成你选定的空位置。先读随工程生成的 README.md 和 AGENTS.md，再开始首镜。",
+          "ja": "ツールキットのルートに戻り、例の MyFilm ディレクトリの代わりに新しい出力先を指定します。最初のショットに取りかかる前に、生成された README.md と AGENTS.md を確認してください。"
+        },
+        "code": "python3 -B templates/new_project.py --layout compact ../MyFilm"
+      }
+    ],
+    "entry": "templates/README.md",
+    "command": "python3 -B templates/video-project/Tools/check.py"
+  },
+  {
+    "id": "denoise-motion-check",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Do fine lines survive denoising?",
+      "zh": "降噪前后，细线还在吗？",
+      "ja": "ノイズ除去後も細い線は残るか"
+    },
+    "summary": {
+      "en": "Compare noisy, guided and reference renders in motion. Check spatial losses separately from temporal instability.",
+      "zh": "用短运动对照低采样、带辅助通道的降噪和高采样参考，把画面损失与播放闪动分开查。",
+      "ja": "ノイズを含む画像、補助パスを使ってノイズを除去した画像、基準のレンダリング画像を動画で比較します。細部の欠損とフレーム間の不安定さを分けて確認します。"
+    },
+    "categories": [
+      "rendering",
+      "compositing",
+      "quality-control"
+    ],
+    "tags": [
+      "OIDN",
+      "降噪",
+      "抗闪烁",
+      "运动",
+      "线条",
+      "色彩",
+      "对比",
+      "denoise",
+      "temporal"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "open-image-denoise",
+      "opencolorio",
+      "openexr",
+      "exr-check",
+      "production-render"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Select a test",
+          "zh": "选样",
+          "ja": "テスト素材を選ぶ"
+        },
+        "body": {
+          "en": "Choose a repeatable test. Try 24 contiguous frames with a thin rod, a highlight and an occluder. Save high-sample references at the midpoint and around occlusion.",
+          "zh": "固定一个可复查的试验。建议取 24 个连续帧，画面里要有细杆、反光面和掠过它们的物体。先留中间一帧和遮挡变化点的高采样参照。",
+          "ja": "同じ条件で繰り返せるテストを選びます。細い棒、ハイライト、手前を横切る遮蔽物を含む連続 24 フレームで試します。中間フレームと遮蔽が変化する前後で、高サンプル数の基準画像を保存します。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Change one variable",
+          "zh": "一次换一项",
+          "ja": "一度に一つの条件を変える"
+        },
+        "body": {
+          "en": "Use one linear input. Keep the noisy original as A, denoise the color image for B and add matching normals and albedo for C. Record the source frame for each channel and share one display transform.",
+          "zh": "相同的线性输入分成三版。A 保留原始低采样，B 仅用彩色图降噪，C 加入一致的法线和反照率。记录各通道来自哪一帧，并共用同一个显示变换。",
+          "ja": "同じリニア入力を使います。A はノイズのある元画像のまま、B はカラー画像だけでノイズを除去し、C は対応する法線とアルベドを加えます。各チャンネルの元フレームを記録し、表示変換はすべて共通にします。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Review separately",
+          "zh": "分开评估",
+          "ja": "項目ごとに評価する"
+        },
+        "body": {
+          "en": "Check one crop for erased lines and edge smears. Watch the highlight at normal speed. If B or C shimmers more than A, check pass alignment and color space before raising the sample count. Record timing and where each variant is usable.",
+          "zh": "固定裁切查看细杆是否消失、轮廓是否拖脏。原速播放观察反光是否跳动。若 B 或 C 比 A 更不稳，先核对通道错帧与输入色彩空间，再试更高采样。记录每帧耗时，明确哪版适用于何种镜头。",
+          "ja": "同じ箇所を切り出し、細線が消えていないか、輪郭がにじんでいないかを確認します。通常速度でハイライトの動きを見ます。B や C が A よりちらつく場合は、サンプル数を増やす前にパスの位置とフレームの対応、色空間を確認してください。処理時間と各方式が使える条件を記録します。"
+        }
+      }
+    ]
+  }
+]

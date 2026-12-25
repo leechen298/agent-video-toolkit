@@ -1,0 +1,12 @@
+{
+  "review": "example",
+  "scope": "蓝纸定稿方法迁移演练，无人工签核。 / Blue paper staging exercise without human approval.",
+  "locks": {
+    "manifest.json": "a19f7ecc0d54607465323e2a60f073a48aa302f36939f715629db5a1a22dc66e",
+    "assets.json": "2f9b432578a23086f7b17b64d823d79926b1f1cbada94070622a5da6e087fc72",
+    "tools.json": "8e94f09a65fed07f10aee5183347b72594887db2e2eb210a49df71cfa43b375c",
+    "Build/recipe.json": "48ca5fe9a6d6e5beb7703fd49c20b4763cf747f3530deb5d2c98e1a749b3bbfe"
+  },
+  "outputs": {},
+  "rgb_sha256": "b65f4d8bc2b63a0f200eb9cd8adcb8ca002f145631c589391ea325893631d531"
+}

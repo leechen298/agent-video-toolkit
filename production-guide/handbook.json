@@ -1,0 +1,1060 @@
+[
+  {
+    "id": "production-start",
+    "kind": "guide",
+    "type": "guide",
+    "title": {
+      "en": "01 · Start with what the audience should see",
+      "zh": "01 · 先写下观众要看懂的动作",
+      "ja": "01 · 観客に何を見せたいかを決める"
+    },
+    "summary": {
+      "en": "Plan a six-second card exchange. Turn “make it natural” into a question you can answer on playback.",
+      "zh": "用六秒钟的递卡动作练习立项。把“看起来自然”改成一个可以回放验证的问题。",
+      "ja": "6 秒間でカードを手渡すシーンを設計する。「自然な動きに」という注文を、再生すれば答えの分かる問いに変える。"
+    },
+    "categories": [
+      "pre-production",
+      "animation",
+      "pipeline"
+    ],
+    "tags": [
+      "立项",
+      "制片",
+      "指引",
+      "意图",
+      "brief",
+      "audience",
+      "blocking"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "production-clock",
+      "protect-keyframes",
+      "material-lookdev"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Write one observable action",
+          "zh": "先说清谁在做什么",
+          "ja": "目で確かめられる動作を一つ書く"
+        },
+        "body": {
+          "en": "The giver waits for the receiver to get a grip. Play the scene muted for a new viewer. Ask “When the first hand opens, who’s holding the card? Did it ever float?” If the transfer is unclear, revisit the poses, eyelines or framing.",
+          "zh": "递卡人停了一下，等对方握稳才松手。让第一次看的观众静音看一遍，问“递卡人松手时，卡在谁手里？中间有没有悬空？”如果看不出交接，先调手势、视线或构图。",
+          "ja": "渡す人は、相手がカードをつかむまで待つ。初めて見る人に無音で見せ、「最初の手が開いたとき、カードを持っていたのは誰ですか。カードが宙に浮いた瞬間はありましたか」と尋ねる。受け渡しが伝わらなければ、ポーズ、視線、構図を見直す。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Define the deliverable and constraints",
+          "zh": "列出交付物和限制",
+          "ja": "納品物と制約を決める"
+        },
+        "body": {
+          "en": "Record the target screen, duration, aspect ratio, languages, deadline, owner and compute budget. Preserve the grip, allow a different table and defer the paper texture. A solo creator can edit and review in separate passes.",
+          "zh": "写下目标屏幕、时长、画幅、语言、交付日、负责人和机器预算。把必须看清的握卡动作、可以替换的桌面和暂缓处理的纸纹分开。个人创作者可以自己兼任剪辑和审片。",
+          "ja": "視聴画面、尺、画面比率、言語、期限、担当者、計算資源の上限を記録する。つかむ動作は守り、テーブルは変更可とし、紙の質感は後回しにする。一人で作る場合は編集と確認を別の工程に分ける。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Choose the smallest rehearsal",
+          "zh": "先做最小预演",
+          "ja": "最小限のリハーサルを選ぶ"
+        },
+        "body": {
+          "en": "Copy the handoff sheet into your own production folder and replace the example values. Sketch each hand holding the card and one pose with both hands on it. Agree who will review those drawings and what earns the next pass. Leave measurements empty until tested.",
+          "zh": "复制交接表到自己的制作目录，改掉示例值。先画两张手势图，加一张交接时两人同时握卡的图。约好谁看这三张图、凭什么进入下一步。空白测试结果留待实测。",
+          "ja": "引き継ぎシートを制作フォルダーにコピーして記入例を差し替える。片方の手でカードを持つポーズをそれぞれ描き、両方の手が同時に触れるポーズを 1 枚加える。誰が絵を見て、どんな条件で次へ進めるかを決める。実測前の数値欄は空欄にする。"
+        },
+        "code": "python3 -B -m json.tool examples/production/handoff.json"
+      }
+    ],
+    "entry": "examples/production/handoff.json",
+    "command": "python3 avt search --kind guide"
+  },
+  {
+    "id": "production-clock",
+    "kind": "guide",
+    "type": "guide",
+    "title": {
+      "en": "02 · Give picture and sound one clock",
+      "zh": "02 · 让画面和声音共用一把尺",
+      "ja": "02 · 映像と音声の時間基準をそろえる"
+    },
+    "summary": {
+      "en": "Use stable shot IDs, explicit frame ranges and named events so editors, animators and mixers can locate the same instant.",
+      "zh": "用稳定的镜头编号、明确的帧区间和事件点，让剪辑、动画、声音能说清同一瞬间。",
+      "ja": "編集、アニメーション、整音の担当者が同じ瞬間を特定できるように、固定のショット ID、明示的なフレーム範囲、動作名を使う。"
+    },
+    "categories": [
+      "pre-production",
+      "post-production",
+      "audio",
+      "pipeline"
+    ],
+    "tags": [
+      "帧率",
+      "帧号",
+      "镜头表",
+      "编号",
+      "余量",
+      "时钟",
+      "frames",
+      "handles",
+      "timebase",
+      "samples"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "production-start",
+      "production-research",
+      "otio",
+      "otio-roundtrip"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Separate identity from order",
+          "zh": "区分镜号与剪辑顺序",
+          "ja": "ショットの識別と並び順を分ける"
+        },
+        "body": {
+          "en": "Use wide and hands as stable shot IDs even if the edit changes order. Version the edit separately. At 24/1 fps this example starts at zero. Wide uses [0,72) and hands uses [72,144). The end is exclusive, so frame 72 belongs to hands alone.",
+          "zh": "把 wide 和 hands 当作两个不随排序改变的镜号，另存剪辑版本。示例用 24/1 帧每秒，从第 0 帧计数。wide 用 [0,72)，hands 用 [72,144)，结束值不计入。第 72 帧只属于 hands。",
+          "ja": "編集で順番が変わっても ID は wide と hands のままにする。編集の版は別に管理する。この例は 24/1 fps で、先頭はフレーム 0。wide は [0,72)、hands は [72,144) を使う。終端のフレームを含めないため、72 は hands だけに属する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Locate first contact",
+          "zh": "对齐接触点",
+          "ja": "最初に触れる瞬間を特定する"
+        },
+        "body": {
+          "en": "At edit frame 84 the fingers touch the card. Subtract 72 for local frame 12 and add six head handles for frame 18 in the rendered clip, all zero-based. That is 3.5 seconds or sample offset 168000 at 48 kHz.",
+          "zh": "第 84 帧指尖碰卡，是 hands 的第 12 帧。片头预留 6 帧供剪辑调整，带余量的素材从零数到 18 就是这个动作。对应时间 3.5 秒，48 kHz 音频从第 168000 个采样位置起对齐。",
+          "ja": "編集上のフレーム 84 で指がカードに触れる。72 を引くとショット内の 12、さらに頭の余白 6 フレームを加えるとレンダリング済みクリップの 18 になる。いずれも 0 始まり。編集上の時刻は 3.5 秒で、48 kHz では先頭から 168000 サンプルに当たる。"
+        },
+        "code": "python3 -B examples/production/check_cut.py examples/production/cut.json"
+      },
+      {
+        "heading": {
+          "en": "Recalculate after edits",
+          "zh": "剪辑变更后重算",
+          "ja": "編集を変えたら再計算する"
+        },
+        "body": {
+          "en": "The checker rounds each absolute frame boundary to the nearest sample, ties up, then subtracts adjacent boundaries. It covers a continuous single track at a fixed rate. For retimes, dissolves or overlapping tracks, save source-frame mappings and blend spans and check them against the rendered edit.",
+          "zh": "检查器按每个绝对帧边界换算采样，取最近整数，恰好半个时向上取整，再用终点减起点。它只处理连续单轨恒帧率剪辑。遇到变速、叠化或多轨重叠，另存源帧映射和混合区间，并拿实际输出逐点核对。",
+          "ja": "確認ツールは絶対フレームの各境界を最も近いサンプルに丸め、ちょうど中間なら切り上げて、隣り合う境界の差を取る。対象は固定レートで連続した単一トラック。速度変更、ディゾルブ、複数トラックの重なりがある場合は、元フレームとの対応と合成区間を残し、書き出した編集結果と照合する。"
+        }
+      }
+    ],
+    "entry": "examples/production/cut.json"
+  },
+  {
+    "id": "production-research",
+    "kind": "guide",
+    "type": "guide",
+    "title": {
+      "en": "03 · Research and test before committing",
+      "zh": "03 · 调研、短测，再定开工方案",
+      "ja": "03 · 採用前に調査して試す"
+    },
+    "summary": {
+      "en": "Find an existing approach, check its conditions and compare two options on the same action before adopting, adapting or deferring it.",
+      "zh": "先找成熟做法，核对原始条件，在同一段动作上比较两个方案，再决定采用、适配或暂缓。",
+      "ja": "既存の手法を探し、利用条件を確認する。同じ動作で二つの案を比べて、採用、調整、保留のいずれかを決める。"
+    },
+    "categories": [
+      "pre-production",
+      "pipeline",
+      "quality-control"
+    ],
+    "tags": [
+      "调研",
+      "试用",
+      "选型",
+      "对照",
+      "比较",
+      "research",
+      "planning",
+      "test",
+      "alternatives"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "production-clock",
+      "production-assets",
+      "gltf-intake",
+      "raw-street-lamp",
+      "import-street-lamp",
+      "protect-keyframes"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Ask a question that can rule out an option",
+          "zh": "先问一个能排除方案的问题",
+          "ja": "候補を絞り込める問いを立てる"
+        },
+        "body": {
+          "en": "For example, will this model retain its textures in the target application? Search the library and check the creator’s terms, format, version and platform. In the lamp reports the validator found zero errors, yet direct import failed. The converted copy passed conditionally. Night lighting is still untested.",
+          "zh": "例如“这个模型能否在目标软件中保留贴图？” 先查库，再回到作者页面核对许可、格式、版本和平台。路灯案例中，验证器报告零错误，直接导入仍失败。转换后另一次测试有条件通过，夜景效果还待验证。",
+          "ja": "例えば「このモデルを制作ソフトに読み込んでもテクスチャは保たれるか」。ライブラリを検索し、作者の利用条件、形式、バージョン、動作環境を確認する。ランプの報告では、検証ツールのエラーは 0 件だったが、直接読み込むと失敗した。変換版は条件付きで合格した。夜間照明は未検証。"
+        },
+        "code": "python3 avt search KTX2 --kind catalog --tested\npython3 avt show raw-street-lamp\npython3 avt show import-street-lamp"
+      },
+      {
+        "heading": {
+          "en": "Hold the input fixed and keep failures",
+          "zh": "固定输入，保留失败样本",
+          "ja": "入力をそろえ、失敗も残す"
+        },
+        "body": {
+          "en": "For the card exchange, compare a held finger pose with a pass adding only finger in-betweens. Match card size, camera and playback speed. Note contact gaps, the grip frame and the release frame. Record runtime, peak usage, omissions and a comparison frame.",
+          "zh": "换回递卡练习。先让手指保持同一姿势，再只加手指的中间帧。两次都用同一卡片、机位和播放速度，看接触是否断开、哪帧握稳、哪帧松手。记录耗时、峰值占用、漏测项和对照图。",
+          "ja": "カードの受け渡しでは指のポーズを固定した版と、指の中割りだけを加えた版を比べる。カードの寸法、カメラ、再生速度をそろえる。接触部分の隙間、つかむフレーム、離すフレームを確認する。処理時間、資源使用量のピーク、未検証項目、比較用の画を残す。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Turn the result into a work order",
+          "zh": "把决定写进任务单",
+          "ja": "結果を作業指示にまとめる"
+        },
+        "body": {
+          "en": "Record the version, rationale, inputs, edit boundaries, deadline, fallback and reviewer. Start work within the tested scope. If the evidence is thin, pick the smallest trial that distinguishes the options. Agents should inspect commands and prerequisites before any authorized execution.",
+          "zh": "写明选用的版本、理由、输入、改动边界、交付时间、失败时的替代方案和复核人。只在试过的范围内开工。证据不足时，安排一次最能分出优劣的小测试。Agent 先读命令和条件，再按授权单独执行。",
+          "ja": "バージョン、選定理由、入力、編集範囲、期限、代替案、確認担当者を記録する。確かめた範囲で作業を始める。根拠が足りなければ、案の違いが分かる最小のテストを選ぶ。エージェントは実行許可を得た作業でも、実行前にコマンドと前提条件を確認する。"
+        }
+      }
+    ],
+    "entry": "examples/production/handoff.json"
+  },
+  {
+    "id": "production-assets",
+    "kind": "guide",
+    "type": "guide",
+    "title": {
+      "en": "04 · Track sources and permissions together",
+      "zh": "04 · 把来源和使用范围记在一起",
+      "ja": "04 · 素材の出所と利用許諾を一緒に管理する"
+    },
+    "summary": {
+      "en": "Keep a source record for each asset. Track terms separately for models, textures, fonts, audio, references and generation tools.",
+      "zh": "一件资产、一份来源记录。把模型、贴图、字体、音源、参考片和生成工具的使用条件放回各自的记录。",
+      "ja": "素材ごとに出所を記録する。モデル、テクスチャ、フォント、音声、参考資料、生成ツールの条件を個別に確認する。"
+    },
+    "categories": [
+      "asset-libraries",
+      "materials",
+      "audio",
+      "pipeline"
+    ],
+    "tags": [
+      "版权",
+      "授权",
+      "署名",
+      "来源",
+      "原件",
+      "素材库",
+      "provenance",
+      "rights",
+      "license",
+      "credits"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "production-research",
+      "production-dependencies",
+      "gltf-inspector",
+      "gltf-intake",
+      "poly-haven",
+      "ph-wooden-crate-01",
+      "wooden-crate-metal"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Assign a stable identity",
+          "zh": "给资源稳定的身份",
+          "ja": "固定の識別子を付ける"
+        },
+        "body": {
+          "en": "Give each original a local ID. Record the creator, source page, revision, acquisition date, byte count, digest and relative location. Keep a public_id for library resources. Save the terms you saw at acquisition. Mark visual references separately to keep them out of deliverables.",
+          "zh": "为原件分配本地 ID，登记作者、原始页面、资源版本、取得日期、文件大小、摘要和相对位置。资源来自本库时另记 public_id。保留下载时的条款凭据，调研用的参考画面单列，避免混进可交付素材。",
+          "ja": "各原本にローカル ID を割り当てる。作者、配布ページ、版、取得日、バイト数、ダイジェスト、相対パスを記録する。ライブラリの素材には public_id も残す。取得時の利用条件を保存し、参考画像には納品物に混ざらないよう別の印を付ける。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Check each intended use",
+          "zh": "按用途核对权利",
+          "ja": "用途ごとに確認する"
+        },
+        "body": {
+          "en": "Check release, adaptation, project handoff and public examples separately. Preserve required credit text, links and placement. Flag unresolved uses for review and use a placeholder. Check bundled fonts, voices, brands and appearances separately. Keep the review sheet separately and match its asset_id to the ledger id.",
+          "zh": "逐项核对成片发行、改编、工程移交和公开样例是否允许。照录要求的署名文字和链接，写清应出现的位置。拿不准的标记待核，先用替代品。另查配套字体、声音、商标和人物许可。 示例核对表单独保存，用 asset_id 对应资产清单中的 id。",
+          "ja": "作品公開、改変、プロジェクトの引き渡し、公開サンプルへの使用をそれぞれ確認する。指定のクレジット文、リンク、表示位置を守る。未確認の用途は要確認とし、仮素材を使う。同梱フォント、声、ブランド、人物の肖像も個別に確認する。確認票は別に保管し、asset_id を台帳の id に合わせる。"
+        },
+        "code": "python3 -B -m json.tool examples/production/source-review.json"
+      },
+      {
+        "heading": {
+          "en": "Try the intended importer",
+          "zh": "做一次真正的导入",
+          "ja": "実際に使うソフトで読み込む"
+        },
+        "body": {
+          "en": "Review glTF errors, warnings and untested extensions. Place the prop on a floor with known dimensions in the target application. The crate test found its base about 8 mm below the origin. Inspect the contact edge for gaps or intersections, then check texture scale at the intended distance.",
+          "zh": "先看 glTF 检查器的错误、警告和未覆盖扩展，再在目标软件里放到已知尺寸的地面上。木箱测例发现底面比原点低约 8 毫米。放好后沿接触边检查悬空和穿插，近景再看纹理比例。",
+          "ja": "glTF のエラー、警告、未検証の拡張を確認する。対象ソフトで寸法の分かる床に小道具を置く。木箱のテストでは底面が原点より約 8 mm 下にあった。接地部分の隙間やめり込みを調べ、撮影予定の距離でテクスチャの縮尺を確かめる。"
+        },
+        "code": "python3 avt show wooden-crate-metal\npython3 -B tools/gltf-inspector/inspector.py validate --help"
+      }
+    ],
+    "entry": "examples/production/source-review.json"
+  },
+  {
+    "id": "production-dependencies",
+    "kind": "guide",
+    "type": "guide",
+    "title": {
+      "en": "05 · Trace shared assets before replacing them",
+      "zh": "05 · 改一件资产前，先查哪些镜头在用",
+      "ja": "05 · 共用素材を差し替える前に参照先をたどる"
+    },
+    "summary": {
+      "en": "Preserve originals, derive working copies and proxies, then trace which shots, caches and deliveries a change would affect.",
+      "zh": "保留原件，按用途做工作副本和代理。沿着依赖关系找出受影响的镜头、缓存和成片。",
+      "ja": "原本を保存し、作業用コピーとプロキシを作る。変更の影響が及ぶショット、キャッシュ、納品物を洗い出す。"
+    },
+    "categories": [
+      "asset-libraries",
+      "pipeline",
+      "post-production"
+    ],
+    "tags": [
+      "资产管理",
+      "代理",
+      "去重",
+      "跨镜",
+      "依赖",
+      "版本",
+      "清单",
+      "assets",
+      "dependency",
+      "proxy",
+      "versions",
+      "deduplication"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "production-assets",
+      "production-team",
+      "blender-shot-assembly",
+      "gltf-intake",
+      "asset-ledger"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Make each conversion traceable",
+          "zh": "让每次加工都能追溯",
+          "ja": "変換の履歴を残す"
+        },
+        "body": {
+          "en": "Keep originals read-only. Version conversions, scale changes and material edits. Record upstream IDs, steps and settings. Map each proxy to its original, framing and time span. Relink before delivery and check dimensions, color and both ends of the clip. In the ledger use derived for proxies and rebuildable cache files.",
+          "zh": "原件只读。转格式、改单位、拆材质分别生成有版本的工作副本，登记上游 ID、转换方法和参数。代理另存，注明它替代哪份原件、画幅和时间范围。出片前回连原件，抽查首尾帧、尺寸和颜色。 清单里可重算的代理和文件缓存都可登记为 derived。",
+          "ja": "原本は読み取り専用にする。変換、縮尺変更、マテリアル編集を版ごとに管理し、入力元の ID、手順、設定を残す。プロキシごとに原本、画角、時間範囲を対応付ける。納品前に原本へ再リンクし、寸法、色、クリップの両端を確認する。台帳ではプロキシと再生成可能なキャッシュに derived を使う。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Read the impact list",
+          "zh": "用清单看改动范围",
+          "ja": "影響範囲の一覧を読む"
+        },
+        "body": {
+          "en": "The card ledger references two real text files. Editing grip-brief affects hands directly and review indirectly. A change to cut reaches wide as well. In production, include dependent caches and deliverables. Compare the ledger against paths actually opened by the application.",
+          "zh": "递卡示例清单只引用两份真实的文本文件。改 grip-brief 会直接影响 hands，继而影响 review。改 cut 还会影响 wide。正式工程也把依赖资产的缓存和交付版列进去，再对照软件实际加载的路径补漏。",
+          "ja": "カードの台帳は実在する二つのテキストファイルを参照している。grip-brief の変更は hands に直接、review に間接的に影響する。cut の変更は wide にも及ぶ。実制作では関連するキャッシュや納品物も含め、ソフトが実際に開いたパスと台帳を照合する。"
+        },
+        "code": "python3 -B tools/asset-ledger/asset_ledger.py examples/production/ledger.json --impact grip-brief\npython3 -B tools/asset-ledger/asset_ledger.py examples/production/ledger.json --impact cut"
+      },
+      {
+        "heading": {
+          "en": "Handle duplicates and revisions separately",
+          "zh": "分开处理同内容与新版本",
+          "ja": "重複と改訂を別々に扱う"
+        },
+        "body": {
+          "en": "Treat matching digests as candidates and preserve every source and permission record. Relink one shot and reopen it while others stay pinned. When the model or material changes, create a new revision and select each consumer deliberately. The duplicate demo leaves the decision to you.",
+          "zh": "内容摘要相同的文件先列为候选，保留各自的出处和授权。试改一个镜头的引用并重新打开验证，其他镜头继续锁定旧版本。换材质或模型时另建版本，逐一决定哪些镜头跟进。示例里的重复项不会自动删除。",
+          "ja": "ダイジェストの一致は重複の候補とし、出所と許諾の記録はすべて残す。他のショットの参照先を固定したまま、一つだけ再リンクして開き直す。モデルやマテリアルの変更には新しい版を作り、どこに適用するかを個別に選ぶ。重複確認のデモでは、採否は利用者が決める。"
+        },
+        "code": "python3 -B examples/asset-ledger/demo.py"
+      }
+    ],
+    "entry": "examples/production/ledger.json"
+  },
+  {
+    "id": "production-team",
+    "kind": "guide",
+    "type": "guide",
+    "title": {
+      "en": "06 · Define edit boundaries at handoff",
+      "zh": "06 · 让交接单写清谁能改什么",
+      "ja": "06 · 引き継ぎ時に変更範囲を決める"
+    },
+    "summary": {
+      "en": "Put inputs, editable layers, protected frames, deliverables and rollback on one sheet. A solo creator can resume with the same context.",
+      "zh": "把输入、可改图层、保护帧、交付物和回退方式写进同一张单。一个人接着做也能找回上次的决定。",
+      "ja": "入力、編集できるレイヤー、保護するフレーム、納品物、元に戻す手順を 1 枚にまとめる。一人で作る場合も、再開時に同じ条件を確認できる。"
+    },
+    "categories": [
+      "pre-production",
+      "pipeline",
+      "animation"
+    ],
+    "tags": [
+      "分工",
+      "任务单",
+      "交接",
+      "审批",
+      "协作",
+      "assignment",
+      "handoff",
+      "ownership",
+      "review"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "production-dependencies",
+      "production-motion",
+      "blender-shot-assembly",
+      "protect-keyframes"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Name the owner and baseline",
+          "zh": "先指定责任和基线",
+          "ja": "担当者と基準の版を明記する"
+        },
+        "body": {
+          "en": "Name the maker, reviewer and edit version. Distinguish rehearsal, candidate and approved work. Concurrent contributors can own separate layers or files with one person responsible for assembly. Give agents explicit write locations and protected inputs.",
+          "zh": "给任务指定制作人、复核人和剪辑版本。把预演、候选版、已批准版区分开。两个人同时工作时可以分图层或分文件，约定谁负责把它们组装到一起。Agent 接到的任务也要写出可写目录和禁止覆盖的内容。",
+          "ja": "制作者、確認者、編集の版を明記する。リハーサル、確認候補、承認済みを区別する。並行作業では担当するレイヤーやファイルを分け、組み立ての責任者を一人決める。エージェントには書き込み先と保護対象の入力を明示する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Limit the change to one action",
+          "zh": "把修改范围缩到一个动作",
+          "ja": "変更を一つの動作に絞る"
+        },
+        "body": {
+          "en": "The work order allows finger poses in edit frames [84,96). Protect the camera, timing, card corners and release pose at 96. Preview [66,108) with the last six frames of the preceding shot. If the card path must change, first identify affected shots and versions.",
+          "zh": "交接表只开放剪辑第 [84,96) 帧的手指姿势，锁住镜头、时间、卡片四角和第 96 帧松手姿势。预览 [66,108) 时包含上一个镜头的最后 6 帧。需要改动卡片运动时，先另列受影响的镜头和版本。",
+          "ja": "作業指示では編集フレーム [84,96) の指のポーズだけを変更可とする。カメラ、タイミング、カードの四隅、96 で手を離すポーズは固定する。プレビューは前のショットの末尾 6 フレームを含む [66,108) を使う。カードの軌道を変える必要があれば、先に影響を受けるショットと版を特定する。"
+        },
+        "code": "python3 -B -m json.tool examples/production/handoff.json"
+      },
+      {
+        "heading": {
+          "en": "Return evidence with the work",
+          "zh": "交付时带上复核依据",
+          "ja": "作業結果に確認資料を添える"
+        },
+        "body": {
+          "en": "Return a version, actual inputs, preview, changed frames, completed checks and unresolved issues. Ask the reviewer to record what they accept or want revised. Keep lighting, sound and final image quality open if the preview covered motion only.",
+          "zh": "交回版本、实际输入、预览、改动帧、已跑的检查和未解决项。由复核人写明接受范围或返修点。若预览只验了动作，把灯光、声音和最终画质留为待验。",
+          "ja": "版、実際の入力、プレビュー、変更フレーム、実施した検査、残った問題を返す。確認者には、承認した点と直してほしい点を残してもらう。動きだけを見た場合、照明、音、最終画質の判断は保留する。"
+        }
+      }
+    ],
+    "entry": "examples/production/handoff.json"
+  },
+  {
+    "id": "production-motion",
+    "kind": "guide",
+    "type": "guide",
+    "title": {
+      "en": "07 · Review performance and cuts before polish",
+      "zh": "07 · 先看表演和剪接，再精修表面",
+      "ja": "07 · 仕上げに入る前に芝居とカットを確認する"
+    },
+    "summary": {
+      "en": "Check motivation, weight and contact in silhouettes, rough geometry or boards before spending time on surfaces, lighting and effects.",
+      "zh": "用剪影、简模或分镜检查动作的原因、重心和接触，再投入材质、灯光和特效。",
+      "ja": "質感、照明、エフェクトに時間をかける前に、シルエット、簡易モデル、絵コンテで動機、重さ、接触を確かめる。"
+    },
+    "categories": [
+      "animation",
+      "2d-animation",
+      "characters",
+      "cinematography"
+    ],
+    "tags": [
+      "分镜",
+      "预演",
+      "表演",
+      "走位",
+      "滑动",
+      "关键帧",
+      "contacts",
+      "staging",
+      "keyframes",
+      "acting",
+      "animatic"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "production-team",
+      "production-render",
+      "protect-keyframes",
+      "material-lookdev"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Strip the scene down",
+          "zh": "拿掉细节再看一次",
+          "ja": "要素を減らす"
+        },
+        "body": {
+          "en": "Use two flat colors to distinguish the hands. Sketch the offer, pause, grip and release. Play at the intended screen size and watch the gap between fingers and card. Look for the receiver preparing to take the card before contact.",
+          "zh": "用两种平涂色区分两只手。先画伸出、停住、握稳、松手四个姿势。缩小到目标屏幕播放，观察卡片边缘和手指之间的空隙，检查握卡前是否已经有接收的动作。",
+          "ja": "二つの手を 2 色のベタ塗りで描き分ける。差し出す、待つ、つかむ、離すの各ポーズを描く。予定の画面サイズで再生し、指とカードの隙間を見る。触れる前に受け手がカードを取る準備をしているか確かめる。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Preserve direction and weight across the cut",
+          "zh": "让剪接保留方向和重量",
+          "ja": "カットをまたいで方向と重さをつなぐ"
+        },
+        "body": {
+          "en": "Compare card orientation, wrist speed and travel direction at frames 71 and 72. After the cut, inspect touch at 84, grip at 88 and release at 96. Trace one corner through the transfer to catch a slip or a sudden flip.",
+          "zh": "对照第 71 和 72 帧的卡片朝向、手腕速度和递送方向。切到手部后，检查第 84 帧触碰、第 88 帧握稳、第 96 帧松手。卡片换手时跟踪同一个角，找出突然滑动或瞬间翻转的位置。",
+          "ja": "フレーム 71 と 72 でカードの向き、手首の速さ、移動方向を比べる。カット後は 84 の接触、88 のつかみ、96 の手離れを見る。受け渡しの間、カードの角を一つ追い、滑りや急な反転を探す。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Choose the next useful refinement",
+          "zh": "把下一笔时间花在能改变观感的地方",
+          "ja": "次に直す点を選ぶ"
+        },
+        "body": {
+          "en": "Watch once muted at normal speed, then loop the exchange. If a character seems hesitant, vary the pause. If the fingers disappear against the card, try a clearer outline, camera angle or tonal separation. Save an approved motion reference before refining texture and reflections.",
+          "zh": "静音原速看一次，再循环交接点。若角色显得犹豫，先试改停顿。若手指和卡面黏在一起，先调剪影、机位或明暗分离。动作通过后，留一份可回放的基线，再做纹理和反光。",
+          "ja": "最初に等速・無音で通して見てから、受け渡しを繰り返し再生する。ためらって見える場合は間の長さを変える。指がカードに埋もれて見えたら、輪郭、カメラの角度、明暗差を調整する。質感と反射を詰める前に、承認済みの動きの見本を保存する。"
+        }
+      }
+    ],
+    "entry": "examples/production/cut.json"
+  },
+  {
+    "id": "production-render",
+    "kind": "guide",
+    "type": "guide",
+    "title": {
+      "en": "08 · Test the difficult frames before a full render",
+      "zh": "08 · 先试最难的几帧，再排整段渲染",
+      "ja": "08 · 全編をレンダリングする前に難しいフレームを試す"
+    },
+    "summary": {
+      "en": "Use contact shadows, moving highlights and a restart test to decide whether lighting, simulation and storage are ready.",
+      "zh": "用接触阴影、高光运动和一次中断续算，判断材质、灯光、模拟和存储是否准备好。",
+      "ja": "接触影、動くハイライト、中断後の再開テストを使い、照明、シミュレーション、保存容量の準備を確認する。"
+    },
+    "categories": [
+      "rendering",
+      "materials",
+      "simulation",
+      "compositing",
+      "pipeline"
+    ],
+    "tags": [
+      "渲染",
+      "缓存",
+      "模拟",
+      "断点",
+      "灯光",
+      "预算",
+      "cache",
+      "render",
+      "simulation",
+      "checkpoint",
+      "lighting"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "production-motion",
+      "production-sound",
+      "material-lookdev",
+      "sprite-fright-lighting",
+      "cycles-camera-check",
+      "openexr"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Select diagnostic frames",
+          "zh": "选有风险的画面",
+          "ja": "診断に使うフレームを選ぶ"
+        },
+        "body": {
+          "en": "Choose one frame before contact, one at the grip and one after release. Play a highlight moving across the card. Lock camera and exposure. Inspect edge thickness, contact shadow, roughness and reflections one change at a time under the same display transform.",
+          "zh": "在接触前、握稳时和松手后各取一帧，再连播高光扫过卡面的片段。固定相机和曝光，依次看轮廓厚度、接触阴影、粗糙度和反射环境。每次只改一项，保留同一显示变换下的对照。",
+          "ja": "接触前、つかんだ瞬間、手を離した後から各 1 フレームを選ぶ。カードの表面をハイライトが横切る動きを再生する。カメラと露出を固定する。同じ表示変換で、縁の厚さ、接触影、ラフネス、反射を一つずつ変えて調べる。"
+        },
+        "code": "python3 avt show material-lookdev"
+      },
+      {
+        "heading": {
+          "en": "Rehearse a restart",
+          "zh": "先验证断点",
+          "ja": "中断と再開を試す"
+        },
+        "body": {
+          "en": "For a bending card, record solver version, units, timestep, colliders, initial state, warm-up span and seed. Interrupt a copy of the trial and resume from saved state. Compare edge position and bend speed with the uninterrupted run over shared frames. Restart earlier if the join drifts.",
+          "zh": "若卡片会弯曲，记录求解器版本、单位、时间步、碰撞体、初始状态、预热区间和随机种子。复制一段测试，在中间停下，从保存的状态续算。对比连续计算的重叠帧，检查边缘位置和弯曲速度。接不上就从更早的有效状态重做。",
+          "ja": "カードをしならせる場合はソルバーのバージョン、単位、時間刻み、衝突物体、初期状態、予備計算の区間、乱数シードを記録する。テストの複製を途中で止め、保存した状態から再開する。両方にあるフレームで、縁の位置と曲がる速さを中断せず計算した結果と比べる。つなぎ目がずれたら、さらに前から再開する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Budget from the trial",
+          "zh": "按实测分批",
+          "ja": "試算から必要な容量を見積もる"
+        },
+        "body": {
+          "en": "Multiply measured bytes per frame by the frame count with handles. Allow space for simulation, composites, retained versions and scratch files. Inspect resolution, channels, alpha, color space, missing frames and runtime in the first batch. Keep caches versioned and check dependencies before reusing a batch after an input change.",
+          "zh": "用测试中的每帧字节数乘含余量的帧数，再为模拟、合成、旧版和临时输出预留空间。首批核对分辨率、通道、透明度、色彩空间、缺帧和耗时。隔离不同版本的缓存，输入变动后先检查依赖，再决定哪些批次重算。",
+          "ja": "実測した 1 フレーム当たりのバイト数に、前後の余白を含めたフレーム数を掛ける。シミュレーション、合成、保存する版、作業用ファイルの容量も見込む。最初の一組で解像度、チャンネル、アルファ、色空間、欠番、処理時間を確認する。キャッシュは版ごとに保存し、入力変更後に再利用する前に依存関係を確認する。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "production-sound",
+    "kind": "guide",
+    "type": "guide",
+    "title": {
+      "en": "09 · Share picture and version the sound and captions",
+      "zh": "09 · 共用画面，分别制作声音和字幕",
+      "ja": "09 · 映像を共用し、音声と字幕を言語ごとに管理する"
+    },
+    "summary": {
+      "en": "Start with one sound cue. Keep full-length mixes and editable captions by language. Confirm the edits match before sharing picture.",
+      "zh": "从一个动作声开始对齐，按语言保留完整混音和可编辑字幕。先确定剪辑是否真的一致。",
+      "ja": "一つの音のきっかけから始める。全尺のミックスと編集可能な字幕を言語ごとに保存する。画を共用する前に編集が一致しているか確認する。"
+    },
+    "categories": [
+      "audio",
+      "post-production",
+      "quality-control"
+    ],
+    "tags": [
+      "音效",
+      "对白",
+      "配乐",
+      "多语言",
+      "字幕",
+      "音轨",
+      "分轨",
+      "foley",
+      "audio",
+      "subtitles",
+      "localization",
+      "stems"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "production-render",
+      "production-review",
+      "radio-dialogue",
+      "media-packager",
+      "multilingual-mp4",
+      "multilingual-mp4-test"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Listen to the action, then the mix",
+          "zh": "先听动作，再听混音",
+          "ja": "動作音を聴いてからミックスを聴く"
+        },
+        "body": {
+          "en": "Separate the tap, the paper flexing under the grip and the sleeve moving away. Start the contact sound at frame 84 and audition it one frame earlier and later. Keep dry takes, dialogue, ambience, effects and music stems. Listen again on the intended speakers.",
+          "zh": "把卡片轻触、握紧时的纸声和手离开时的衣袖声分开。以第 84 帧为纸声的初始对位点，试听早一帧和晚一帧的版本。保留干声、对白、环境、拟音和配乐分轨，用目标扬声器复听。",
+          "ja": "指が触れる音、つかんだときに紙がしなる音、袖が離れる音を分ける。接触音はフレーム 84 に合わせ、前後 1 フレームずつずらして聴き比べる。加工前のテイクと、台詞、環境音、効果音、音楽の各ステムを残す。想定するスピーカーでもう一度聴く。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Group languages by edit",
+          "zh": "按剪辑版本组织语言",
+          "ja": "編集が一致する言語をまとめる"
+        },
+        "body": {
+          "en": "Export full-length mixes from the same origin. Adapt each performance for natural speech and check caption reading time and line breaks. Verify the start, action cues and tail against the locked edit. Separate versions that need different graphics, lip animation or cutting.",
+          "zh": "各语种从同一起点导出全长混音。翻译时先让对白自然，再看字幕停留时间和换行。锁定画面后复核起点、动作点和片尾。画内文字、口型或剪辑变化时，把需要独立画面的版本分开。",
+          "ja": "同じ起点から全尺のミックスを書き出す。各言語で自然な話し方になるよう芝居を整え、字幕を読む時間と改行位置を確認する。確定した編集に合わせて先頭、動作のきっかけ、末尾を照合する。画面内の文字や図版、口の動き、カット割りが異なる版は分ける。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Preview the package and try switching tracks",
+          "zh": "预演封装，实际切轨",
+          "ja": "封入内容を確認し、トラックを切り替える"
+        },
+        "body": {
+          "en": "Choose each track and its default language explicitly. Read the plan before writing a new file. This separate demo needs FFmpeg and FFprobe. It uses two seconds of temporary test picture, two tones and two subtitle tracks. Try your actual delivery in the target player as a separate step.",
+          "zh": "查看封装器选项，显式选择音轨、字幕和默认语言。先读计划，再输出到新文件。下面的独立练习需要 FFmpeg 和 FFprobe，临时生成两秒测试图、两条测试音和两条字幕。完成后在目标播放器里另验自己的交付文件。",
+          "ja": "トラックと既定の言語を明示的に選ぶ。新しいファイルに書き出す前に処理予定を読む。別のデモには FFmpeg と FFprobe が必要。2 秒間の仮映像、2 種のテスト音、2 本の字幕トラックを使う。実際の納品物は対象プレーヤーで別途確認する。"
+        },
+        "code": "python3 -B tools/media-packager/media_packager.py --help\npython3 -B examples/media/demo.py"
+      }
+    ],
+    "entry": "examples/media/demo.py"
+  },
+  {
+    "id": "production-review",
+    "kind": "guide",
+    "type": "guide",
+    "title": {
+      "en": "10 · Anchor review notes to actions",
+      "zh": "10 · 把审片意见落到具体动作",
+      "ja": "10 · レビューの指摘を動作に結び付ける"
+    },
+    "summary": {
+      "en": "Watch at normal speed, then compare the problem span. Separate what changed, what to revise and what the reviewer accepts.",
+      "zh": "先原速看完整动作，再对照有问题的区间。记录可观察的差异、修改请求和接受范围。",
+      "ja": "等速で見てから、問題のある区間を比較する。変わった点、修正が必要な点、確認者が承認した点を分ける。"
+    },
+    "categories": [
+      "animation",
+      "post-production",
+      "quality-control",
+      "pipeline"
+    ],
+    "tags": [
+      "审片",
+      "版本对照",
+      "比对",
+      "批注",
+      "返修",
+      "review",
+      "comparison",
+      "feedback",
+      "approval"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "production-sound",
+      "production-qc",
+      "protect-keyframes",
+      "otio-roundtrip"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Match the same event in both versions",
+          "zh": "让两版对准同一事件",
+          "ja": "両方の版で同じ動作を合わせる"
+        },
+        "body": {
+          "en": "Watch the sequence, then a few seconds either side of the cut. Note each edit ID, shot ID, frame number and playback device. If a new pause shifts the action, align both versions at first contact. Replay from the start to compare pacing.",
+          "zh": "先看完整段落，再看剪接前后的几秒。记录两版的剪辑 ID、镜头 ID、帧号和播放设备。若新版延长了停顿，先把两版的触碰点对齐，再从头播放比较节奏。",
+          "ja": "シーケンスを通して見た後、カットの前後数秒を確認する。各版の編集 ID、ショット ID、フレーム番号、再生機器を記録する。間を追加して動作がずれたら、最初に触れる瞬間で両方の版をそろえる。テンポの比較では先頭から再生し直す。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Write a note someone can verify",
+          "zh": "把“有点假”写成可复验的意见",
+          "ja": "他の人が確かめられる指摘を書く"
+        },
+        "body": {
+          "en": "A sample note might read “In hands, edit frames 84 through 87, the card moves while a gap remains at the fingertip. Maintain contact until the grip and preserve the release pose at 96.” Attach matching frames or a short loop and identify the edges that should touch.",
+          "zh": "一条示例意见可以写成“在 hands 第 84 至 87 帧，卡已移动，指尖与卡边仍有缝。让接触保持到握稳，保留第 96 帧松手姿势。” 这里用的是剪辑帧号。另附对照帧或短循环，说明哪些边缘应重合。",
+          "ja": "記入例は「hands の編集フレーム 84 から 87 で、指先との間に隙間があるのにカードが動く。つかむまで接触を保ち、96 で手を離すポーズは維持する」。対応するフレームか短いループを添え、どの縁が触れるべきかを示す。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Look for collateral changes",
+          "zh": "核对连带影响",
+          "ja": "他の箇所への影響を探す"
+        },
+        "body": {
+          "en": "Recheck [66,108) and the protected frames on either side. Verify that direction from the preceding shot, existing sound cues and locked layers survived. Name the accepted version and scope. List languages and devices still awaiting review.",
+          "zh": "重看 [66,108) 以及受保护的前后帧。确认改动没有改变上一镜接出的方向、原来的声音点或未开放的图层。记录接受的版本与范围，未检查的语言和设备另列。",
+          "ja": "[66,108) と、その前後の保護対象フレームを再確認する。前のショットから続く動きの方向、既存の音のきっかけ、固定レイヤーが保たれているか確かめる。承認した版と範囲を明記し、まだ確認していない言語と機器を列挙する。"
+        },
+        "code": "python3 -B examples/production/check_cut.py examples/production/cut.json"
+      }
+    ],
+    "entry": "examples/production/handoff.json"
+  },
+  {
+    "id": "production-qc",
+    "kind": "guide",
+    "type": "guide",
+    "title": {
+      "en": "11 · Check the file, the player and the story",
+      "zh": "11 · 分开检查文件、播放和内容",
+      "ja": "11 · ファイル、再生環境、物語を確認する"
+    },
+    "summary": {
+      "en": "Inspect tracks and timing, decode the file and play it on the intended device. Record what each check covers and what remains open.",
+      "zh": "先核对轨道与时钟，再完整解码，最后实际播放。记录每次检查覆盖什么、漏了什么。",
+      "ja": "トラックとタイミングを調べ、ファイルをデコードし、想定する機器で再生する。各検査で確認できた範囲と残った項目を記録する。"
+    },
+    "categories": [
+      "quality-control",
+      "post-production",
+      "audio"
+    ],
+    "tags": [
+      "质检",
+      "解码",
+      "帧数",
+      "音画同步",
+      "时间戳",
+      "验收",
+      "QC",
+      "playback",
+      "sync",
+      "timestamps"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "production-review",
+      "production-archive",
+      "video-qc",
+      "media-packager",
+      "multilingual-mp4-test",
+      "ffprobe"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Write the expectations first",
+          "zh": "先写出预期值",
+          "ja": "先に期待値を書く"
+        },
+        "body": {
+          "en": "The planned exchange is 144 frames over six seconds. Each 78-frame render includes six handles, leaving 72 frames per shot in the edit. List intended dimensions, rate, color tags, languages, audio default, captions and chapters. Compare the delivery with that list.",
+          "zh": "递卡练习的成片目标是 144 帧、6 秒。每镜 78 帧的渲染素材各含 6 帧余量，剪辑只取每镜 72 帧。再列画幅、帧率、颜色标记、语言、默认音轨、字幕和章节，逐项比对交付文件。",
+          "ja": "手渡しの予定尺は 6 秒、144 フレーム。各ショットのレンダリングは余白 6 フレームを含む 78 フレームで、編集に使うのは各 72 フレーム。想定する画面寸法、フレームレート、色のタグ、言語、既定の音声、字幕、チャプターを列挙し、納品物と照合する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Match the check to the delivery",
+          "zh": "按交付方式选择检查",
+          "ja": "納品方法に検査を合わせる"
+        },
+        "body": {
+          "en": "Use --decode for picture and audio decoding and --timestamps to inspect packet timing. For a remux, use --compare against the original picture. For an intentional re-encode, evaluate the decoded result and expected visual differences. A null check result means the check did not run.",
+          "zh": "查看工具帮助。需要逐帧和声音解码时选 --decode，查时钟用 --timestamps。共用原画封装时用 --compare 比对原片。若主动转码，按计划核对解码结果和视觉差异。报告里的 null 表示相应项目未执行。",
+          "ja": "映像と音声のデコードには --decode、パケットの時刻の確認には --timestamps を使う。再多重化した場合は --compare で元の映像と比較する。意図的に再エンコードした場合はデコード結果と、想定した見え方の差を調べる。検査結果が null なら、その検査は実行されていない。"
+        },
+        "code": "python3 -B tools/video-qc/video_qc.py --help\npython3 avt show video-qc"
+      },
+      {
+        "heading": {
+          "en": "Verify actual playback",
+          "zh": "在实际播放器复查",
+          "ja": "実際に再生する"
+        },
+        "body": {
+          "en": "Open the delivery in a fresh player session. Test playback, pause, seek and every track switch. Sample the start, middle and last frame, then watch through. Check sound against action cues and look for obscured captions. Record player version, failure location and retest outcome.",
+          "zh": "从冷启动打开交付文件，试播、暂停、跳转和切换每条轨道。抽查片头、中段、尾帧，再完整通看。用动作点复核声音，检查字幕是否被遮住。把播放器版本、失败位置和复测结果写入验收记录。",
+          "ja": "プレーヤーを新たに起動して納品物を開く。再生、一時停止、シーク、全トラックの切り替えを試す。先頭、中間、最終フレームを抜き出して確認し、続いて全編を見る。動作と音のタイミングを照らし合わせ、字幕が隠れていないか調べる。プレーヤーのバージョン、問題の位置、再検査の結果を記録する。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "production-archive",
+    "kind": "guide",
+    "type": "guide",
+    "title": {
+      "en": "12 · Rehearse recovery before cleanup",
+      "zh": "12 · 从恢复演练倒推该留下什么",
+      "ja": "12 · 整理する前に復元を試す"
+    },
+    "summary": {
+      "en": "Restore one shot in a separate location. Use its actual dependencies to distinguish originals, irreplaceable work, rebuildable caches and uncertain items.",
+      "zh": "先在另一处恢复一个镜头。根据真实依赖区分原件、不可重建的工作、可重算缓存和待确认项。",
+      "ja": "一つのショットを別の場所に復元する。実際の依存関係をたどって、原本、代えの利かない作業結果、再生成できるキャッシュ、判断を保留するものを分ける。"
+    },
+    "categories": [
+      "pipeline",
+      "quality-control",
+      "rendering",
+      "simulation"
+    ],
+    "tags": [
+      "归档",
+      "清理",
+      "备份",
+      "恢复",
+      "去重",
+      "保存",
+      "archive",
+      "restore",
+      "cleanup",
+      "retention",
+      "backup"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "production-qc",
+      "production-report",
+      "asset-ledger",
+      "blender-shot-assembly"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Trace a delivery back to its sources",
+          "zh": "从成片反查到原件",
+          "ja": "納品物から元の素材へさかのぼる"
+        },
+        "body": {
+          "en": "Walk backward from retained deliveries, active work and agreed revisions. Include originals, permissions, hand edits, scenes, scripts, locked versions, color transforms, fonts, stems, subtitles and necessary restart states. Identify active writers and unknown sources separately.",
+          "zh": "从需要保留的成片、在制任务和约定版本反向查找输入。把原始素材、授权凭据、手改帧、工程、脚本、版本锁定、色彩配置、字体、声音分轨、字幕和必要断点列入清单。单列运行中的写入任务和未知来源。",
+          "ja": "保存する納品物、進行中の作業、合意した改訂版から逆にたどる。原本、許諾記録、手直し、シーン、スクリプト、固定したバージョン、色変換、フォント、ステム、字幕、再開に必要な状態を含める。書き込み中の処理と出所不明のファイルは別に記録する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Restore into an empty folder",
+          "zh": "在空目录里还原一次",
+          "ja": "空のフォルダーに復元する"
+        },
+        "body": {
+          "en": "Restore permitted inputs into an empty folder. Check digests and relative paths. Exclude the original workspace from search paths, reopen the scene and rebuild one action. Compare audio cues, contact frames and frame count. Log the date, recovery time, differences and missing items.",
+          "zh": "按清单复制或恢复允许使用的输入，检查摘要和相对路径。断开原工作目录的搜索路径，重开工程，重做一段动作并对比声音点、接触帧和帧数。保存演练日期、恢复耗时、差异及遗漏项。",
+          "ja": "利用が許可された入力を空のフォルダーに復元する。ダイジェストと相対パスを確認する。元の作業場所を検索パスから外し、シーンを開き直して一つの動作を再現する。音のきっかけ、接触フレーム、総フレーム数を比較する。日付、復元にかかった時間、差異、不足項目を記録する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Review candidates before removal",
+          "zh": "列候选，确认后再清理",
+          "ja": "削除候補を確認する"
+        },
+        "body": {
+          "en": "Check backup receipts and retention decisions before removing idle, rebuildable copies with no consumers. Verify aliases and permissions even for identical bytes. Retain unknown, unrestorable or prohibitively expensive work. Record the observed change in free space and reopen active work and retained versions.",
+          "zh": "核实备份回执和保留约定后，再处理无人引用、可重算且没有在写的副本。摘要相同也要检查别名和许可。保留来源不明、恢复失败或重建代价不可接受的内容。按实际可用空间变化记录结果，随后重开在制任务和保留版。",
+          "ja": "使用中でなく参照元もない再生成可能なコピーを削除する前に、バックアップの完了記録と保存方針を確認する。内容が同じでも別名での参照と利用許諾を確かめる。出所が不明なもの、復元できないもの、再作成の費用が大きすぎるものは残す。空き容量の実測差を記録し、作業中の版と保存版を開き直す。"
+        },
+        "code": "python3 -B tools/asset-ledger/asset_ledger.py examples/production/ledger.json --impact cut --json"
+      }
+    ],
+    "entry": "examples/production/ledger.json"
+  },
+  {
+    "id": "production-report",
+    "kind": "guide",
+    "type": "guide",
+    "title": {
+      "en": "13 · Publish a test others can reproduce",
+      "zh": "13 · 把实测写成别人能复现的报告",
+      "ja": "13 · 他の人が再現できるテストを公開する"
+    },
+    "summary": {
+      "en": "Preserve inputs, failure conditions and measurement methods. Separate reusable findings from a particular production’s approval.",
+      "zh": "保留失败条件、输入和测量方法。把可复用的结论与某部作品的内部验收分开。",
+      "ja": "入力、失敗が起こる条件、測定方法を残す。他の制作にも使える知見と、特定の作品での承認を区別する。"
+    },
+    "categories": [
+      "pipeline",
+      "quality-control"
+    ],
+    "tags": [
+      "实测",
+      "入库",
+      "脱敏",
+      "复现",
+      "失败报告",
+      "benchmark",
+      "reproducibility",
+      "evidence",
+      "privacy",
+      "failure"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "production-archive",
+      "raw-street-lamp",
+      "import-street-lamp",
+      "multilingual-mp4-test"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Label the evidence",
+          "zh": "先选证据类型",
+          "ja": "根拠の種類を示す"
+        },
+        "body": {
+          "en": "Distinguish research, official demos, community examples, local tests and production use. Preserve both a failed direct import and a successful conversion. Include versions, hardware, date, input specification, procedure, observations, limits and the smallest useful retest.",
+          "zh": "调研、官方演示、第三方实践、本地实测和生产验证分别标明。一次导入失败和一次转换后可用的结果都值得保留。注明软硬件版本、测试日期、输入规格、操作步骤、实际结果、限制和下次最小复测。",
+          "ja": "調査、公式デモ、コミュニティの作例、ローカルテスト、本制作での使用を区別する。直接読み込んで失敗した結果と、変換して成功した結果を両方残す。バージョン、機材、日付、入力仕様、手順、観察結果、限界、次に必要な最小限の再検査を記す。"
+        },
+        "code": "python3 avt search --kind benchmark --verdict fail\npython3 avt show multilingual-mp4-test"
+      },
+      {
+        "heading": {
+          "en": "Repeat with an input you can share",
+          "zh": "换成可公开的输入重跑",
+          "ja": "共有できる入力で繰り返す"
+        },
+        "body": {
+          "en": "Build an independent fixture that preserves the triggering conditions. Review logs, filenames, metadata, image edges and URLs. Remove account data, private paths, unreleased material and signed links. Where input cannot be shared, state the reproducibility limit and share only cleared observations.",
+          "zh": "改用独立的小样，保留触发问题的必要条件。检查日志、文件名、元数据、图片边缘和链接，去掉账户、私有路径、未公开片段与临时签名。无法公开输入时，写明复现限制，仅分享有权披露的观察。",
+          "ja": "現象が起きる条件を保った独立のテスト素材を作る。ログ、ファイル名、メタデータ、画像の端、URL を点検する。アカウント情報、私的なパス、未公開素材、署名付きリンクを除く。入力を共有できない場合は再現の限界を示し、公開できる観察結果だけを共有する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Check links and scope",
+          "zh": "检查关系与结论",
+          "ja": "リンクと適用範囲を確認する"
+        },
+        "body": {
+          "en": "Give the report its own ID and link the resources or tools actually used. Mark the result pass, conditional, fail or inconclusive. Ask someone else to repeat the steps. Check structure and references locally, then review provenance, credits and disclosure separately.",
+          "zh": "给报告独立 ID，关联实际用到的资源或工具，结论可选通过、附条件通过、失败或未定。请另一人按步骤复查。用本地命令检查引用和结构，再单独确认来源、署名和公开范围。",
+          "ja": "報告に固有の ID を付け、実際に使った素材やツールにリンクする。結果を合格、条件付き、不合格、判定保留のいずれかで示す。他の人にも同じ手順を試してもらう。手元で構造と参照先を確認し、出所、クレジット、公開の可否を別途確認する。"
+        },
+        "code": "python3 avt check\npython3 avt related media-packager --kind benchmark"
+      }
+    ]
+  }
+]

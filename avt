@@ -1,0 +1,11 @@
+#!/usr/bin/env python3
+"""Local entry point for Agent Video Toolkit."""
+import sys
+from pathlib import Path
+
+if __name__ == "__main__":
+    sys.dont_write_bytecode = True
+    root = Path(__file__).resolve().parent
+    sys.path.insert(0, str(root / "scripts"))
+    from avt_cli import main
+    sys.exit(main(root))

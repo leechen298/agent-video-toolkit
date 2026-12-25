@@ -1,0 +1,222 @@
+[
+  {
+    "id": "vdb-contact-test",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Grounding a smoke volume in 24 frames",
+      "zh": "让烟尘贴住地面 · 24 帧检查",
+      "ja": "煙のボリュームと地面の接触を 24 フレームで確認する"
+    },
+    "summary": {
+      "en": "Use a floor, a post and a short VDB sequence to isolate clipping, timing and emission issues.",
+      "zh": "用一块测试地面、一根立柱和一小段 VDB，把穿透、时间错位和发光问题分开排查。",
+      "ja": "床、支柱、短い VDB シーケンスを使い、めり込み、タイミング、発光の問題を切り分けます。"
+    },
+    "categories": [
+      "vfx",
+      "compositing",
+      "rendering",
+      "quality-control"
+    ],
+    "tags": [
+      "Blender",
+      "VDB",
+      "烟雾",
+      "尘土",
+      "火焰",
+      "体积",
+      "contact",
+      "alpha",
+      "emission",
+      "volume sequence"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Volume Properties",
+        "url": "https://docs.blender.org/manual/en/latest/modeling/volumes/properties.html?highlight=files"
+      },
+      {
+        "label": "Principled Volume",
+        "url": "https://docs.blender.org/manual/en/4.2/render/shader_nodes/shader/volume_principled.html"
+      },
+      {
+        "label": "CLI",
+        "url": "https://docs.blender.org/manual/en/5.0/advanced/command_line/arguments.html"
+      },
+      {
+        "label": "JangaFX",
+        "url": "https://jangafx.com/software/embergen/download/free-vdb-animations"
+      }
+    ],
+    "related": [
+      "jangafx-free-vdb",
+      "openvdb",
+      "blender",
+      "cycles-metal"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "1 · Build a reference",
+          "zh": "1 · 先设参照物",
+          "ja": "1 · 基準となるシーンを作る"
+        },
+        "body": {
+          "en": "Add a gray floor, a one-meter post, a side light and a camera aimed across the contact line to an empty Blender scene. Choose Cycles and 640 × 360. Prepare 24 consecutive numbered VDB files you can use and record their source rate.",
+          "zh": "在空白 Blender 场景添加灰色地面、1 米高的立柱、侧光和一台斜看接触线的相机。选 Cycles，预览分辨率 640 × 360。准备连续编号的 24 张自有或获许可的 VDB，记录源帧率。",
+          "ja": "空の Blender シーンに灰色の床、高さ 1 m の支柱、側面からの光、接地線を斜めから捉えるカメラを配置します。Cycles を選び、解像度を 640 × 360 にします。利用権のある連番の VDB ファイルを 24 個用意し、素材のフレームレートを記録します。"
+        }
+      },
+      {
+        "heading": {
+          "en": "2 · Check time before shading",
+          "zh": "2 · 先对时间，再接材质",
+          "ja": "2 · シェーディングの前に時間設定を合わせる"
+        },
+        "body": {
+          "en": "Match the source rate. Import the first volume file, enable Sequence and set Start to 1, Frames to 24 and Offset to 0. Check channel names in Grids. Connect Principled Volume to the material output’s Volume socket. Start with density alone.",
+          "zh": "让场景帧率与源一致。导入体积的首个文件，启用 Sequence，设开始帧 1、长度 24、偏移 0。用 Grids 核对实际通道名。将 Principled Volume 接到材质输出的 Volume，先只使用密度。",
+          "ja": "シーンのフレームレートを素材に合わせます。先頭のボリュームファイルを読み込み、Sequence を有効にして Start を 1、Frames を 24、Offset を 0 に設定します。Grids でチャンネル名を確認し、Principled Volume をマテリアル出力の Volume ソケットにつなぎます。まずは密度だけを使います。"
+        }
+      },
+      {
+        "heading": {
+          "en": "3 · Review motion",
+          "zh": "3 · 检查运动",
+          "ja": "3 · 動きを確認する"
+        },
+        "body": {
+          "en": "Align the volume base with the floor and place the post near the center of the frame. Save volume-test.blend and use a fresh output directory. Inspect frames 1, 12 and 24, then play the sequence at speed. Look for gaps under the plume and incorrect occlusion at the post.",
+          "zh": "把体积底部对齐地面，立柱穿过画面中段。保留一份检查场景 volume-test.blend。以空目录输出预览，先看第 1、12、24 帧，再原速播放。查看尘底与地面之间是否透光，立柱前后是否有正确遮挡。",
+          "ja": "ボリューム下端を床に合わせ、支柱を画面中央付近に置きます。volume-test.blend を保存し、新しいディレクトリに出力します。フレーム 1、12、24 を確認した後、通常速度で再生します。煙と床の間に隙間がないか、支柱の前後で正しく遮蔽されるかを確認します。"
+        },
+        "code": "blender -b volume-test.blend -E CYCLES -o //volume-review/frame_#### -F PNG -f 1..24"
+      },
+      {
+        "heading": {
+          "en": "4 · Restore one effect at a time",
+          "zh": "4 · 逐项加回效果",
+          "ja": "4 · 効果を一つずつ戻す"
+        },
+        "body": {
+          "en": "Test blackbody emission only after confirming the temperature field and units. Check whether velocity is expressed per second or per frame before adding motion blur. If the post should disturb the plume but leaves no wake, flag the interaction for local simulation and keep the clip as a control.",
+          "zh": "有温度通道且单位明确时再测试黑体发光。有速度通道时先确认其单位是每秒还是每帧，再试运动模糊。若立柱本应阻挡烟流却没有尾涡，记录为需局部重算，保留当前片段作对照。",
+          "ja": "温度フィールドとその単位を確認してから黒体放射を試します。モーションブラーを加える前に、速度が秒単位かフレーム単位かを確認してください。支柱で煙の流れが乱れるはずなのに後流が見えない場合は、その部分を局所シミュレーションの対象として記録し、現在のクリップを比較用に残します。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "flip-obstacle-test",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "FLIP obstacle test · contact before spray",
+      "zh": "水流绕障碍物 · 先查碰撞再做白水",
+      "ja": "FLIP の障害物テストで飛沫より先に接触を確認する"
+    },
+    "summary": {
+      "en": "Use a built-in liquid domain to send a pulse past a short pier. Check leakage before inspecting secondary particles.",
+      "zh": "用内建液体域试一股水绕过矮墩。先确认水不会穿过去，再比较二次粒子的位置。",
+      "ja": "標準の液体ドメインを使い、低い橋脚に向けて水を一度だけ流します。二次粒子を調べる前に、障害物から水が漏れていないか確認します。"
+    },
+    "categories": [
+      "simulation",
+      "vfx",
+      "quality-control"
+    ],
+    "tags": [
+      "Blender",
+      "FLIP",
+      "liquid",
+      "whitewater",
+      "碰撞",
+      "水花",
+      "绕流",
+      "粒子",
+      "白水",
+      "缓存"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Flow",
+        "url": "https://docs.blender.org/manual/en/latest/physics/fluid/type/flow.html?highlight=sampling+substeps"
+      },
+      {
+        "label": "Effector",
+        "url": "https://docs.blender.org/manual/en/latest/physics/fluid/type/effector.html"
+      },
+      {
+        "label": "Cache",
+        "url": "https://docs.blender.org/manual/en/5.3/physics/fluid/type/domain/cache.html"
+      },
+      {
+        "label": "Mesh",
+        "url": "https://docs.blender.org/manual/en/5.0/physics/fluid/type/domain/liquid/mesh.html"
+      },
+      {
+        "label": "Particles",
+        "url": "https://docs.blender.org/manual/en/5.0/physics/fluid/type/domain/liquid/particles.html"
+      }
+    ],
+    "related": [
+      "blender-fluid",
+      "blender-flip-fluids",
+      "houdini-flip",
+      "blender-ocean"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "1 · Set up a test tank",
+          "zh": "1 · 确定尺度",
+          "ja": "1 · テスト用の水槽を作る"
+        },
+        "body": {
+          "en": "Suggested starting values for a new Blender scene are meters, 24 fps and frames 1–48. Make a 4 × 2 × 2 m box centered at (0, 0, 1), with its base at zero. Apply scale. Choose Fluid → Domain → Liquid, select FLIP and enable border collisions on each face.",
+          "zh": "以下是试做起点。在新的 Blender 文件中用米为单位，帧率 24，范围 1 到 48。做一个 4 × 2 × 2 米的长方体域，中心在 (0, 0, 1)，底面高度为 0。应用缩放，设为 Fluid → Domain → Liquid，选择 FLIP，启用各面边界碰撞。",
+          "ja": "新規の Blender シーンで、単位はメートル、フレームレートは 24 fps、範囲はフレーム 1～48 を出発点とします。中心が (0, 0, 1)、底面の高さがゼロの 4 × 2 × 2 m の直方体を作り、スケールを適用します。Fluid → Domain → Liquid で FLIP を選択し、各面の境界衝突を有効にします。"
+        }
+      },
+      {
+        "heading": {
+          "en": "2 · Release one volume",
+          "zh": "2 · 只放水一次",
+          "ja": "2 · ひとまとまりの水を放出する"
+        },
+        "body": {
+          "en": "Inside the tank place a 0.9 × 1.6 × 1.2 m source centered at (−1.35, 0, 0.7). Apply scale, set Flow → Liquid → Geometry and check outward normals. Center a solid 0.5 × 0.5 × 1 m pier at (0, 0, 0.5) and set Effector → Collision.",
+          "zh": "在域内放一个 0.9 × 1.6 × 1.2 米的水源盒，中心在 (−1.35, 0, 0.7)。应用缩放并设为 Flow → Liquid → Geometry，确保法线朝外。将一个 0.5 × 0.5 × 1 米的实心墩放在 (0, 0, 0.5)，设为 Effector → Collision。",
+          "ja": "水槽内に中心が (−1.35, 0, 0.7) の 0.9 × 1.6 × 1.2 m の流体ソースを配置します。スケールを適用して Flow → Liquid → Geometry を設定し、法線が外向きか確認します。中心が (0, 0, 0.5) の 0.5 × 0.5 × 1 m の中実の橋脚を置き、Effector → Collision に設定します。"
+        }
+      },
+      {
+        "heading": {
+          "en": "3 · Bake in stages",
+          "zh": "3 · 分开烘焙",
+          "ja": "3 · 段階ごとにベイクする"
+        },
+        "body": {
+          "en": "Start with 64 resolution divisions and a fresh Modular cache directory. Enable Mesh and the intended particle types. Bake Data, then Bake Mesh. Note the first split and where water rejoins behind the pier. If flow crosses solid walls, inspect collision settings and mesh thickness before continuing.",
+          "zh": "先设 64 个分辨率分段，选择独立空缓存目录和 Modular 模式，启用 Mesh 和需要的二次粒子。运行 Bake Data 后再运行 Bake Mesh。检查水头分流的首帧和背面汇合的位置。若水穿过墩体，先检查碰撞和网格厚度。",
+          "ja": "解像度の分割数は 64 から始めます。Modular を選び、新しいキャッシュディレクトリを指定します。Mesh と使用する粒子の種類を有効にして、Bake Data、Bake Mesh の順に実行します。水流が最初に分かれるフレームと橋脚の裏で再び合流する位置を記録します。水が壁を通り抜ける場合は、先に衝突設定とメッシュの厚さを確認してください。"
+        }
+      },
+      {
+        "heading": {
+          "en": "4 · Check particles last",
+          "zh": "4 · 再查粒子",
+          "ja": "4 · 最後に粒子を調べる"
+        },
+        "body": {
+          "en": "Run Bake Particles and inspect spray, foam and bubbles separately. Trace spray back to the surface and check foam for clipping into the pier. Repeat at 96 divisions in a new cache and compare contact frame, recirculation, duration and bytes. This test assesses shot usability only.",
+          "zh": "运行 Bake Particles，将喷溅、泡沫和气泡依次隔离。检查离水飞溅是否来自水面，表层泡沫是否滑入墩体。另开缓存将分辨率提到 96，比较接触帧、回流位置、耗时与磁盘量。该试验只评估镜头可用性。",
+          "ja": "Bake Particles を実行し、飛沫、水面の泡、水中の気泡を分けて確認します。飛沫が水面から発生しているか、泡が橋脚にめり込んでいないかを調べます。新しいキャッシュで分割数を 96 に上げて再試行し、接触フレーム、循環流、所要時間、保存容量を比較します。このテストではショットに使えるかどうかだけを評価します。"
+        }
+      }
+    ]
+  }
+]

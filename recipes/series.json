@@ -1,0 +1,92 @@
+[
+  {
+    "id": "series-project",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Start an animated series",
+      "zh": "多集动画工程模板",
+      "ja": "シリーズアニメの制作テンプレート"
+    },
+    "summary": {
+      "en": "Create a blank first episode. Share originals across shots, keep cuts in the episode and rehearse recovery before retiring work.",
+      "zh": "创建空白首集。不同镜头共用原件，单集管理剪辑，在清理工作版前独立演练定稿恢复。",
+      "ja": "空の第 1 話を作成し、カット間で原本を共有します。編集は各話で管理し、作業版を整理する前に確定版の復元を試します。"
+    },
+    "categories": [
+      "pre-production",
+      "animation",
+      "pipeline",
+      "quality-control"
+    ],
+    "tags": [
+      "animation",
+      "multi-episode",
+      "template",
+      "series",
+      "continuity",
+      "asset management",
+      "recovery",
+      "多集动画",
+      "项目模板",
+      "镜头管理",
+      "定稿恢复",
+      "シリーズ",
+      "カット管理",
+      "テンプレート"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "production-start",
+      "production-research",
+      "production-dependencies",
+      "production-archive",
+      "asset-ledger",
+      "project-starter"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Begin with one shot",
+          "zh": "从一个镜头开始",
+          "ja": "最初のカットから始める"
+        },
+        "body": {
+          "en": "Download the blank ZIP in the series manual or use Python 3.11+ at the toolkit root. Check the brief, episode script and shot intent. The default shot has no assets, frame rate, output or approval.",
+          "zh": "从多集手册下载空白 ZIP，或在工具库根目录用 Python 3.11 以上版本创建。依次读创作简报、单集剧本和镜头意图。首镜未指定素材、帧率或成片，也没有验收记录。",
+          "ja": "ガイドから空の ZIP を入手するか、ツールキットのルートで Python 3.11 以降を使います。企画概要、各話の脚本、カットの狙いを順に確認します。最初のカットには素材、フレームレート、映像、承認記録がありません。"
+        },
+        "code": "python3 -B templates/new_project.py --layout series ../MySeries"
+      },
+      {
+        "heading": {
+          "en": "One episode, many locations",
+          "zh": "同一集可以跨场景",
+          "ja": "複数の場所を扱う"
+        },
+        "body": {
+          "en": "Work from the new project root. Keep one action together in a sequence even if the location changes. Give each camera view a shot. Record the next step and both joins. Add a new season or episode by changing the full ID.",
+          "zh": "从新项目根目录执行。段落按剧情组织，可以包含多个场景。每个连续视角建一个镜头，写明续做步骤和前后接点。更换完整编号可增建季或集。",
+          "ja": "作成したプロジェクトのルートで実行します。場所が変わっても一連の行動は同じシーケンスに置けます。連続した視点を一つのカットとし、次の作業と前後のつながりを記します。完全な ID を変えればシーズンや話も追加できます。"
+        },
+        "code": "python3 -B Tools/add_shot.py S01_EP001_SQ010_SH0020\npython3 -B Tools/check.py --json"
+      },
+      {
+        "heading": {
+          "en": "Preserve a version",
+          "zh": "保留定稿依据",
+          "ja": "確定版を保管する"
+        },
+        "body": {
+          "en": "Lock inputs by ID, version and digest. An approved release needs the recipe, editable files and a review record. Restore in isolation before adopting a new cut. Check the episode edit and active work separately. Review candidates need human judgment.",
+          "zh": "按 ID、版本和摘要固定输入。定稿要有配方、可编辑文件和审片记录。在独立目录恢复后再采用。另查单集剪辑和在跑任务，人工判断清理候选。",
+          "ja": "ID、版、ハッシュで入力を固定します。確定版には制作手順、編集可能なファイル、承認記録が必要です。別の場所で復元してから採用します。各話の編集と進行中の作業も確認し、整理候補は人が判断します。"
+        },
+        "code": "python3 -B Tools/check.py --require-outputs --json"
+      }
+    ],
+    "entry": "templates/series-project/README.md",
+    "command": "python3 -B templates/new_project.py --layout series ../MySeries"
+  }
+]

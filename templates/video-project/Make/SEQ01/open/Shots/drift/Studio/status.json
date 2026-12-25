@@ -1,0 +1,15 @@
+{
+  "id": "drift",
+  "kind": "shot",
+  "goal": "承接上镜速度，向右上角离场。 Carry the motion into the upper right.",
+  "feedback": [
+    "只试蓝纸，保持轨迹。 Try blue paper with the same path."
+  ],
+  "Processing": [
+    "v002"
+  ],
+  "Finished": [
+    "v001"
+  ],
+  "selected": "v001"
+}

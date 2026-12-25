@@ -1,0 +1,1636 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>ガイド · Agent Video Toolkit</title>
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./reader.css">
+  <script defer src="./reader.js"></script>
+<meta name="avt-review" content="96ba53ec6c3167f3a3456d0dffc46cac8eeee8bbbfc25f962b1bff6cb4b4635e">
+</head>
+<body>
+<a class="skip" href="#reading">本文へ移動</a>
+<header>
+  <div class="bar">
+    <a href="../index.html?lang=ja" class="brand" aria-label="Agent Video Toolkit"><img src="../assets/mark.svg" width="36" height="36" alt=""><span>Agent Video Toolkit</span></a>
+    <strong>ガイド</strong>
+    <nav class="languages" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#production">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#production">简体中文</a><span aria-current="page">日本語</span></nav>
+    <a class="back" href="../index.html?lang=ja"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>ライブラリ</a>
+  </div>
+</header>
+<div class="layout">
+  <details class="topics" open>
+    <summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></svg><b>ガイド一覧</b><span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <nav aria-label="ガイド一覧"><section><h2>はじめに</h2><a href="#production"><span aria-hidden="true">01</span>2 ショットで学ぶ映像制作</a>
+<a href="#first-animation"><span aria-hidden="true">02</span>初めてのアニメ制作</a>
+<a href="#project-starter"><span aria-hidden="true">03</span>テンプレートを選ぶ</a>
+<a href="#series-project"><span aria-hidden="true">04</span>シリーズを始める</a>
+<a href="#series-format"><span aria-hidden="true">05</span>カットの管理と復元</a>
+<a href="#cli"><span aria-hidden="true">06</span>コマンドライン検索</a></section>
+<section><h2>ツールの手引き</h2><a href="#asset-ledger"><span aria-hidden="true">07</span>素材台帳</a>
+<a href="#gltf-inspector"><span aria-hidden="true">08</span>glTF 検査</a>
+<a href="#render-queue"><span aria-hidden="true">09</span>レンダーキュー</a>
+<a href="#exr-check"><span aria-hidden="true">10</span>EXR チャンネル検査</a>
+<a href="#media-packager"><span aria-hidden="true">11</span>多言語パッケージ化</a>
+<a href="#video-qc"><span aria-hidden="true">12</span>映像の品質検査</a>
+<a href="#video-review"><span aria-hidden="true">13</span>映像レビュー</a>
+<a href="#test-report"><span aria-hidden="true">14</span>テスト報告の生成</a></section>
+<section><h2>開発と参加</h2><a href="#contribute"><span aria-hidden="true">15</span>参加方法</a>
+<a href="#architecture"><span aria-hidden="true">16</span>カタログの仕様</a>
+<a href="#adapters"><span aria-hidden="true">17</span>ツールの接続</a>
+<a href="#languages"><span aria-hidden="true">18</span>翻訳の確認</a>
+<a href="#implementation"><span aria-hidden="true">19</span>検証項目</a>
+<a href="#web"><span aria-hidden="true">20</span>ウェブ開発</a></section></nav>
+  </details>
+  <main id="reading" data-table="参照表"><article id="production">
+    <nav class="languages fallback" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#production">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#production">简体中文</a><span aria-current="page">日本語</span></nav>
+    <div class="eyebrow">はじめに<span>01 / 20</span></div>
+    <h1>2 ショットで学ぶ映像制作</h1>
+    <div class="prose"><p><a href="#project-starter">プロジェクトのひな形</a> では Python 3.11 以降でシリーズと短編の構成を選べます。帆船と凧の例ではそれぞれの復元を試せます。以下のカードを渡す練習では動作のタイミングを扱います。</p>
+<p><strong>音を消しても、受け手がカードをしっかりつかんでから渡し手が指を離すと分かりますか。</strong> 6 秒間の動作を題材に、制作計画、引き継ぎ、レビューを練習します。編集表と作業指示書を用意してあるので、映像をダウンロードする必要はありません。尺や役割分担は制作に合わせて変更できます。</p>
+<h2>カードを渡す動作を確認する</h2>
+<p>リポジトリのルートで次のコマンドを実行します。Python 3.10 以降の標準ライブラリだけで試せます。</p>
+<pre><code class="language-sh">python3 avt show production-start --lang ja
+python3 -B examples/production/check_cut.py examples/production/cut.json
+python3 -B examples/production/test_cut.py -v
+</code></pre>
+<p><a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/production/cut.json" data-checkout="examples/production/cut.json" target="_blank" rel="noopener noreferrer">編集表</a>では、引きの画から手元のアップに切り替えます。24 fps で全 144 フレーム、6 秒間です。各カットは 78 フレームをレンダリングし、編集に 72 フレームを使います。余白として引きの画の末尾と手元のアップの冒頭にそれぞれ 6 フレームを残します。</p>
+<table>
+<thead>
+<tr>
+<th>動作</th>
+<th style="text-align:right">編集上のフレーム</th>
+<th style="text-align:right"><code>hands</code> 内のフレーム</th>
+<th style="text-align:right">冒頭の余白を含む素材フレーム</th>
+<th style="text-align:right">48 kHz のサンプル位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>指先がカードに触れる</td>
+<td style="text-align:right">84</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">168000</td>
+</tr>
+<tr>
+<td>受け手がしっかりつかむ</td>
+<td style="text-align:right">88</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">22</td>
+<td style="text-align:right">176000</td>
+</tr>
+<tr>
+<td>渡し手が指を離す</td>
+<td style="text-align:right">96</td>
+<td style="text-align:right">24</td>
+<td style="text-align:right">30</td>
+<td style="text-align:right">192000</td>
+</tr>
+</tbody>
+</table>
+<p>フレーム番号とサンプル位置は 0 から数えます。区間には開始位置を含め、終了位置を含めません。<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/production/check_cut.py" data-checkout="examples/production/check_cut.py" target="_blank" rel="noopener noreferrer">チェック用スクリプト</a>の対象は、固定フレームレートで切れ目のない単一トラックの編集です。フレーム境界の絶対位置を最も近いサンプル位置に換算し、ちょうど中間なら切り上げます。ここで検証できるのは計画上のタイミングだけです。実際の動きと音は別途再生して確かめてください。</p>
+<p>編集表のコピーでエラーを試します。<code>hands</code> の <code>touch</code> を 71 に変更し、チェック用コマンドの最後の引数にコピーのパスを指定します。このカットは 72 から始まるため、範囲外のイベントとして検出されます。84 に戻してもう一度実行します。</p>
+<h2>変更の影響を追う</h2>
+<p><a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/production/handoff.json" data-checkout="examples/production/handoff.json" target="_blank" rel="noopener noreferrer">引き継ぎシート</a>を制作環境にコピーし、編集 ID とカット ID を変更します。担当者と確認者を決め、変更してよい範囲を明記します。この例で変更できるのは <code>[84,96)</code> の指のポーズだけです。フレーム 96 の指を離すポーズは維持します。<code>[66,108)</code> を通して再生し、2 カットのつながりを確認してから判定を記入します。小道具とポーズの仮の参照先は、実際に使う素材のバージョンに置き換えます。</p>
+<p>ディレクトリのファイル記述子と <code>O_NOFOLLOW</code> をサポートする POSIX 環境では、同じリポジトリで<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/tools/asset-ledger/manifest.schema.json" data-checkout="tools/asset-ledger/manifest.schema.json" target="_blank" rel="noopener noreferrer">素材台帳</a>も試せます。</p>
+<pre><code class="language-sh">python3 -B tools/asset-ledger/asset_ledger.py examples/production/ledger.json --impact grip-brief
+python3 -B tools/asset-ledger/asset_ledger.py examples/production/ledger.json --impact cut
+</code></pre>
+<p><a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/production/ledger.json" data-checkout="examples/production/ledger.json" target="_blank" rel="noopener noreferrer">台帳の例</a>では、編集表と引き継ぎシートだけを対象にバイト数と SHA-256 を照合します。これらを使う予定の 2 カットとレビュー版も登録してあります。<code>grip-brief</code> の変更は <code>hands</code> を経て <code>review</code> に影響します。<code>cut</code> を差し替えると <code>wide</code> にも影響します。権利を確認済みの範囲は練習用のテキストだけです。予定している制作作業は承認待ちです。</p>
+<p>素材や改訂版ごとに<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/production/source-review.json" data-checkout="examples/production/source-review.json" target="_blank" rel="noopener noreferrer">出所・利用条件の確認シート</a>を用意し、<code>asset_id</code> を台帳の <code>id</code> と一致させます。規約、用途、納品時に実際に記載したクレジットを記録します。同梱物でも利用条件が異なる場合は別の ID を付けます。未確認の用途は保留にします。このシートは任意で、台帳とは別に保存し、人が内容を確認します。</p>
+<p>実際の制作では、原本ごとに固定の ID を割り当て、入手元と利用条件へのリンクを分けて保存します。変換版やプロキシは生成元のバージョンにひも付けます。カット、キャッシュ、納品物の依存関係も記録し、新しい版はバイト数とダイジェストを確認してから参照先を固定します。内容が一致しても、ファイルを統合する前にすべての使用箇所と利用条件を確かめてください。制作中の台帳は公開ライブラリの外で管理します。</p>
+<h2>検討事項から章を選ぶ</h2>
+<p>オフラインサイトの制作ガイドは <code>production-start</code> から読み始めます。コマンドラインでは <code>python3 avt show</code> に下表の ID を続けます。既定は英語（<code>--lang en</code>）です。簡体字中国語は <code>--lang zh</code>、日本語は <code>--lang ja</code> を指定します。各章から前後の章や関連するツール・資料を参照できます。</p>
+<table>
+<thead>
+<tr>
+<th>手順</th>
+<th>ガイド ID</th>
+<th>レビューに用意するもの</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td><code>production-start</code></td>
+<td>観客が言葉で説明できる動作を一つ</td>
+</tr>
+<tr>
+<td>02</td>
+<td><code>production-clock</code></td>
+<td>編集表と、関係者で共有する動作のタイミング</td>
+</tr>
+<tr>
+<td>03</td>
+<td><code>production-research</code></td>
+<td>同じ条件で比較できる 2 件の試作、結果、代替案</td>
+</tr>
+<tr>
+<td>04</td>
+<td><code>production-assets</code></td>
+<td>入手元、用途、クレジット、読み込みの確認結果</td>
+</tr>
+<tr>
+<td>05</td>
+<td><code>production-dependencies</code></td>
+<td>原本、プロキシ、影響を受けるカットの一覧</td>
+</tr>
+<tr>
+<td>06</td>
+<td><code>production-team</code></td>
+<td>担当者、変更できる範囲、保護するフレーム</td>
+</tr>
+<tr>
+<td>07</td>
+<td><code>production-motion</code></td>
+<td>カットの切り替わりを含む無音のプレビュー</td>
+</tr>
+<tr>
+<td>08</td>
+<td><code>production-render</code></td>
+<td>負荷の高いフレーム、必要容量の見積もり、再開テストの結果</td>
+</tr>
+<tr>
+<td>09</td>
+<td><code>production-sound</code></td>
+<td>ステム、各言語のミックス、字幕の計画</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>production-review</code></td>
+<td>動作と編集バージョンを特定できる指摘</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>production-qc</code></td>
+<td>ファイル検査と実際の再生記録</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>production-archive</code></td>
+<td>復元したカットと確認済みの保管リスト</td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>production-report</code></td>
+<td>再現可能な結果、公開できる入力データ、適用範囲</td>
+</tr>
+</tbody>
+</table>
+<h2>エージェントからガイドを読む</h2>
+<pre><code class="language-sh">python3 avt search --kind guide --json
+python3 avt related production-dependencies --json
+python3 avt show production-qc --json
+</code></pre>
+<p>JSON には 3 言語のデータがすべて含まれます。ID ごとに根拠を読み、例示されたコマンドを実行してよいか、作業範囲と照らし合わせます。制作環境のパス、予算、承認記録はローカルで管理します。<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/media/demo.py" data-checkout="examples/media/demo.py" target="_blank" rel="noopener noreferrer">2 秒間のメディア多重化テスト</a>は FFmpeg と FFprobe を使い、一時フォルダでトラックの多重化とタイミングを確認します。6 秒間のカードの練習とは独立して実行します。</p>
+</div>
+    <nav class="neighbors">
+      
+      <a rel="next" href="#first-animation"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>次へ</span>初めてのアニメ制作</a>
+    </nav>
+  </article>
+<article id="first-animation">
+    <nav class="languages fallback" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#first-animation">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#first-animation">简体中文</a><span aria-current="page">日本語</span></nav>
+    <div class="eyebrow">はじめに<span>02 / 20</span></div>
+    <h1>初めてのアニメ制作</h1>
+    <div class="prose"><p>『<strong>屋根と紙飛行機</strong>』の冒頭 5 秒を作り、ブラウザーで 2 回見てみましょう。ネットにつながるパソコンとブラウザーがあれば始められます。プログラミング、Git、端末の知識は不要です。</p>
+<p>ツールキットでソフト、素材、手法、検証結果を調べ、テンプレートに作品を保存します。制作はチャットで Codex に頼み、物語や採用する版は自分で決めます。</p>
+<h2>0 · 初めて使う</h2>
+<p><strong>Codex を使っている</strong>　フォルダーを開ければ手順 1 へ。</p>
+<ol>
+<li><a href="https://learn.chatgpt.com/docs/app" target="_blank" rel="noopener noreferrer">ChatGPT デスクトップアプリ</a>の対応版をダウンロードし、開いて画面に従います。Windows は「設定 → システム → バージョン情報」、<a href="https://help.openai.com/en/articles/9275200-downloading-the-chatgpt-macos-app" target="_blank" rel="noopener noreferrer">Mac</a> は「この Mac について」で OS とチップを確認。<a href="https://learn.chatgpt.com/docs/linux/linux-app" target="_blank" rel="noopener noreferrer">Linux プレビュー版</a>は配布版と x64 / ARM64 を確認し、コマンドや権限が必要なら管理者に相談します。</li>
+<li>ChatGPT を開き、アカウントを作成またはログイン。サイドバーで <a href="https://learn.chatgpt.com/docs/quickstart" target="_blank" rel="noopener noreferrer">Codex を選択</a>します。API キーは不要です。見当たらなければ<a href="https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan" target="_blank" rel="noopener noreferrer">プランと権限</a>を確認するか管理者に相談します。</li>
+<li>「フォルダーを開く」の<a href="https://learn.chatgpt.com/docs/app/commands" target="_blank" rel="noopener noreferrer">ショートカット</a>は対応環境で Ctrl+O、Mac は ⌘O です。次の手順で場所を決め、必要な範囲だけ許可します。</li>
+</ol>
+<h2>1 · どちらか一方を選ぶ</h2>
+<h3>A · 空のプロジェクトだけで試す</h3>
+<ol>
+<li><code>series-project.zip</code> がなければサイトで「Codex でアニメを作る → プロジェクト設定 → 空のプロジェクトだけをダウンロードした → 空のシリーズ ZIP をダウンロード」を選びます。</li>
+<li>Windows は右クリックで「すべて展開」、Mac はダブルクリック、Linux は「展開」を選びます。<code>AGENTS.md</code>、<code>Make/</code>、<code>Materials/</code>、<code>Studio/</code> が並ぶフォルダーごとツールキットの外に移し、「<strong>屋根と紙飛行機</strong>」に改名します。<code>START-HERE.html</code> をダブルクリックするとオフラインで読めます。</li>
+<li>Codex で「<strong>屋根と紙飛行機</strong>」を開き、新規チャットに次の文を貼って送信。提案が届いたらここで続けます。</li>
+</ol>
+<blockquote>
+<p>ツールキット外の空のコピーか確認し、AGENTS.md と Studio/project.json を読み、空の作品名に「屋根と紙飛行機」と記入してください。別のプロジェクトは作らず、Python に頼らずソフトを調べ、オレンジの紙飛行機の登場を提案してください。導入、ダウンロード、レンダーは保留します。</p>
+</blockquote>
+<h3>B · ツールキット一式を使う</h3>
+<ol>
+<li><a href="https://github.com/leechen298/agent-video-toolkit" target="_blank" rel="noopener noreferrer">GitHub</a> で <a href="https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives" target="_blank" rel="noopener noreferrer">Code → Download ZIP</a> を選び、すべて展開します。<code>avt</code>、<code>templates/</code>、<code>docs/</code> が並ぶフォルダーの <code>docs/index.html</code> をダブルクリックし、言語メニューで日本語を選びます。</li>
+<li>ツールキット外に書き込める「<strong>自分のアニメ</strong>」を作り、Codex で開きます。「屋根と紙飛行機」は Codex に作成を頼みます。</li>
+<li>「Codex でアニメを作る → Codex を使っている → ツールキット一式がある → シリーズ」で作品名を「屋根と紙飛行機」にします。親フォルダーは空欄で現在地を使います。ツールキットの場所と物語の案は任意です。</li>
+<li>「<strong>依頼文をコピー</strong>」か「すべて選択」後に Ctrl+C（Mac は ⌘C）。サイトは文章を作るだけです。場所を確かめ、Codex の「自分のアニメ」のチャットに貼って送ります。Python がなければ手順 3 か A へ。同名の作品があれば別名にします。</li>
+<li>返信後は Codex で「<strong>自分のアニメ → 屋根と紙飛行機</strong>」を開き、新規チャットを開始。作品、素材、キャッシュ、出力はここに置き、ツールキットは読み取り専用にします。</li>
+</ol>
+<h2>2 · 最初のカットを動かす</h2>
+<p>「屋根と紙飛行機」で次の文を送ります。サイトの「試写と納品 → 最初の 5 秒」も使えます。</p>
+<blockquote>
+<p>AGENTS.md と初回カットの進捗、計画を読み、オレンジの紙飛行機が屋根をかすめ、降下してまた上昇する 5 秒の試写を作ってください。再生とリプレイができる単独のオフラインページを Make/S01/EP001/Sequences/SQ010/Shots/SH0010/Processing/v001/Previews/first-look.html に保存。空の試写フォルダーだけに書き込み、.gitkeep があれば残し、作品があれば中止。導入、ダウンロード、上書きはせず、再生を確認してリンクをください。</p>
+</blockquote>
+<p>リンクか <code>first-look.html</code> をブラウザーで開き、「再生」「リプレイ」で 2 回とも降下と上昇が見えれば成功です。動かなければ状況を伝え、このページのオフライン点検を頼みます。試写は依頼後に作るため ZIP に映像はありません。</p>
+<p><strong>修正前後を比べます。</strong></p>
+<blockquote>
+<p>2 秒目の降下を浅くし、最後の屋根の上で半秒長く見せてください。元の試写を残して別版を作り、指摘、版、次の作業を作品に記録してください。</p>
+</blockquote>
+<p><strong>翌日は</strong>同じ作品を Codex で開いて新規チャットへ。</p>
+<blockquote>
+<p>AGENTS.md、カットの Studio/status.json、計画と前回の記録を読み、直近の試写のリンクと中断点を示して、合意した次の作業だけ進めてください。</p>
+</blockquote>
+<h2>3 · 必要なソフトを用意する</h2>
+<p>企画と ZIP での試写に制作ソフトは不要です。インストーラーや大きなモデルは同梱していません。</p>
+<blockquote>
+<p>OS の機能でシステム、CPU、導入済みの版と通常のインストール先を調べ、必要なソフト、不足、入手先を教えてください。重複を避け、未承認のダウンロード、導入、更新は事前に相談し、導入後は試して版を作品に記録してください。</p>
+</blockquote>
+<p>自分で導入するか「確認した不足分だけ導入を手伝ってください」と頼みます。システムの許可は自分で判断し、配布ファイルはツールキット外に置きます。</p>
+<ul>
+<li><strong>作成・検査スクリプト</strong>には <a href="https://www.python.org/downloads/" target="_blank" rel="noopener noreferrer">Python 3.11 以上</a>。<a href="https://docs.python.org/3/using/windows.html" target="_blank" rel="noopener noreferrer">Windows</a> は Python インストールマネージャーを開いて導入し、実行環境も確認。<a href="https://docs.python.org/3/using/mac.html" target="_blank" rel="noopener noreferrer">Mac</a> は universal2、<a href="https://docs.python.org/3/using/unix.html" target="_blank" rel="noopener noreferrer">Linux</a> は配布元のパッケージを使います。OS 付属版を残し、版の確認と <code>Tools/check.py</code> の実行を頼みます。</li>
+<li><strong>3D 制作</strong>には <a href="https://www.blender.org/download/" target="_blank" rel="noopener noreferrer">Blender 安定版</a>。Windows は CPU に合うインストーラー、Mac は「アプリケーション」にドラッグ、Linux は展開。起動して版を確認します。Mac で見つからなければ<a href="https://docs.blender.org/manual/en/latest/advanced/command_line/launch/macos.html" target="_blank" rel="noopener noreferrer">アプリ内</a>の <code>/Applications/Blender.app/Contents/MacOS/Blender</code> を調べてもらいます。</li>
+<li><strong>動画の出力と検査</strong>は <a href="https://ffmpeg.org/download.html" target="_blank" rel="noopener noreferrer">FFmpeg 配布案内</a>から Linux パッケージか、Windows・Mac のプロセッサーに合う第三者配布版を選びます。FFmpeg と <a href="https://ffmpeg.org/ffprobe.html" target="_blank" rel="noopener noreferrer">ffprobe</a> を展開した場所を伝え、両方の版の確認、短い試験出力、長さとトラックの検査を頼みます。</li>
+</ul>
+<h2>4 · 試写から 1 話の完成へ</h2>
+<p><strong>本番前に結末とつなぎを確認します。</strong></p>
+<blockquote>
+<p>窓辺に着地する 2 カット目を追加し、計画を残して軽い試写でつなぎを見せてください。動きの承認後に本番動画を作り、カットごとに版を示してください。</p>
+</blockquote>
+<p><strong>本番を見てから</strong>版を確かめ、1 カットずつ承認します。</p>
+<blockquote>
+<p>今見た本番カットの版を承認します。編集可能な Build/ の手順、設定、素材とツールの版、確認記録、出力を保管してください。空の場所で復元し、採用前に結果と Finished/、登録の変更案を見せてください。作業版と以前の編集は残します。</p>
+</blockquote>
+<p>確認後に「検証済みの版だけを採用して登録、検査し、既存の編集は元の版に固定してください」と伝えます。テンプレートは準備と検査を支援し、採用と復元には作品ごとの作業が必要です。</p>
+<p><strong>全カット確定後</strong>に依頼します。</p>
+<blockquote>
+<p>Make/S01/EP001/Editing/ で確定カットを編集します。順番、版、編集専用素材、元の音声と字幕、ミックスと書き出し設定を保存してください。Make/S01/EP001/Delivery/ に 1 話分を新規出力し、再生と同期を確認してリンクをください。</p>
+</blockquote>
+<p><strong>Delivery</strong> の新作を最後まで見て、指定した音声と字幕を切り替えます。作品と納品物は別途バックアップします。</p>
+<h2>5 · 整理の前に復元を試す</h2>
+<blockquote>
+<p>原本を守り、新規フォルダーで確定手順、固定した入力とツール、編集記録だけを使って各カットと全編を復元してください。Processing/、旧出力、キャッシュは使わず、別の確認記録とハッシュ、画、音、字幕、時刻を照合し、再生して差と不足を示してください。</p>
+</blockquote>
+<p>検査だけで原画や録音は戻りません。<code>Materials/</code> の共有原本、<code>Studio/</code> の記録、各カットの <code>Finished/</code> の手順を保護します。編集内の参照も目で確認し、再生できても <code>Processing/</code> を空にしません。</p>
+<p>編集の確認が残っている話（<code>pending_edits</code>）を Codex に挙げてもらい、各話の音楽、せりふ、字幕、リンク先を一緒に確認します。未確認の話が一つでもあれば共有素材をすべて残します。結果は<a href="#series-format">各話の編集を確認する手順</a>に従って保存します。</p>
+<blockquote>
+<p>再生成を実証した未使用キャッシュだけを挙げてください。実行中の作業、全カット、編集、確定版、保管指定、バックアップ、復元結果を調べ、容量と理由を示してください。不明な項目は残し、別途許可するまで削除禁止です。</p>
+</blockquote>
+<p><strong>移動後</strong>はツールキットの新しい場所を確認し、作品内で再接続を頼みます。一式から作成した場合の連携情報 <code>Studio/toolkit.local.json</code> は共有から外します。ZIP は未接続でも使え、再接続しても固定した入力とツールは変わりません。</p>
+<p><strong>次の作品</strong>は手順 1 で新しい名前の空のコピーから始めます。</p>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#production"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>前へ</span>2 ショットで学ぶ映像制作</a>
+      <a rel="next" href="#project-starter"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>次へ</span>テンプレートを選ぶ</a>
+    </nav>
+  </article>
+<article id="project-starter">
+    <nav class="languages fallback" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#project-starter">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#project-starter">简体中文</a><span aria-current="page">日本語</span></nav>
+    <div class="eyebrow">はじめに<span>03 / 20</span></div>
+    <h1>テンプレートを選ぶ</h1>
+    <div class="prose"><p>ツールキットのルートで Python 3.11 以降を使い、どちらかを選びます。シリーズやパイロット版は <strong>series</strong>、短編の練習は <strong>compact</strong> を指定します。作成先は新しいディレクトリにしてください。既存のコマンドとの互換性のため <code>--layout</code> を省略すると簡易構成になります。</p>
+<h2>シリーズを始める</h2>
+<pre><code class="language-sh">python3 -B templates/new_project.py --layout series ../MySeries
+(cd ../MySeries &amp;&amp; python3 -B Tools/check.py --json)
+</code></pre>
+<p>コピー内の<a href="#series-project">シリーズ制作ガイド</a>を読みます。最初は空のカットが一つ登録されています。シーズン、話、シーケンスに意図を書き、編集と納品は各話で、作業版と確定版は各カットで管理します。隠しファイルを含む <code>templates/series-project/</code> 全体のコピーでも開始できます。</p>
+<h2>本番の外で復元を試す</h2>
+<pre><code class="language-sh">python3 -B templates/series_demo.py --json
+</code></pre>
+<p>帆船の二つのカットは同じパレットを使います。一時プロジェクトを作成し、確定版を取り出して別の場所で再構築します。<a href="#series-format">復元手順</a>も参照してください。二つのカットを見るには未作成のディレクトリを指定して <code>--preview ../SailboatPreview</code> を追加します。</p>
+<h2>短編の練習用の凧</h2>
+<p>以下は<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/video-project/README.md" data-checkout="templates/video-project/README.md" target="_blank" rel="noopener noreferrer">短編の例</a>です。このセグメントとショットの構成は短編向けです。</p>
+<h3>一つの変更の影響を追う</h3>
+<p>赤い紙の凧が舞い上がり、夕焼けの空を滑空します。制作者は 2 番目のショットで青い紙を試しています。共用素材を差し替える前に、どの確定版が引き続き赤い紙を使うかを調べます。以下のコマンドは読み取り専用です。</p>
+<pre><code class="language-sh">python3 -B templates/video-project/Tools/check.py
+python3 -B templates/video-project/Tools/check.py --cache-report
+python3 -B templates/video-project/Tools/kite_v1.py Make/SEQ01/open/Finished/v001
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>保持する参照先</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sky-v1</code></td>
+<td>両ショットの確定版と作業中の改訂版</td>
+</tr>
+<tr>
+<td><code>red-v1</code></td>
+<td>両ショットの確定版</td>
+</tr>
+<tr>
+<td><code>blue-v1</code></td>
+<td>2 番目のショットの改訂版だけ</td>
+</tr>
+<tr>
+<td><code>gold-v1</code></td>
+<td>使用中のショットがなくても<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/video-project/Archive/holds.json" data-checkout="templates/video-project/Archive/holds.json" target="_blank" rel="noopener noreferrer">アーカイブの記録</a>により保持</td>
+</tr>
+</tbody>
+</table>
+<p>最後のコマンドは元の RGB 画像を 24 fps で 96 フレーム再計算し、ハッシュ値を<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/video-project/Make/SEQ01/open/Finished/v001/manifest.json" data-checkout="templates/video-project/Make/SEQ01/open/Finished/v001/manifest.json" target="_blank" rel="noopener noreferrer">確定版のマニフェスト</a>と照合します。<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/benchmarks/starter.json" data-checkout="benchmarks/starter.json" target="_blank" rel="noopener noreferrer">実測記録</a>には映像の出力テストもあります。MP4 を作成するときは、別の場所にコピーしたサンプルで動画の手順に従ってください。libx264 対応の FFmpeg が必要です。</p>
+<h3>確定時に残すファイルを確認する</h3>
+<pre><code class="language-sh">python3 -B templates/video-project/Tools/stage_release.py Make/SEQ01/open/Shots/drift/Processing/v002
+</code></pre>
+<p>青い紙の版を確定する場合のファイル一覧が表示されます。承認済みの編集は赤い紙の版を参照したままです。一覧は直接の依存関係だけを示します。原本を退役させる前に、ファイル内の参照、許諾、実行中の処理、アーカイブでの保持指定を調べてください。キャッシュの報告はファイル数と論理バイト数を集計するだけです。</p>
+<h3>空の短編を作る</h3>
+<p>まだ存在しないディレクトリを選びます。次のコマンドはツール集の隣に新しいフォルダーを作成し、そこへ移動して初期記録を調べます。既存の出力先は拒否されます。</p>
+<pre><code class="language-sh">python3 -B templates/new_project.py --layout compact ../MyFilm
+cd ../MyFilm
+python3 -B Tools/check.py
+</code></pre>
+<ol>
+<li>生成された <code>AGENTS.md</code> を読みます。最初のショットの <code>Studio/status.json</code> に動作、対象の観客、画角、尺、承認条件を記録します。</li>
+<li><code>Processing/v001/</code> の <code>Research/</code> に出所、<code>Plans/</code> に候補、<code>Build/</code> に採用した手順を保存します。作業前に仮のタイムラインを更新します。</li>
+<li><code>Studio/assets.json</code> で原本に ID を付け、<code>Studio/tools.json</code> にソフトウェアを登録します。版ごとに実際の入力を固定します。公開資料の ID、利用許諾の記録、ローカルの保存場所は区別します。</li>
+<li>変更を試す間も承認済みの版を残します。<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/video-project/FORMAT.md" data-checkout="templates/video-project/FORMAT.md" target="_blank" rel="noopener noreferrer">マニフェストの項目</a>を確認し、整理する前にもう一度復元を試します。</li>
+</ol>
+<p>引き継ぎには<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/START.md" data-checkout="templates/START.md" target="_blank" rel="noopener noreferrer">最初のショットのチェックリスト</a>と<a href="#asset-ledger">素材台帳</a>を使えます。</p>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#first-animation"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>前へ</span>初めてのアニメ制作</a>
+      <a rel="next" href="#series-project"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>次へ</span>シリーズを始める</a>
+    </nav>
+  </article>
+<article id="series-project">
+    <nav class="languages fallback" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#series-project">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#series-project">简体中文</a><span aria-current="page">日本語</span></nav>
+    <div class="eyebrow">はじめに<span>04 / 20</span></div>
+    <h1>シリーズを始める</h1>
+    <div class="series-download">
+      <a href="../downloads/series-project.zip" download="series-project.zip" aria-describedby="series-unpack">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span>テンプレートをダウンロード</span> <small>ZIP</small>
+      </a>
+      <p id="series-unpack">ZIP を展開し、フォルダー内の <code>README.ja.md</code> を開きます。</p>
+    </div>
+    <div class="prose"><p>**<a href="#first-animation">Codex で 5 秒の試写を作る</a>**を読むか、コピー内の <code>START-HERE.html</code> をダブルクリックします。新しいパソコンでのソフトの準備から、修正、納品、復元まで案内します。</p>
+<p>空の ZIP を使う場合は、展開して名前を変えた作品フォルダーを Codex で直接開きます。一式から始めるときは、隠しファイルを含む<strong>空のフォルダー全体</strong>をコピーするか、<code>--layout series</code> を使います。ツールキット外の自分の作品で<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Design/Brief.md" data-checkout="templates/series-project/Design/Brief.md" target="_blank" rel="noopener noreferrer">企画概要</a>と<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Make/S01/EP001/Studio/script.md" data-checkout="templates/series-project/Make/S01/EP001/Studio/script.md" target="_blank" rel="noopener noreferrer">第 1 話の脚本</a>を記入します。最初のカットは計画中で、確定版はまだありません。</p>
+<h2>ツールキットとの連携は任意</h2>
+<p>一式の作成ツールは、保存場所とカタログの照合用ダイジェストを <code>Studio/toolkit.local.json</code> に記録します。Git の対象外です。コピーを共有する際も除きます。空の ZIP は未接続です。移動後は Codex に新しい場所と版の確認、再接続を頼めます。検索は読み取り専用で、接続なしでも制作できます。再接続しても固定した入力やツールは変わりません。</p>
+<p>Python 3.11 以上で、作品内から <code>python3 -B Tools/toolkit.py status</code> を実行して確認します。<code>status</code> を <code>link &quot;PATH&quot;</code> に替えると <code>avt</code> のあるツールキット一式のフォルダーに接続または再接続できます。<code>search TERM</code> で検索、<code>show ID</code> で項目を表示、<code>unlink</code> でローカルの連携だけを解除します。PATH、TERM、ID は実際の場所、検索語、項目 ID に置き換えます。</p>
+<h2>コピーを確認する</h2>
+<p>Python 3.11 以降を使い、コピーしたプロジェクトのルートで実行します。<code>AGENTS.md</code> を確認し、<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Studio/project.json" data-checkout="templates/series-project/Studio/project.json" target="_blank" rel="noopener noreferrer">プロジェクト登録表</a>に作品名を記入します。追加パッケージやツール集への接続は不要です。</p>
+<pre><code class="language-sh">python3 -B Tools/check.py
+python3 -B Tools/check.py --json
+</code></pre>
+<p>JSON の <code>incomplete</code> と <code>versions.Finished</code> を確認します。最初は計画中のカットが一つです。引き渡し前に <code>python3 -B Tools/check.py --require-outputs</code> で登録済みの出力を確認します。レビューと復元テストは別に行います。</p>
+<h2>各階層の役割</h2>
+<table>
+<thead>
+<tr>
+<th>階層</th>
+<th>管理する内容</th>
+<th>参照先</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>作品</td>
+<td>物語、画作り、素材、ツールの版</td>
+<td><a href="https://github.com/leechen298/agent-video-toolkit/tree/main/templates/series-project/Design" data-checkout="templates/series-project/Design" target="_blank" rel="noopener noreferrer">企画</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Materials/AGENTS.md" data-checkout="templates/series-project/Materials/AGENTS.md" target="_blank" rel="noopener noreferrer">素材</a> · <a href="https://github.com/leechen298/agent-video-toolkit/tree/main/templates/series-project/Studio" data-checkout="templates/series-project/Studio" target="_blank" rel="noopener noreferrer">登録表</a></td>
+</tr>
+<tr>
+<td>シーズン</td>
+<td>全体の展開と話をまたぐつながり</td>
+<td><a href="https://github.com/leechen298/agent-video-toolkit/tree/main/templates/series-project/Make/S01" data-checkout="templates/series-project/Make/S01" target="_blank" rel="noopener noreferrer">S01</a> · <a href="https://github.com/leechen298/agent-video-toolkit/tree/main/templates/series-project/Make/S01/Studio" data-checkout="templates/series-project/Make/S01/Studio" target="_blank" rel="noopener noreferrer">制作メモ</a></td>
+</tr>
+<tr>
+<td>話</td>
+<td>脚本、絵コンテ、制作、つながり、編集と納品</td>
+<td><a href="https://github.com/leechen298/agent-video-toolkit/tree/main/templates/series-project/Make/S01/EP001" data-checkout="templates/series-project/Make/S01/EP001" target="_blank" rel="noopener noreferrer">EP001</a> · <a href="https://github.com/leechen298/agent-video-toolkit/tree/main/templates/series-project/Make/S01/EP001/Studio" data-checkout="templates/series-project/Make/S01/EP001/Studio" target="_blank" rel="noopener noreferrer">制作メモ</a> · <a href="https://github.com/leechen298/agent-video-toolkit/tree/main/templates/series-project/Make/S01/EP001/Editing" data-checkout="templates/series-project/Make/S01/EP001/Editing" target="_blank" rel="noopener noreferrer">編集</a> · <a href="https://github.com/leechen298/agent-video-toolkit/tree/main/templates/series-project/Make/S01/EP001/Delivery" data-checkout="templates/series-project/Make/S01/EP001/Delivery" target="_blank" rel="noopener noreferrer">納品</a></td>
+</tr>
+<tr>
+<td>シーケンス</td>
+<td>複数の場面にまたがることもある一連の出来事</td>
+<td><a href="https://github.com/leechen298/agent-video-toolkit/tree/main/templates/series-project/Make/S01/EP001/Sequences/SQ010" data-checkout="templates/series-project/Make/S01/EP001/Sequences/SQ010" target="_blank" rel="noopener noreferrer">SQ010</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Make/S01/EP001/Sequences/SQ010/Studio/layout.md" data-checkout="templates/series-project/Make/S01/EP001/Sequences/SQ010/Studio/layout.md" target="_blank" rel="noopener noreferrer">レイアウト</a></td>
+</tr>
+<tr>
+<td>カット</td>
+<td>ひと続きの画、狙い、前後とのつながり</td>
+<td><a href="https://github.com/leechen298/agent-video-toolkit/tree/main/templates/series-project/Make/S01/EP001/Sequences/SQ010/Shots/SH0010" data-checkout="templates/series-project/Make/S01/EP001/Sequences/SQ010/Shots/SH0010" target="_blank" rel="noopener noreferrer">SH0010</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Make/S01/EP001/Sequences/SQ010/Shots/SH0010/Studio/brief.md" data-checkout="templates/series-project/Make/S01/EP001/Sequences/SQ010/Shots/SH0010/Studio/brief.md" target="_blank" rel="noopener noreferrer">狙い</a></td>
+</tr>
+</tbody>
+</table>
+<p>上位の規則を引き継ぎ、各階層の <code>AGENTS.md</code> に例外を、<code>README.md</code> に意図と確認点を、<code>Studio/status.json</code> に進捗を記録します。空欄に追加の指示はありません。各話の <code>Editing/</code> に編集データ、タイムライン、音声、字幕、色調整をまとめます。<a href="https://github.com/leechen298/agent-video-toolkit/tree/main/templates/series-project/Make/S01/EP001/Sequences/SQ010/Shots/SH0010/Processing/v001" data-checkout="templates/series-project/Make/S01/EP001/Sequences/SQ010/Shots/SH0010/Processing/v001" target="_blank" rel="noopener noreferrer">作業版</a>と<a href="https://github.com/leechen298/agent-video-toolkit/tree/main/templates/series-project/Make/S01/EP001/Sequences/SQ010/Shots/SH0010/Finished" data-checkout="templates/series-project/Make/S01/EP001/Sequences/SQ010/Shots/SH0010/Finished" target="_blank" rel="noopener noreferrer">確定版</a>はカットだけに置きます。</p>
+<h2>カットと次の話を追加する</h2>
+<p>最初のコマンドは第 1 話の 2 カット目を、次のコマンドは第 2 話とその最初のシーケンス、カットを作ります。コピー内で必要なものだけを一度実行します。完全な ID を使うので別の話で同じカット番号を使えます。既存のカットは上書きしません。</p>
+<pre><code class="language-sh">python3 -B Tools/add_shot.py S01_EP001_SQ010_SH0020
+python3 -B Tools/add_shot.py S01_EP002_SQ010_SH0010
+python3 -B Tools/check.py
+</code></pre>
+<p>カット追加が中断して <code>Studio/.add_shot.pending</code> が残った場合は、まず書き込み中の処理を確認します。保留中の一覧と <code>Studio/project.json</code>、実際のフォルダーを照合してから手動で解決し、使用中の登録表を上書きしないでください。</p>
+<h2>開始、再開、引き継ぎ</h2>
+<ol>
+<li><strong>初回</strong>は<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Rules/Production.md" data-checkout="templates/series-project/Rules/Production.md" target="_blank" rel="noopener noreferrer">話とシーケンス</a>を読み、既存の方法、素材、制約を<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Rules/Research.md" data-checkout="templates/series-project/Rules/Research.md" target="_blank" rel="noopener noreferrer">調査</a>します。<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Rules/ShotPlanning.md" data-checkout="templates/series-project/Rules/ShotPlanning.md" target="_blank" rel="noopener noreferrer">カット計画</a>を作り、短い比較試験の後、前後のつながりを含む低負荷の全尺プレビューを見ます。</li>
+<li><strong>再開時</strong>は状態、計画、直近の確認点から続け、新しい課題だけを調べます。確定版を変える場合は<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Rules/Revision.md" data-checkout="templates/series-project/Rules/Revision.md" target="_blank" rel="noopener noreferrer">新しい作業版</a>を作ります。</li>
+<li><strong>レビュー</strong>では実際の映像に対して<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Rules/Review.md" data-checkout="templates/series-project/Rules/Review.md" target="_blank" rel="noopener noreferrer">フレーム番号付きの記録</a>を残します。採用手順、依存関係、承認記録、選定した納品物をそろえ、<a href="#series-format">マニフェストと復元の手順</a>を確認してから採用します。</li>
+<li><strong>整理前</strong>に<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Archive/README.md" data-checkout="templates/series-project/Archive/README.md" target="_blank" rel="noopener noreferrer">保管指定</a>、共有素材、実行中の作業、<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Rules/Storage.md" data-checkout="templates/series-project/Rules/Storage.md" target="_blank" rel="noopener noreferrer">保管規則</a>を確認します。ツールによる検査は削除許可になりません。Git ではレンダー出力が無視されるため、納品物を別途バックアップします。</li>
+</ol>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#project-starter"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>前へ</span>テンプレートを選ぶ</a>
+      <a rel="next" href="#series-format"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>次へ</span>カットの管理と復元</a>
+    </nav>
+  </article>
+<article id="series-format">
+    <nav class="languages fallback" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#series-format">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#series-format">简体中文</a><span aria-current="page">日本語</span></nav>
+    <div class="eyebrow">はじめに<span>05 / 20</span></div>
+    <h1>カットの管理と復元</h1>
+    <div class="prose"><p><a href="#series-project">はじめに</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Rules/Production.md" data-checkout="templates/series-project/Rules/Production.md" target="_blank" rel="noopener noreferrer">制作規則</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Materials/AGENTS.md" data-checkout="templates/series-project/Materials/AGENTS.md" target="_blank" rel="noopener noreferrer">素材登録</a></p>
+<h2>入力を固定する</h2>
+<p>JSON は UTF-8、パスはプロジェクト直下からの相対パスで <code>/</code> 区切りとします。通常ファイルの実際のバイト列から小文字の SHA-256 を求めます。変更時は別の ID とパスで新しい版を登録し、作業中の参照を更新します。確定版が使う旧版は残します。</p>
+<p>機械処理用の ID は <code>[A-Za-z0-9][A-Za-z0-9._-]*</code> に従います。作品名や説明は制作時の言語で書けます。出力時に素材、カットの版、編集の ID が重ならないよう、最初の空の素材は <code>sky-v1</code>、修正版は <code>sky-v2</code> のように分けます。</p>
+<ol>
+<li>
+<p><a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Studio/assets.json" data-checkout="templates/series-project/Studio/assets.json" target="_blank" rel="noopener noreferrer">Studio/assets.json</a> は配列です。各項目に <code>id</code>、文字列の <code>version</code>、<code>Materials/&lt;分類&gt;/&lt;版のフォルダー&gt;/</code> 配下の <code>path</code>、<code>bytes</code>、<code>sha256</code>、<code>kind</code>、<code>depends_on</code> を記入します。原本 <code>original</code> の依存先は空配列、派生物 <code>derived</code> は直接の入力 ID の一覧です。<code>source</code> と <code>rights</code> はそれぞれ確認後に <code>status</code> を <code>reviewed</code> にし、根拠を <code>note</code> に記します。再構築できた場合のみ <code>rebuildable: true</code> とします。</p>
+</li>
+<li>
+<p><a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Studio/tools.json" data-checkout="templates/series-project/Studio/tools.json" target="_blank" rel="noopener noreferrer">Studio/tools.json</a> はツール ID をキーとし、<code>id</code>、<code>version</code>、<code>path</code>、<code>sha256</code>、<code>helpers</code>（パスとハッシュの対応）、<code>environment</code>（実行環境の版を記した空でないオブジェクト）、<code>command</code>（人が確認する記録）を登録します。信頼できるスクリプトと補助ファイルは <code>Tools/</code> に置きます。外部ソフトの導入手順は別途残し、自動インストールは行いません。</p>
+</li>
+<li>
+<p><code>Processing/v001/</code> 内の <code>tools.json</code> に使用したツールの全項目を ID ごとに写します。<code>assets.json</code> には必要な素材とすべての上流入力について、ID ごとに <code>version</code>、<code>path</code>、<code>sha256</code>、<code>depends_on</code> をそのまま記入します。準備完了にはツールと素材が各一つ以上必要です。</p>
+</li>
+</ol>
+<h2>計画からレビューまで</h2>
+<p><code>Build/</code> には採用した手順、パラメーター、編集可能なソースだけを入れ、試作、ログ、キャッシュは外に置きます。<code>manifest.json</code> に正の <code>frames</code>、分子と分母の組 <code>fps</code>、幅と高さの組 <code>size</code>、空配列 <code>children</code> と、選定した <code>Output/</code> 内のファイルを指す <code>output</code> を設定します。<code>Build/recipe.json</code> の <code>decision</code>、<code>steps</code>、<code>acceptance</code> を記入後に <code>state</code> を <code>ready</code> にします。</p>
+<pre><code class="language-sh">shot=Make/S01/EP001/Sequences/SQ010/Shots/SH0010
+draft=$shot/Processing/v001
+python3 -B Tools/check.py --locks &quot;$draft&quot;
+</code></pre>
+<p>実際の承認後に作業版内で <code>Reports/release.json</code> を作成します。返された <code>locks</code> オブジェクトをそのまま使い、<code>review</code> は <code>approved</code>、<code>approval_ref</code> は承認記録の参照先とします。<code>outputs</code> には承認済みの <code>Output/...</code> とハッシュの対応のみを入れます。承認記録は別途保存してください。ハッシュの一致と人による承認は別々に確認します。</p>
+<h2>復元を試す</h2>
+<p>最初にファイル一覧を確認し、信頼できる <code>report_sha256</code> を復元先の外に保管します。同じシェルで次のコマンドを実行します。復元先は<strong>未作成の兄弟ディレクトリ</strong>にします。<code>Review</code> が既にある場合は名前を変えてください。</p>
+<pre><code class="language-sh">python3 -B Tools/stage_release.py &quot;$draft&quot;
+python3 -B Tools/stage_release.py &quot;$draft&quot; --to ../Review
+(cd ../Review &amp;&amp; python3 -B Tools/verify_release.py &quot;$shot/Finished/v001&quot;)
+</code></pre>
+<p>別に保管したハッシュを <code>--report-sha256</code> の後に渡すと照合できます。再構築には出力を含まない隔離コピーを別に用意します。<code>--inputs-only</code> で入力を検証し、コードと環境を確認した上で、取り出したファイルだけを使って確定版の手順で再構築します。再度完全な検証と再生確認を行い、差異は元の記録を変えずに調べます。</p>
+<p>復元先はカットごとに分け、メモ、ログ、ハッシュは別の場所に置きます。<code>.DS_Store</code> を含む未登録ファイルがあると検証は失敗します。<code>--inputs-only</code> は出力ファイルやディレクトリの欠落を許しますが、残っている出力の照合は行います。再構築時には不足した出力先を作成し、既存ファイルの上書きを防ぎます。</p>
+<h2>採用と保管</h2>
+<p>採用後は検証した <code>Finished/v001/</code> のみを対象カットに置き、既存の版を上書きしません。カットの <code>Studio/status.json</code> の <code>Finished</code> 配列に <code>v001</code> を追加し、選択した場合は <code>selected</code> に指定します。作業版が残っている間は登録も残します。各話の編集ではカットの版を指定します。次は <code>Editing/timeline.json</code> の <code>tracks</code> 配列に置くトラックの例です。</p>
+<pre><code class="language-json">{&quot;id&quot;:&quot;picture&quot;,&quot;clips&quot;:[{&quot;unit&quot;:&quot;S01_EP001_SQ010_SH0010&quot;,&quot;version&quot;:&quot;v001&quot;}]}
+</code></pre>
+<pre><code class="language-sh">python3 -B Tools/check.py --json
+python3 -B Tools/check.py --require-outputs --json
+python3 -B Tools/check.py --cache-report
+</code></pre>
+<p><code>ok</code> が真でも <code>incomplete</code> を確認します。通常の検査は復元のために出力の欠落を許容します。<code>--require-outputs</code> は別案を含む登録済みの全確定出力を照合します。空のプロジェクトでも成功するので、<code>versions.Finished</code> が編集内容と合うかも確認します。再構築できるかは実際に試してください。</p>
+<h3>各話の編集に使うファイルを確認する</h3>
+<p>その話の <code>Editing/</code> を開きます。編集プロジェクトで音楽、せりふ、効果音、字幕、フォント、色変換用ファイル、外部メディアを確認します。編集で追加した素材とその参照元を、カットと同じ固定形式で <code>assets.json</code> に記録します。追加素材がないと確認できた場合だけ <code>{}</code> を使います。登録済みのツールを使う場合は <code>Studio/tools.json</code> の該当レコードを省略せず、任意の <code>tools.json</code> に写します。編集用の原本は <code>Project/</code> に置きます。埋め込み参照と外部リンクは人が確認します。</p>
+<p>プロジェクトのルートで <code>python3 -B Tools/check.py --edit-locks S01_EP001</code> を実行すると、確認用の案が表示されます。パス、ハッシュ、参照先を確認し、未解決の項目は <code>unresolved</code> のリストに文字列で残します。確認した記録をその話の <code>Editing/inventory.json</code> に保存します。未解決の項目を引き継ぐために元の記録を読み込むので、このファイルに直接リダイレクトしないでください。変更後は再確認します。検査範囲はタイムライン、依存関係の宣言、キャッシュを除く入力です。記録自体、空の説明ファイル、場所を確保する印は除きます。直下の <code>Editing/Cache/</code> には置き換え可能なキャッシュだけを保存します。</p>
+<p><code>{&quot;state&quot;:&quot;unstarted&quot;}</code> は未着手と確認済みの空の編集にだけ使えます。記録の欠落、入力の追加・削除・改名・変更、未解決のリンクがあれば、<code>ok</code> が真でも <code>pending_edits</code> を確認します。未確認の話が一つでもあると、プロジェクト全体で共有素材の整理候補を保留します。台帳には既知の使用箇所が表示され、他の未使用の入力は <code>Archive.pending-edits</code> で保護されます。<code>--require-outputs</code> はカットの確定版を検査します。各話の納品物は別途確認してください。</p>
+<p><a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/series-project/Archive/holds.json" data-checkout="templates/series-project/Archive/holds.json" target="_blank" rel="noopener noreferrer">保留リスト</a> は登録素材とその上流を保護します。<code>review_candidates</code> に出るのは、参照がなく再構築可能と明記された派生物だけです。埋め込み参照や実行中の処理も確認します。一つのカットの参照を外してもファイルは消えません。削除には別途許可が必要です。素材登録後は <code>--ledger</code> で依存関係を出力し、ルートでツールキットの <code>asset-ledger</code> と併用できます。</p>
+<h2>保管済みカットを復元する</h2>
+<p>作業版を整理した後は保管済みの <code>Finished</code> から始めます。固定した <code>Materials/</code> と <code>Tools/</code> を登録したパスに置きます。確認時に別途保管したハッシュを <code>REVIEW_SHA256</code> に設定し、新しい兄弟ディレクトリを使います。</p>
+<pre><code class="language-sh">shot=Make/S01/EP001/Sequences/SQ010/Shots/SH0010
+release=$shot/Finished/v001
+python3 -B Tools/stage_release.py &quot;$release&quot; --inputs-only --to ../Restore --report-sha256 &quot;$REVIEW_SHA256&quot;
+(cd ../Restore &amp;&amp; python3 -B Tools/verify_release.py &quot;$release&quot; --inputs-only --report-sha256 &quot;$REVIEW_SHA256&quot;)
+</code></pre>
+<p>照合した入力だけを取り出します。確定版の <code>Build/recipe.json</code> とツール設定を確認し、<code>Restore</code> 内で作品の手順に従って再構築します。検証ツールはマニフェスト内のコマンドを実行しません。出力のハッシュをすべて照合し、再生確認が終わるまで元の版を残してください。</p>
+<pre><code class="language-sh">(cd ../Restore &amp;&amp; python3 -B Tools/verify_release.py &quot;$release&quot; --report-sha256 &quot;$REVIEW_SHA256&quot;)
+</code></pre>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#series-project"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>前へ</span>シリーズを始める</a>
+      <a rel="next" href="#cli"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>次へ</span>コマンドライン検索</a>
+    </nav>
+  </article>
+<article id="cli">
+    <nav class="languages fallback" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#cli">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#cli">简体中文</a><span aria-current="page">日本語</span></nav>
+    <div class="eyebrow">はじめに<span>06 / 20</span></div>
+    <h1>コマンドライン検索</h1>
+    <div class="prose"><p>リポジトリのルートで Python 3.10 以降を使います。Unix では <code>./avt</code> でも実行できます。起動スクリプトの場所を基準に、問い合わせのたびに 6 種類の公開データを読み込みます。Python 標準ライブラリだけで動作し、データベース、追加パッケージ、素材のダウンロード、アカウント、ネットワーク接続は不要です。</p>
+<h2>制作上の疑問から調べる</h2>
+<p>圧縮テクスチャを使ったモデルは、そのまま読み込めるでしょうか。形式で検索し、モデルに関連付けられた実測レポートをたどって、元ファイルと変換後の結果を比べます。</p>
+<pre><code class="language-sh">python3 avt check --lang ja
+python3 avt categories --lang ja
+python3 avt search KTX2 --kind catalog --tested --exclude-manual --lang ja
+python3 avt show tevy-street-lamp --lang ja
+python3 avt related tevy-street-lamp --kind benchmark --lang ja
+python3 avt search 街路灯 --kind benchmark --lang ja
+python3 avt show raw-street-lamp --lang ja
+python3 avt show import-street-lamp --lang ja
+</code></pre>
+<p><code>街路灯</code> で検索した 3 件のレポートは、モデルにひも付くテストと一致します。元の GLB は検証エラーが 0 件でも、Blender 5.2.2 で読み込めませんでした。検証ツールは圧縮に関わる 2 種類の拡張を検査していませんでした。変換後は読み込めましたが、街路灯の底面は原点より約 10 cm 下にあります。夜間の照明は未検証です。採用前に<strong>入力ファイル、変換手順、ソフトウェアのバージョン、検証の範囲</strong>を自分のカットの条件と照らし合わせます。</p>
+<p>表示言語にかかわらず、英語、簡体字中国語、日本語をまとめて検索します。大文字・小文字や全角表記を正規化し、空白で区切った検索語をすべて含む項目を抽出します。ID やタイトルに一致した項目から順に表示します。手法を探すときは項目の種類や制作工程で絞り込めます。</p>
+<pre><code class="language-sh">python3 avt search --kind recipe --category post-production --lang ja
+python3 avt search --category rendering --cost free --platform macOS --lang ja
+python3 avt search --kind benchmark --verdict fail --lang ja
+python3 avt search --kind guide --limit 5 --lang ja
+python3 avt search --help
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>オプション</th>
+<th>使い方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--kind</code></td>
+<td>外部リソース <code>catalog</code>、汎用ツール <code>tool</code>、制作手順 <code>recipe</code>、テスト・評価 <code>benchmark</code>、事例 <code>showcase</code>、ガイド <code>guide</code> から選びます。</td>
+</tr>
+<tr>
+<td><code>--category</code></td>
+<td><code>avt categories</code> にある工程 ID を指定します。1 件が複数の工程に該当することがあります。</td>
+</tr>
+<tr>
+<td><code>--type</code>、<code>--tag</code>、<code>--platform</code></td>
+<td>サブタイプ、タグ全体、明記された対応プラットフォームで絞り込みます。対応状況が不明なものは一致しません。</td>
+</tr>
+<tr>
+<td><code>--cost</code></td>
+<td>無料 <code>free</code>、有料 <code>paid</code>、無料・有料の両方 <code>mixed</code>、不明 <code>unknown</code>。使用前に提供元で料金とライセンスを確認してください。</td>
+</tr>
+<tr>
+<td><code>--evidence</code></td>
+<td>項目自体の根拠を指定します。調査 <code>research</code>、公式資料 <code>official</code>、第三者の事例 <code>community</code>、ローカルでの実測 <code>local</code>、実制作での検証 <code>production</code> が対象です。</td>
+</tr>
+<tr>
+<td><code>--tested</code></td>
+<td>ローカルまたは実制作のレポートが参照している項目を抽出します。失敗や条件付きの結果も含みます。</td>
+</tr>
+<tr>
+<td><code>--exclude-manual</code></td>
+<td><code>manual-review</code> タグの付いた項目を除きます。これらは人による権利確認が必要なため、自動選択や自動ダウンロードの対象から外します。検索に残った項目も用途ごとに利用条件を確認します。</td>
+</tr>
+<tr>
+<td><code>--verdict</code></td>
+<td>合格 <code>pass</code>、条件付き <code>conditional</code>、失敗 <code>fail</code>、判定保留 <code>inconclusive</code> のいずれかでレポートを探します。</td>
+</tr>
+<tr>
+<td><code>--limit</code></td>
+<td>最大表示件数を正の整数で指定します。</td>
+</tr>
+<tr>
+<td><code>--lang en</code>、<code>--lang zh</code>、<code>--lang ja</code></td>
+<td>テキスト表示は英語が既定で、簡体字中国語と日本語に切り替えられます。JSON の多言語フィールドには常に 3 言語が含まれます。</td>
+</tr>
+</tbody>
+</table>
+<p>検索語とフィルターはすべて AND 条件です。該当件数が 0 なら、現在のカタログに一致する項目がありません。<code>python3 avt doctor</code> は OS、アーキテクチャ、Python のバージョンと、PATH 上にあるコマンドを表示します。対象のプログラムは起動しません。インストールしてあっても PATH にないものは検出されません。</p>
+<h2>別のプロジェクトから読み取る</h2>
+<p>ローカルのリポジトリにある <code>avt</code> の絶対パスを指定します。次の関数は項目と参照関係を読み取ります。ライブラリのコピーや共有索引への書き込み、項目に含まれるコマンドの実行は行いません。</p>
+<pre><code class="language-python">import json, subprocess, sys
+from pathlib import Path
+
+def read_entry(checkout: Path, record_id: str):
+    result = subprocess.run(
+        [sys.executable, str(checkout / &quot;avt&quot;), &quot;show&quot;, record_id, &quot;--json&quot;],
+        capture_output=True, check=True, encoding=&quot;utf-8&quot;,
+    )
+    return json.loads(result.stdout)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>コマンド</th>
+<th><code>--json</code> 指定時の標準出力</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>search</code></td>
+<td>項目の全フィールドを含む配列です。検索語もフィルターもなければ、全項目を規定の順に返します。</td>
+</tr>
+<tr>
+<td><code>show ID</code></td>
+<td>指定した項目に、それを参照する ID の配列 <code>backlinks</code> を加えて返します。テキスト表示では参照先に →、参照元に ← が付きます。</td>
+</tr>
+<tr>
+<td><code>related ID</code></td>
+<td>参照先と参照元をまとめ、重複を除いた項目を返します。<code>--kind</code> で絞り込めます。</td>
+</tr>
+<tr>
+<td><code>categories</code></td>
+<td>工程 ID、3 言語の名称、件数を返します。</td>
+</tr>
+<tr>
+<td><code>check</code></td>
+<td>検証結果、種類ごとの件数、工程数を返します。</td>
+</tr>
+<tr>
+<td><code>doctor</code></td>
+<td><code>python</code>、<code>os</code>、<code>arch</code> と、各コマンドが PATH 上に存在するかを真偽値で示す <code>on_path</code> を返します。</td>
+</tr>
+<tr>
+<td><code>export</code></td>
+<td>常に JSON で出力します。v1 は <code>version</code>、<code>categories</code>、<code>items</code> を含み、逆参照は付けません。</td>
+</tr>
+</tbody>
+</table>
+<p>終了コードは成功が 0、不明な ID や無効なデータが 1、引数の誤りが 2 です。エラーは標準エラー出力に送られます。終了コードを確認してから標準出力を解析してください。エディターとの連携には v1 の<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/schemas/collection.schema.json" data-checkout="schemas/collection.schema.json" target="_blank" rel="noopener noreferrer">コレクション仕様</a>、<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/schemas/record.schema.json" data-checkout="schemas/record.schema.json" target="_blank" rel="noopener noreferrer">項目仕様</a>、<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/schemas/export.schema.json" data-checkout="schemas/export.schema.json" target="_blank" rel="noopener noreferrer">エクスポート仕様</a>をオフラインで使えます。</p>
+<h2>公開前の確認</h2>
+<p><code>python3 avt check</code> と <code>python3 -B -m unittest discover -s tests -p 'test_avt*.py'</code> を実行します。データ形式、日付、ID の参照関係、ローカルファイル、URL の構文、公開時に漏れやすい一部の情報を検査します。コレクションの JSON と参照するエントリーファイルは各 4 MiB、PNG または WebP のプレビューは各 512 KiB が上限です。大きな素材は提供元へのリンクを掲載します。公開前にメタデータ、検証の根拠、リンク、利用条件、画像を人の目で確認してください。オフラインの検査では、外部 URL にアクセスできるか、結論が正しいか、ライセンスが特定の用途を認めるかまでは確認できません。</p>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#series-format"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>前へ</span>カットの管理と復元</a>
+      <a rel="next" href="#asset-ledger"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>次へ</span>素材台帳</a>
+    </nav>
+  </article>
+<article id="asset-ledger">
+    <nav class="languages fallback" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#asset-ledger">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#asset-ledger">简体中文</a><span aria-current="page">日本語</span></nav>
+    <div class="eyebrow">ツールの手引き<span>07 / 20</span></div>
+    <h1>素材台帳</h1>
+    <div class="prose"><p><strong>1.0.0</strong> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/tools/asset-ledger/manifest.schema.json" data-checkout="tools/asset-ledger/manifest.schema.json" target="_blank" rel="noopener noreferrer">スキーマ</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/asset-ledger/demo.py" data-checkout="examples/asset-ledger/demo.py" target="_blank" rel="noopener noreferrer">サンプル</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/asset-ledger/test_ledger.py" data-checkout="examples/asset-ledger/test_ledger.py" target="_blank" rel="noopener noreferrer">テスト</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/benchmarks/asset-ledger.json" data-checkout="benchmarks/asset-ledger.json" target="_blank" rel="noopener noreferrer">検証結果</a></p>
+<p>ファイルを差し替える前に、直接の派生ファイルから、その先にあるショットや納品物まで、登録済みの影響範囲を確認できます。プロジェクトごとに台帳をローカルに保管します。登録したファイルだけを読み、ディレクトリの一括走査、シンボリックリンクの追跡、ファイルの変更、削除の判断は行いません。</p>
+<h2>実行</h2>
+<p>ディレクトリのファイル記述子と O_NOFOLLOW に対応する POSIX 環境で Python 3.10 以上を使います。macOS arm64 で検証しました。pip パッケージ、初期設定、ネットワーク、プロジェクト用データベースは不要です。リポジトリのルートから実行します。</p>
+<pre><code class="language-sh">python3 -B examples/asset-ledger/demo.py
+python3 -B examples/asset-ledger/demo.py --sample
+python3 -B examples/asset-ledger/test_ledger.py -v
+</code></pre>
+<p>サンプルは一時プロジェクトに6件の記録を作成し、終了時に削除します。二つ目のコマンドは対応する台帳のひな形だけを表示します。実際に使う場合は、用途に合わせて編集した台帳を非公開のプロジェクトに保存し、次のパスを置き換えてください。</p>
+<pre><code class="language-sh">python3 -B tools/asset-ledger/asset_ledger.py project/ledger.json --impact palette
+python3 -B tools/asset-ledger/asset_ledger.py project/ledger.json --json
+python3 -B avt export | python3 -B tools/asset-ledger/asset_ledger.py project/ledger.json --catalog - --json
+</code></pre>
+<h2>初回の登録</h2>
+<p>次はローカルファイル一つと、ファイルのない論理的なショット一つを登録する最小例です。パス、出所、確認メモは実際の情報に置き換えてください。サイズとハッシュ値は意図的に省略しています。初回は計測値を出力して終了コード 1 を返します。元データを確認して基準値を記録してください。既存の基準値と予期せず一致しなかった場合は、自動的に更新せず原因を調べます。</p>
+<pre><code class="language-json">{
+  &quot;version&quot;: 1,
+  &quot;root&quot;: &quot;.&quot;,
+  &quot;assets&quot;: [
+    {
+      &quot;id&quot;: &quot;palette&quot;,
+      &quot;kind&quot;: &quot;original&quot;,
+      &quot;path&quot;: &quot;palette.txt&quot;,
+      &quot;source&quot;: {&quot;status&quot;: &quot;pending&quot;, &quot;note&quot;: &quot;Confirm the supplied revision&quot;},
+      &quot;rights&quot;: {&quot;status&quot;: &quot;pending&quot;, &quot;note&quot;: &quot;Check allowed uses&quot;},
+      &quot;depends_on&quot;: []
+    },
+    {
+      &quot;id&quot;: &quot;intro&quot;,
+      &quot;kind&quot;: &quot;shot&quot;,
+      &quot;source&quot;: {&quot;status&quot;: &quot;reviewed&quot;, &quot;note&quot;: &quot;Local shot plan&quot;},
+      &quot;rights&quot;: {&quot;status&quot;: &quot;pending&quot;, &quot;note&quot;: &quot;Review input terms&quot;},
+      &quot;depends_on&quot;: [&quot;palette&quot;]
+    }
+  ]
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>フィールド</th>
+<th>規則</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>version</code>, <code>root</code></td>
+<td>バージョンは 1 です。台帳のあるディレクトリ（<code>.</code>）またはその配下のディレクトリを指定します。</td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td>プロジェクト内で一意の ID です。先頭は半角英数字、以降はピリオド、ハイフン、アンダースコアも使用できます。</td>
+</tr>
+<tr>
+<td><code>kind</code>, <code>depends_on</code></td>
+<td><code>original</code> の依存先は空配列です。<code>derived</code>、<code>shot</code>、<code>delivery</code> には直接の入力 ID を重複なく一つ以上記載します。</td>
+</tr>
+<tr>
+<td><code>path</code></td>
+<td>ルート配下の通常ファイルを一意の相対パスで指定します。原本と派生ファイルは必須で、ショットと納品物はファイルのない論理レコードでも登録できます。</td>
+</tr>
+<tr>
+<td><code>bytes</code>, <code>sha256</code></td>
+<td>ファイルの非負のバイト数と、小文字の16進数 64 桁のハッシュ値を両方記録します。初回の測定時は両方を省略できます。</td>
+</tr>
+<tr>
+<td><code>source</code>, <code>rights</code></td>
+<td>各項目に空でない <code>note</code> と <code>status</code> を記載します。状態は <code>pending</code> または <code>reviewed</code> で、権利には <code>restricted</code> も指定できます。</td>
+</tr>
+<tr>
+<td><code>public_id</code></td>
+<td>任意の AVT 公開項目 ID です。リンクは参照用です。</td>
+</tr>
+</tbody>
+</table>
+<h2>結果の読み方</h2>
+<ul>
+<li><code>--impact ID</code> は直接と間接の参照元を列挙します。両方に該当する項目は直接の参照元として一度だけ表示します。依存先の欠落と、実際に循環に含まれる項目も報告します。未登録のファイルやほかのファイル形式の内部参照は把握できません。</li>
+<li><code>--catalog FILE</code> または <code>--catalog -</code> を指定すると、指定した AVT v1 エクスポートで公開 ID の有無を照合します。エクスポートを省略した場合、参照は未確認のままです。ID が見つかっても、ファイルの同一性、ライセンスの有効性、互換性の保証にはなりません。</li>
+<li><code>--json</code> は順序の安定したレポートを出力します。有効な台帳では <code>errors</code> と <code>reviews</code> を分けて表示します。<code>integrity_ok</code> はエラーが検出されなかったことを示します。エラーも要確認項目もない場合に限り、<code>ok</code> が真となり終了コード 0 を返します。問題の検出または読み込み失敗は 1、引数の構文エラーは 2 です。<code>--version</code> でバージョンを表示して終了します。</li>
+<li>重複候補は読めたファイルの実測サイズと SHA-256 でまとめます。論理サイズは各パスを、重複を除いたサイズはサイズとハッシュ値の組を一度ずつ数えます。クローン、ハードリンク、ファイルシステムの管理領域、利用権の違い、未登録の参照元があるため、差分から解放できる容量や削除の可否は判断できません。</li>
+</ul>
+<h2>Python API</h2>
+<p><code>tools/asset-ledger</code> をモジュール検索パスに追加し、<code>asset_ledger.audit(manifest, impact=None, catalog=None)</code> を呼び出します。後ろの二つはキーワード専用引数です。設定が無効な場合は <code>ValueError</code> または <code>OSError</code> が発生することがあります。</p>
+<p>信頼できる安定したローカルディレクトリを使い、台帳と任意のエクスポートには実体のパスを指定します。システムの別名を含め、パス内のシンボリックリンクは拒否されます。アセットの相対パスはスラッシュで区切り、ドットだけのパス要素は含めません。JSON 入力は各 32 MiB までです。ファイルは順次読み込み、プロジェクト全体のスナップショットは作成しません。レポートには相対パス、ハッシュ値、参照関係が含まれるため、非公開で保管してください。確認メモは記入の有無だけを確認し、レポートには含めません。</p>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#cli"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>前へ</span>コマンドライン検索</a>
+      <a rel="next" href="#gltf-inspector"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>次へ</span>glTF 検査</a>
+    </nav>
+  </article>
+<article id="gltf-inspector">
+    <nav class="languages fallback" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#gltf-inspector">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#gltf-inspector">简体中文</a><span aria-current="page">日本語</span></nav>
+    <div class="eyebrow">ツールの手引き<span>08 / 20</span></div>
+    <h1>glTF 検査</h1>
+    <div class="prose"><p><a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/gltf-inspector/triangle.py" data-checkout="examples/gltf-inspector/triangle.py" target="_blank" rel="noopener noreferrer">オフラインのサンプル</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/benchmarks/gltf-inspector.json" data-checkout="benchmarks/gltf-inspector.json" target="_blank" rel="noopener noreferrer">検証結果</a></p>
+<p>ローカルの glTF 2.0 アセットを読み込む前に検査します。読み込み先が Meshopt 圧縮のジオメトリ、量子化した頂点、BasisU テクスチャに対応していない場合は、展開済みの GLB を別に作成できます。将来の読み込みに備えて元ファイルは保管してください。</p>
+<h2>インストールと試用</h2>
+<p>リポジトリのルートで次のコマンドを実行します。Python 3.9 以上と、ESM、WebAssembly、同期版の <code>import.meta.resolve</code> に対応する新しい Node.js が必要です。PATH から node と npm を呼び出せるようにしてください。macOS arm64、Python 3.14.7、Node.js 26.0.0、npm 11.12.1 で検証しました。ほかのバージョンやプラットフォームは未検証です。</p>
+<pre><code class="language-sh">npm ci --prefix tools/gltf-inspector --ignore-scripts --no-fund --no-audit
+python3 -B examples/gltf-inspector/triangle.py
+python3 -B tools/gltf-inspector/test_inspector.py -v
+</code></pre>
+<p>インストール時に <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/tools/gltf-inspector/package-lock.json" data-checkout="tools/gltf-inspector/package-lock.json" target="_blank" rel="noopener noreferrer">package-lock.json</a> で固定したバージョンの依存パッケージを取得し、このツールの node_modules を置き換えます。その後のサンプルとテストには pip パッケージ、レンダラー、ネットワーク接続は不要です。一時ディレクトリにファイルを作成し、終了時に削除します。サンプルが成功すると、出力 JSON の <code>ok</code> が true、<code>after</code> が空のリストになります。テストでは復元した座標、外部バッファ、不正なパス、依存先の欠落、未対応のマテリアル、既存ファイルの上書き防止も確認します。</p>
+<h2>アセットを検査する</h2>
+<p><code>assets</code> をローカルの作業ディレクトリに置き換え、モデル名をそのディレクトリからの相対パスで指定します。</p>
+<pre><code class="language-sh">python3 -B tools/gltf-inspector/inspector.py validate scene.gltf --root assets --json
+python3 -B tools/gltf-inspector/inspector.py validate model.glb --root assets --json
+python3 -B tools/gltf-inspector/inspector.py prepare model.glb --root assets --out expanded --json
+python3 -B tools/gltf-inspector/inspector.py validate expanded/model.glb --root assets --json
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>引数</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>validate SOURCE</code></td>
+<td>ファイルを新規作成せずに GLB または glTF を読み、構造、拡張機能の宣言、ローカルの依存先を検査します。</td>
+</tr>
+<tr>
+<td><code>prepare SOURCE</code></td>
+<td>対応する圧縮 GLB を展開し、結果を検証して変換レポートを返します。</td>
+</tr>
+<tr>
+<td><code>--root DIR</code></td>
+<td>作業ルートです。既定は現在のディレクトリです。入出力パスはこのルートの下で解決し、絶対パスもルート内に限定します。</td>
+</tr>
+<tr>
+<td><code>--out DIR</code></td>
+<td>prepare では必須です。新しいディレクトリを指定します。既存のファイルやディレクトリは拒否します。</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td>一つの JSON オブジェクトを出力します。省略すると読みやすい要約を出力します。</td>
+</tr>
+</tbody>
+</table>
+<p>終了コード 0 は <code>ok</code> が true であることを示します。1 は入力の不備、未対応の拡張機能、不完全な検査、ツールのエラーを示します。2 は引数の構文エラーで、使用方法を標準エラーに出力します。エラーがゼロでも、検証対象外の拡張機能が含まれる場合があります。<code>unsupported</code>、<code>truncated</code>、<code>warnings</code> も確認してください。件数は検証ツールの集計値です。<code>issues</code> にはエラーを優先して最大 12 件の例を表示します。検証ツールは 400 件で収集を打ち切り、打ち切られた検査は合格しません。</p>
+<p>展開に成功すると、新しいディレクトリに <code>model.glb</code> と <code>prepare.json</code> が作成されます。レポートには入出力の SHA-256、<code>before</code> と <code>after</code> の検査結果、変換したアクセサーとテクスチャ、マテリアル拡張の名前、処理時間（秒）が含まれます。後半の処理で失敗すると、ディレクトリと失敗レポートが残る場合があります。内容を確認し、別の新しい出力先を指定して再試行してください。コマンドが成功し、レポートの <code>ok</code> が true の場合に限りコピーを使用します。</p>
+<h2>Python API</h2>
+<pre><code class="language-python">from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(&quot;tools/gltf-inspector&quot;).resolve()))
+from inspector import validate, prepare
+
+root = Path(&quot;assets&quot;)
+result = validate(root, Path(&quot;model.glb&quot;))
+print(result[&quot;ok&quot;], result[&quot;unsupported&quot;], result[&quot;issues&quot;])
+# Only for an eligible compressed asset, with a fresh destination.
+copy = prepare(root, Path(&quot;model.glb&quot;), Path(&quot;expanded-python&quot;))
+print(copy, validate(root, copy)[&quot;ok&quot;])
+</code></pre>
+<p><code>validate</code> は検査に失敗した場合も結果を辞書で返します。<code>prepare</code> は検証を終えたファイルのパスを返し、失敗時は例外を送出します。同じディレクトリの Node スクリプトは信頼できるプログラム向けの内部インターフェースです。標準入力から一つの JSON オブジェクトを受け取り、標準出力の最終行に結果を返します。検証側の <code>{source, dependencies, extensions}</code> には正規化済みの絶対ソースパス、読み取りを許可したデコード済みの相対依存パス一覧、拡張機能名一覧を指定します。変換側の <code>{source, target}</code> は両方とも絶対パスです。Python のエントリーポイントが実行前後の検証、タイムアウト、出力のチェックを担当します。</p>
+<h2>適用範囲と注意点</h2>
+<ul>
+<li>信頼できる作業ディレクトリを使用し、処理中に変更しないでください。選択したルートから外れるパスとルート配下のシンボリックリンクは拒否します。外部バッファと画像の参照先はモデル自身のディレクトリ配下に限定します。検証時は埋め込みデータ URI も使用できますが、展開できるのは URI 参照のない GLB チャンクだけです。ローカル入力を想定しており、プロセスのサンドボックス機能はありません。大型モデルでは多くのメモリを使用します。各 Node プロセスは 120 秒でタイムアウトします。</li>
+<li>展開には <code>EXT_meshopt_compression</code>、<code>KHR_mesh_quantization</code>、<code>KHR_texture_basisu</code> のいずれか一つ以上が必要です。通常の非圧縮ファイル、Draco、対応範囲外の拡張機能は拒否します。対応する圧縮拡張が検証対象外の場合、展開後に再検証できることがあります。元ファイルの検証でエラーが出た場合は変換を中止します。</li>
+<li>整数の POSITION、NORMAL、TANGENT、TEXCOORD などの頂点属性を展開し、ベースプリミティブの法線と接線を正規化します。シーン内のノード変換は維持します。KTX2 は単一の 2D 画像で最大 16,777,216 ピクセルまで対応し、最高解像度のミップレベルを RGBA PNG にデコードします。大きくなるコピーのために空き容量を確保してください。</li>
+<li>メッシュ、ノード、マテリアル、テクスチャ、アニメーション、スキンの数を比較します。マテリアル名と、クリアコート、スペキュラー、放射強度、透過の各拡張機能で使用するスカラー値や色を確認します。拡張機能内のテクスチャマップや未対応のフィールドは拒否します。これらの検査だけでは見た目の一致は保証できません。使用先のアプリケーションで法線、色、アニメーション、寸法、スケールを確認してください。</li>
+<li>レポートにはアセット名や診断情報が含まれる場合があります。共有前に確認してください。ツールにはリポジトリのライセンスを適用します。依存パッケージと素材のライセンスは個別に確認してください。</li>
+</ul>
+<h2>実際のモデルでの再検証（任意）</h2>
+<p><code>python3 -B avt show tevy-street-lamp --json</code> で入手元と固定バージョンのダウンロード情報を確認します。条件に一致する v1-lod0 の GLB をご自身で用意してください。スクリプトはローカルファイルのサイズとハッシュ値を照合し、一時コピーで検査します。元ファイルを保持し、ダウンロードは行いません。</p>
+<pre><code class="language-sh">python3 -B examples/gltf-inspector/verify_lamp.py street-lamp.glb
+</code></pre>
+<p>初回の検査では未対応の拡張機能が二つ検出される想定です。検証した環境では、展開後のコピーは接空間の警告が二つ残った状態で検証を通過しました。再度の書き込みは失敗し、どのファイルにも変更がないことを確認します。検証対象はファイルの互換性だけです。</p>
+<h2>更新履歴</h2>
+<p><strong>1.0.0 · 2026-12-25</strong> 初版で CLI と Python API、ローカル依存先の確認、任意の GLB 互換コピー、オフラインテスト、再現可能なカタログ掲載モデルの検証を追加しました。</p>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#asset-ledger"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>前へ</span>素材台帳</a>
+      <a rel="next" href="#render-queue"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>次へ</span>レンダーキュー</a>
+    </nav>
+  </article>
+<article id="render-queue">
+    <nav class="languages fallback" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#render-queue">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#render-queue">简体中文</a><span aria-current="page">日本語</span></nav>
+    <div class="eyebrow">ツールの手引き<span>09 / 20</span></div>
+    <h1>レンダーキュー</h1>
+    <div class="prose"><p><strong>1.0.0</strong> · Python 3.9 以降の標準ライブラリを使います。ディレクトリのファイル記述子、シンボリックリンクをたどらないファイル操作、ローカルのアドバイザリロックに対応した POSIX 環境が必要です。macOS と Python 3.14.7 で動作を確認しました。</p>
+<p>異なる作業ディレクトリから起動するフォアグラウンドジョブに、共通の同時実行数を設定できます。まずリポジトリのルートでサンプルを実行してください。一時ディレクトリにキューを作り、短い Python プロセスを起動します。実行を許可した順番を表示してからテスト用ファイルを片付けます。</p>
+<pre><code class="language-sh">python3 -B examples/render-queue/demo.py
+python3 -B examples/render-queue/test_queue.py -v
+</code></pre>
+<h2>状態確認と実行</h2>
+<p>信頼できる既存の親ディレクトリの下に、<strong>キュー専用</strong>のディレクトリを決めます。全クライアントで同じ絶対パスと同時実行数を指定してください。初回のジョブ実行時に必要なら末端のディレクトリを作成し、上限を固定します。状態を照会するだけでは作成しません。最後の行は実行例です。事前に内容を確認したフォアグラウンドプログラムに置き換えてください。</p>
+<pre><code class="language-sh">queue=&quot;$(pwd -P)/.local-jobs&quot;
+python3 -B tools/render-queue/render_queue.py --queue &quot;$queue&quot; --capacity 2 status --json
+python3 -B tools/render-queue/render_queue.py --queue &quot;$queue&quot; --capacity 2 run --timeout 60 -- python3 -B my_job.py &quot;Part A&quot;
+</code></pre>
+<ul>
+<li>既定の <code>status</code> では、実行コマンドや <code>--timeout</code> を指定できません。<code>--json</code> を付けると JSON をコンパクトに出力します。<code>active</code> は使用中のスロット番号、<code>waiting</code> は受付番号順の待機票、<code>stale_tickets</code> はロックが外れて残った票の数です。<code>free</code> は照会時点の空き枠数です。照会による予約は行いません。</li>
+<li><code>run -- PROGRAM ARG ...</code> は引数の配列をそのまま渡します。呼び出し元のシェルでは必要に応じて引用符を付けてください。信頼できるプログラムだけを実行します。プログラムは起動元のプロセスを置き換え、プロセス ID、作業ディレクトリ、標準入出力と標準エラー出力を引き継ぎます。</li>
+<li><code>--timeout</code> は実行許可を待つ時間です。秒単位で 0 以上の有限値を指定します。0 は即時の試行のみで、省略すると無期限に待ちます。ジョブの実行時間に制限はかかりません。待機中の自分のプロセスは Ctrl+C または SIGTERM で取り消せます。実行開始後のシグナル処理はプログラムに従います。</li>
+<li><code>status</code> と <code>run</code> のどちらにも <code>--queue</code> と正の整数の <code>--capacity</code> が必要です。同時実行数を変更する場合は、旧キューの全処理が終了してから全クライアントで新しいディレクトリに切り替えます。使用中はキューのファイルをそのままにしてください。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>終了コード</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>状態確認またはジョブが成功</td>
+</tr>
+<tr>
+<td>1 / 2</td>
+<td>パスや状態の異常 / 引数の誤り</td>
+</tr>
+<tr>
+<td>124</td>
+<td>待機時間の上限に到達</td>
+</tr>
+<tr>
+<td>126 / 127</td>
+<td>実行不可 / プログラムが見つからない</td>
+</tr>
+<tr>
+<td>130 / 143</td>
+<td>待機中に割り込み / 終了</td>
+</tr>
+</tbody>
+</table>
+<p>実行開始後はプログラム自体の終了コードが返るため、表の値と重なることがあります。キューの状態異常と起動失敗は標準エラーに JSON で出力します。引数の構文エラーでは Python の通常の使い方を表示します。</p>
+<h2>Python からの利用</h2>
+<p>確認済みのツールディレクトリをモジュール検索パスに加えます。次の例はリポジトリのルートで実行する想定です。フォアグラウンドの作業がすべて終わるまでコンテキストを維持してください。</p>
+<pre><code class="language-python">from pathlib import Path
+import sys
+sys.path.insert(0, str(Path.cwd() / &quot;tools/render-queue&quot;))
+from render_queue import slot, status
+
+directory = Path.cwd() / &quot;.local-jobs&quot;
+print(status(directory, 2))
+with slot(directory, 2, timeout=10) as number:
+    print(&quot;Working in slot&quot;, number)
+</code></pre>
+<p><code>status(directory, capacity)</code> は辞書を返します。<code>slot(directory, capacity, *, timeout=None)</code> は 1 から始まるスロット番号を渡し、正常終了時も例外発生時もスロットを解放します。<code>exec_command(directory, capacity, argv, *, timeout=None)</code> は成功時に<strong>呼び出し元のプロセスを置き換えます</strong>。<code>QueueError</code>、<code>TimeoutError</code>、OS のエラーを処理し、ジョブごとに独立したフォアグラウンドプロセスを使ってください。</p>
+<h2>利用上の制約</h2>
+<p>同じ信頼できるアカウントがローカルファイルシステムで利用することを想定しています。キューのディレクトリはそのアカウントが所有し、グループやほかのユーザーには書き込みを許可しないでください。既存ディレクトリは空か、互換性のあるキューに限ります。パス内のシンボリックリンク、未知のファイル、複数のハードリンク、空でない管理ファイル、広すぎる権限や異なる所有者を検出すると処理を中止します。容量、スロット、待機票は空ファイルで表します。待機プロセスは自分で作成した票だけを照合して削除します。強制終了後にロックが外れた票が残っても、状態表示には残るだけで後続のジョブを妨げません。</p>
+<p>ディレクトリのロック中に登録した順に実行を許可します。複数の枠が同時に空くと、実際の起動順は前後することがあります。実行プログラムは継承したロック用のファイル記述子を終了まで保持する必要があります。途中で閉じると枠が早く空き、子プロセスに継承すると解放が遅れる場合があります。デーモン、レンダラーの検出、自動再試行はありません。キュー外の処理は制御できません。同一アカウントによる悪意ある操作やネットワークファイルシステムは対象外です。使用中はキューを移動、改名、置換、編集しないでください。</p>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#gltf-inspector"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>前へ</span>glTF 検査</a>
+      <a rel="next" href="#exr-check"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>次へ</span>EXR チャンネル検査</a>
+    </nav>
+  </article>
+<article id="exr-check">
+    <nav class="languages fallback" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#exr-check">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#exr-check">简体中文</a><span aria-current="page">日本語</span></nav>
+    <div class="eyebrow">ツールの手引き<span>10 / 20</span></div>
+    <h1>EXR チャンネル検査</h1>
+    <div class="prose"><p><strong>1.0.0</strong> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/exr-check/demo.py" data-checkout="examples/exr-check/demo.py" target="_blank" rel="noopener noreferrer">サンプル</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/benchmarks/exr-check.json" data-checkout="benchmarks/exr-check.json" target="_blank" rel="noopener noreferrer">検証結果</a></p>
+<p>合成前にフラットな EXR のチャンネルを読み取り専用で検査します。独立した Python 環境で OpenEXR と NumPy を使用してください。macOS arm64、Python 3.12.13、OpenEXR 3.5.5、NumPy 2.5.5 で検証しました。OpenEXR の Python ストリーム API を使用します。</p>
+<h2>サンプルで試す</h2>
+<p>必要に応じて検証時と同じパッケージを仮想環境にインストールします。リポジトリのルートから実行してください。サンプルとテストはレンダラーを使わずに一時ファイルを作成し、終了時に削除します。</p>
+<pre><code class="language-sh">python3 -m pip install OpenEXR==3.5.5 numpy==2.5.5
+python3 -B examples/exr-check/demo.py
+python3 -B examples/exr-check/test_exr.py -v
+</code></pre>
+<p>6×4 のサンプルでは Left レイヤーが合格しました。全体走査で Right.Depth.Z の (3, 1) に無限大を検出しました。レイヤー未指定のプリセットでは対象を特定できず、不合格になりました。</p>
+<h2>ローカルファイルを検査する</h2>
+<p>まず全チャンネルを調べて実際の名前を確認します。例のパス、レイヤーの接頭辞、寸法を納品条件に合わせて置き換えます。対象を絞り込むと、結果はその範囲に限られます。</p>
+<pre><code class="language-sh">python3 -B tools/exr-check/exr_check.py frame.exr --json
+python3 -B tools/exr-check/exr_check.py frame.exr --preset passes --prefix Left --size 1920x1080 --json
+python3 -B tools/exr-check/exr_check.py frame.exr --prefix Left --channel Depth.Z --channel Combined.A --alpha Combined.A --json
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>オプション</th>
+<th>検査内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--preset all</code></td>
+<td>既定のモードです。各チャンネルで NaN と正負の無限大を検査します。</td>
+</tr>
+<tr>
+<td><code>--preset rgba</code></td>
+<td>R、G、B、A を必須とし、アルファの被覆率を確認します。</td>
+</tr>
+<tr>
+<td><code>--preset passes</code></td>
+<td>float32 の Combined.R/G/B/A、Normal.X/Y/Z、Depth.Z を必須とし、Combined.A を検査します。</td>
+</tr>
+<tr>
+<td><code>--prefix NAME</code></td>
+<td>末尾のドットは付けません。rgba または passes の候補が複数ある場合はレイヤーを明示します。接頭辞なしの場合は <code>.</code> を指定します。</td>
+</tr>
+<tr>
+<td><code>--channel NAME</code></td>
+<td>接頭辞からの相対チャンネル名を正確に指定します。複数回指定できます。プリセットとは併用できません。</td>
+</tr>
+<tr>
+<td><code>--alpha NAME</code></td>
+<td>全体検査または個別選択時に、選択済みのチャンネルをアルファとして検査します。</td>
+</tr>
+<tr>
+<td><code>--size WxH</code>, <code>--dtype TYPE</code></td>
+<td>データウィンドウの寸法または選択したチャンネルの型を指定します。型は float16、float32、uint32 です。</td>
+</tr>
+<tr>
+<td><code>--max-mib N</code></td>
+<td>デコード前に全チャンネル配列の推定サイズを制限します。既定の上限は 1024 MiB です。</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td>簡潔な JSON を標準出力に書き出します。省略するとインデントを付けます。</td>
+</tr>
+<tr>
+<td><code>--version</code></td>
+<td>バージョンを表示して終了します。</td>
+</tr>
+</tbody>
+</table>
+<h2>API と結果の読み方</h2>
+<pre><code class="language-python">from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(&quot;tools/exr-check&quot;).resolve()))
+from exr_check import check, inspect
+
+report = check(&quot;frame.exr&quot;, preset=&quot;passes&quot;, prefix=&quot;Left&quot;)
+print(report[&quot;ok&quot;], report[&quot;issues&quot;])
+</code></pre>
+<ul>
+<li><code>check</code> は辞書を返します。<code>inspect(filename, *, prefix=None)</code> は厳密な8チャンネルのプリセットを実行し、要約を返すか <code>ValueError</code> を送出します。コマンドの終了コードは合格が 0、不合格または検査不能が 1、引数の構文エラーが 2 です。</li>
+<li><code>finite</code> は選択したチャンネルだけに適用されます。null は検査が完了しなかったことを示します。最小値と最大値は有限値だけで求めます。<code>first_xy</code> はデータウィンドウのオフセットを含む座標です。HDR の色値は 1 を超えることがあります。深度を検査対象に含めた場合、背景を表す無限大も不合格になります。</li>
+<li>アルファには正の値が存在し、各値が許容誤差 0.00001 で 0～1 の範囲に収まる必要があります。coverage はゼロを超える画素の割合、opaque は 0.999 以上の画素の割合です。両方とも分母はデータウィンドウの全画素数です。既定モードではアルファチャンネルを自動判定しません。</li>
+<li>信頼できるローカルファイルを使用します。単一パートで、全解像度のスキャンライン形式または単一レベルのタイル形式が対象です。Deep、マルチパート、サブサンプリング、複数レベルのタイルは対象外です。一部のチャンネルを選んでも内部では全配列を読み込みます。推定値は1画素1チャンネルあたり4バイトで、作業用メモリは含みません。ネイティブデコーダーのエラーは標準エラーにも出力されることがあります。数値検査だけで画質は判定できません。</li>
+</ul>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#render-queue"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>前へ</span>レンダーキュー</a>
+      <a rel="next" href="#media-packager"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>次へ</span>多言語パッケージ化</a>
+    </nav>
+  </article>
+<article id="media-packager">
+    <nav class="languages fallback" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#media-packager">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#media-packager">简体中文</a><span aria-current="page">日本語</span></nav>
+    <div class="eyebrow">ツールの手引き<span>11 / 20</span></div>
+    <h1>多言語パッケージ化</h1>
+    <div class="prose"><p><strong>1.0.0</strong> · <a href="#video-qc">映像の品質検査</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/media/demo.py" data-checkout="examples/media/demo.py" target="_blank" rel="noopener noreferrer">サンプル</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/benchmarks/media.json" data-checkout="benchmarks/media.json" target="_blank" rel="noopener noreferrer">検証結果</a></p>
+<p>MOV または MP4 から一本の映像ストリームを再エンコードせずにコピーし、指定したミックス音声を AAC にエンコードします。切り替え可能なテキスト字幕も追加できます。元ファイルの音声、字幕、チャプターは引き継ぎません。マスターを保管し、翻訳を切り替える場合は字幕を焼き込んでいない映像を用意します。</p>
+<h2>リポジトリのルートから実行する</h2>
+<p>Python 3.9 以上と、隣接する video-qc ディレクトリが必要です。PATH から新しい FFmpeg と FFprobe を呼び出せるようにします。pip パッケージは不要です。オフラインのサンプルとテストは、標準の MPEG-4 エンコーダー、lavfi、二つのテスト音で一時的なクリップを作成し、終了時に削除します。検証した FFmpeg 9.1 のビルドでは AAC、SRT、mov_text のエンコーダーを利用できました。お使いのビルドで対応コーデックと利用条件を確認してください。</p>
+<pre><code class="language-sh">python3 -B examples/media/demo.py
+python3 -B examples/media/test_media.py -v
+</code></pre>
+<p>ファイル名を置き換えて最初のコマンドで計画を確認します。内容を確認してから、そのコマンドの末尾に <code>--execute</code> を追加して実行してください。その後、二つ目のコマンドで新規ファイルを検証します。</p>
+<pre><code class="language-sh">python3 -B tools/media-packager/media_packager.py picture.mp4 --audio zho=zh.wav --audio eng=en.wav --default-audio eng --subtitle zho=zh.srt --out release.mp4 --json
+python3 -B tools/video-qc/video_qc.py release.mp4 --compare picture.mp4 --decode --json
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>オプション</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SOURCE</code></td>
+<td>映像ストリームが一本だけの MOV または MP4 です。</td>
+</tr>
+<tr>
+<td><code>--audio LANG=FILE</code></td>
+<td>ミックス音声ごとに指定します。最低一本が必要で、各ファイルにはモノラルかステレオの音声トラックを一本だけ入れます。</td>
+</tr>
+<tr>
+<td><code>--subtitle LANG=FILE</code></td>
+<td>任意の UTF-8 プレーンテキスト SRT です。1ファイルあたり最大 8 MiB です。</td>
+</tr>
+<tr>
+<td><code>--default-audio LANG</code>, <code>--default-subtitle LANG</code></td>
+<td>種類ごとに既定トラックを変更できます。省略時はそれぞれ先頭です。</td>
+</tr>
+<tr>
+<td><code>--out NEW.mp4</code></td>
+<td>ハードリンクを利用できる既存のディレクトリに新しいファイル名を指定します。</td>
+</tr>
+<tr>
+<td><code>--execute</code></td>
+<td>一時コピーを作成して検証後、既存ファイルを上書きせずに出力します。</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td>JSON を簡潔に出力します。<code>mode</code>、<code>written</code>、<code>qc</code> を確認します。</td>
+</tr>
+<tr>
+<td><code>--version</code></td>
+<td>バージョンを表示して終了します。</td>
+</tr>
+</tbody>
+</table>
+<h2>Python API</h2>
+<p><code>tools/media-packager</code> をモジュール検索パスに加え、言語とファイル名の組を渡します。成功時は辞書が返り、失敗時には例外が発生します。計画の確認だけなら <code>written</code> は false、<code>qc</code> は null です。コマンドの終了コードは計画または実行の成功が 0、失敗が 1、引数の構文エラーが 2 です。</p>
+<pre><code class="language-python">from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(&quot;tools/media-packager&quot;).resolve()))
+import media_packager
+
+report = media_packager.package(
+    &quot;picture.mp4&quot;, &quot;release.mp4&quot;, audio=[(&quot;zho&quot;, &quot;zh.wav&quot;), (&quot;eng&quot;, &quot;en.wav&quot;)],
+    subtitles=[], default_audio=&quot;eng&quot;, execute=False,
+)
+print(report[&quot;mode&quot;], report[&quot;written&quot;], report[&quot;qc&quot;])
+</code></pre>
+<h2>利用上の制約</h2>
+<ul>
+<li>トラックの種類ごとに重複のない英小文字3文字の言語コードを使います。<code>und</code>、<code>mul</code>、<code>zxx</code> は拒否されます。実際の言語は自分で確認してください。各ミックスと映像の開始時刻はゼロ、尺は既知で差は 50 ms 以内とします。AAC の目標ビットレートは 128 kb/s で、切り詰めや伸縮は行いません。</li>
+<li>SRT の各字幕には番号と空でない本文が必要です。映像の尺内で時間を重ねず、<code>HH:MM:SS,mmm --&gt; HH:MM:SS,mmm</code> の形式で指定します。</li>
+<li>実行時には映像パケットのハッシュ値と時刻を比較し、映像と音声をデコードして言語と既定トラックを照合します。字幕の文面とタイミングも読み戻します。安定したディレクトリで信頼できるローカルファイルを使い、出力一本分の空き容量を確保してください。計画を確認しただけではコーデックの互換性は保証されません。同期、ミックスの品質、言語の切り替えは実際のプレーヤーで確認してください。</li>
+</ul>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#exr-check"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>前へ</span>EXR チャンネル検査</a>
+      <a rel="next" href="#video-qc"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>次へ</span>映像の品質検査</a>
+    </nav>
+  </article>
+<article id="video-qc">
+    <nav class="languages fallback" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#video-qc">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#video-qc">简体中文</a><span aria-current="page">日本語</span></nav>
+    <div class="eyebrow">ツールの手引き<span>12 / 20</span></div>
+    <h1>映像の品質検査</h1>
+    <div class="prose"><p><strong>1.0.0</strong> · <a href="#media-packager">多言語 MP4 パッケージャー</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/media/demo.py" data-checkout="examples/media/demo.py" target="_blank" rel="noopener noreferrer">オフラインのサンプル</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/benchmarks/media.json" data-checkout="benchmarks/media.json" target="_blank" rel="noopener noreferrer">検証結果</a></p>
+<p>ローカル動画のトラック、タイムスタンプ、デコードしたフレーム数を確認します。再多重化した後は、元ファイルを指定して圧縮映像パケットを比較できます。</p>
+<h2>実行</h2>
+<p>Python 3.9 以上を使い、PATH から FFprobe を呼び出せるようにします。デコードとサンプルには FFmpeg も必要です。pip パッケージは不要です。検証環境は macOS arm64 と FFmpeg 9.1 です。リポジトリのルートから実行します。</p>
+<pre><code class="language-sh">python3 -B examples/media/demo.py
+python3 -B examples/media/test_media.py -v
+</code></pre>
+<p>2秒間のサンプルでは 48 フレームをデコードし、映像パケット 48 個すべての内容とタイミングを保持できました。同じタイミングの別映像はペイロード照合で不一致になりました。次のファイル名を手元のものに置き換えてください。最初のコマンドはメタデータだけを読みます。</p>
+<pre><code class="language-sh">python3 -B tools/video-qc/video_qc.py release.mp4 --json
+python3 -B tools/video-qc/video_qc.py release.mp4 --timestamps --decode --json
+python3 -B tools/video-qc/video_qc.py release.mp4 --compare picture.mp4 --decode --json
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>オプション</th>
+<th>検査内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>既定</td>
+<td>ストリームのメタデータ、言語、既定フラグ、記録されていれば宣言されたフレーム数を読みます。</td>
+</tr>
+<tr>
+<td><code>--video N</code></td>
+<td>両ファイルで使う映像ストリームの番号です。0 から始まり、既定は 0 です。カバー画像は選べません。</td>
+</tr>
+<tr>
+<td><code>--timestamps</code></td>
+<td>PTS で並べた表示区間の連続性と、ファイル順の DTS の単調増加を検査します。B フレームの並べ替えは許容します。</td>
+</tr>
+<tr>
+<td><code>--compare ORIGINAL</code></td>
+<td>両ファイルの時間検査も行います。パケット数、順序を含むペイロード、有理数のタイムスタンプ、コーデック、画面サイズ、追加設定データを照合します。</td>
+</tr>
+<tr>
+<td><code>--decode</code></td>
+<td>FFmpeg で選択した映像とすべての音声をデコードし、フレーム数の宣言があれば実測値と比較します。</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td>JSON を簡潔に出力します。<code>null</code> は検査を実行しなかった項目です。</td>
+</tr>
+<tr>
+<td><code>--version</code></td>
+<td>バージョンを表示して終了します。</td>
+</tr>
+</tbody>
+</table>
+<h2>Python API</h2>
+<p><code>tools/video-qc</code> をモジュール検索パスに追加し、戻り値の辞書の <code>ok</code> を確認してください。入力やプロセスのエラーは例外になります。コマンドの終了コードは、指定した全検査に合格した場合は 0、失敗は 1、引数の構文エラーは 2 です。</p>
+<pre><code class="language-python">from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(&quot;tools/video-qc&quot;).resolve()))
+import video_qc
+
+report = video_qc.inspect(&quot;release.mp4&quot;, video=0, timestamps=True,
+                          full_decode=True, reference=&quot;picture.mp4&quot;)
+print(report[&quot;ok&quot;], report[&quot;comparison&quot;])
+</code></pre>
+<h2>結果の読み方</h2>
+<ul>
+<li>メタデータを読み取れた場合でも、パケットやフレームの検証は別途必要です。パケット数とデコードしたフレーム数は別々に集計します。映像パケットごとの SHA-256 のバイナリ値を順に連結し、その SHA-256 を計算します。各パケットの PTS、DTS、長さは秒単位の正確な有理数で扱います。元ファイルとの照合には音声、字幕、コンテナのメタデータ、ストリームのサイドデータ、デコード後の画素は含みません。</li>
+<li>信頼できるローカルの MOV/MP4 または Matroska/WebM を使用します。厳密な時間検査には PTS、DTS、正の長さが必要です。項目の欠落、意図的なタイムラインの編集、コンテナの時間精度不足が原因で失敗する場合があります。パケット数に応じて一時メタデータとメモリ使用量が増えます。ヘッダーの検査は 60 秒、ほかのコマンドはそれぞれ 4 時間でタイムアウトします。</li>
+<li>空ファイルやシンボリックリンクは入力できません。<code>--decode</code> は検査対象のファイルに適用します。画面の欠陥、同一画像の繰り返し、ラウドネス、台詞の同期、プレーヤーの動作は別途確認してください。</li>
+</ul>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#media-packager"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>前へ</span>多言語パッケージ化</a>
+      <a rel="next" href="#video-review"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>次へ</span>映像レビュー</a>
+    </nav>
+  </article>
+<article id="video-review">
+    <nav class="languages fallback" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#video-review">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#video-review">简体中文</a><span aria-current="page">日本語</span></nav>
+    <div class="eyebrow">ツールの手引き<span>13 / 20</span></div>
+    <h1>映像レビュー</h1>
+    <div class="prose"><p>ブラウザで <a href="../tools/video-review/index.html?lang=ja">index.html</a> を開き、端末の動画を選びます。この HTML ファイルだけを別の端末へコピーしても使えます。動画は一時停止した状態で開きます。サーバー、アカウント、インストールは不要です。初期言語は英語です。メニューで切り替えるか、アドレスの末尾に <code>?lang=ja</code> または <code>?lang=zh</code> を付けます。</p>
+<h2>サンプルで試す</h2>
+<p>リポジトリのルートで libvpx-vp9 対応の FFmpeg を使い、約 3 秒の無音動画を作ります。出力先に同名のファイルがある場合は停止します。</p>
+<pre><code class="language-sh">mkdir -p output/review
+ffmpeg -nostdin -n -v error -f lavfi -i testsrc2=size=640x360:rate=24000/1001 -frames:v 72 -an -c:v libvpx-vp9 -threads 2 -speed 4 -g 24 -pix_fmt yuv420p output/review/preview.webm
+</code></pre>
+<ol>
+<li><code>output/review/preview.webm</code> を開き、<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/video-review/review.json" data-checkout="examples/video-review/review.json" target="_blank" rel="noopener noreferrer">レビューの例</a> を読み込みます。24000/1001 fps に戻り、最初のメモがあるフレーム 24 に移動します。</li>
+<li>1 コマ戻って 23 に移動します。「次のカット」を 2 回押し、24 と 48 を順に確認します。71 と入力して「移動」を押すと、最後のフレームが表示されます。</li>
+<li>メモを 1 件追加して保存し、JSON を出力します。同じ編集版を開き直し、出力したファイルを読み込みます。メモ 3 件と 3 カットが表示されます。出力時に動画は変更されません。読み込むと現在の記録が置き換わるため、先に作業内容を出力してください。</li>
+</ol>
+<h2>自分の編集版を確認する</h2>
+<p>記録の追加前に動画の固定フレームレートを適用します。初期値は 24 fps です。確認条件に編集版の識別名を添えます。メモやカットを選ぶとその位置に移動します。修正するには一度削除してから再登録します。変更はメモリ上にしか残らないため、閉じる前に出力してください。動画本体、動画のファイル名、パスは出力されません。共有前に入力した文章を確認してください。</p>
+<table>
+<thead>
+<tr>
+<th>キー</th>
+<th>操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>← / →</td>
+<td>1 コマ戻る・進む</td>
+</tr>
+<tr>
+<td>Shift + ← / →</td>
+<td>前後のカットの先頭へ移動</td>
+</tr>
+<tr>
+<td>スペース</td>
+<td>ボタンからフォーカスを外して再生・一時停止</td>
+</tr>
+<tr>
+<td>N / M</td>
+<td>メモを記入・カットを登録</td>
+</tr>
+<tr>
+<td>Ctrl または ⌘ + Enter</td>
+<td>入力中の記録を保存</td>
+</tr>
+</tbody>
+</table>
+<p>再生キーを使う前に入力欄からフォーカスを外します。フレーム番号は 0 から始まり、総数は尺とフレームレートから推定します。目標時刻はフレームの開始時刻です。表示時刻にはブラウザが報告するメディア時刻を使い、取得できない場合は未取得と表示します。差分からディスプレイの遅延は判断できません。ブラウザによってはコマが飛んだりコーデックが非対応だったりします。可変フレームレートや厳密な納品検査にはデコーダを使ってください。</p>
+<h2>記録形式と検証</h2>
+<p>UTF-8 の <code>avt-review/1</code> ファイルの上限は 2 MiB です。確認条件、画面サイズ、推定フレーム数、分数形式のフレームレートと、カットとメモを各 4,096 件まで保存できます。カットの開始位置は重複を許さず昇順、メモはフレーム順です。目標時刻と表示時刻は秒単位で、未取得の表示時刻は <code>null</code> です。読み込み時に画面サイズと推定フレーム数を照合します。同じ値の別映像もあるので、編集版は手動で確認してください。</p>
+<p>Python 3.10 以上があれば動画を開かずに検証できます。最初のコマンドはメモの本文を表示せず、カット別の件数と時間差の統計を出力します。入力が無効な場合の終了コードは 2 です。次のコマンドは読み込みのテストを実行します。</p>
+<pre><code class="language-sh">python3 -B tools/video-review/review_notes.py examples/video-review/review.json --json
+python3 -B examples/video-review/test_review.py -v
+</code></pre>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#video-qc"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>前へ</span>映像の品質検査</a>
+      <a rel="next" href="#test-report"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>次へ</span>テスト報告の生成</a>
+    </nav>
+  </article>
+<article id="test-report">
+    <nav class="languages fallback" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#test-report">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#test-report">简体中文</a><span aria-current="page">日本語</span></nav>
+    <div class="eyebrow">ツールの手引き<span>14 / 20</span></div>
+    <h1>テスト報告の生成</h1>
+    <div class="prose"><p>信頼できるリポジトリのルートで Python 3.10 以降を使います。既定の 2 件は標準ライブラリだけで実行できます。素材台帳のテストには、ディレクトリのファイル記述子と <code>O_NOFOLLOW</code> をサポートする POSIX 環境も必要です。手持ちの映像、アカウント、ネットワーク接続は不要です。各サンプルは個別の一時ディレクトリで実行され、レポートは標準出力に表示されます。</p>
+<pre><code class="language-sh">python3 -B scripts/test_report.py
+python3 -B scripts/test_report.py --json
+python3 -B scripts/test_report.py --all --json
+</code></pre>
+<h2>テストの範囲</h2>
+<table>
+<thead>
+<tr>
+<th>サンプル</th>
+<th>必要な環境</th>
+<th>合格時の確認内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/production/check_cut.py" data-checkout="examples/production/check_cut.py" target="_blank" rel="noopener noreferrer">cut-clock</a></td>
+<td>Python</td>
+<td><a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/production/cut.json" data-checkout="examples/production/cut.json" target="_blank" rel="noopener noreferrer">カードを渡す場面</a>は全 144 フレーム、音声は 288,000 サンプルです。指先がカードに触れるのはフレーム 84、サンプル位置 168,000 です。いずれも 0 から数えます。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/asset-ledger/demo.py" data-checkout="examples/asset-ledger/demo.py" target="_blank" rel="noopener noreferrer">asset-ledger</a></td>
+<td>POSIX 上の Python</td>
+<td>6 件のレコードが 3 ファイルを参照します。読み取った 28 バイトのうち、内容の重複を除くと 21 バイトです。重複は 1 組あり、パレットを直接参照する項目と間接的に参照する項目がそれぞれ 2 件あります。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/gltf-inspector/triangle.py" data-checkout="examples/gltf-inspector/triangle.py" target="_blank" rel="noopener noreferrer">gltf-inspector</a></td>
+<td><code>--all</code> · Node.js と<a href="#gltf-inspector">バージョンを固定した依存パッケージ</a></td>
+<td>生成した三角形を逆量子化してもメッシュとノードは各 1 個です。必須の拡張は 1 個（<code>KHR_mesh_quantization</code>）から 0 個になります。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/media/demo.py" data-checkout="examples/media/demo.py" target="_blank" rel="noopener noreferrer">media-packager</a></td>
+<td><code>--all</code> · PATH 上の <a href="#media-packager">FFmpeg と FFprobe</a></td>
+<td>多重化後も映像パケットは 48 個、デコード結果は 48 フレームで、音声と字幕はそれぞれ 2 トラックです。タイミングとパケットの内容を照合し、既存ファイルの上書きが拒否されることも確認します。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/exr-check/demo.py" data-checkout="examples/exr-check/demo.py" target="_blank" rel="noopener noreferrer">exr-check</a></td>
+<td><code>--all</code> · 使用中の Python に <a href="#exr-check">OpenEXR と NumPy</a> が必要</td>
+<td>6×4 の基本画像で、アルファ値がゼロ以外の画素の割合は 0.666667、完全に不透明な画素の割合は 0.333333 です。複数レイヤーを持つファイルでは、指定した 8 チャンネルは合格し、全 16 チャンネルを調べると、意図的に <code>[3, 1]</code> に入れた非有限の深度値が 1 件検出されます。</td>
+</tr>
+</tbody>
+</table>
+<h3>シリーズの復元を別に試す</h3>
+<p>シリーズの場合は Python 3.11 以降で<a href="#series-format">確定版の復元</a>を別途実行します。比較できるように v1 の報告はこれまでの 5 項目を維持します。練習用の JSON では <code>finished_rebuilt</code>、両カットの <code>identical</code>、<code>shared.archive_only</code> を確認します。</p>
+<pre><code class="language-sh">python3 -B templates/series_demo.py --json
+</code></pre>
+<p>実行するプログラムと引数はスクリプトで固定されています。カタログ内のコマンドの実行や依存パッケージのインストールは行いません。子プロセスの Python は隔離モードで起動し、ユーザーのサイトパッケージと <code>PYTHONPATH</code> を無視します。追加テストでは、必要なパッケージを導入済みの仮想環境を利用できます。外部プログラムの提供元を確認し、<code>PATH</code> にはプログラムのあるディレクトリを絶対パスで指定してください。</p>
+<h2>結果の読み方</h2>
+<ul>
+<li><strong>passed</strong> はサンプルが正常に終了し、測定値がテストデータの期待値と一致したことを示します。</li>
+<li><strong>skipped</strong> は追加テストの依存関係が満たされなかった理由を示します。スキップは合格に数えません。EXR の依存関係に関する表示は、バインディングを読み込めない場合や <code>File</code> インターフェースがない場合にも出ます。</li>
+<li><strong>failed</strong> は子プロセスの異常終了、タイムアウト、環境エラー、想定外の結果を示します。制限時間はツールのバージョン確認が 1 件あたり 8 秒、サンプルが 1 件あたり 90 秒です。詳しく調べるには、上の表にあるサンプルをローカルで個別に実行します。</li>
+</ul>
+<p>終了コード 1 は 1 件以上の失敗、2 は引数の誤りを示します。終了コードが 0 でも追加テストがスキップされている場合があります。全件の合格を求めるときは、<code>scope</code> が <code>all</code> で、合格が 5 件、スキップが 0 件であることも確認します。</p>
+<pre><code class="language-python">import json
+import subprocess
+import sys
+
+result = subprocess.run(
+    [sys.executable, &quot;-B&quot;, &quot;scripts/test_report.py&quot;, &quot;--all&quot;, &quot;--json&quot;],
+    capture_output=True, text=True,
+)
+report = json.loads(result.stdout)
+complete = (result.returncode == 0 and report[&quot;scope&quot;] == &quot;all&quot; and
+            report[&quot;summary&quot;] == {&quot;passed&quot;: 5, &quot;failed&quot;: 0, &quot;skipped&quot;: 0})
+print(complete)
+</code></pre>
+<h2>適用範囲と共有</h2>
+<p><a href="https://github.com/leechen298/agent-video-toolkit/blob/main/schemas/test-report.schema.json" data-checkout="schemas/test-report.schema.json" target="_blank" rel="noopener noreferrer">v1 のデータ仕様</a>は JSON Schema Draft 2020-12 に準拠しています。レポートには UTC の日付（<code>date_utc</code>）、OS の種類、アーキテクチャ、Python のバージョン（<code>environment</code>）、実行対象ごとの結果（<code>results</code>）が含まれます。各項目の所要時間 <code>duration_ms</code> はミリ秒単位で、環境の準備と依存関係の確認も含みます。識別できないバージョンは <code>unknown</code> と表示されます。単発の測定値はマシンの負荷によって変わります。</p>
+<p>ホスト名、ファイルパス、アカウント、生ログ、トレースバックはレポートに含まれません。集計値も共有前に確認してください。合成したテストデータでは、実際の作品の画質、プロジェクトのデータ、納品の承認状況は判断できません。このコマンドはカタログを変更しません。結果を公開するには、レビュー後に<a href="#production">映像制作ガイド</a>に沿って別途テスト記録を作成します。</p>
+<pre><code class="language-sh">python3 -B -m unittest discover -s tests -p test_reproduction_report.py -v
+</code></pre>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#video-review"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>前へ</span>映像レビュー</a>
+      <a rel="next" href="#contribute"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>次へ</span>参加方法</a>
+    </nav>
+  </article>
+<article id="contribute">
+    <nav class="languages fallback" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#contribute">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#contribute">简体中文</a><span aria-current="page">日本語</span></nav>
+    <div class="eyebrow">開発と参加<span>15 / 20</span></div>
+    <h1>参加方法</h1>
+    <div class="prose"><h2>どんな内容を加えるか</h2>
+<p>制作中に解決できる具体的な問いを一つ選び、既存の ID と配布元の URL で重複を確認します。ツールを手元で使っていない場合も公式資料と次に試す手順を示せます。テストには正確な課題、入力、環境、限界を書きます。失敗した結果や判断を保留した経緯も、同じ作業の繰り返しを減らすのに役立ちます。</p>
+<ol>
+<li>該当する分類の JSON 配列を編集します。<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/schemas/record.schema.json" data-checkout="schemas/record.schema.json" target="_blank" rel="noopener noreferrer">スキーマ</a>と近い項目を参照してください。小文字の固定 ID を付け、英語を原文として簡体字中国語と日本語を同時に更新します。結論、日付、単位をそろえます。直接の関係には <code>related</code> を使います。意味が変わる版には新しい ID を割り当てます。</li>
+<li>第三者の素材には作者、元の配布ページ、利用条件、費用、対応環境、導入方法、小さなテスト案を含めます。権利が不明なら <code>Check source</code>、個別確認が必要なら <code>manual-review</code> を指定します。制限のある候補には自動ダウンロード設定を付けません。配布元の利用規約に従い、サイトをスクレイピングしないでください。</li>
+<li>汎用アダプターのコードを <code>tools/&lt;id&gt;/</code> に置きます。ツールの項目、使用方法、依存関係、独立したオフラインの例、テスト、失敗例、制約、変更履歴をそろえます。入力パスを明示し、既存の出力を保護します。オプションの依存関係は分離します。</li>
+<li>実測結果を <code>benchmarks/</code> に独立した項目として追加し、日付、条件、結果、適用範囲、対象へのリンクを記録します。ばらつきと、実際に見たり聴いたりした範囲を明記します。検査、読み込みの成功、制作上の承認を分けます。作者が示した効果は公開された根拠の範囲で説明します。</li>
+<li>テキスト、コード、権利を確認した少数の PNG または WebP に絞ります。画像はそれぞれ 512 KiB 以下とし、個人に関するメタデータを除去します。大きな動画、モデル、ソフト、他者のプロジェクトはリンクで案内します。プロジェクトの識別情報、アカウント、非公開の接続先、生データ、キャッシュ、声、レンダーパス、許可のない素材を含めません。各制作側でのみローカルの対応表を管理します。</li>
+<li>資料やフロントエンドを変えたら再ビルドします。<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/web/src/labels.ts" data-checkout="web/src/labels.ts" target="_blank" rel="noopener noreferrer">表示名の定義</a>も確認します。元の<a href="../licenses.txt">ライセンス</a>と同梱依存パッケージの表記を残します。共有前に対象ファイルとサムネイルを目で確認します。</li>
+</ol>
+<h2>3 言語を確認する</h2>
+<p><code>python3 -B scripts/check_languages.py</code> を実行し、一覧にある各項目と手順書を英語の原文と照合します。名前、数値、コマンド、制約、失敗記録を確認します。すべての変更を見直した後、<code>python3 -B scripts/check_languages.py --record-reviewed</code> を一度実行し、<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/schemas/languages.lock.json" data-checkout="schemas/languages.lock.json" target="_blank" rel="noopener noreferrer">確認記録</a>の差分を点検します。<a href="#languages">言語の規約</a>も参照してください。ウェブサイトのビルドでは記録を検査するだけです。</p>
+<h2>検証</h2>
+<p>Python 3.10 以降と Node.js 22.18 以降を使用し、リポジトリのルートで実行します。</p>
+<pre><code class="language-sh">python3 -B avt check
+python3 -B scripts/check_languages.py
+python3 -B -m unittest discover -s tests
+npm ci --prefix web --ignore-scripts --no-audit --no-fund
+npm test --prefix web
+npm run build --prefix web
+npm run check:site --prefix web
+python3 -B scripts/check_site.py --json
+</code></pre>
+<p>影響を受けるアダプターのテストと使用例も実行します。狭い画面、デスクトップ、サブディレクトリでの表示を調べます。検索、失敗の報告、ブックマーク、直接リンクを 3 言語で確認します。検査後も利用許諾、外部リンク、実際の表現を個別に確認してください。</p>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#test-report"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>前へ</span>テスト報告の生成</a>
+      <a rel="next" href="#architecture"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>次へ</span>カタログの仕様</a>
+    </nav>
+  </article>
+<article id="architecture">
+    <nav class="languages fallback" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#architecture">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#architecture">简体中文</a><span aria-current="page">日本語</span></nav>
+    <div class="eyebrow">開発と参加<span>16 / 20</span></div>
+    <h1>カタログの仕様</h1>
+    <div class="prose"><p>制作者、AI エージェント、オフラインサイトは、同じ ID で同じ公開レコードを参照します。ライブラリが読み込むのは自身のデータだけです。プロジェクトのファイル、別名、選定結果、実行権限は利用側のワークスペースで管理します。</p>
+<h2>1. データの読み込み順</h2>
+<p>次の表の順に 6 つのコレクションを読み込みます。各ディレクトリの直下にある <code>*.json</code> をファイル名順に読み、UTF-8 で記述された各配列の要素順を保持します。存在しないディレクトリは省略します。サブディレクトリにあるソースコードやテスト用データは索引に含めません。</p>
+<table>
+<thead>
+<tr>
+<th>読み込み元</th>
+<th><code>kind</code></th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>catalog/*.json</code></td>
+<td><code>catalog</code></td>
+<td>外部のソフトウェア、モデル、素材、サービス</td>
+</tr>
+<tr>
+<td><code>tools/*.json</code></td>
+<td><code>tool</code></td>
+<td>単独で使えるツールとアダプター</td>
+</tr>
+<tr>
+<td><code>recipes/*.json</code></td>
+<td><code>recipe</code></td>
+<td>再現可能な制作手法とワークフロー</td>
+</tr>
+<tr>
+<td><code>benchmarks/*.json</code></td>
+<td><code>benchmark</code></td>
+<td>テスト報告、結果、制約</td>
+</tr>
+<tr>
+<td><code>showcase/*.json</code></td>
+<td><code>showcase</code></td>
+<td>公開作品と技術解説</td>
+</tr>
+<tr>
+<td><code>production-guide/*.json</code></td>
+<td><code>guide</code></td>
+<td>制作計画とリソース管理</td>
+</tr>
+</tbody>
+</table>
+<p>1 件のレコードを複数の制作工程に分類できます。<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/schemas/categories.json" data-checkout="schemas/categories.json" target="_blank" rel="noopener noreferrer">分類一覧</a>の各要素は <code>id</code> と 3 言語の <code>title</code> の組で、並び順は次のとおりです。</p>
+<pre><code>pre-production generative-ai 3d-modeling asset-libraries materials environments
+characters animation simulation vfx 2d-animation cinematography rendering
+compositing audio post-production quality-control pipeline
+</code></pre>
+<h2>2. レコードの形式</h2>
+<p><a href="https://github.com/leechen298/agent-video-toolkit/blob/main/schemas/record.schema.json" data-checkout="schemas/record.schema.json" target="_blank" rel="noopener noreferrer">レコード</a>、<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/schemas/collection.schema.json" data-checkout="schemas/collection.schema.json" target="_blank" rel="noopener noreferrer">コレクション</a>、<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/schemas/export.schema.json" data-checkout="schemas/export.schema.json" target="_blank" rel="noopener noreferrer">エクスポート</a>のスキーマを参照してください。次の例はコレクションの配列に含まれる 1 件を簡略化したものです。<code>ffprobe</code> はすでに登録されています。全項目は <code>python3 -B avt show ffprobe --json</code> で確認できます。</p>
+<pre><code class="language-json">{
+  &quot;id&quot;: &quot;ffprobe&quot;,
+  &quot;kind&quot;: &quot;catalog&quot;,
+  &quot;type&quot;: &quot;software&quot;,
+  &quot;title&quot;: {&quot;en&quot;: &quot;FFprobe&quot;, &quot;zh&quot;: &quot;FFprobe&quot;, &quot;ja&quot;: &quot;FFprobe&quot;},
+  &quot;summary&quot;: {
+    &quot;en&quot;: &quot;Inspect a container and its media streams.&quot;,
+    &quot;zh&quot;: &quot;检查容器及其中的媒体流。&quot;,
+    &quot;ja&quot;: &quot;コンテナと各メディアストリームを確認する。&quot;
+  },
+  &quot;categories&quot;: [&quot;quality-control&quot;],
+  &quot;tags&quot;: [&quot;FFmpeg&quot;, &quot;音轨&quot;],
+  &quot;evidence&quot;: &quot;research&quot;,
+  &quot;links&quot;: [{&quot;label&quot;: &quot;FFprobe manual&quot;, &quot;url&quot;: &quot;https://ffmpeg.org/ffprobe.html&quot;}],
+  &quot;related&quot;: [],
+  &quot;sections&quot;: [
+    {
+      &quot;heading&quot;: {&quot;en&quot;: &quot;Usage&quot;, &quot;zh&quot;: &quot;用法&quot;, &quot;ja&quot;: &quot;使い方&quot;},
+      &quot;body&quot;: {
+        &quot;en&quot;: &quot;Check the time base of each stream first.&quot;,
+        &quot;zh&quot;: &quot;先检查各条流的时基。&quot;,
+        &quot;ja&quot;: &quot;まず各ストリームのタイムベースを確認する。&quot;
+      },
+      &quot;code&quot;: &quot;ffprobe -v error -show_streams -of json input.mp4&quot;
+    }
+  ],
+  &quot;license&quot;: &quot;LGPL / GPL by build&quot;,
+  &quot;cost&quot;: &quot;free&quot;,
+  &quot;platforms&quot;: [&quot;macOS&quot;, &quot;Linux&quot;, &quot;Windows&quot;]
+}
+</code></pre>
+<p>すべてのレコードに <code>id</code>、<code>kind</code>、<code>type</code>、<code>title</code>、<code>summary</code>、<code>categories</code>、<code>tags</code>、<code>evidence</code>、<code>links</code>、<code>related</code>、<code>sections</code> が必要です。JSON オブジェクト内のキーの重複や、未定義のフィールドは認めません。</p>
+<ul>
+<li><code>id</code> は全コレクションを通じて一意です。<code>kind</code> はディレクトリに対応し、<code>type</code> はさらに細かい分類を表します。<code>id</code> と <code>type</code> には ASCII の英小文字と数字を使い、単語の間をハイフン 1 つでつなぎます。</li>
+<li><code>title</code>、<code>summary</code>、各節の <code>heading</code> と <code>body</code> は <code>en</code>、<code>zh</code>、<code>ja</code> の順に記入します。英語を原文とし、どの言語も空欄にできません。節は 1 つ以上必要です。改行を保持し、HTML を含まないプレーンテキストで書きます。任意で各節に <code>code</code>、レコードに <code>command</code> を追加できます。いずれも確認用の例として原文を保持し、ライブラリの内容を自動実行しないでください。</li>
+<li><code>categories</code>、<code>tags</code>、<code>related</code>、<code>platforms</code> はそれぞれ重複のない文字列の配列です。最初の 2 項目は少なくとも 1 つの値が必要です。<code>categories</code> には制作工程の ID を使います。<code>related</code> では登録済みの別のレコードを ID で参照します。後述の必須条件を除き、空の配列も使えます。</li>
+<li><code>links</code> の各要素にはプレーンテキストの <code>label</code> と公開 HTTPS リンクの <code>url</code> を指定します。認証情報や署名パラメーターを含めないでください。<code>catalog</code> の項目と、根拠が <code>official</code> または <code>community</code> のレコードには 1 件以上の出典が必要です。それ以外ではリンクの配列を空にできます。</li>
+<li><code>catalog</code> では <code>license</code>（不明な場合は <code>Check source</code>）、<code>cost</code>（<code>free</code>、<code>paid</code>、<code>mixed</code>、<code>unknown</code>）、<code>platforms</code>（空の配列も可）も必須です。他の種類では任意です。再配布の可否は別途確認してください。</li>
+</ul>
+<h2>3. 根拠とファイル</h2>
+<p><code>evidence</code> は調査資料 <code>research</code>、公式資料 <code>official</code>、コミュニティの事例 <code>community</code>、ローカルでの実測 <code>local</code>、実制作での使用 <code>production</code> を区別します。<code>verdict</code>（<code>pass</code>、<code>conditional</code>、<code>fail</code>、<code>inconclusive</code>）を記録できるのは <code>benchmark</code> だけです。<code>local</code> または <code>production</code> の場合、<code>benchmark</code> に有効な <code>date</code>（<code>YYYY-MM-DD</code>）、判定、関連 ID を 1 件以上記録します。第三者が判断できるよう、手順、結果、制約を明記します。失敗例も残してください。採用を決める前に、各テストの判定と適用範囲を確認してください。</p>
+<ul>
+<li>任意の <code>entry</code> はリポジトリ内の既存ファイルを指します。コレクションと参照先のファイルはそれぞれ 4 MiB までです。任意の <code>thumbnail</code> には <code>benchmarks/images/</code> にある公開許諾済みの PNG または WebP を指定します。上限は 512 KiB です。拡張子を除くファイル名には ASCII の英小文字、数字、ハイフンを使います。リポジトリのルートからの相対パスを <code>/</code> で区切り、隠しファイルや隠しディレクトリ、上位への移動、シンボリックリンクを含めないでください。非公開資料、モデルの重み、インストーラー、キャッシュはライブラリの外に置きます。</li>
+<li><code>date</code> と文字列の <code>version</code> は必須条件に該当しない限り任意です。<code>download</code> を指定する場合、レコードのバージョンを固定し、公開 HTTPS リンクの <code>url</code>、正の整数の <code>bytes</code>、16 進数 64 桁の <code>sha256</code> の 3 項目だけを含めます。<code>manual-review</code> タグが付いたレコードには <code>download</code> を指定できません。テスト済みでも自動選定から除外してください。</li>
+</ul>
+<h2>4. 読み出しと検証</h2>
+<p>リポジトリのルートで次のコマンドを実行します。</p>
+<pre><code class="language-sh">python3 -B avt check --json
+python3 -B avt search FFmpeg --kind catalog --tested --exclude-manual --json
+python3 -B avt show ffprobe --json
+python3 -B avt related ffprobe --json
+python3 -B avt export
+python3 -B scripts/check_languages.py --json
+</code></pre>
+<ul>
+<li><code>check</code> はローカルのデータ、参照、パスを検証し、機密情報によく見られる文字列と画像ヘッダーを調べます。外部リソースの有効性、ライセンスの許諾範囲、テストの質、翻訳の正確さは判定できません。言語の検査では別途、言語キーの順序を検証し、前回レビューした内容と比較します。</li>
+<li><code>search --tested</code> は判定を問わず、<code>local</code> または <code>production</code> の報告が参照する項目を選びます。<code>--evidence</code> はレコード自身の根拠で絞り込みます。<code>--exclude-manual</code> は <code>manual-review</code> タグ付きのレコードを省きます。<code>show</code> は <code>backlinks</code> を追加します。<code>related</code> は参照元と参照先をまとめ、重複を除きます。</li>
+<li><code>export</code> は数値 1 の <code>version</code> と配列 <code>categories</code>、<code>items</code> を持つ 1 つのオブジェクトを一定の順序で標準出力に書き出します。ビルド時刻、絶対パス、クライアントの状態は含みません。検索索引と逆参照はこの出力か元のレコードから生成し、データの二重管理を避けてください。</li>
+</ul>
+<h2>5. オフラインサイトと公開前の確認</h2>
+<p><a href="#web">React と Ant Design のフロントエンド</a>は <code>web/</code> にあります。言語レビューが済んだら、このディレクトリで <code>npm run build</code> を実行して <code>docs/</code> を生成します。ビルド時にレビューの状況を確認してからサイトを生成します。<code>npm run check:site</code> は生成予定の各ファイルとローカルのビルド結果をバイト単位で比較します。編集用の技術文書は <code>guides/</code> に置きます。</p>
+<p>静的サイトには <code>.nojekyll</code>、相対パスで参照するリソース、ライセンス表記、参照中のサムネイル、エクスポートデータを格納した通常のスクリプトが含まれます。<code>docs/index.html</code> はネットワークに接続せずに開けます。GitHub Pages でも同じディレクトリをプロジェクトのサブパスで配信できます。<code>#/item/ffprobe?lang=ja</code> などの直リンクとフッターの JSON エクスポートを確認してください。</p>
+<p>確認済みの Markdown から 20 本のガイドを生成します。<code>docs/</code> 内の <code>manuals/ja.html#production</code> を開いてください。記事 ID が共通なので、言語を切り替えても同じ記事を読めます。ビルド時に翻訳の確認記録を検証し、各言語のガイドに同じ確認記録のダイジェストを書き込みます。</p>
+<p>サイトに同梱する唯一のツールは <code>id</code> が <code>video-review</code>、<code>kind</code> が <code>tool</code>、<code>entry</code> が <code>tools/video-review/index.html</code> で、512 KiB 以下であることが条件です。他のソースファイルはビルドに含めません。公開前に 3 言語の画面、幅の狭い画面、単独で使えるサンプル、既存の利用側との連携を確認します。インストール、アップロード、リポジトリ操作、デプロイにはそれぞれ個別の許可が必要です。</p>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#contribute"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>前へ</span>参加方法</a>
+      <a rel="next" href="#adapters"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>次へ</span>ツールの接続</a>
+    </nav>
+  </article>
+<article id="adapters">
+    <nav class="languages fallback" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#adapters">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#adapters">简体中文</a><span aria-current="page">日本語</span></nav>
+    <div class="eyebrow">開発と参加<span>17 / 20</span></div>
+    <h1>ツールの接続</h1>
+    <div class="prose"><p>公開するアダプターでは、元のプロジェクトから切り離しても再現できる課題を扱います。使用するファイル、ルートディレクトリ、フレームの時間基準、公開の条件は導入側が決めます。<a href="#architecture">公開データ仕様</a>に従って、各アダプターと検証記録を関連付けてください。</p>
+<h2>プロジェクト間で共有する範囲</h2>
+<table>
+<thead>
+<tr>
+<th>ツール集で共有する情報</th>
+<th>制作プロジェクトに残す情報</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>変わらないリソース ID、出典へのリンク、バージョン</td>
+<td>ダウンロード記録、端末固有のパス、承認記録</td>
+</tr>
+<tr>
+<td>汎用サンプルを使ったコマンド</td>
+<td>未公開の引数、独自のコード、制作データ</td>
+</tr>
+<tr>
+<td>適用範囲を明記した再現可能な検査</td>
+<td>編集上の判断、内部用ショット一覧、制作上の最終承認</td>
+</tr>
+<tr>
+<td>レビュー済みで他の環境でも使える補助ツール</td>
+<td>端末上のキューディレクトリと稼働中のワーカー</td>
+</tr>
+</tbody>
+</table>
+<p><strong>まず既存の方法を調べます。</strong> カタログを検索し、項目からのリンクと、その項目を参照している側のリンクをたどって検証記録を読んでから、コードの追加を検討します。<a href="#cli">CLI</a> か、信頼できるローカルのリポジトリから書き出したバージョン付き JSON を使います。各項目は参照用のデータです。検索結果に URL やコマンドがあっても、アクセスや実行が許可されたわけではありません。</p>
+<p><strong>導入時にバージョンとパスを確かめます。</strong> アプリケーションにレビュー済みの補助ツールを組み込む場合は、バージョンを固定し、内容を検証したうえで依存関係をロックします。入力パスと出力パスは個別に確認します。ツールが見つからない場合、対応外のバージョンの場合、ファイルが変わった場合は、その旨を報告します。ローカルの代替処理に切り替えた場合も明示します。ユーザーが指定したカタログのパスを実行ファイルの検索パスに加えてはいけません。</p>
+<p><strong>検証結果は別に記録します。</strong> 入力とバージョン、実行の有無、測定対象、対象外の項目、観察した変化を明記します。汎用テストの結果だけで制作プロジェクトの変更が許可されることはありません。非公開の結果は手元に残し、集計値も共有前に確認します。</p>
+<h2>制作ワークフローの検査</h2>
+<h3>ローカルレンダリングの同時実行数を制限する</h3>
+<p>同じアカウントでキューを共有するフォアグラウンドジョブには、同一のローカル POSIX キューディレクトリと同じ上限を明示します。作業ディレクトリをまたいで実行中のジョブ数を制限し、有効な待機票を決められた順序で処理します。待機中のジョブをキャンセルしても、次のジョブは進めるようにします。エラー終了時にも実行枠を解放します。上限の指定が食い違う場合は受け付けません。状態照会だけでジョブを起動してはいけません。</p>
+<p><code>--</code> の後の引数はシェルで展開せず、配列のまま渡します。スタジオ固有のパスは埋め込まず、デーモンも起動しません。検証には一時ディレクトリで短時間だけ動くテスト用プロセスを使い、稼働中のレンダーキューは使いません。<a href="#render-queue">ローカルレンダーキューの例</a>を参照してください。起動ツールは、関係のないジョブの制御やアプリケーション自体の復旧を保証できません。管理下から離れた子孫プロセスにも上限を強制できません。</p>
+<h3>オフラインでフレームを確認する</h3>
+<p>レビュアーがローカルのクリップを明示的に選んで開けるようにします。アップロードは不要です。初期状態は一時停止とし、フレームレートは分数で指定できるようにします。0 始まりのフレーム番号、任意のショット境界、短いメモ、レビュー時の条件を記録します。設定したフレームレートでのコマ送りとコマ戻し、前後のマーカーへの移動、実ファイルのパスを含まないローカルへの書き出しに対応します。</p>
+<p>指定した時刻とブラウザーが実際に表示したフレームの時刻との差を明示します。<a href="#video-review">合成したテスト映像</a>を使って、先頭と末尾でのコマ送りとコマ戻し、マーカーのフレームへの移動、不正な入力の処理、書き出したメモを確認します。対応形式とシーク精度はブラウザーによって異なります。納品時のフレーム単位の検査にはデコーダーを使います。</p>
+<h3>再現テストのレポート</h3>
+<p><a href="#test-report">ローカルでの再現テスト</a>では、対象を限定したサンプルについて、環境、所要時間、実行状態、実測した件数を記録できます。事前に決めた信頼できるプログラムとテスト用データだけを使います。ツール集が返したコマンドを評価・実行してはいけません。成功、失敗、スキップを分けて報告します。依存関係が不足している場合は理由を添え、自動インストールはしません。レポートにはホスト名、パス、生ログ、機密情報を含めません。所有者が内容を確認し、別の項目として公開するまでは手元に保管します。</p>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#architecture"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>前へ</span>カタログの仕様</a>
+      <a rel="next" href="#languages"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>次へ</span>翻訳の確認</a>
+    </nav>
+  </article>
+<article id="languages">
+    <nav class="languages fallback" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#languages">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#languages">简体中文</a><span aria-current="page">日本語</span></nav>
+    <div class="eyebrow">開発と参加<span>18 / 20</span></div>
+    <h1>翻訳の確認</h1>
+    <div class="prose"><p>コード、公開名、文書、コマンドライン、ウェブサイトの初期表示は英語を基本とします。サイトへのリンクに言語の指定がある場合は、保存済みの設定より優先します。ツール集を利用するプロジェクトの表示言語はそのままです。</p>
+<ul>
+<li>英語（<code>en</code>）、簡体字中国語（<code>zh</code>、文書の末尾は <code>.zh-CN.md</code>）、日本語（<code>ja</code>、末尾は <code>.ja.md</code>）で同じ公開 ID を使います。タイトル、要約、各節の見出しと本文を翻訳します。各言語のキーは <code>en</code>、<code>zh</code>、<code>ja</code> の順にします。URL、コード、識別子、検証の根拠、単位、数値は共通です。英語を原文とし、コマンドはそのまま載せます。</li>
+<li>意味を正しく伝えてください。日本語では映像制作の現場で使われる用語を選びます。見出しは短く、文章は明快にし、呼び方を統一します。測定値、ライセンスの記号、例外、失敗した結果、検証の範囲、価格の条件を保ちます。調査段階の候補を検証済みに変えてはいけません。</li>
+<li>利用者向けの手順書は同じ階層に各言語のファイルを置くか、一つの文書で言語別に章を設けます。技術ガイドも 3 言語で用意します。機械判読用スキーマ、ライセンス、エージェントへの指示は元の言語を保ちます。技術用の ID と配布元からの引用を明示します。公開前に参加手順の確認項目を読みます。</li>
+<li>同じ変更の中で 3 言語を照合します。翻訳の欠落や未確認の変更があると公開用のビルドは停止します。表現と意味は人が確認します。</li>
+</ul>
+<h2>確認用の下書き</h2>
+<p>オフラインの翻訳原稿はリポジトリの管理対象外の <code>output/i18n/</code> に置けます。作業単位ごとに JSON オブジェクトを一つ用意します。既存の項目 ID をキーとし、タイトル、要約、各節の見出しと本文の順に文字列を並べます。</p>
+<pre><code class="language-json">{&quot;example-id&quot;:[&quot;タイトル&quot;,&quot;要約&quot;,&quot;第1節の見出し&quot;,&quot;第1節の本文&quot;,&quot;第2節の見出し&quot;,&quot;第2節の本文&quot;]}
+</code></pre>
+<p>配列の要素数は節の数を 2 倍して 2 を足した値です。リンク、タグ、コードは下書きに入れません。確認後は元の項目に翻訳を統合します。下書きや特定の機器上のパスは配布しません。</p>
+<h2>3 言語をそろえて更新する</h2>
+<ol>
+<li><code>python3 -B scripts/check_languages.py --json</code> で、前回の確認後に追加、変更、削除された ID と手順書のパスを表示します。翻訳が欠けていると検査に失敗します。各項目のハッシュ値には共有の測定値、コマンド、条件、リンクも含まれます。JSON の整形だけでは値は変わりません。</li>
+<li>英語の原文と両方の翻訳を読み比べ、用語を実際のツールと照合します。フレーム範囲、単位、版、コマンド、許諾、警告、制約を確認します。原文の言い回しが変わっても翻訳をそのまま使える場合があります。削除した内容も含め、項目ごとに判断してください。</li>
+<li>全件を確認してから <code>python3 -B scripts/check_languages.py --record-reviewed</code> で<strong>すべての未確認項目</strong>の記録を更新し、差分を見ます。翻訳の欠落、手順書全体の重複、不正なデータがある場合は記録を更新できません。コマンドは確認したという判断を記録するもので、翻訳の質は人が評価します。</li>
+<li>書き込み用のオプションを付けずに検査を繰り返し、サイトをビルドします。未確認の変更があれば停止します。対象は公開資料 6 種、制作工程 18 分類、3 言語の引き継ぎ例、各種ガイド、プロジェクトの紹介と参加手順、ツールとサイトの手順書です。新しいツールの手順書は通常、同じ階層に 3 言語のファイルを置きます。共用の手順書は一つのファイルに 3 言語分を収めます。文書の種類を増やすときは確認リストを拡張します。</li>
+</ol>
+<p>シリーズ用のダウンロードも確認します。空のテンプレートから構築した ZIP の SHA-256 が確認リストに記録されます。ハッシュを承認する前に、補助スクリプトや創作用の空白文書も含めて変更点を確認します。テンプレートの変更が未確認の場合、サイトのビルドが停止します。</p>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#adapters"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>前へ</span>ツールの接続</a>
+      <a rel="next" href="#implementation"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>次へ</span>検証項目</a>
+    </nav>
+  </article>
+<article id="implementation">
+    <nav class="languages fallback" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#implementation">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#implementation">简体中文</a><span aria-current="page">日本語</span></nav>
+    <div class="eyebrow">開発と参加<span>19 / 20</span></div>
+    <h1>検証項目</h1>
+    <div class="prose"><p>検査には<a href="#architecture">公開データ仕様</a>と<a href="#contribute">コントリビューションのチェックリスト</a>を併せて使います。</p>
+<h2>データの管理とプライバシー</h2>
+<p>ソースツリーで 6 種類の公開データを管理します。リソースとその検証結果には別々の ID を割り当てます。レポートから手法や検査項目を参照するのは、実際に使用した場合に限ります。公開リンク、提供元が定める要件、ライセンスの注意事項はリソースに記載します。ローカルファイルの場所、プロジェクト固有の設定、承認記録は導入側に残します。ツール集は導入側のディレクトリを読みません。取り込み時には公開する各フィールドを目視で確認し、公開 ID と従来の名称の対応表は導入側だけで管理します。元ファイルはこのリポジトリの外に保管します。</p>
+<table>
+<thead>
+<tr>
+<th>入口</th>
+<th>期待する結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#cli"><code>./avt search</code>、<code>show</code>、<code>related</code>、<code>doctor</code>、<code>check</code>、<code>export</code></a></td>
+<td>スクリプトからローカルで検索と元データの検査ができます。問い合わせ時にファイルをダウンロードしません。</td>
+</tr>
+<tr>
+<td><code>web/</code></td>
+<td>React、TypeScript、Ant Design を使う独立したプロジェクトです。依存パッケージのバージョンを固定し、専用のテストを備えています。</td>
+</tr>
+<tr>
+<td><code>docs/index.html</code></td>
+<td>ビルド済みの静的な検索ページです。相対パスのリソースとハッシュリンクを使い、ファイル URL とサイトのプロジェクト用サブパスの両方で動作します。</td>
+</tr>
+<tr>
+<td>ローカルの導入先</td>
+<td>変わらない ID で検索でき、必要に応じて取り込み時にダイジェストを照合できます。カタログとの接続を解除してもローカルの台帳が残ります。</td>
+</tr>
+<tr>
+<td><a href="#production"><code>production-guide/</code></a></td>
+<td>企画、素材の入手、依存関係の追跡、演出のレビュー、公開、復元の具体的な手順を参照できます。</td>
+</tr>
+</tbody>
+</table>
+<h2>汎用アダプター</h2>
+<p>単独で用途を説明でき、独立して実行・検証できるツールを収録します。パスを明示し、同じ条件で再現できる JSON 出力を用意します。子プロセスには argv 配列で引数を渡します。重みや実行ファイルを自動インストールしません。元ファイルや完成済みの出力を上書きしてはいけません。カタログのコマンドは例として掲載し、自動実行しません。各アダプターには範囲を限定したテスト、実行例、検証した範囲を正確に示す記録を用意します。</p>
+<ul>
+<li><a href="#gltf-inspector">glTF の検査</a>では、ローカルファイルとその依存関係を検証します。独立した変換手順で、マテリアルの属性を保った互換コピーを作成できます。未対応の機能は報告し、通知せずにマテリアルを破棄してはいけません。</li>
+<li><a href="#video-qc">メディアの検査</a>では、既定でストリームのメタデータを読みます。<code>--timestamps</code> は選択した映像ストリームのパケットの時刻を検査し、<code>--decode</code> はその映像とすべての音声トラックをデコードします。<a href="#media-packager">多重化ツール</a>では、共通の映像トラック 1 本、明示的に選んだ音声トラック、任意の字幕を新しいファイルにまとめます。毎回同じ内容を生成する短いテスト映像でオフラインでも再現できます。</li>
+<li><a href="#asset-ledger">素材の追跡</a>には、制作プロジェクト内の小さなマニフェストを使えます。識別子、出典、ファイルのチェックサム、利用権の確認状況、依存関係を照合し、不足ファイルや循環参照を検出します。削除を検討する前に、内容が重複するファイルと参照元を一覧にします。ツール自体はファイルを削除しません。</li>
+<li><a href="#exr-check">マルチパス画像の検査</a>では、解像度、チャンネル、数値、アルファのカバー率を確認できます。他の環境でも使えるテスト用データを用い、レイヤーを一意に選べない場合は処理を止めます。</li>
+</ul>
+<h2>制作の進め方</h2>
+<p>新しい作業では、まず狙う効果を明確にし、ツール集を検索して一次情報を確かめたうえで計画を立てます。入力、シーンの縮尺、タイミング、カメラを揃えて候補を比較します。実測したコスト、結果、既知の制約、次に候補の差を見分けられる最小限のテストを記録します。本番ショットの承認には、対象範囲を明確にした制作レビューが必要です。再利用できる検証記録は、内部の承認判断と切り離して公開します。</p>
+<h2>公開前のレビュー</h2>
+<p>リポジトリのルートで <code>python3 -B scripts/check_languages.py --json</code> を実行します。変更箇所ごとに英語の原文と簡体字中国語版、日本語版を照合し、単位、コマンド、権限、失敗した項目の結論を確認します。保留中の変更を<strong>すべて</strong>確認した後で <code>python3 -B scripts/check_languages.py --record-reviewed</code> を実行し、<code>schemas/languages.lock.json</code> の差分を確認してから、読み取り専用の検査を繰り返します。<a href="#languages">言語レビュー</a>にはレビュアーの判断を記録します。サイトのビルド時にこのファイルを更新することはありません。レビューが最新でなければビルドを停止します。</p>
+<p>CLI とアダプターのテスト、ビルド済みサイト、モバイルでのナビゲーション、直リンク、英語・簡体字中国語・日本語での検索、エラー時の表示、検索結果がない場合の表示、ローカルの導入先との互換性を確認します。ファイルサイズと第三者の権利表示も点検します。ビルドやリンクのひな型の作成だけでサイトは公開されません。公開には別途、明示的な判断が必要です。</p>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#languages"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>前へ</span>翻訳の確認</a>
+      <a rel="next" href="#web"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>次へ</span>ウェブ開発</a>
+    </nav>
+  </article>
+<article id="web">
+    <nav class="languages fallback" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#web">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#web">简体中文</a><span aria-current="page">日本語</span></nav>
+    <div class="eyebrow">開発と参加<span>20 / 20</span></div>
+    <h1>ウェブ開発</h1>
+    <div class="prose"><p>JavaScript を有効にして <a href="../index.html?lang=ja">ビルド済みライブラリ</a> を開きます。オフラインで使うときは <code>docs/</code> 一式を保管してください。ローカルのソースを開くにはリポジトリの残りのファイルも必要です。サイトとして開くと、ソースのリンク先は GitHub の <code>main</code> ブランチになります。</p>
+<p>初期言語は英語です。ヘッダーまたは詳細画面から English、简体中文、日本語を選べます。優先順位は個別リンクの指定（<code>#/item/video-review?lang=ja</code>）、ページの指定（<code>?lang=zh</code>）、ブラウザに保存した言語の順です。切り替えても検索語、絞り込み、比較対象は残ります。リンクを開くだけでは保存した言語は変わりません。</p>
+<p>ホームで<strong>Codex でアニメを作る</strong>を選びます。<a href="#first-animation">入門ガイド</a>で、開くフォルダーと最初のカットを再生する手順を確認できます。フォルダー一覧の内容は検証済みの配布用 ZIP と一致します。入力内容は表示中のページ内にとどまります。依頼文を Codex にコピーし、自分のフォルダーで制作を始めます。</p>
+<h2>オフラインでガイドを読む</h2>
+<p>ヘッダーの<strong>ガイド</strong>から、「はじめに」「ツールの手引き」「開発と参加」に分かれた 20 本の文書を読めます。ツールの詳細画面からは、そのツールの手引きに直接移動できます。制作ガイドの各章からは 2 ショットの練習へ、プロジェクトのひな形を使う制作手順からは新規作成のガイドへ移動できます。</p>
+<p><a href="#series-project">シリーズ制作の手引き</a>からオフラインでダウンロードできます。確認済みのテンプレートとライセンスだけを <code>docs/downloads/series-project.zip</code> にまとめます。上限は 256 KiB です。練習用プロジェクト、テスト出力、作業コピーに追加したファイルは含みません。</p>
+<p>ビルド時にリポジトリ内の Markdown を言語ごとに 1 ページにまとめます。<code>docs/</code> を起点に、<code>manuals/{en,zh,ja}.html#&lt;id&gt;</code> の言語と文書 ID を指定します。例えば、<code>manuals/en.html#production</code> は英語の制作練習、<code>manuals/zh.html#asset-ledger</code> は簡体字中国語の素材台帳の手引き、<code>manuals/ja.html#video-review</code> は日本語の映像レビューの手引きです。各ページのアンカーを <code>#web</code> に変えると、この記事に戻れます。</p>
+<p>同梱のガイドはオフラインで読めます。ローカルでソースファイルも開く場合はリポジトリ全体を保管してください。GitHub や外部の資料を見るにはネットワーク接続が必要です。</p>
+<h2>項目の検索と共有</h2>
+<ul>
+<li>フッターの「全項目を出力 · JSON」で<a href="#cli">コマンドライン</a>と同じ形式の公開データを保存できます。ブックマークや検索履歴は含まれません。</li>
+<li>映像レビューは同じ言語で新しいタブに開きます。そこで端末の動画を選びます。映像やメモがカタログに入ることはありません。ビルドに同梱するツールは審査した単一の HTML のみです。</li>
+<li><code>/</code> で検索欄に移動します。空白区切りで複数の語を入力すると、すべてに一致する項目が表示されます。<code>Street 街灯 街路灯 KTX2</code> で試せます。3 言語の名前、タグ、分類、コマンド、本文が検索対象です。詳細画面には言語に応じた別名だけを表示し、検索と JSON 出力にはすべての別名を含めます。</li>
+<li>分類、制作工程、種類、対応環境、料金、情報源、検証結果を組み合わせて絞り込めます。関連する検証は直接ひも付くローカル検証と制作での検証だけです。不合格の記録も検索できます。検証がない場合はその旨を表示します。検証条件は各レポートで確認してください。</li>
+<li><strong>制作ガイド</strong> は章順に表示します。「第1章から読む」から始め、「前の章」「次の章」や「目次」で移動します。ガイド内の検索結果も章順です。</li>
+<li>ブックマークアイコンで項目を保存します。<strong>ブックマーク</strong>から 2〜4 件を選ぶか、「最初の2件を比較」で料金、ライセンス、対応環境、出典、検証結果を並べます。スマートフォンでは横にスワイプするか矢印で列を移動します。名前やレポートを選ぶと詳細が表示されます。「比較を解除」を押してもブックマークは残ります。</li>
+<li>結果はレポートごとに数え、不合格や条件付きの報告を優先して表示します。「その他のレポート」で残りも確認できます。「要許諾確認」とある素材は、入手前に用途に合う条件かリンク先で確認してください。</li>
+<li>検索欄で <code>Enter</code> を押すと最初の結果へ移動します。詳細画面で <code>Esc</code> を押すと一覧に戻ります。URL には絞り込み条件とページ番号が残ります。詳細画面でコピーするリンクには項目と言語だけを含めます。ローカルでコピーするとリポジトリからの相対パスになります。</li>
+<li>ウェブのリンクは <code>#/item/&lt;id&gt;?lang=en</code>、<code>#/item/&lt;id&gt;?lang=zh</code>、<code>#/item/&lt;id&gt;?lang=ja</code> のいずれかで終わります。</li>
+<li>ブックマークと言語は利用可能な場合にブラウザへ保存します。ライブラリを開くのにアカウントや外部フォント、API、CDN は不要です。外部の資料や GitHub を見るには接続が必要です。画面に表示したコマンドは実行されません。</li>
+</ul>
+<h2>開発とビルド</h2>
+<p>3 言語の <code>templates/series-project/START-HERE*.md</code> を変更したら、<code>web/</code> で <code>node scripts/starter-page.mjs --write</code> を実行します。生成した <code>START-HERE.html</code> を開き、各言語の手順を確認します。リポジトリのルートに戻り、<a href="#languages">言語チェックリスト</a>に従って訳を確認してから記録します。フォルダーツリーは検証済みの空のプロジェクト ZIP の収録リストから生成します。制作者のプロジェクトは走査しません。</p>
+<p>5 秒の作例は <code>web/examples/paper-plane.html</code> にあり、英語・中国語・日本語の操作部で再生できます。確認を記録する前に、各言語のリンクとローカル再生を確認します。ビルド時に記録と照合し、作例を空のプロジェクト ZIP に含めません。</p>
+<p>Node.js 22.18 以上、npm、ルートの CLI が必要とする Python を用意します。<code>web/</code> ディレクトリで次のコマンドを実行してください。</p>
+<pre><code class="language-sh">npm ci --ignore-scripts --no-audit --no-fund
+npm test
+npm run build
+npm run check:site
+</code></pre>
+<p>ビルド時に 3 言語の確認記録を検査します。リポジトリのルートで <code>python3 -B scripts/check_languages.py</code> を実行すると、未確認の項目を調べられます。英語の原文、簡体字中国語、日本語を照合してから、<a href="#languages">手順</a>に従って記録を更新してください。</p>
+<p><code>npm run build</code> は React と Ant Design を使ったアプリの型を検査してから、リポジトリのルートで <code>python3 -B avt export</code> を実行します。esbuild で従来形式のスクリプトを生成し、項目が参照するプレビュー画像だけをコピーします。別のインタープリターを使う場合は <code>PYTHON</code> を指定します。<a href="#architecture">元データ</a>を読み込めない場合も、サンプルデータへの切り替えは行いません。種類を追加したら、<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/web/src/labels.ts" data-checkout="web/src/labels.ts" target="_blank" rel="noopener noreferrer">labels.ts</a> に簡体字中国語と日本語の表示名を追加します。画面の構造とスタイルは <code>web/</code> に置き、文書 ID とソースのパスは <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/web/src/manuals.ts" data-checkout="web/src/manuals.ts" target="_blank" rel="noopener noreferrer">manuals.ts</a> で管理します。ビルドは <code>../docs/</code> の生成済みサイトを置き換えます。</p>
+<p><code>npm test</code> は小規模なテストデータと CLI から新たに出力したデータを使い、検索、比較、種類名、検証範囲、ローカルパス、章の順序を確認します。<code>npm run check:site</code> はメモリ内で再ビルドし、エクスポート、ガイド、画像、<code>.nojekyll</code>、<a href="../licenses.txt">ライセンス通知</a>を含む全出力をバイト単位で比較します。</p>
+<h2>ブラウザでの確認と公開設定</h2>
+<p>オフラインのリポジトリと、<code>/agent-video-toolkit/</code> のようなサブパスで公開したサイトの両方で 3 言語を確認します。デスクトップ幅、390 px、320 px で試してください。</p>
+<ol>
+<li>直接リンク、存在しない ID、複合検索を試します。検索結果が空でも一覧に戻れることを確認します。</li>
+<li>5 件をブックマークします。最初の 2 件を比較し、3 件目と 4 件目を加え、5 件目を選べないことを確認します。不合格のレポートを開いて <code>Esc</code> で戻り、選択が残っていることを確かめます。比較を解除しても 5 件のブックマークは残ります。</li>
+<li><code>manual-review</code> を検索し、一覧と詳細の両方に利用条件の注意書きが出ることを確認します。</li>
+<li>第 1 章を開き、第 2 章に進んでから目次で最終章を開き、一覧に戻ります。画面と本文が幅に収まり、横スクロールが必要なのは 3 列または 4 列の比較表だけであることを確認します。</li>
+<li>詳細画面で言語を切り替えてから一覧に戻ります。直接リンクの言語指定が保存済みの設定に優先することを確認します。レビュー画面を各言語で開き、ダウンロードした JSON を <code>python3 -B avt export</code> と照合します。</li>
+<li>ヘッダーの<strong>ガイド</strong>と、ツールの詳細画面から直接開ける手引きの両方を試します。各リンクの文書と言語を確認し、オフラインでも同梱のガイドを開いて同じ操作を試します。</li>
+</ol>
+<p>管理者が GitHub Pages を有効にする場合は、<code>main</code> ブランチの <code>/docs</code> を公開元に選べます。ビルドだけでサイトが公開されることはありません。</p>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#implementation"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>前へ</span>検証項目</a>
+      
+    </nav>
+  </article></main>
+  <aside class="outline" hidden>
+    <h2>このページの目次</h2>
+    <nav aria-label="このページの目次"></nav>
+  </aside>
+</div>
+<template id="copy-button"><button type="button" data-success="コピー済み" data-manual="選択したテキストをコピーしてください。"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h11v11H9zM15 5V4H4v11h1"/></svg><span aria-live="polite">コピー</span></button></template>
+</body>
+</html>

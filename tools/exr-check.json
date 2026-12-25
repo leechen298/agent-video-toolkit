@@ -1,0 +1,95 @@
+[
+  {
+    "id": "exr-check",
+    "kind": "tool",
+    "type": "quality-control",
+    "title": {
+      "en": "OpenEXR channel checks",
+      "zh": "OpenEXR 通道检查",
+      "ja": "OpenEXR のチャンネル検査"
+    },
+    "summary": {
+      "en": "Check image dimensions, channel types, NaN and infinity. Select a layer to verify RGBA, normals, depth and alpha coverage.",
+      "zh": "检查像素尺寸、通道类型、NaN 和无穷值。可按指定层核对 RGBA、法线、深度和透明度覆盖率。",
+      "ja": "画像サイズ、チャンネルの型、NaN、無限大を検査します。レイヤーを指定すると、RGBA、法線、深度、アルファの被覆率を確認できます。"
+    },
+    "categories": [
+      "quality-control",
+      "compositing",
+      "rendering"
+    ],
+    "tags": [
+      "EXR",
+      "OpenEXR",
+      "NumPy",
+      "alpha",
+      "NaN",
+      "HDR",
+      "多层",
+      "底片",
+      "通道",
+      "深度",
+      "法线",
+      "透明度"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "OpenEXR Python API",
+        "url": "https://openexr.com/en/latest/python.html"
+      }
+    ],
+    "related": [
+      "openexr"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Start with the offline example",
+          "zh": "先跑离线样例",
+          "ja": "オフラインのサンプルで試す"
+        },
+        "body": {
+          "en": "Run from the repository root with OpenEXR and NumPy installed. The example creates two temporary 6×4 EXRs, plants an infinite value in one layer, checks the results and cleans up.",
+          "zh": "在已装 OpenEXR 与 NumPy 的 Python 环境中，从仓库根目录运行。样例在临时目录合成两份 6×4 EXR，特意在某一层放入一个无穷值，核对结果后自动清理。",
+          "ja": "OpenEXR と NumPy をインストールし、リポジトリのルートから実行します。6×4 ピクセルの EXR ファイルを二つ、一時的に作成し、片方のレイヤーに無限大を混入させます。検査後にサンプルを削除します。"
+        },
+        "code": "python3 -B examples/exr-check/demo.py"
+      },
+      {
+        "heading": {
+          "en": "Check every channel",
+          "zh": "先查所有通道",
+          "ja": "全チャンネルを検査する"
+        },
+        "body": {
+          "en": "Replace the filename with a local EXR. The default checks every channel and lists its type, finite range, count and first location of invalid values. Use --size to require a data-window width and height. HDR colour can exceed 1.",
+          "zh": "替换本地文件名。默认检查全部通道的有限数，列出每个通道的类型、有限数范围、异常数量和首个异常坐标。可用 --size 指定数据窗口宽高。颜色值可以高于 1。",
+          "ja": "ファイル名を手元の EXR に置き換えます。既定では全チャンネルを調べ、型、有限値の範囲、不正値の数と最初に見つかった位置を表示します。データウィンドウの幅と高さを指定するには --size を使います。HDR の色値は 1 を超える場合があります。"
+        },
+        "code": "python3 -B tools/exr-check/exr_check.py frame.exr --json"
+      },
+      {
+        "heading": {
+          "en": "Select the required layer",
+          "zh": "再查交付所需的层",
+          "ja": "対象レイヤーを選ぶ"
+        },
+        "body": {
+          "en": "The passes preset requires float32 Combined.R/G/B/A, Normal.X/Y/Z and Depth.Z. Resolve repeated names with --prefix. Repeat --channel for individual planes. A passing subset covers only the selected channels.",
+          "zh": "passes 模式要求 Combined.R/G/B/A、Normal.X/Y/Z、Depth.Z 八个 float32 通道。多层同名时用 --prefix 明确选择。也可重复 --channel 只查指定通道。选层通过只能证明所选范围通过。",
+          "ja": "passes プリセットでは、float32 の Combined.R/G/B/A、Normal.X/Y/Z、Depth.Z が必要です。同名のパスは --prefix で区別し、個別に選ぶ場合は --channel を繰り返し指定します。一部だけを検査した場合、合格判定もそのチャンネルに限られます。"
+        },
+        "code": "python3 -B tools/exr-check/exr_check.py frame.exr --preset passes --prefix Left --json\npython3 -B tools/exr-check/exr_check.py frame.exr --prefix Left --channel Combined.A --alpha Combined.A --json"
+      }
+    ],
+    "version": "1.0.0",
+    "license": "Apache-2.0 (tool). Review OpenEXR and NumPy separately.",
+    "cost": "free",
+    "platforms": [
+      "macOS"
+    ],
+    "entry": "tools/exr-check/exr_check.py",
+    "command": "python3 -B examples/exr-check/demo.py"
+  }
+]

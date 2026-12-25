@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agent Video Toolkit v1 export",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "categories", "items"],
+  "properties": {
+    "version": {"const": 1},
+    "categories": {
+      "type": "array", "minItems": 18, "maxItems": 18, "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title"],
+        "properties": {
+          "id": {"$ref": "record.schema.json#/$defs/stage"},
+          "title": {"$ref": "record.schema.json#/$defs/localized"}
+        }
+      }
+    },
+    "items": {"$ref": "collection.schema.json"}
+  }
+}

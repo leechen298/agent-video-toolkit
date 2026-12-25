@@ -1,0 +1,87 @@
+[
+  {
+    "id": "asset-ledger",
+    "kind": "tool",
+    "type": "asset-management",
+    "title": {
+      "en": "Asset ledger and replacement impact",
+      "zh": "资源清单与替换影响",
+      "ja": "アセット台帳と差し替えの影響範囲"
+    },
+    "summary": {
+      "en": "Check listed file sizes, digests, provenance and rights status. Trace direct users and affected shots and deliveries before replacing a source.",
+      "zh": "核对清单中的文件大小、摘要、来源和权利状态。替换一项原件前，找出直接引用和间接受影响的镜头、交付件。",
+      "ja": "台帳に登録したファイルのサイズ、ハッシュ値、入手元、権利の確認状況を照合します。元データの差し替え前に、直接参照する項目と、影響が及ぶショットや納品物を追跡できます。"
+    },
+    "categories": [
+      "pipeline",
+      "pre-production",
+      "quality-control"
+    ],
+    "tags": [
+      "资源管理",
+      "素材",
+      "原件",
+      "去重",
+      "引用",
+      "依赖",
+      "追溯",
+      "manifest",
+      "rights",
+      "SHA-256",
+      "dependency"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [],
+    "sections": [
+      {
+        "heading": {
+          "en": "Run the small example",
+          "zh": "用小样演练",
+          "ja": "小さなサンプルで試す"
+        },
+        "body": {
+          "en": "Run from the repository root on POSIX with directory file descriptors and O_NOFOLLOW. Only the Python standard library is needed. The demo creates a temporary palette and derivative, traces two levels of impact and cleans up. The second command prints a manifest to adapt.",
+          "zh": "在仓库根目录执行。需要支持目录文件描述符及 O_NOFOLLOW 的 POSIX 系统。仅用 Python 标准库。样例在临时目录生成色卡与衍生文件，显示两层替换影响后自动清理。第二条命令只打印可改写的清单模板。",
+          "ja": "ディレクトリのファイル記述子と O_NOFOLLOW に対応する POSIX 環境で、リポジトリのルートから実行します。必要なのは Python 標準ライブラリのみです。サンプルは一時的にカラーパレットと派生ファイルを作成し、影響を二段階先まで追跡してから削除します。二つ目のコマンドは、用途に合わせて編集できる台帳のひな形を表示します。"
+        },
+        "code": "python3 -B examples/asset-ledger/demo.py\npython3 -B examples/asset-ledger/demo.py --sample"
+      },
+      {
+        "heading": {
+          "en": "Maintain a local inventory",
+          "zh": "在项目内维护",
+          "ja": "ローカルで台帳を管理する"
+        },
+        "body": {
+          "en": "The root is relative to the manifest. Link originals, derivatives, shots and deliveries with stable IDs. Omit both baseline size and hash for an initial measurement and review the resulting flag. The tool reads listed regular files only and rejects traversal and symlinks. Duplicate groups are leads for review. No files are cleaned.",
+          "zh": "清单的 root 相对于清单所在目录。以稳定 ID 连接原件、派生文件、镜头和交付件。初次登记可同时省略大小与摘要，检查结果会提示补录。只读取列出的普通文件，拒绝路径越界和符号链接。重复内容仅列候选，工具不清理文件。",
+          "ja": "root は台帳ファイルのあるディレクトリからの相対パスです。固定 ID で原本、派生ファイル、ショット、納品物を結びます。初回は基準サイズとハッシュ値を両方省略して計測し、要確認の印が付いた項目を見直してください。台帳に記載した通常ファイルだけを読み、範囲外に出るパスやシンボリックリンクは拒否します。重複候補は確認用に表示するだけで、ファイルは削除しません。"
+        },
+        "code": "python3 -B tools/asset-ledger/asset_ledger.py ledger.json --impact palette --json"
+      },
+      {
+        "heading": {
+          "en": "Check public references",
+          "zh": "核对公共条目",
+          "ja": "公開ライブラリの参照を照合する"
+        },
+        "body": {
+          "en": "An optional public_id associates a resource with the public library. Supply an export explicitly to verify ID membership. Without one, links remain unchecked. Keep the manifest and review notes local. A person must assess provenance and usage rights.",
+          "zh": "可选 public_id 关联库中的资源。显式传入导出数据后只核对 ID 是否存在。如果没有提供导出文件，会标注未核对。来源与授权由人工判断，项目清单和审核备注留在本地。",
+          "ja": "任意の public_id でアセットを公開ライブラリに関連付けます。エクスポートデータを明示的に指定すると、該当 ID の有無を照合できます。省略した場合、参照は未確認のままです。台帳と確認メモはローカルに保管し、出所と利用権は人が判断してください。"
+        },
+        "code": "python3 -B avt export | python3 -B tools/asset-ledger/asset_ledger.py ledger.json --catalog - --json"
+      }
+    ],
+    "version": "1.0.0",
+    "license": "Apache-2.0",
+    "cost": "free",
+    "platforms": [
+      "macOS"
+    ],
+    "entry": "tools/asset-ledger/asset_ledger.py",
+    "command": "python3 -B examples/asset-ledger/demo.py"
+  }
+]

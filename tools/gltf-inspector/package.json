@@ -1,0 +1,13 @@
+{
+  "name": "avt-gltf-inspector",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
+    "@h00w/basis-universal-transcoder": "2.1.0",
+    "gltf-validator": "2.0.0-dev.3.10",
+    "meshoptimizer": "1.3.0",
+    "pngjs": "7.0.0"
+  }
+}

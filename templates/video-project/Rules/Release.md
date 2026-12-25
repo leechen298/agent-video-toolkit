@@ -1,0 +1,8 @@
+# 定稿和恢复 / Release and recover
+
+1. 从已确认的 `Processing/vNNN` 提取同号定稿。先逐件复核 Build 和三份清单，移出废案。用 `Tools/stage_release.py` 预览，再按 [FORMAT.md](../FORMAT.md) 在隔离目录组装。只迁移锁定的 Build、三份清单、列入验收的 Output 文件，并将 `Reports/release.json` 存为 `report.json`。禁止整目录搬运。上级剪辑固定子镜的 Finished 版本。定稿不得依赖在制区。
+   From a signed-off draft, prepare the same release number. Inspect Build and the three manifests first. Keep discarded methods out. Preview with `Tools/stage_release.py` and stage separately as described in [the manifest guide](../FORMAT.md). Transfer only locked Build files, the three manifests, named deliverables and the release record as `report.json`. Never promote a draft directory wholesale. Pin child releases and eliminate all draft dependencies.
+2. 在没有 Processing、旧输出和缓存的干净副本里，从锁定素材、工具和定稿方法重建。核对帧数、时钟、首尾、切点、音轨和字幕。确定性输出比摘要，其他输出按记录的容差复看。技术通过不能代替审片。缺任一必要输入，保留在制版。
+   Rebuild a clean copy without drafts, old outputs or caches. Check frame count, timing, boundaries, cuts, sound and subtitles as applicable. Compare hashes for deterministic output and documented tolerances otherwise. Technical checks never approve creative work. Retain the draft on failure.
+3. 恢复演练通过后再切换。暂停写入，把这一版在制工作暂存到工程外，装入新定稿，同步更新该单元的两份版本列表、选用版本和引用索引。复验失败恢复原状态。成功后按授权清掉相应暂存，废案和缓存不用另存。并行版本和旧定稿保持原样。找回缺片时只补缺失的输出。
+   After a successful rehearsal, pause writes and hold that one draft outside the project. Install the new release, update both version lists, the selection and the usage index. Roll back on failure. After verification, retire the held draft within authorization. Discarded trials and caches need no additional archive. Preserve parallel drafts and previous releases. Restore only missing outputs.

@@ -1,0 +1,98 @@
+[
+  {
+    "id": "gltf-inspector",
+    "kind": "tool",
+    "type": "model-inspection",
+    "title": {
+      "en": "glTF Inspector",
+      "zh": "glTF 模型检查与解压",
+      "ja": "glTF インスペクター"
+    },
+    "summary": {
+      "en": "Check glTF 2.0 files and dependencies offline. Expand Meshopt, quantized vertices and BasisU textures into a new directory for a limited importer.",
+      "zh": "离线检查 glTF 2.0 文件和依赖。导入器不支持压缩格式时，可在新目录展开 Meshopt、量化顶点和 BasisU 贴图。",
+      "ja": "glTF 2.0 ファイルと依存先をオフラインで確認します。読み込み側の対応形式に合わせて、Meshopt 圧縮、量子化した頂点、BasisU テクスチャを新規ディレクトリに展開できます。"
+    },
+    "categories": [
+      "3d-modeling",
+      "quality-control",
+      "pipeline"
+    ],
+    "tags": [
+      "glTF",
+      "GLB",
+      "KTX2",
+      "Meshopt",
+      "BasisU",
+      "模型",
+      "导入",
+      "贴图",
+      "Python",
+      "CLI"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Khronos glTF Validator",
+        "url": "https://github.com/KhronosGroup/glTF-Validator"
+      },
+      {
+        "label": "glTF Transform",
+        "url": "https://gltf-transform.dev/"
+      }
+    ],
+    "related": [
+      "gltf-validator",
+      "gltf-transform"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Install and run the offline example",
+          "zh": "安装与离线样例",
+          "ja": "インストールとオフライン実行"
+        },
+        "body": {
+          "en": "Start in the repository root with Python 3.9+, Node.js with import.meta.resolve and npm. The first install retrieves locked dependencies. The example generates a temporary triangle, expands quantized positions, validates the result and cleans up.",
+          "zh": "从仓库根目录运行。准备 Python 3.9 以上版本、支持 import.meta.resolve 的 Node.js 和 npm。首次安装需要取回锁定依赖。样例在临时目录生成三角形，展开量化坐标后复验并清理。",
+          "ja": "Python 3.9 以上、import.meta.resolve に対応する Node.js、npm を用意し、リポジトリのルートから始めます。初回インストール時にロックファイルで固定した依存パッケージを取得します。サンプルは一時的に三角形を作成し、量子化した頂点座標を復元して検証した後、生成物を削除します。"
+        },
+        "code": "npm ci --prefix tools/gltf-inspector --ignore-scripts --no-fund --no-audit\npython3 -B examples/gltf-inspector/triangle.py"
+      },
+      {
+        "heading": {
+          "en": "Read the report",
+          "zh": "读检查报告",
+          "ja": "レポートを読む"
+        },
+        "body": {
+          "en": "Replace the sample path with your asset. Read ok, errors, warnings and unsupported together. The validator can report no errors while missing coverage for some extensions. Local references must stay under the model directory. Embedded data is also allowed for validation.",
+          "zh": "把示例路径换成手头的模型。先看 ok，再看 errors、warnings 和 unsupported。即使错误数为零，验证器仍可能无法检查某些扩展。验证支持同目录及其子目录内的普通文件和内嵌数据。",
+          "ja": "例のパスを自分のアセットに置き換え、ok、errors、warnings、unsupported を併せて確認します。エラーがなくても、検証対象外の拡張機能が含まれる場合があります。ローカル参照はモデルのディレクトリ配下に限定します。埋め込みデータも検証できます。"
+        },
+        "code": "python3 -B tools/gltf-inspector/inspector.py validate sample.glb --json"
+      },
+      {
+        "heading": {
+          "en": "Prepare an import copy",
+          "zh": "为导入器制作副本",
+          "ja": "読み込み用のコピーを準備する"
+        },
+        "body": {
+          "en": "Use a supported compressed GLB with embedded chunks and a fresh directory. On success inspect model.glb and prepare.json. Overwrites and unsupported extension maps are refused. Review materials, normals and scale in the target application.",
+          "zh": "仅适用于受支持的内嵌压缩 GLB。指定全新目录，成功后查看 model.glb 和 prepare.json。工具拒绝覆盖和未支持的扩展贴图。请在目标软件中复核材质、法线和比例。",
+          "ja": "対応形式の圧縮 GLB でデータチャンクを内包するものと、新規の出力ディレクトリを指定します。成功後は model.glb と prepare.json を確認してください。既存ファイルの上書きや未対応の拡張機能に含まれるテクスチャマップは拒否します。使用先のアプリケーションでマテリアル、法線、スケールも確認します。"
+        },
+        "code": "python3 -B tools/gltf-inspector/inspector.py prepare sample.glb --out expanded --json"
+      }
+    ],
+    "license": "Apache-2.0 (tool). Check dependencies separately.",
+    "cost": "free",
+    "platforms": [
+      "macOS"
+    ],
+    "version": "1.0.0",
+    "entry": "tools/gltf-inspector/inspector.py",
+    "command": "python3 -B examples/gltf-inspector/triangle.py"
+  }
+]

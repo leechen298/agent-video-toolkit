@@ -1,0 +1,84 @@
+[
+  {
+    "id": "render-queue-test",
+    "kind": "benchmark",
+    "type": "dependency-test",
+    "title": {
+      "en": "Cancelling the first waiter in a full two-slot queue",
+      "zh": "两槽满载后取消队首",
+      "ja": "2枠が埋まったキューで待機列の先頭を取り消す"
+    },
+    "summary": {
+      "en": "Three tickets waited behind two active jobs. After cancellation and a failed job, the next two entered in order. Peak activity was two and both slots were free at the end.",
+      "zh": "两个任务运行时又有三个等候。取消队首、释放失败任务后，后两项按序进入。峰值 2，结束时两个名额全部可用。",
+      "ja": "2件の実行中に3件が待機しました。先頭の取り消しと実行中のジョブの失敗後、後続の2件が順番に開始しました。最大同時実行数は2件で、終了時には両方の枠が空きました。"
+    },
+    "categories": [
+      "pipeline",
+      "rendering",
+      "quality-control"
+    ],
+    "tags": [
+      "排队",
+      "并发",
+      "任务取消",
+      "退出码",
+      "FIFO",
+      "POSIX",
+      "Python",
+      "process"
+    ],
+    "evidence": "local",
+    "verdict": "pass",
+    "date": "2026-12-25",
+    "version": "1.0.0",
+    "links": [],
+    "related": [
+      "render-queue"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Setup",
+          "zh": "测试设置",
+          "ja": "検証条件"
+        },
+        "body": {
+          "en": "On macOS arm64 with Python 3.14.7, temporary Python fixtures recorded start and end events. Each ran from its own working directory with two shared slots. After observing ticket order, the driver released one slot at a time. A separate client requested three slots to test conflict handling.",
+          "zh": "在 macOS arm64 和 Python 3.14.7 上，用临时目录中的 Python 程序记录启动和退出事件。每个进程使用不同工作目录，共享两个名额。按观察到的票号次序逐次释放一个名额，另用请求三个名额的进程测试冲突。",
+          "ja": "macOS arm64、Python 3.14.7 で一時的な Python プログラムを使い、開始と終了を記録しました。各ジョブは異なる作業ディレクトリから実行し、2枠を共有します。待機票の順序を確認してから、テスト用の制御プログラムが1枠ずつ解放しました。別のクライアントからは3枠を要求し、設定が競合する場合も調べました。"
+        },
+        "code": "python3 -B examples/render-queue/demo.py\npython3 -B examples/render-queue/test_queue.py -v"
+      },
+      {
+        "heading": {
+          "en": "Observed results",
+          "zh": "观察结果",
+          "ja": "結果"
+        },
+        "body": {
+          "en": "All 15 tests passed. Neither a conflicting request nor the cancelled waiter started a job. The second job returned 7 and the third and fourth followed in order. The demo ended with zero live or stale tickets. A separate forced kill left one inactive ticket and the next job still entered. Wait timeout returned 124.",
+          "zh": "15 项测试通过。容量冲突和取消的进程均未启动任务。运行中的第二项返回 7 后，第三项、第四项依次入场。完整小样结束时等候和失效票均为 0。独立反例中，强制终止等候进程后剩 1 张失效票，下一项正常进入。等待超时返回 124。",
+          "ja": "全 15 項目に合格しました。設定が競合した要求と取り消した待機プロセスでは、ジョブは起動しませんでした。二番目のジョブが終了コード 7 を返すと、三番目、四番目の順で実行されました。サンプルの終了時には有効な待機票も無効な票も残りませんでした。別のテストでは強制終了後に無効な票が1件残りましたが、次のジョブは開始できました。待機のタイムアウトは終了コード 124 を返しました。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Protection and limits",
+          "zh": "保护与范围",
+          "ja": "保護機能と検証範囲"
+        },
+        "body": {
+          "en": "Symlinks, hard links, a named pipe, foreign files and a replaced ticket remained intact. The owner mismatch used a simulated identity. Tests cover local short jobs, argument passing and slot release. No renderer ran and rendering performance was not measured. Programs that close the lock descriptor early can release a slot prematurely.",
+          "zh": "路径链接、硬链接、命名管道、未知文件和被换掉的票据均未被覆盖。账号不符用模拟身份测试。仅验证本机短任务的排队、参数传递和释放，未运行渲染器或测量渲染性能。外部程序提前关闭锁描述符可能提前释放名额。",
+          "ja": "シンボリックリンク、ハードリンク、名前付きパイプ、外部ファイル、差し替えられた待機票は変更されませんでした。所有者の不一致は別のユーザー ID を模擬して検査しました。対象はローカルの短いジョブ、引数の受け渡し、スロットの解放です。レンダラーの実行やレンダリング性能の測定は行っていません。ロック用のファイル記述子を途中で閉じるプログラムでは、枠が早く空く場合があります。"
+        }
+      }
+    ],
+    "entry": "examples/render-queue/test_queue.py",
+    "platforms": [
+      "macOS"
+    ],
+    "command": "python3 -B examples/render-queue/test_queue.py -v"
+  }
+]

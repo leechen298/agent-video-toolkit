@@ -1,0 +1,37 @@
+{
+  "template": true,
+  "asset_id": null,
+  "public_id": null,
+  "creator": null,
+  "source_page": null,
+  "revision": null,
+  "acquired_on": null,
+  "relative_file": null,
+  "bytes": null,
+  "sha256": null,
+  "terms": {
+    "name_and_version": null,
+    "source_page": null,
+    "evidence_reference": null,
+    "reviewed_on": null,
+    "reviewer": null,
+    "restrictions": null,
+    "expiry": null
+  },
+  "intended_uses": {
+    "internal_reference": "pending",
+    "adaptation": "pending",
+    "finished_work": "pending",
+    "editable_project_handoff": "pending",
+    "public_example": "pending"
+  },
+  "credit": {
+    "required": null,
+    "text": null,
+    "url": null,
+    "placement": null,
+    "checked_in_version": null
+  },
+  "related_asset_ids": [],
+  "unresolved": []
+}

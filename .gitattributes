@@ -1,0 +1,5 @@
+# Preserve byte-for-byte input reproducibility in the public starter download.
+/LICENSE text eol=lf
+/templates/series-project/.gitattributes text eol=lf
+/templates/series-project/.gitignore text eol=lf
+/docs/downloads/series-project.zip binary

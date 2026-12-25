@@ -1,0 +1,188 @@
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  color: #222934; background: #fff; -webkit-font-smoothing: antialiased;
+  --ink: #191d24; --quiet: #606b79; --line: #e1e5ea; --accent: #bc3e0b; --tint: #fff0e7;
+  --bar: 68px; --menu: 0px; --pad: clamp(25px, 3.7vw, 62px);
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+:root:lang(ja) {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif;
+  line-break: strict;
+}
+* { box-sizing: border-box }
+[hidden], .interactive .fallback, .bar .languages { display: none }
+body, h1, h2, h3, h4, p, pre, blockquote { margin: 0 }
+a { color: inherit; text-decoration: none }
+a, button, summary { -webkit-tap-highlight-color: transparent }
+button, summary { font: inherit; color: inherit; cursor: pointer }
+svg { flex: none }
+:focus-visible { outline: 3px solid #e87849; outline-offset: 2px; border-radius: 6px }
+[tabindex="-1"]:focus { outline: none }
+.skip { position: fixed; top: -100px; left: 16px; z-index: 5; padding: 10px; background: white }
+.skip:focus { top: 10px }
+
+header { position: sticky; top: 0; z-index: 3; background: #fff; border-bottom: 1px solid var(--line) }
+.bar, .layout { max-width: 1480px; margin-inline: auto }
+.bar, .brand, .languages, .back, .interactive .bar .languages, .eyebrow, .code-bar, .code-bar button, .neighbors span, summary {
+  display: flex; align-items: center;
+}
+.bar { height: calc(var(--bar) - 1px); padding: 0 27px; gap: 18px }
+.brand { gap: 11px; color: var(--ink); font-size: 20px; letter-spacing: -.72px; font-weight: 740 }
+.bar strong { border-left: 1px solid var(--line); padding-left: 18px; font-size: 14px; font-weight: 610; color: var(--quiet); margin-right: auto }
+.languages { gap: 3px; padding: 3px; background: #f3f5f7; border-radius: 9px; width: fit-content; font-size: 13px; color: #495465 }
+.languages > * { padding: 6px 10px; line-height: 1.4; text-align: center; border-radius: 7px }
+.languages span { background: white; color: var(--ink); font-weight: 610; box-shadow: 0 1px 3px #13264124 }
+.languages a:hover, .brand:hover, .outline a:hover { color: var(--accent) }
+.back { border-radius: 8px; background: var(--ink); color: white; font-weight: 550; padding: 10px 14px; gap: 7px; font-size: 13.5px; line-height: 1.2 }
+.back:hover { background: #394250 }
+
+/* Topic navigation and local section links */
+.layout { display: grid; grid-template-columns: clamp(238px, 19vw, 278px) minmax(0, 1fr) clamp(190px, 17vw, 242px) }
+.topics, .outline { position: sticky; top: var(--bar); align-self: start; font-size: 14px; min-width: 0 }
+.topics { background: #f9fafb; border-inline: 1px solid #e9ecf0; z-index: 2 }
+summary { min-height: 44px; list-style: none; font-size: 13px; gap: 9px; padding: 0 18px }
+summary::-webkit-details-marker { display: none }
+summary span { margin-left: auto; font-size: 12px; color: var(--quiet); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+summary b { flex: none; font-weight: 610 }
+.topics[open] summary svg:last-child { transform: rotate(.5turn) }
+.topics nav {
+  position: relative; height: calc(100vh - var(--bar)); height: calc(100dvh - var(--bar));
+  overflow-y: auto; padding: 28px 13px; scrollbar-width: thin; scrollbar-color: #d4dbe2 transparent;
+}
+.topics section + section { margin-top: 25px }
+.topics h2, .outline h2, .eyebrow { font-size: 12px; font-weight: 640; letter-spacing: .065em; text-transform: uppercase; color: var(--quiet) }
+.topics h2 { padding: 0 11px 8px }
+.topics a { display: flex; align-items: baseline; gap: 10px; padding: 9px 11px; color: #394352; line-height: 1.4; font-weight: 490; border-radius: 8px }
+.topics a span { font: 11px var(--mono); color: #6c7682 }
+.topics a:hover { background: #edf0f4 }
+.topics a[aria-current], .topics a[aria-current] span { font-weight: 640; color: var(--accent); background: var(--tint) }
+.outline { margin-block: 48px; top: calc(var(--bar) + 40px); padding-right: 24px; max-height: calc(100vh - var(--bar) - 80px); overflow-y: auto }
+.outline h2 { padding: 0 0 13px 14px }
+.outline a { display: block; padding: 6px 12px; line-height: 1.55; border-left: 2px solid var(--line); color: var(--quiet); font-size: 13px; overflow-wrap: anywhere }
+.outline a[aria-current] { border-color: #ee5b22; color: var(--accent); font-weight: 590 }
+
+/* Keep the text column bounded. Long commands and wide tables scroll separately. */
+main { min-width: 0; padding-inline: var(--pad) }
+article { max-width: 824px; margin-inline: auto; padding: 45px 0 65px; overflow-wrap: anywhere; scroll-margin-top: calc(var(--bar) + var(--menu)) }
+article + article { border-top: 1px solid var(--line) }
+.interactive article { border: 0 }
+.fallback { margin-bottom: 24px }
+.eyebrow { gap: 9px; color: var(--accent) }
+.eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: #f6612e; transform: rotate(45deg) }
+.eyebrow span { margin-left: auto; font: 12px var(--mono); color: var(--quiet); letter-spacing: 0 }
+h1 { margin: 13px 0 22px; font-size: clamp(30px, 3vw, 42px); line-height: 1.18; color: var(--ink); font-weight: 690 }
+h1:lang(en) { letter-spacing: -.04em }
+h1, .prose h2, .prose h3, .neighbors a, .topics a { text-wrap: balance }
+.series-download {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px;
+  margin-bottom: 24px; padding: 14px; border: 1px solid #f3d9ca; border-radius: 12px; background: #fff7f2;
+}
+.series-download a {
+  display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px;
+  padding: 10px 14px; border-radius: 8px; background: var(--accent); color: white;
+  font-size: 14px; font-weight: 620; line-height: 1.45; text-wrap: balance;
+}
+.series-download a:hover { background: #982f07 }
+.series-download a:focus-visible { outline-color: var(--ink) }
+.series-download small { flex: none; font: 600 11px/1.5 var(--mono); padding: 1px 5px; border-radius: 4px; background: #ffffff29 }
+.series-download p { flex: 1 1 15em; color: #504943; font-size: 14px; line-height: 1.65; text-wrap: pretty }
+.series-download code { display: inline-block; background: transparent; color: var(--ink); padding: 0; font-weight: 600 }
+#series-project .prose > p:first-child code { display: inline-block; max-width: 100% }
+.prose { font-size: 16px; color: #343f50; line-height: 1.75 }
+.prose:lang(zh), .prose:lang(ja) { line-height: 1.9 }
+.prose > * + * { margin-top: 1em }
+.prose strong { color: var(--ink); font-weight: 620 }
+.prose h2 { margin: 1.8em 0 .65em; font-size: 1.45em; color: var(--ink); letter-spacing: -.02em; font-weight: 660; line-height: 1.35; scroll-margin-top: calc(var(--bar) + var(--menu) + 28px) }
+.prose h2:target { color: var(--accent) }
+.prose h3 { margin-top: 1.65em; font-size: 1.13em; color: var(--ink); font-weight: 630 }
+.prose a { color: var(--accent); text-decoration: underline; text-underline-offset: .18em; text-decoration-color: #dfaf98 }
+.prose a:hover { text-decoration-color: currentColor }
+.prose a[target]::after { content: "↗"; vertical-align: .13em; padding-left: 2px; font-size: .72em }
+.prose ol, .prose ul { margin-bottom: 0; padding-inline-start: 1.5em }
+.prose li + li { margin-top: .5em }
+.prose li::marker { color: var(--accent) }
+.prose blockquote { color: #4e382f; border-left: 3px solid #ec7136; background: #fff6ef; padding: 12px 18px }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin-block: 30px }
+/* Slice the decoration so wrapped inline code fits the edge of the column. */
+code { font: .88em/1.55 var(--mono); background: #f1f3f6; padding: .15em .33em; border-radius: 5px }
+a code { color: inherit }
+.sample, pre { background: #1a1e25; color: #f4f6fb; border-radius: 11px }
+pre { padding: 16px 18px; overflow: auto; tab-size: 4; font: 13.5px/1.7 var(--mono) }
+pre code { background: none; font: inherit; padding: 0 }
+.code-bar { min-height: 39px; padding: 4px 8px 4px 17px; border-bottom: 1px solid #ffffff20; font: 12px var(--mono); color: #c2cbd6 }
+.code-bar button { margin-left: auto; gap: 7px; font: 12px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: none; border: 0; padding: 6px 10px; color: #edf1f6; border-radius: 6px }
+.code-bar button:hover { background: #ffffff17 }
+.table, .prose > table { border: 1px solid var(--line); border-radius: 10px; overflow-x: auto }
+.prose > table { display: block }
+table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.55; font-variant-numeric: tabular-nums }
+th, td { padding: 11px 14px; text-align: left; vertical-align: top; overflow-wrap: normal; min-width: 6em; border-bottom: 1px solid var(--line) }
+th { background: #f3f5f8; color: #303a46; font-weight: 610 }
+td code { font-size: .92em }
+tbody tr:last-child td { border-bottom: 0 }
+tbody tr:hover { background: #f9fafb }
+.neighbors { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); padding-top: 22px; margin-top: 45px }
+.neighbors a { font-size: 15px; font-weight: 590; line-height: 1.4 }
+.neighbors [rel="next"] { grid-column: 2; text-align: right }
+.neighbors span { color: var(--quiet); font-size: 13px; gap: 6px; margin-bottom: 6px; font-weight: 480 }
+.neighbors [rel="next"] span { flex-direction: row-reverse }
+.neighbors a:hover { color: var(--accent) }
+
+@media (min-width: 841px) {
+  .interactive summary { display: none }
+  :root:not(.interactive) .topics nav { height: calc(100vh - var(--bar) - 44px) }
+}
+@media (max-width: 1160px) {
+  .layout { grid-template-columns: 237px minmax(0, 1fr) }
+  .outline { display: none }
+}
+@media (max-width: 840px) {
+  :root { --bar: 60px; --menu: 45px }
+  .layout { display: block }
+  .topics { position: static; border-inline: 0; border-bottom: 1px solid var(--line) }
+  .interactive .topics { position: sticky }
+  .topics nav { padding: 14px; height: auto; max-height: calc(100vh - 160px); max-height: calc(100dvh - 160px) }
+  .interactive .topics nav { position: absolute; inset: 100% 0 auto; background: white; box-shadow: 0 16px 22px #1629461c }
+  .topics a { min-height: 40px }
+  .bar { padding: 0 18px; gap: 12px }
+  .brand { font-size: 17px; gap: 7px }
+  .brand img { width: 30px; height: 30px }
+  .bar strong { padding-left: 12px }
+  article { padding-top: 26px }
+}
+@media (max-width: 650px) {
+  :root { --pad: 19px; --bar: 55px }
+  .bar { gap: 8px; padding: 0 12px }
+  .brand span { display: none }
+  .bar strong { padding-left: 0; border: 0 }
+  .languages { font-size: 12px; padding: 2px; gap: 1px }
+  .languages > * { padding-inline: 7px }
+  .back { font-size: 12px; padding: 9px; gap: 4px }
+  .prose { font-size: 15px }
+  .series-download { padding: 12px }
+  .series-download a { width: 100%; padding-inline: 9px; gap: 7px; font-size: 13.5px }
+  pre { font-size: 12.5px; padding: 12px 14px }
+  .neighbors { gap: 10px }
+  .neighbors a { font-size: 14px }
+  th, td { padding: 9px 11px }
+  .code-bar button { min-height: 33px }
+}
+@media (max-width: 410px) {
+  .bar { padding-inline: 10px; gap: 6px }
+  .bar strong { display: none }
+  .bar .languages, .back { margin-left: auto }
+  .languages > * { padding-inline: 5px }
+  .back { padding-inline: 7px }
+  .brand img { width: 27px; height: 27px }
+  :root { --pad: 15px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .topics a, .outline a, .languages a, .back, .series-download a { transition: background-color .13s, color .13s }
+}
+@media print {
+  header, .topics, .outline, .neighbors, .fallback, .code-bar, .series-download { display: none }
+  .layout { display: block }
+  main { padding: 0 }
+  article { max-width: none; padding: 0 }
+  pre, pre code { white-space: pre-wrap; overflow-wrap: anywhere; color: black; background: white }
+  th, td { min-width: 0; padding: 5px; overflow-wrap: anywhere }
+}

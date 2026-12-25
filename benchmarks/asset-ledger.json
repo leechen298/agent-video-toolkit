@@ -1,0 +1,84 @@
+[
+  {
+    "id": "asset-ledger-test",
+    "kind": "benchmark",
+    "type": "dependency-test",
+    "title": {
+      "en": "Which shots use this colour chart?",
+      "zh": "替换色卡会影响哪些镜头？",
+      "ja": "このカラーチャートを使うショットは？"
+    },
+    "summary": {
+      "en": "Six records revealed one same-content group, two direct users and two indirect users. Tests covered missing files, same-size changes, cycles and pending rights.",
+      "zh": "6 项资源中找出 1 组重复内容、2 项直接引用和 2 项间接引用。演练文件缺失、同大小篡改、循环和权利待核。",
+      "ja": "6件の登録項目から、内容が同じファイルを1組、直接参照を2件、間接参照を2件検出しました。ファイルの欠落、サイズが変わらない編集、循環参照、権利確認の保留もテストしました。"
+    },
+    "categories": [
+      "pipeline",
+      "quality-control"
+    ],
+    "tags": [
+      "资源管理",
+      "色卡",
+      "重复文件",
+      "依赖",
+      "循环",
+      "变更影响",
+      "asset",
+      "dependency graph",
+      "inventory"
+    ],
+    "evidence": "local",
+    "verdict": "pass",
+    "date": "2026-12-25",
+    "version": "1.0.0",
+    "links": [],
+    "related": [
+      "asset-ledger"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Procedure",
+          "zh": "步骤",
+          "ja": "検証手順"
+        },
+        "body": {
+          "en": "On macOS arm64 and Python 3.14.7, create two sources with matching contents, a derivative colour swatch, two logical shots and a delivery. Trace replacement of palette. Reorder the manifest, repeat the check and compare file contents and manifest against the originals.",
+          "zh": "在 macOS arm64、Python 3.14.7 的临时目录中建立两份同内容的原件、一份衍生色卡、两个逻辑镜头和一个交付件，反查替换 palette 对其他条目的影响。调整清单顺序复查确定性，并核对原始文件和清单是否改变。",
+          "ja": "macOS arm64 と Python 3.14.7 で、内容が同じ二つの原本、派生した色見本、台帳上の二つのショットと納品物を用意しました。palette の差し替えによる影響を追跡します。台帳の順序を変えて再検査し、ファイルの内容と台帳をそれぞれ検査前の状態と比較しました。"
+        },
+        "code": "python3 -B examples/asset-ledger/demo.py --json\npython3 -B examples/asset-ledger/test_ledger.py -v"
+      },
+      {
+        "heading": {
+          "en": "Results",
+          "zh": "读数",
+          "ja": "結果"
+        },
+        "body": {
+          "en": "All 3 files read successfully, totaling 28 logical bytes and 21 unique content bytes. The matching palette and reference files had different users. Direct consumers were swatch and outro. Indirect consumers were intro and master. Reordering preserved results and inputs stayed unchanged. A chain of 1,250 dependencies was traced successfully.",
+          "zh": "3 份文件均可读，逻辑大小合计 28 字节，按内容计 21 字节。palette 和 reference 内容相同，但引用者不同。palette 直接影响 swatch 和 outro，间接影响 intro 和 master。重排结果相同，原始内容未变。1,250 层的连续引用也能反查。",
+          "ja": "3ファイルすべてを読み込めました。論理サイズの合計は 28 バイト、内容の重複を除くと 21 バイトでした。palette と reference は内容が同じでも参照元が異なります。palette の直接の参照元は swatch と outro、間接の参照元は intro と master でした。並べ替えても結果は変わらず、検査による入力の変更もありませんでした。1,250 段の依存関係も追跡できました。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Counterexamples and scope",
+          "zh": "反例与边界",
+          "ja": "異常系と検証範囲"
+        },
+        "body": {
+          "en": "A same-size edit changed the digest. Tests caught a missing file, missing dependency, self-loop, two-node cycle, symlinks, escaping paths and a named pipe. Unreviewed rights remained pending. Tests cover declared references and synthetic local files only. They do not establish valid rights, complete project coverage or recoverable disk space.",
+          "zh": "同大小改动触发摘要异常。缺文件、缺依赖、自环、双节点循环、符号链接、越界路径和命名管道均被检出。缺少授权审查时清单保持待核。此测只覆盖明列的引用和本地合成文件，不能证明授权有效、项目收录完整或实际可释放的磁盘空间。",
+          "ja": "ファイルサイズを変えずに編集しても、ハッシュ値が変化しました。ファイルと依存先の欠落、自己参照、二つのノード間の循環、シンボリックリンク、範囲外のパス、名前付きパイプを検出しました。未確認の権利は保留のままです。検証対象は明示した参照関係とローカルで作成したテストファイルに限ります。利用権の有効性、台帳の網羅性、実際に解放できるディスク容量は判定できません。"
+        }
+      }
+    ],
+    "entry": "examples/asset-ledger/test_ledger.py",
+    "platforms": [
+      "macOS"
+    ],
+    "command": "python3 -B examples/asset-ledger/test_ledger.py -v"
+  }
+]
