@@ -1,5 +1,7 @@
 # Agent Video Toolkit · 视频制作工具库
 
+**[在线打开视频制作工具库 →](https://leechen298.github.io/agent-video-toolkit/?lang=zh)**
+
 [English](README.md) · 简体中文 · [日本語](README.ja.md) · [制片指南](production-guide/README.zh-CN.md) · [命令行](guides/cli.zh-CN.md) · [网页开发](web/README.zh-CN.md) · [贡献指南](CONTRIBUTING.zh-CN.md)
 
 Agent Video Toolkit 帮助视频创作者、动画师和 AI Agent 查找工具与素材、学习制作方法、查看别人实际测过什么。离线网页、Python 命令行和 [Agent 技能](skills/agent-video-toolkit/SKILL.md) 共用英、中、日三语记录。

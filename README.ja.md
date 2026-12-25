@@ -1,5 +1,7 @@
 # Agent Video Toolkit · 映像制作ツール集
 
+**[ブラウザで映像制作ツール集を開く →](https://leechen298.github.io/agent-video-toolkit/?lang=ja)**
+
 [English](README.md) · [简体中文](README.zh-CN.md) · 日本語 · [制作ガイド](production-guide/README.ja.md) · [コマンドライン](guides/cli.ja.md) · [ウェブ開発](web/README.ja.md) · [参加方法](CONTRIBUTING.ja.md)
 
 Agent Video Toolkit は、映像制作者、アニメーター、AI エージェントがツールや素材、制作方法、実際の検証結果を調べるためのツール集です。オフラインの検索サイト、Python のコマンドライン、[エージェント用スキル](skills/agent-video-toolkit/SKILL.md) は英語、簡体字中国語、日本語の同じデータを参照します。

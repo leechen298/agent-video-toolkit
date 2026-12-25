@@ -1,6 +1,8 @@
 # Agent Video Toolkit
 
-English · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Production guide](production-guide/README.md) · [CLI](guides/cli.md) · [Website](web/README.md) · [Contributing](CONTRIBUTING.md)
+**[Open the online toolkit →](https://leechen298.github.io/agent-video-toolkit/)**
+
+English · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Production guide](production-guide/README.md) · [CLI](guides/cli.md) · [Web development](web/README.md) · [Contributing](CONTRIBUTING.md)
 
 Agent Video Toolkit helps filmmakers, animators and AI agents find tools and assets, follow production methods and check what others actually tested. The offline site, Python CLI and [agent skill](skills/agent-video-toolkit/SKILL.md) share the same records in English, Simplified Chinese and Japanese.
 
