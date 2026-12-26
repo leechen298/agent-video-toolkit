@@ -6,11 +6,15 @@
 
 默认英文。可在页眉或条目详情选择英文、简体中文或日文。语言选择依次优先采用条目链接如 `#/item/video-review?lang=ja`、页面参数如 `?lang=zh`、浏览器中手动保存的语言。切换时保留检索词、筛选和对比选择。仅打开带语言参数的链接不会覆盖已存偏好。
 
-从首页点**使用 Codex 创建我的动画**。[新手指南](../templates/series-project/START-HERE.zh-CN.md)讲解该打开哪个文件夹、如何重播第一镜。模板目录来自核验过的下载包。填写的信息只留在当前页面，复制提示词到 Codex 后在自己的文件夹里创作。
+首页可播放 4 秒 3D 小车短片，带英文配音、行车声和随页面语言切换的字幕。选择车身颜色后再复制指令。在线版会把两个文件的链接和校验值交给 Codex。离线时，先把 `docs/examples/` 下的 `highland.py` 和 `highland.mp4` 复制到新文件夹。Blender 重新渲染画面，FFmpeg 合入示例原声。空白工程 ZIP 保持独立。
+
+小车场景和三张流程插图用 Blender 制作。MP4 包含 AI 生成的英文配音和行车声，字幕由网页播放器添加。选择颜色会改写给 Codex 的指令，网页上的示例始终是红车。
+
+点「浏览工具库」进入 `#/browse?lang=zh`。点「新手指南」可打开**使用 Codex 创建我的动画**。[新手指南](../templates/series-project/START-HERE.zh-CN.md)讲解该打开哪个文件夹、如何重播第一镜。模板目录来自核验过的下载包。填写的信息只留在当前页面，复制提示词到 Codex 后在自己的文件夹里创作。
 
 ## 离线阅读手册
 
-在页头打开**手册**，可以按「开始制作」「工具手册」「参与维护」阅读 20 篇文档。工具详情里的手册链接直达该工具的使用说明。制片指南各章可跳到两镜练习，工程模板方案可跳到新建工程指南。
+在工具库页头打开**手册**，可以按「开始制作」「工具手册」「参与维护」阅读 20 篇文档。工具详情里的手册链接直达该工具的使用说明。制片指南各章可跳到两镜练习，工程模板方案可跳到新建工程指南。
 
 [多集动画手册](../templates/series-project/README.zh-CN.md)提供离线下载。网站只将已复核的模板和许可证打包为 `docs/downloads/series-project.zip`，上限 256 KiB，排除演示工程、测试输出和工作副本中额外的文件。
 
@@ -48,7 +52,7 @@ npm run check:site
 
 构建时会检查语言复核记录。先在仓库根目录运行 `python3 -B scripts/check_languages.py` 查看待核对项。对照英文核完简体中文和日文后再按[复核步骤](../guides/languages.zh-CN.md)更新记录。
 
-`npm run build` 对 React 和 Ant Design 应用执行类型检查，在仓库根目录运行 `python3 -B avt export`，用 esbuild 打包常规脚本，仅复制条目引用的预览图。可设置 `PYTHON` 指定其他解释器。构建读取[原始记录](../guides/architecture.zh-CN.md)，数据缺失时不会改用样例。新增类型时，请在 [labels.ts](src/labels.ts) 更新简体中文和日文显示名。网页结构与样式保存在 `web/`，手册编号与源文件路径在 [manuals.ts](src/manuals.ts) 维护。构建会替换 `../docs/` 中的生成站点。
+`npm run build` 对 React 和 Ant Design 应用执行类型检查，在仓库根目录运行 `python3 -B avt export`，用 esbuild 打包常规脚本，复制条目引用的预览图和已复核的首页示例文件。可设置 `PYTHON` 指定其他解释器。构建读取[原始记录](../guides/architecture.zh-CN.md)，数据缺失时不会改用样例。新增类型时，请在 [labels.ts](src/labels.ts) 更新简体中文和日文显示名。网页结构与样式保存在 `web/`，手册编号与源文件路径在 [manuals.ts](src/manuals.ts) 维护。构建会替换 `../docs/` 中的生成站点。
 
 `npm test` 用小样本和刚从命令行导出的数据检查搜索、对比、类型名称、实测范围、本地路径及章节顺序。`npm run check:site` 在内存中重新构建，逐字节比较所有输出，包括导出数据、手册、图片、`.nojekyll` 和[运行时许可声明](../docs/licenses.txt)。
 

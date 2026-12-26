@@ -18,6 +18,8 @@ import { Details } from './details.tsx'
 import { Comparison } from './compare.tsx'
 import { Facets, Header, Hero, LeftNav, Toolbar } from './navigation.tsx'
 import { startHref, startRoute, startTitle } from './start.ts'
+import { Home } from './home.tsx'
+import { homeHref, isHome } from './firstFilm.ts'
 import { StartView } from './startView.tsx'
 
 declare global {
@@ -35,7 +37,7 @@ function readRoute() {
   const start = startRoute(location.hash)
   const route = routeFromHash(location.hash,
     readLanguage(new URLSearchParams(location.search).get('lang'), readLanguage(store('lang'))))
-  return { ...route, lang: start?.lang ?? route.lang, start: start?.step }
+  return { ...route, home: isHome(location.hash), lang: start?.lang ?? route.lang, start: start?.step }
 }
 const toTop = () => window.scrollTo({ top: 0 })
 function downloadLibrary(book: Library) {
@@ -68,7 +70,7 @@ function useRoute() {
   }, [])
   const go: Action = (change, mode = 'push') => {
     const filtering = Object.keys(filters).some(k => k in change)
-    const next = { ...route, start: undefined, ...(filtering ? { page: 1 } : {}), ...change }
+    const next = { ...route, home: false, start: undefined, ...(filtering ? { page: 1 } : {}), ...change }
     const hash = hashFor(next)
     if (hash !== location.hash) {
       const replace = mode === 'replace'
@@ -99,8 +101,8 @@ function useRoute() {
   }
   const language = (lang: Locale) => {
     store('lang', lang)
-    if (route.start) {
-      history.replaceState(history.state, '', startHref(lang, route.start))
+    if (route.home || route.start) {
+      history.replaceState(history.state, '', route.start ? startHref(lang, route.start) : homeHref(lang))
       setRoute(readRoute())
     } else go({ lang }, 'replace')
   }
@@ -148,12 +150,13 @@ function LibraryApp({ book }: { book: Library }) {
     setSaved(next)
   }
   useEffect(() => {
-    if (route.start) show('')
+    if (route.start || route.home) show('')
     else if (previousStart.current) document.getElementById('start-link')?.focus({ preventScroll: true })
     previousStart.current = route.start
-  }, [route.start])
+  }, [route.start, route.home])
+  useEffect(() => { toTop() }, [route.home])
   useEffect(() => {
-    if (route.start) return
+    if (route.start || route.home) return
     const onKey = (e: KeyboardEvent) => {
       if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.key !== '/' || e.isComposing || panel || route.detail) return
       const active = e.target as HTMLElement
@@ -165,13 +168,13 @@ function LibraryApp({ book }: { book: Library }) {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [route.detail, route.start, panel])
+  }, [route.detail, route.start, route.home, panel])
   useEffect(() => {
     document.documentElement.lang = route.lang === 'zh' ? 'zh-CN' : route.lang
-    const title = route.start ? startTitle(route.lang) :
+    const title = route.home ? t('Make your first video', '制作第一条视频', '初めての動画制作') : route.start ? startTitle(route.lang) :
       index.byId.get(route.detail)?.item.title[route.lang] || say(route.lang)('Library', '视频制作工具库', '映像制作ツール集')
     document.title = title + ' · Agent Video Toolkit'
-  }, [index, route.lang, route.detail, route.start])
+  }, [index, route.lang, route.detail, route.start, route.home])
   return <ConfigProvider
     locale={locales[route.lang]}
     button={{ autoInsertSpace: false }}
@@ -184,7 +187,7 @@ function LibraryApp({ book }: { book: Library }) {
       components: { Select: { optionSelectedBg: '#fff0e8' } },
     }}>
     <Shelf.Provider value={{ index, route, go, saved, save, language }}>
-      {route.start ? <StartView step={route.start} visit={visitStart} close={close}/> : <>
+      {route.home ? <Home/> : route.start ? <StartView step={route.start} visit={visitStart} close={close}/> : <>
       <a className="skip" href="#results" onClick={e => { e.preventDefault(); document.getElementById('results')?.focus() }}>{t('Skip to results', '跳到结果', '検索結果へ移動')}</a>
       <Header openMenu={() => show('menu')} />
       <div className="limit shell">

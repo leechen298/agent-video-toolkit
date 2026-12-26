@@ -6,11 +6,15 @@ Open [the prebuilt library](../docs/index.html) in a browser with JavaScript ena
 
 The interface starts in English. Use the language menu in the header or entry details to choose English, 简体中文 or 日本語. The entry link (e.g. `#/item/video-review?lang=ja`) takes precedence over the page query (e.g. `?lang=zh`). Both take precedence over the saved language. Changing language keeps the search, filters and selection. Explicit links alone do not overwrite browser preferences.
 
-Choose **Create my animation with Codex** on the home page. The [beginner guide](../templates/series-project/START-HERE.md) explains which folder to open and how to replay the first shot. The folder browser lists the entries in the verified starter download. Your answers stay in the current page. Copy the request into Codex to start work in your own folder.
+The homepage plays a four-second 3D demo with an English voice, road sounds and localized captions. Choose a paint color to change the prompt. The online version gives Codex two links with file hashes. Offline, copy `highland.py` and `highland.mp4` from `docs/examples/` to a new folder. Blender renders new frames and FFmpeg adds the soundtrack. The project ZIP stays blank.
+
+We made the camper scene and the three illustrations in Blender. The MP4 includes an AI-generated English voice and vehicle sounds. The player adds captions during playback. The color controls change the prompt for your next render. The red example stays the same.
+
+Select **Browse library** to open the catalog at `#/browse?lang=en`. Choose **Getting started** for **Create my animation with Codex**. The [beginner guide](../templates/series-project/START-HERE.md) explains which folder to open and how to replay the first shot. The folder browser lists the entries in the verified starter download. Your answers stay in the current page. Copy the request into Codex to start work in your own folder.
 
 ## Read the manuals offline
 
-Open **Docs** in the header for the 20 manuals, grouped into getting started, tool manuals and contributor information. Follow the manual link from a tool entry to go directly to its instructions. A production guide chapter links to the planning exercise, and the project starter recipe links to the project setup guide.
+Open **Docs** in the library header for the 20 manuals, grouped into getting started, tool manuals and contributor information. Follow the manual link from a tool entry to go directly to its instructions. A production guide chapter links to the planning exercise, and the project starter recipe links to the project setup guide.
 
 The [series guide](../templates/series-project/README.md) includes an offline download. The build packages only the reviewed template and its license into `docs/downloads/series-project.zip`. The ZIP has a 256 KiB limit. It excludes demonstration projects, test outputs and any extra files in a working copy.
 
@@ -48,7 +52,7 @@ npm run check:site
 
 The build first checks that changes to English, Simplified Chinese and Japanese have been reviewed. Run `python3 -B scripts/check_languages.py` at the repository root to see pending items. Follow the [review steps](../guides/languages.md) before updating the checklist.
 
-`npm run build` type-checks the React and Ant Design application, runs `python3 -B avt export` at the repository root, bundles classic scripts via esbuild and copies only the referenced preview images. Set `PYTHON` to select a different interpreter. The build reads [canonical records](../guides/architecture.md) with no sample-data fallback. Update Simplified Chinese and Japanese names for new types in [labels.ts](src/labels.ts). Keep app markup and styles in `web/`. Maintain the manual IDs and source paths in [manuals.ts](src/manuals.ts). The build replaces the generated site in `../docs/`.
+`npm run build` type-checks the React and Ant Design application, runs `python3 -B avt export` at the repository root, bundles classic scripts via esbuild and copies referenced preview images and the reviewed intro files. Set `PYTHON` to select a different interpreter. The build reads [canonical records](../guides/architecture.md) with no sample-data fallback. Update Simplified Chinese and Japanese names for new types in [labels.ts](src/labels.ts). Keep app markup and styles in `web/`. Maintain the manual IDs and source paths in [manuals.ts](src/manuals.ts). The build replaces the generated site in `../docs/`.
 
 `npm test` uses small fixtures and a fresh CLI export to check search, comparison, type labels, test boundaries, local paths and chapter order. `npm run check:site` rebuilds in memory and compares every output byte, including the export, manuals, images, `.nojekyll` and [runtime notices](../docs/licenses.txt).
 

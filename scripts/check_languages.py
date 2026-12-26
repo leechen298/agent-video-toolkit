@@ -19,6 +19,9 @@ LOCALES = ("en", "zh", "ja")
 # Every new tool with a manual uses siblings unless listed as a shared manual.
 SERIES = "templates/series-project/"
 ARCHIVE = "downloads/series-project.zip"
+# The two starter files and the illustrations are published only as website examples.
+INTRO_KIB = {"highland.py": 32, "highland.mp4": 512, "highland.jpg": 256,
+             "idea.webp": 32, "camera.webp": 32, "movie.webp": 32}
 MANUALS = ("README.md", "production-guide/README.md", "guides/cli.md",
            SERIES + "README.md", SERIES + "FORMAT.md", SERIES + "START-HERE.md",
            "guides/test-report.md", "guides/project-starter.md", "guides/architecture.md",
@@ -96,6 +99,16 @@ def snapshot(root):
         require(all(re.search(pattern, payload.decode("utf-8")) for pattern in PROSE),
                 "Missing language in the paper plane example")
         documents[sample] = hashlib.sha256(payload).hexdigest()
+        for file, limit in INTRO_KIB.items():
+            name = "web/examples/" + file
+            data = safe_path(root, name, limit=limit * 1024).read_bytes()
+            require(data, f"Empty example {name}")
+            documents[name] = hashlib.sha256(data).hexdigest()
+        for name in ("web/src/home.tsx", "web/src/firstFilm.ts"):
+            data = safe_path(root, name).read_bytes()
+            require(all(re.search(pattern, data.decode("utf-8")) for pattern in PROSE),
+                    f"Missing language in {name}")
+            documents[name] = hashlib.sha256(data).hexdigest()
     for name, key in EXAMPLES.items():
         example = json.loads(safe_path(root, name).read_text(encoding="utf-8"), object_pairs_hook=unique_keys)
         require(isinstance(example, dict), f"Expected a JSON object for {name}")

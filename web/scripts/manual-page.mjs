@@ -108,7 +108,7 @@ export function manualPage(lang, pages, groups) {
     <a href="${home}" class="brand" aria-label="Agent Video Toolkit"><img src="../assets/mark.svg" width="36" height="36" alt=""><span>Agent Video Toolkit</span></a>
     <strong>${t.docs}</strong>
     <nav class="languages" aria-label="${t.language}">${switches(lang, pages[0].id)}</nav>
-    <a class="back" href="${home}">${left}${t.back}</a>
+    <a class="back" href="../index.html#/browse?lang=${lang}">${left}${t.back}</a>
   </div>
 </header>
 <div class="layout">

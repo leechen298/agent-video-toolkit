@@ -7,9 +7,10 @@ import {
   Grid2X2, LayoutGrid, ListFilter, Menu, Rows3, Search, SlidersHorizontal, X,
 } from 'lucide-react'
 import { collection, findings, platformLabel, pricing, proof, typeLabel } from './labels.ts'
-import { costs, counts, evidence, filters, hashFor, initial, kinds, repoURL, selectRows, suggestions, verdicts } from './library.ts'
+import { costs, counts, evidence, filters, kinds, repoURL, selectRows, suggestions, verdicts } from './library.ts'
 import type { Filters } from './library.ts'
 import { manualHref } from './manuals.ts'
+import { homeHref } from './firstFilm.ts'
 import { startHref, startTitle } from './start.ts'
 import { kindIcons, LanguagePicker, ResourceLink, stageIcons, useShelf } from './ui.tsx'
 
@@ -18,14 +19,7 @@ export function Header({ openMenu }: { openMenu: () => void }) {
   return <header className="topbar">
     <div className="limit bar-content">
       <button className="menu icon-button" onClick={openMenu} aria-label={t('Open navigation', '展开导航', 'ナビゲーションを開く')}><Menu size={21} /></button>
-      <a className="brand" href={hashFor({ ...initial, lang })}
-        onClick={e => {
-          if (!e.metaKey && !e.altKey && !e.ctrlKey && !e.shiftKey) {
-            e.preventDefault()
-            go({ ...initial, lang })
-            window.scrollTo(0, 0)
-          }
-        }}>
+      <a className="brand" href={homeHref(lang)}>
         <img src="./assets/mark.svg" width="36" height="36" alt=""/>
         <span>Agent Video Toolkit</span>
       </a>

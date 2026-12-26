@@ -20,6 +20,9 @@ output/
 *.safetensors
 *.pt
 *.mp4
+# Only the reviewed four-second intro and its generated Pages copy.
+!web/examples/highland.mp4
+!docs/examples/highland.mp4
 *.mov
 *.wav
 *.zip

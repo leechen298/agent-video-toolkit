@@ -4,6 +4,7 @@ import {
   ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Check, ChevronDown, Copy,
   Download, FileArchive, FolderOpen, FolderTree, LibraryBig, Play, TextSelect,
 } from 'lucide-react'
+import { homeHref } from './firstFilm.ts'
 import { repoURL } from './library.ts'
 import { manualHref } from './manuals.ts'
 import { LanguagePicker, useShelf } from './ui.tsx'
@@ -356,10 +357,10 @@ export function StartView({ step, visit, close }: { step: Step; visit: Visit; cl
   }}>
     <header className="topbar">
       <div className="limit bar-content">
-        <button className="brand" onClick={close}>
+        <a className="brand" href={homeHref(lang)}>
           <img src="./assets/mark.svg" width="36" height="36" alt=""/>
           <span>Agent Video Toolkit</span>
-        </button>
+        </a>
         <nav className="top-actions">
           <button className="start-return" onClick={close} aria-label={t('Back to library', '返回工具库', 'ライブラリに戻る')}>
             <ArrowLeft size={16} aria-hidden/><span>{t('Library', '工具库', 'ライブラリ')}</span>

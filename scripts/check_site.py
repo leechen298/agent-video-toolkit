@@ -13,7 +13,7 @@ from urllib.parse import unquote, urlsplit
 
 sys.dont_write_bytecode = True
 from avt_catalog import load, require, safe_path
-from check_languages import ARCHIVE, check as language_review, LOCK, LOCALES
+from check_languages import ARCHIVE, INTRO_KIB, check as language_review, LOCK, LOCALES
 
 REPOSITORY = "https://github.com/leechen298/agent-video-toolkit"
 
@@ -203,6 +203,12 @@ def check(root):
                 safe_path(root, "web/" + example, limit=48 * 1024).read_bytes(),
                 "Stale first preview")
         required.add(example)
+        for file, limit in INTRO_KIB.items():
+            name = "examples/" + file
+            data = safe_path(out, name, limit=limit * 1024).read_bytes()
+            require(data and data == safe_path(root, "web/" + name, limit=limit * 1024).read_bytes(),
+                    f"Stale or empty intro file {name}")
+            required.add(name)
 
     size = 0
     for path in out.rglob("*"):

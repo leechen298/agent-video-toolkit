@@ -53,6 +53,20 @@ with ZipFile(BytesIO(sys.stdin.buffer.read())) as archive:
     print(json.dumps([n.split("/", 1)[1] for n in names]))
 `], { cwd: repo, input: archive, encoding: 'utf8' }))
 
+// The copyable prompt pins the exact same bytes that the visitor can download.
+const intro = new Map()
+const hashes = {}
+for (const name of ['highland.py', 'highland.mp4', 'highland.jpg', 'idea.webp', 'camera.webp', 'movie.webp']) {
+  const file = 'examples/' + name
+  const source = path.join(web, file)
+  if (realpathSync(source) !== source) throw Error('Indirect example path: ' + file)
+  const data = readFileSync(source)
+  const digest = createHash('sha256').update(data).digest('hex')
+  if (digest !== documents['web/' + file]) throw Error('Unreviewed example: ' + file)
+  intro.set(file, data)
+  if (name === 'highland.py' || name === 'highland.mp4') hashes[name] = digest
+}
+
 const bundle = await build({
   absWorkingDir: web, entryPoints: ['src/main.tsx', 'src/style.css'],
   outdir: 'assets', entryNames: 'app', write: false, metafile: true,
@@ -60,6 +74,7 @@ const bundle = await build({
   minify: true, legalComments: 'inline', define: {
     'process.env.NODE_ENV': '"production"',
     __AVT_SERIES_FILES__: JSON.stringify(archivePaths),
+    __AVT_DRIVE_HASHES__: JSON.stringify(hashes),
   },
 })
 
@@ -95,6 +110,7 @@ const noticesText = ['Agent Video Toolkit', read(path.join(repo, 'LICENSE')).tri
 ].join('\n\n') + '\n'
 
 const payload = new Map([
+  ...intro,
   ['.nojekyll', ''], ['index.html', read(path.join(web, 'index.html'))],
   ['assets/mark.svg', read(path.join(web, 'src/mark.svg'))],
   ['assets/library.js', 'globalThis.AVT_LIBRARY=' + JSON.stringify(book) + ';\n'],

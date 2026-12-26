@@ -9,7 +9,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./reader.css">
   <script defer src="./reader.js"></script>
-<meta name="avt-review" content="a285b65773cc35785ad53a048e91d87f8556d77232c93eb62b799a2bd024f151">
+<meta name="avt-review" content="dc2018a3aa87d4feb88e542f403b7ce2a7d9cf9ac6b48172b5464d1872e44b27">
 </head>
 <body>
 <a class="skip" href="#reading">跳到正文</a>
@@ -18,7 +18,7 @@
     <a href="../index.html?lang=zh" class="brand" aria-label="Agent Video Toolkit"><img src="../assets/mark.svg" width="36" height="36" alt=""><span>Agent Video Toolkit</span></a>
     <strong>手册</strong>
     <nav class="languages" aria-label="语言"><a hreflang="en" lang="en" href="./en.html#production">English</a><span aria-current="page">简体中文</span><a hreflang="ja" lang="ja" href="./ja.html#production">日本語</a></nav>
-    <a class="back" href="../index.html?lang=zh"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>工具库</a>
+    <a class="back" href="../index.html#/browse?lang=zh"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>工具库</a>
   </div>
 </header>
 <div class="layout">
@@ -1578,9 +1578,11 @@ python3 -B scripts/check_languages.py --json
     <h1>前端工程</h1>
     <div class="prose"><p>双击 <a href="../index.html?lang=zh">docs/index.html</a> 即可查阅，浏览器需启用 JavaScript。离线浏览请保留完整的 <code>docs/</code> 文件夹。要从“本地源码”打开文件，还要保留仓库其他目录。网页托管后，同一按钮打开 GitHub 的 <code>main</code> 分支。</p>
 <p>默认英文。可在页眉或条目详情选择英文、简体中文或日文。语言选择依次优先采用条目链接如 <code>#/item/video-review?lang=ja</code>、页面参数如 <code>?lang=zh</code>、浏览器中手动保存的语言。切换时保留检索词、筛选和对比选择。仅打开带语言参数的链接不会覆盖已存偏好。</p>
-<p>从首页点<strong>使用 Codex 创建我的动画</strong>。<a href="#first-animation">新手指南</a>讲解该打开哪个文件夹、如何重播第一镜。模板目录来自核验过的下载包。填写的信息只留在当前页面，复制提示词到 Codex 后在自己的文件夹里创作。</p>
+<p>首页可播放 4 秒 3D 小车短片，带英文配音、行车声和随页面语言切换的字幕。选择车身颜色后再复制指令。在线版会把两个文件的链接和校验值交给 Codex。离线时，先把 <code>docs/examples/</code> 下的 <code>highland.py</code> 和 <code>highland.mp4</code> 复制到新文件夹。Blender 重新渲染画面，FFmpeg 合入示例原声。空白工程 ZIP 保持独立。</p>
+<p>小车场景和三张流程插图用 Blender 制作。MP4 包含 AI 生成的英文配音和行车声，字幕由网页播放器添加。选择颜色会改写给 Codex 的指令，网页上的示例始终是红车。</p>
+<p>点「浏览工具库」进入 <code>#/browse?lang=zh</code>。点「新手指南」可打开<strong>使用 Codex 创建我的动画</strong>。<a href="#first-animation">新手指南</a>讲解该打开哪个文件夹、如何重播第一镜。模板目录来自核验过的下载包。填写的信息只留在当前页面，复制提示词到 Codex 后在自己的文件夹里创作。</p>
 <h2>离线阅读手册</h2>
-<p>在页头打开<strong>手册</strong>，可以按「开始制作」「工具手册」「参与维护」阅读 20 篇文档。工具详情里的手册链接直达该工具的使用说明。制片指南各章可跳到两镜练习，工程模板方案可跳到新建工程指南。</p>
+<p>在工具库页头打开<strong>手册</strong>，可以按「开始制作」「工具手册」「参与维护」阅读 20 篇文档。工具详情里的手册链接直达该工具的使用说明。制片指南各章可跳到两镜练习，工程模板方案可跳到新建工程指南。</p>
 <p><a href="#series-project">多集动画手册</a>提供离线下载。网站只将已复核的模板和许可证打包为 <code>docs/downloads/series-project.zip</code>，上限 256 KiB，排除演示工程、测试输出和工作副本中额外的文件。</p>
 <p>构建时将仓库中的 Markdown 文档按语言分别生成网页。路径相对于 <code>docs/</code>，格式为 <code>manuals/{en,zh,ja}.html#&lt;id&gt;</code>。选择一种语言和文档编号即可。例如，<code>manuals/en.html#production</code> 打开英文制片练习，<code>manuals/zh.html#asset-ledger</code> 打开中文素材台账手册，<code>manuals/ja.html#video-review</code> 打开日文逐帧审片手册。将任一手册页的锚点换成 <code>#web</code> 即可回到本文。</p>
 <p>站内手册可以离线阅读。本地打开源码需要保留完整仓库，访问 GitHub 或外部资源需要联网。</p>
@@ -1607,7 +1609,7 @@ npm run build
 npm run check:site
 </code></pre>
 <p>构建时会检查语言复核记录。先在仓库根目录运行 <code>python3 -B scripts/check_languages.py</code> 查看待核对项。对照英文核完简体中文和日文后再按<a href="#languages">复核步骤</a>更新记录。</p>
-<p><code>npm run build</code> 对 React 和 Ant Design 应用执行类型检查，在仓库根目录运行 <code>python3 -B avt export</code>，用 esbuild 打包常规脚本，仅复制条目引用的预览图。可设置 <code>PYTHON</code> 指定其他解释器。构建读取<a href="#architecture">原始记录</a>，数据缺失时不会改用样例。新增类型时，请在 <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/web/src/labels.ts" data-checkout="web/src/labels.ts" target="_blank" rel="noopener noreferrer">labels.ts</a> 更新简体中文和日文显示名。网页结构与样式保存在 <code>web/</code>，手册编号与源文件路径在 <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/web/src/manuals.ts" data-checkout="web/src/manuals.ts" target="_blank" rel="noopener noreferrer">manuals.ts</a> 维护。构建会替换 <code>../docs/</code> 中的生成站点。</p>
+<p><code>npm run build</code> 对 React 和 Ant Design 应用执行类型检查，在仓库根目录运行 <code>python3 -B avt export</code>，用 esbuild 打包常规脚本，复制条目引用的预览图和已复核的首页示例文件。可设置 <code>PYTHON</code> 指定其他解释器。构建读取<a href="#architecture">原始记录</a>，数据缺失时不会改用样例。新增类型时，请在 <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/web/src/labels.ts" data-checkout="web/src/labels.ts" target="_blank" rel="noopener noreferrer">labels.ts</a> 更新简体中文和日文显示名。网页结构与样式保存在 <code>web/</code>，手册编号与源文件路径在 <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/web/src/manuals.ts" data-checkout="web/src/manuals.ts" target="_blank" rel="noopener noreferrer">manuals.ts</a> 维护。构建会替换 <code>../docs/</code> 中的生成站点。</p>
 <p><code>npm test</code> 用小样本和刚从命令行导出的数据检查搜索、对比、类型名称、实测范围、本地路径及章节顺序。<code>npm run check:site</code> 在内存中重新构建，逐字节比较所有输出，包括导出数据、手册、图片、<code>.nojekyll</code> 和<a href="../licenses.txt">运行时许可声明</a>。</p>
 <h2>浏览器验收与托管</h2>
 <p>在离线仓库和网站子路径（如 <code>/agent-video-toolkit/</code>）分别检查三种语言。使用桌面宽度、390 px 和 320 px 宽度。</p>

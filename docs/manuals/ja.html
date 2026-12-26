@@ -9,7 +9,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./reader.css">
   <script defer src="./reader.js"></script>
-<meta name="avt-review" content="a285b65773cc35785ad53a048e91d87f8556d77232c93eb62b799a2bd024f151">
+<meta name="avt-review" content="dc2018a3aa87d4feb88e542f403b7ce2a7d9cf9ac6b48172b5464d1872e44b27">
 </head>
 <body>
 <a class="skip" href="#reading">本文へ移動</a>
@@ -18,7 +18,7 @@
     <a href="../index.html?lang=ja" class="brand" aria-label="Agent Video Toolkit"><img src="../assets/mark.svg" width="36" height="36" alt=""><span>Agent Video Toolkit</span></a>
     <strong>ガイド</strong>
     <nav class="languages" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#production">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#production">简体中文</a><span aria-current="page">日本語</span></nav>
-    <a class="back" href="../index.html?lang=ja"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>ライブラリ</a>
+    <a class="back" href="../index.html#/browse?lang=ja"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>ライブラリ</a>
   </div>
 </header>
 <div class="layout">
@@ -1578,9 +1578,11 @@ python3 -B scripts/check_languages.py --json
     <h1>ウェブ開発</h1>
     <div class="prose"><p>JavaScript を有効にして <a href="../index.html?lang=ja">ビルド済みライブラリ</a> を開きます。オフラインで使うときは <code>docs/</code> 一式を保管してください。ローカルのソースを開くにはリポジトリの残りのファイルも必要です。サイトとして開くと、ソースのリンク先は GitHub の <code>main</code> ブランチになります。</p>
 <p>初期言語は英語です。ヘッダーまたは詳細画面から English、简体中文、日本語を選べます。優先順位は個別リンクの指定（<code>#/item/video-review?lang=ja</code>）、ページの指定（<code>?lang=zh</code>）、ブラウザに保存した言語の順です。切り替えても検索語、絞り込み、比較対象は残ります。リンクを開くだけでは保存した言語は変わりません。</p>
-<p>ホームで<strong>Codex でアニメを作る</strong>を選びます。<a href="#first-animation">入門ガイド</a>で、開くフォルダーと最初のカットを再生する手順を確認できます。フォルダー一覧の内容は検証済みの配布用 ZIP と一致します。入力内容は表示中のページ内にとどまります。依頼文を Codex にコピーし、自分のフォルダーで制作を始めます。</p>
+<p>ホームでは英語の声と走行音、言語に合わせた字幕付きの 4 秒の 3D 作例を再生できます。色を選ぶと依頼文が変わります。オンライン版は 2 ファイルのリンクとハッシュを Codex に渡します。オフラインでは <code>docs/examples/</code> の <code>highland.py</code> と <code>highland.mp4</code> を新しいフォルダーにコピーします。Blender で映像を描画し、FFmpeg で作例の音声を加えます。空のプロジェクト ZIP に作例は含みません。</p>
+<p>車のシーンと 3 枚のイラストは Blender で制作しました。MP4 には AI で生成した英語の声と走行音が入っています。字幕はウェブプレーヤーで表示します。色の選択は次に作る動画の依頼文に反映され、作例の車は赤のままです。</p>
+<p>「ツール一覧」から <code>#/browse?lang=ja</code> へ移動できます。「はじめに」で<strong>Codex でアニメを作る</strong>を開きます。<a href="#first-animation">入門ガイド</a>で、開くフォルダーと最初のカットを再生する手順を確認できます。フォルダー一覧の内容は検証済みの配布用 ZIP と一致します。入力内容は表示中のページ内にとどまります。依頼文を Codex にコピーし、自分のフォルダーで制作を始めます。</p>
 <h2>オフラインでガイドを読む</h2>
-<p>ヘッダーの<strong>ガイド</strong>から、「はじめに」「ツールの手引き」「開発と参加」に分かれた 20 本の文書を読めます。ツールの詳細画面からは、そのツールの手引きに直接移動できます。制作ガイドの各章からは 2 ショットの練習へ、プロジェクトのひな形を使う制作手順からは新規作成のガイドへ移動できます。</p>
+<p>ツール一覧のヘッダーの<strong>ガイド</strong>から、「はじめに」「ツールの手引き」「開発と参加」に分かれた 20 本の文書を読めます。ツールの詳細画面からは、そのツールの手引きに直接移動できます。制作ガイドの各章からは 2 ショットの練習へ、プロジェクトのひな形を使う制作手順からは新規作成のガイドへ移動できます。</p>
 <p><a href="#series-project">シリーズ制作の手引き</a>からオフラインでダウンロードできます。確認済みのテンプレートとライセンスだけを <code>docs/downloads/series-project.zip</code> にまとめます。上限は 256 KiB です。練習用プロジェクト、テスト出力、作業コピーに追加したファイルは含みません。</p>
 <p>ビルド時にリポジトリ内の Markdown を言語ごとに 1 ページにまとめます。<code>docs/</code> を起点に、<code>manuals/{en,zh,ja}.html#&lt;id&gt;</code> の言語と文書 ID を指定します。例えば、<code>manuals/en.html#production</code> は英語の制作練習、<code>manuals/zh.html#asset-ledger</code> は簡体字中国語の素材台帳の手引き、<code>manuals/ja.html#video-review</code> は日本語の映像レビューの手引きです。各ページのアンカーを <code>#web</code> に変えると、この記事に戻れます。</p>
 <p>同梱のガイドはオフラインで読めます。ローカルでソースファイルも開く場合はリポジトリ全体を保管してください。GitHub や外部の資料を見るにはネットワーク接続が必要です。</p>
@@ -1607,7 +1609,7 @@ npm run build
 npm run check:site
 </code></pre>
 <p>ビルド時に 3 言語の確認記録を検査します。リポジトリのルートで <code>python3 -B scripts/check_languages.py</code> を実行すると、未確認の項目を調べられます。英語の原文、簡体字中国語、日本語を照合してから、<a href="#languages">手順</a>に従って記録を更新してください。</p>
-<p><code>npm run build</code> は React と Ant Design を使ったアプリの型を検査してから、リポジトリのルートで <code>python3 -B avt export</code> を実行します。esbuild で従来形式のスクリプトを生成し、項目が参照するプレビュー画像だけをコピーします。別のインタープリターを使う場合は <code>PYTHON</code> を指定します。<a href="#architecture">元データ</a>を読み込めない場合も、サンプルデータへの切り替えは行いません。種類を追加したら、<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/web/src/labels.ts" data-checkout="web/src/labels.ts" target="_blank" rel="noopener noreferrer">labels.ts</a> に簡体字中国語と日本語の表示名を追加します。画面の構造とスタイルは <code>web/</code> に置き、文書 ID とソースのパスは <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/web/src/manuals.ts" data-checkout="web/src/manuals.ts" target="_blank" rel="noopener noreferrer">manuals.ts</a> で管理します。ビルドは <code>../docs/</code> の生成済みサイトを置き換えます。</p>
+<p><code>npm run build</code> は React と Ant Design を使ったアプリの型を検査してから、リポジトリのルートで <code>python3 -B avt export</code> を実行します。esbuild で従来形式のスクリプトを生成し、項目が参照するプレビュー画像と確認済みのホーム用の作例をコピーします。別のインタープリターを使う場合は <code>PYTHON</code> を指定します。<a href="#architecture">元データ</a>を読み込めない場合も、サンプルデータへの切り替えは行いません。種類を追加したら、<a href="https://github.com/leechen298/agent-video-toolkit/blob/main/web/src/labels.ts" data-checkout="web/src/labels.ts" target="_blank" rel="noopener noreferrer">labels.ts</a> に簡体字中国語と日本語の表示名を追加します。画面の構造とスタイルは <code>web/</code> に置き、文書 ID とソースのパスは <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/web/src/manuals.ts" data-checkout="web/src/manuals.ts" target="_blank" rel="noopener noreferrer">manuals.ts</a> で管理します。ビルドは <code>../docs/</code> の生成済みサイトを置き換えます。</p>
 <p><code>npm test</code> は小規模なテストデータと CLI から新たに出力したデータを使い、検索、比較、種類名、検証範囲、ローカルパス、章の順序を確認します。<code>npm run check:site</code> はメモリ内で再ビルドし、エクスポート、ガイド、画像、<code>.nojekyll</code>、<a href="../licenses.txt">ライセンス通知</a>を含む全出力をバイト単位で比較します。</p>
 <h2>ブラウザでの確認と公開設定</h2>
 <p>オフラインのリポジトリと、<code>/agent-video-toolkit/</code> のようなサブパスで公開したサイトの両方で 3 言語を確認します。デスクトップ幅、390 px、320 px で試してください。</p>

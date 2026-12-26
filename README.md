@@ -1,23 +1,38 @@
 # Agent Video Toolkit
 
-**[Open the online toolkit →](https://leechen298.github.io/agent-video-toolkit/)**
+English · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
-English · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Production guide](production-guide/README.md) · [CLI](guides/cli.md) · [Web development](web/README.md) · [Contributing](CONTRIBUTING.md)
+Tell Codex what to film. **Agent Video Toolkit** brings together tools, assets and tested workflows so an AI agent can build a scene, add sound and export an editable project and a video on your computer.
 
-Agent Video Toolkit helps filmmakers, animators and AI agents find tools and assets, follow production methods and check what others actually tested. The offline site, Python CLI and [agent skill](skills/agent-video-toolkit/SKILL.md) share the same records in English, Simplified Chinese and Japanese.
+<a href="https://leechen298.github.io/agent-video-toolkit/?lang=en"><img src="web/examples/highland.jpg" alt="Next stop, the mountains. A red camper drives past snowy peaks." width="520"></a>
 
-**Keep the toolkit as your reference library.** Use a template to start a separate project for each film. Ask Codex to make previews, revise shots and prepare a cut in that project. Your originals, working files, caches and finished videos stay there.
+**[Play the four-second 3D film and try your own color →](https://leechen298.github.io/agent-video-toolkit/?lang=en)**
+
+## Make your first film
+
+1. **Watch.** Play the demo in your browser. It has English dialogue, road sounds and captions in the language you choose on the site.
+2. **Pick a color.** Choose red, lake blue or yellow and click **Copy prompt for Codex**. Open a new empty folder outside the toolkit in Codex, paste and send.
+3. **See what you made.** Open `MyDrive/highland.mp4`. Keep `MyDrive/highland.blend` for edits. Try asking “Pull the camera back so I can see the mountaintops.”
+
+Playback only needs a browser. To make your version, Codex checks for Blender and FFmpeg and asks before installing missing software. The example renders new frames and reuses the soundtrack.
+
+Offline with the full toolkit? Open `docs/index.html`, copy `highland.py` and `highland.mp4` from `docs/examples/` into the new folder and use the prompt on that page.
+
+[New to Codex? Start here](templates/series-project/START-HERE.md) · [Browse the library](https://leechen298.github.io/agent-video-toolkit/#/browse?lang=en)
+
+<details>
+<summary>Build your own story with a blank template</summary>
 
 ## Make your first animation
 
 [Start here, even on a new computer](templates/series-project/START-HERE.md) · [Project guide](templates/series-project/README.md)
 
-Want to see the result first? Open `docs/index.html` in the extracted toolkit. Choose **Create my animation with Codex → Watch the 5-second example**. Press **Play** to see the paper plane dive and climb. The example runs offline and stays outside the blank ZIP.
+Want to see the result first? Open `docs/index.html` in the extracted toolkit. Choose **Getting started → Create my animation with Codex → Watch the 5-second example**. Press **Play** to see the paper plane dive and climb. The example runs offline and stays outside the blank ZIP.
 
 Open the [ChatGPT desktop app](https://learn.chatgpt.com/docs/app), sign in and select **Codex**. Already have it? Pick one route. Both routes work without typing commands.
 
 - **Blank series ZIP** — [Get series-project.zip](docs/downloads/series-project.zip). On GitHub use the [download icon at the top right](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-files-from-github#downloading-a-single-file) if needed. Extract it, find the folder with `AGENTS.md`, `Make/` and `Studio/`, and move it outside the toolkit. Rename it **Paper Flight**. Double-click `START-HERE.html` for the offline guide. Open **Paper Flight** directly in Codex. This is already your project.
-- **Full toolkit** — Choose [Code → Download ZIP](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives) on the repository home. Extract everything and double-click `docs/index.html`. Choose [Create my animation with Codex](docs/index.html#start) → **I have Codex → I have the full toolkit → Series**. Outside the toolkit, create **My animations** and open it in Codex. Enter **Paper Flight** and the toolkit folder containing `avt` in the wizard. Click **Copy prompt** and send it in that folder’s Codex chat. The site only generates text. Codex needs Python 3.11+ to create the project. Open the new **My animations → Paper Flight** folder in Codex when it replies.
+- **Full toolkit** — Choose [Code → Download ZIP](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives) on the repository home. Extract everything and double-click `docs/index.html`. Choose **Getting started** to open [Create my animation with Codex](docs/index.html#start) → **I have Codex → I have the full toolkit → Series**. Outside the toolkit, create **My animations** and open it in Codex. Enter **Paper Flight** and the toolkit folder containing `avt` in the wizard. Click **Copy prompt** and send it in that folder’s Codex chat. The site only generates text. Codex needs Python 3.11+ to create the project. Open the new **My animations → Paper Flight** folder in Codex when it replies.
 
 **In the film folder**, paste this in a new Codex chat. The blank project can do this exercise without Python or Blender.
 
@@ -53,13 +68,22 @@ Keep the approved method, settings, locked inputs and review record with each re
 
 *Local import checks. The [car and lamp](catalog/tevy.json) and [wooden crate](catalog/objects.json) are small previews. Each source record links to the original asset.*
 
+</details>
+
+<details>
+<summary>Find tools, run checks and contribute</summary>
+
+Agent Video Toolkit helps filmmakers, animators and AI agents find tools and assets, follow production methods and check what others actually tested. The offline site, Python CLI and [agent skill](skills/agent-video-toolkit/SKILL.md) share the same records in English, Simplified Chinese and Japanese.
+
+**Keep the toolkit as your reference library.** Use a template to start a separate project for each film. Ask Codex to make previews, revise shots and prepare a cut in that project. Your originals, working files, caches and finished videos stay there.
+
 ## Start in a browser
 
 Download the repository, keep the entire [docs](docs/) folder together and open **`docs/index.html`** in a browser with JavaScript enabled. No server, login, CDN or package installation is required to browse. The site starts in English. Use the language menu to switch to Simplified Chinese or Japanese. A link can also specify a language. The checked-in HTML viewer on GitHub shows the source code.
 
 Open [Docs](docs/manuals/en.html#first-animation) for the offline manuals. Start with your first animation, a two-shot exercise or a tool. Switching languages keeps the same article.
 
-Try **KTX2**. Filter to resources with linked tests and open **Street lamp**. The [first check](benchmarks/compatibility.json) reported zero format errors but Blender could not import the raw file. Two compressed extensions had gone unchecked. The [unpacked copy](benchmarks/glb-imports.json) imported with three textures and two remaining warnings. Night lighting still needs a separate test.
+In **Browse library**, try **KTX2**. Filter to resources with linked tests and open **Street lamp**. The [first check](benchmarks/compatibility.json) reported zero format errors but Blender could not import the raw file. Two compressed extensions had gone unchecked. The [unpacked copy](benchmarks/glb-imports.json) imported with three textures and two remaining warnings. Night lighting still needs a separate test.
 
 Bookmark two to four candidates and compare costs, terms and results under **Bookmarks**. Use **Export library · JSON** at the bottom of the page to take the complete index with you. Bookmarks and search history stay private.
 
@@ -129,3 +153,7 @@ Maintain one record per item across the [six collections](guides/architecture.md
 Separate research, vendor demos and independent cases from local tests and production reviews. A failure still counts as a test. Read the verdict and limits before choosing a resource. Keep `manual-review` entries out of automated selection and acquisition. See [integrating an adapter](guides/adapters.md) for a safe division between library and project.
 
 The [Apache 2.0 license](LICENSE) applies to original contributions. Upstream resources and [bundled software](docs/licenses.txt) retain their own terms. Confirm rights for each intended use. Keep large media, weights, caches, proprietary code and private production records out of this repository.
+
+</details>
+
+[Production guide](production-guide/README.md) · [CLI](guides/cli.md) · [Web development](web/README.md) · [Contributing](CONTRIBUTING.md)
