@@ -50,7 +50,6 @@ export interface Filters {
   platform: string
   evidence: Evidence | ''
   verdict: Verdict | ''
-  saved: boolean
 }
 
 export interface Route extends Filters {
@@ -60,7 +59,7 @@ export interface Route extends Filters {
   view: 'grid' | 'list'
 }
 
-export const filters: Filters = { q: '', kind: '', category: '', type: '', cost: '', platform: '', evidence: '', verdict: '', saved: false }
+export const filters: Filters = { q: '', kind: '', category: '', type: '', cost: '', platform: '', evidence: '', verdict: '' }
 export const initial: Route = { ...filters, detail: '', lang: 'en', page: 1, view: 'grid' }
 export const pageSize = 24
 export const repoURL = 'https://github.com/leechen298/agent-video-toolkit'
@@ -134,7 +133,6 @@ export function routeFromHash(hash: string, fallback: Locale = 'en'): Route {
     cost: only(costs, param.get('cost')),
     evidence: only(evidence, param.get('evidence')),
     verdict: only(verdicts, param.get('verdict')),
-    saved: param.get('saved') === '1',
     lang: readLanguage(param.get('lang'), fallback),
     view: param.get('view') === 'list' ? 'list' : 'grid',
     page: Number.isSafeInteger(page) && page > 0 ? page : 1,
@@ -145,7 +143,7 @@ export function hashFor(route: Route): string {
   const param = new URLSearchParams()
   for (const key of Object.keys(initial) as (keyof Route)[]) {
     if (key === 'detail' || (route[key] === initial[key] && key !== 'lang')) continue
-    param.set(key, key === 'saved' ? '1' : String(route[key]))
+    param.set(key, String(route[key]))
   }
   return (route.detail ? '#/item/' + route.detail : '#/browse') + '?' + param.toString()
 }
@@ -247,10 +245,9 @@ export function matchesEvidence(item: RecordItem, f: Filters) {
     && (!f.verdict || (isMeasured(item) && f.verdict === item.verdict))
 }
 
-function matches(row: Row, f: Filters, saved: Set<string>) {
+function matches(row: Row, f: Filters) {
   const { item, context } = row
-  return (!f.saved || saved.has(item.id))
-    && (!f.kind || item.kind === f.kind)
+  return (!f.kind || item.kind === f.kind)
     && (!f.category || item.categories.includes(f.category))
     && (!f.type || item.type === f.type)
     && (!f.cost || item.cost === f.cost)
@@ -270,8 +267,8 @@ function score(row: Row, tokens: string[]) {
   return points
 }
 
-export function suggestions(index: Index, f: Filters, saved: Set<string>, terms: string[]) {
-  const eligible = index.rows.filter(row => matches(row, f, saved))
+export function suggestions(index: Index, f: Filters, terms: string[]) {
+  const eligible = index.rows.filter(row => matches(row, f))
   const results: string[] = []
   for (const term of terms) {
     const tokens = words(term)
@@ -281,11 +278,10 @@ export function suggestions(index: Index, f: Filters, saved: Set<string>, terms:
   return results
 }
 
-export function selectRows(index: Index, f: Filters, saved: Set<string>): Row[] {
+export function selectRows(index: Index, f: Filters): Row[] {
   const tokens = words(f.q)
-  const order = f.kind === 'guide' || tokens.length ? index.rank
-    : f.saved ? new Map([...saved].map((id, i) => [id, i])) : index.browseRank
-  return index.rows.filter(row => matches(row, f, saved))
+  const order = f.kind === 'guide' || tokens.length ? index.rank : index.browseRank
+  return index.rows.filter(row => matches(row, f))
     .map(row => ({ row, score: score(row, tokens), rank: order.get(row.item.id)! }))
     .filter(hit => hit.score >= 0)
     .sort((a, b) => (f.kind === 'guide' ? 0 : b.score - a.score) || a.rank - b.rank)
@@ -309,6 +305,11 @@ export function pageSlice(rows: Row[], requested: number) {
 export function readSaved(value: string | null, index: Index) {
   let parsed: unknown
   try { parsed = JSON.parse(value || '[]') } catch { parsed = [] }
-  const known = Array.isArray(parsed) ? parsed.filter(k => index.byId.has(k)) : []
-  return new Set<string>(known)
+  const known = new Set<string>()
+  if (!Array.isArray(parsed)) return known
+  for (const id of parsed) {
+    if (index.byId.has(id)) known.add(id)
+    if (known.size === comparisonLimit) break
+  }
+  return known
 }

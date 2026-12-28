@@ -1,0 +1,50 @@
+/* Keep the last row and footer reachable under the floating comparison controls. */
+html:has(.compare-dock) {
+  --dock-space: calc(84px + env(safe-area-inset-bottom));
+  scroll-padding-bottom: var(--dock-space);
+}
+#root:has(.compare-dock) .shell { padding-bottom: var(--dock-space) }
+.compare-dock {
+  position: fixed; z-index: 90; bottom: calc(14px + env(safe-area-inset-bottom));
+  left: max(var(--side), calc((100vw - 1640px) / 2 + var(--side)));
+  right: max(0px, calc((100vw - 1640px) / 2)); margin: auto;
+  max-width: 940px; width: calc(100% - var(--side) - 2 * var(--edge));
+  display: flex; gap: 12px; align-items: center; padding: 10px 12px;
+  background: #fff; border: 1px solid var(--rule); border-radius: 14px;
+  box-shadow: 0 6px 26px #20242c24, 0 1px 4px #20242c0d;
+  font-size: 13px; white-space: nowrap;
+}
+.compare-dock strong, .compare-picks, .compare-dock button {
+  display: flex; align-items: center; gap: 6px; min-width: 0;
+}
+.compare-dock strong { font-weight: 620; font-variant-numeric: tabular-nums }
+.compare-dock strong svg { color: var(--accent) }
+.compare-dock button { min-height: 36px; border-radius: 8px; font-weight: 550 }
+.compare-picks { flex: 1 }
+.compare-picks button {
+  background: #f3f5f8; padding-inline: 10px; color: #384151;
+}
+.compare-picks span { overflow: hidden; text-overflow: ellipsis }
+.compare-picks button:hover { color: var(--accent); background: var(--tint) }
+.compare-dock .compare-clear { color: var(--quiet); padding-inline: 3px }
+.compare-dock .compare-clear:hover { color: var(--accent) }
+.compare-open { padding-inline: 16px; background: var(--accent); color: #fff }
+.compare-open:hover:enabled { background: #ae3909 }
+.compare-open:disabled { cursor: default; color: #994021; background: var(--tint) }
+
+@media (max-width: 1000px) {
+  .compare-dock { left: 0; right: 0; width: calc(100% - 2 * var(--edge)) }
+}
+@media (max-width: 790px) {
+  html:has(.compare-dock) { --dock-space: calc(126px + env(safe-area-inset-bottom)) }
+  .compare-dock {
+    flex-wrap: wrap; gap: 6px 10px; width: calc(100% - 20px);
+    bottom: calc(8px + env(safe-area-inset-bottom)); padding: 8px 10px;
+  }
+  .compare-picks { order: -1; flex: 0 0 100%; overflow-x: auto; padding: 3px; scrollbar-width: thin }
+  .compare-picks button { flex-shrink: 0; max-width: 78% }
+  .compare-dock .compare-picks button { min-height: 32px }
+  .compare-picks button:focus-visible { outline-offset: 0 }
+  .compare-clear { margin-left: auto }
+  .compare-open { padding-inline: 10px }
+}

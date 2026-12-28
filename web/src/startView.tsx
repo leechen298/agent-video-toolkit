@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import type { MouseEventHandler, ReactNode } from 'react'
 import {
-  ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Check, ChevronDown, Copy,
+  ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronDown, Copy,
   Download, FileArchive, FolderOpen, FolderTree, LibraryBig, Play, TextSelect,
 } from 'lucide-react'
 import { homeHref } from './firstFilm.ts'
 import { repoURL } from './library.ts'
-import { manualHref } from './manuals.ts'
+import { startTopics } from './manuals.ts'
+import { Topic } from './topic.tsx'
 import { LanguagePicker, useShelf } from './ui.tsx'
 import {
   effectiveLayout, nextPrompt, previewPath, projectPrompt, prompts, startHref, startTitle, steps, validName,
@@ -334,70 +335,72 @@ function Followup({ layout, visit }: { layout: Layout; visit: Visit }) {
 
 export function StartView({ step, visit, close }: { step: Step; visit: Visit; close: () => void }) {
   const { lang, t } = useShelf()
-  const [fields, setFields] = useState<Partial<Project>>({})
-  const project: Project = {
-    source: 'toolkit', layout: 'series', name: t('Paper Flight', '屋顶纸飞机', '屋根と紙飛行機'),
-    parent: '', library: '', idea: '', ...fields,
-  }
-  const title = useRef<HTMLHeadingElement>(null)
-  const nav = {
-    ready: t('Get ready', '使用准备', '準備'),
-    project: t('Set up project', '设置工程', 'プロジェクト設定'),
-    preview: t('Preview & deliver', '预演和交付', '試写と納品'),
-    folders: t('Template folders', '模板目录', 'フォルダー構成'),
-  }
+  const page = useRef<HTMLDivElement>(null)
   useEffect(() => {
-    title.current?.focus({ preventScroll: true })
+    page.current?.querySelector('h1')?.focus({ preventScroll: true })
     window.scrollTo(0, 0)
   }, [step])
-  return <div className="start-page" onKeyDown={e => {
+  return <div className="start-page" ref={page} onKeyDown={e => {
     if (e.key !== 'Escape' || e.defaultPrevented || e.nativeEvent.isComposing) return
     if (e.target instanceof Element && e.target.closest('input,textarea,.ant-select')) return
     close()
   }}>
     <header className="topbar">
       <div className="limit bar-content">
-        <a className="brand" href={homeHref(lang)}>
+        <a className="brand" href={homeHref(lang)} onClick={visit} aria-label="Agent Video Toolkit">
           <img src="./assets/mark.svg" width="36" height="36" alt=""/>
           <span>Agent Video Toolkit</span>
         </a>
         <nav className="top-actions">
-          <button className="start-return" onClick={close} aria-label={t('Back to library', '返回工具库', 'ライブラリに戻る')}>
-            <ArrowLeft size={16} aria-hidden/><span>{t('Library', '工具库', 'ライブラリ')}</span>
+          <button className="start-return" onClick={close}>
+            <ArrowLeft size={16} aria-hidden/><span>{t('Browse library', '浏览工具库', 'ツール一覧')}</span>
           </button>
           <LanguagePicker/>
         </nav>
       </div>
     </header>
-    <main className="start-main">
-      <div className="start-mast">
-        <div>
-          <h1 tabIndex={-1} ref={title}>{startTitle(lang)}</h1>
-          <p>{t(
-            'Use a template in your own folder. Ask Codex for a 5-second shot you can play in your browser.',
-            '用模板建立独立作品，请 Codex 先做一段能在浏览器里看的 5 秒预演。',
-            '自分のフォルダーでテンプレートを使い、まずブラウザで見られる 5 秒の試写を Codex に頼みます。')}</p>
-          <div className="start-resources">
-            <a href={manualHref(lang, 'first-animation')} {...external}>
-              <BookOpen size={15} aria-hidden/>{t('Read the full beginner’s guide', '阅读完整新手指南', '初めての方向けのガイドを読む')}
-              <ArrowUpRight size={14} aria-hidden/>
-            </a>
-            <a className="start-sample" href={'./examples/paper-plane.html#' + lang} {...external}>
-              <Play size={15} fill="currentColor" aria-hidden/>{t('Watch the 5-second example', '看 5 秒纸飞机示例', '紙飛行機の作例を見る（5 秒）')}
-            </a>
-          </div>
-        </div>
-        <PaperPlane/>
-      </div>
-      <nav className="start-steps" aria-label={t('Creation steps', '创作步骤', '制作手順')}>
-        {steps.map((id, i) => <a key={id} aria-current={id === step ? 'step' : undefined} href={startHref(lang, id)} onClick={visit}>
-          {id === 'folders' ? <FolderTree size={17} aria-hidden/> : <span aria-hidden>{i + 1}</span>}{nav[id]}
-        </a>)}
-      </nav>
-      {step === 'ready' && <Ready visit={visit}/>}
-      {step === 'project' && <ProjectStep project={project} change={patch => setFields(prev => ({ ...prev, ...patch }))} visit={visit}/>}
-      {step === 'preview' && <Followup layout={effectiveLayout(project)} visit={visit}/>}
-      {step === 'folders' && <TemplateTree download={<DownloadTemplate/>}/>}
-    </main>
+    <ProjectGuide step={step} visit={visit}/>
   </div>
+}
+
+function ProjectGuide({ step, visit }: { step: Step; visit: Visit }) {
+  const { lang, t } = useShelf()
+  const [fields, setFields] = useState<Partial<Project>>({})
+  const project: Project = {
+    source: 'toolkit', layout: 'series', name: t('Paper Flight', '屋顶纸飞机', '屋根と紙飛行機'),
+    parent: '', library: '', idea: '', ...fields,
+  }
+  const nav = {
+    ready: t('Get ready', '使用准备', '準備'),
+    project: t('Set up project', '设置工程', 'プロジェクト設定'),
+    preview: t('Preview & deliver', '预演和交付', '試写と納品'),
+    folders: t('Template folders', '模板目录', 'フォルダー構成'),
+  }
+  return <main className="start-main">
+    <div className="start-mast">
+      <div>
+        <h1 tabIndex={-1}>{startTitle(lang)}</h1>
+        <p>{t(
+          'Use a template in your own folder. Ask Codex for a 5-second shot you can play in your browser.',
+          '用模板建立独立作品，请 Codex 先做一段能在浏览器里看的 5 秒预演。',
+          '自分のフォルダーでテンプレートを使い、まずブラウザで見られる 5 秒の試写を Codex に頼みます。')}</p>
+        <a className="start-sample" href={'./examples/paper-plane.html#' + lang} {...external}>
+          <Play size={15} fill="currentColor" aria-hidden/>{t('Watch the 5-second example', '看 5 秒纸飞机示例', '紙飛行機の作例を見る（5 秒）')}
+        </a>
+      </div>
+      <PaperPlane/>
+    </div>
+    <nav className="start-steps" aria-label={t('Creation steps', '创作步骤', '制作手順')}>
+      {steps.map((id, i) => <a key={id} aria-current={id === step ? 'step' : undefined} href={startHref(lang, id)} onClick={visit}>
+        {id === 'folders' ? <FolderTree size={17} aria-hidden/> : <span aria-hidden>{i + 1}</span>}{nav[id]}
+      </a>)}
+    </nav>
+    {step === 'ready' && <Ready visit={visit}/>}
+    {step === 'project' && <ProjectStep project={project} change={patch => setFields(prev => ({ ...prev, ...patch }))} visit={visit}/>}
+    {step === 'preview' && <Followup layout={effectiveLayout(project)} visit={visit}/>}
+    {step === 'folders' && <TemplateTree download={<DownloadTemplate/>}/>}
+    <div className="start-topics" key={step}>
+      {startTopics[step].map(id => <Topic key={id} id={id}/>)}
+    </div>
+  </main>
 }

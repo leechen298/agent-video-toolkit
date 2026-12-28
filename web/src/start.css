@@ -1,24 +1,16 @@
-/* The catalog entry and the four starter views share the same local styles. */
-.start-intro {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
-  gap: 22px; padding: 15px 20px; margin-top: 14px; color: #435064;
-  border-radius: 13px; border: 1px solid #eddbd0; background: linear-gradient(115deg, #fff 42%, #fff4eb);
-  line-height: 1.55; overflow-wrap: anywhere;
-}
-.start-intro > div, .start-page .start-copy-actions, .start-page .start-heading {
+.start-page .start-copy-actions, .start-page .start-heading {
   display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
 }
-.start-intro .start-primary, .start-page .start-primary, .start-intro .start-quiet-link,
-.start-page .start-quiet-link, .start-page .start-download {
+.start-page .start-primary, .start-page .start-quiet-link, .start-page .start-download {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   line-height: 1.35; min-height: 40px; font-size: 14px; font-weight: 620; border-radius: 9px; text-align: center;
 }
-.start-intro .start-primary, .start-page .start-primary {
+.start-page .start-primary {
   color: white; padding: 10px 16px; background: #bd400e; box-shadow: 0 2px 4px #9c350e17;
 }
-.start-intro .start-primary:hover, .start-page .start-primary:hover { background: #a1340b }
-.start-intro .start-quiet-link, .start-page .start-quiet-link { color: #49546a; font-size: 13px }
-.start-intro .start-quiet-link:hover, .start-page .start-quiet-link:hover { color: var(--accent) }
+.start-page .start-primary:hover { background: #a1340b }
+.start-page .start-quiet-link { color: #49546a; font-size: 13px }
+.start-page .start-quiet-link:hover { color: var(--accent) }
 .start-page { --start-gap: 18px; --start-pad: clamp(18px, 2.3vw, 31px); color: var(--ink); font-size: 15px }
 .start-page .bar-content, .start-page .start-main {
   max-width: 1190px; margin: 0 auto; padding-inline: var(--edge);
@@ -36,12 +28,11 @@
   font-size: clamp(25px, 2.5vw, 34px); line-height: 1.22; font-weight: 680; letter-spacing: -.025em; outline: none;
 }
 .start-page .start-mast p { margin-top: 7px; color: #e6eaf0 }
-.start-resources { display: flex; flex-wrap: wrap; gap: 0 22px }
-.start-page .start-mast a {
-  display: inline-flex; align-items: center; gap: 7px; margin-top: 11px; font-size: 14px; color: #ffc4a5;
+.start-page .start-topics { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: var(--start-gap) }
+.start-page .start-mast .start-sample {
+  display: inline-flex; align-items: center; gap: 7px; margin-top: 11px; font-size: 14px; color: #ffdf94; font-weight: 600;
 }
 .start-page .start-mast a:hover, .start-page .start-help:hover { text-decoration: underline; text-underline-offset: 3px }
-.start-page .start-resources .start-sample { color: #ffdf94; font-weight: 600 }
 .start-page .start-plane { position: absolute; width: 34%; max-width: 415px; right: 0; bottom: -1px; z-index: -1 }
 .start-page .start-steps {
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-block: 17px;
@@ -185,11 +176,6 @@
 .start-page .start-purpose p { color: #372e2b; margin-top: 8px }
 .start-page .start-retain { margin-top: 22px }
 .start-page .start-retain p { font-size: 14px }
-@media (min-width: 761px) and (max-width: 1210px) {
-  .start-intro { gap: 14px }
-  .start-intro > div { flex-direction: column; gap: 4px }
-  .start-intro .start-quiet-link { min-height: 28px }
-}
 @media (max-width: 860px) {
   .start-page { --start-gap: 13px }
   .start-page .start-mast { padding-block: 19px }
@@ -198,8 +184,6 @@
   .start-page .start-folders ul ul { margin-left: 8px; padding-left: 3px }
 }
 @media (max-width: 760px) {
-  .start-intro { grid-template-columns: 1fr; gap: 10px; padding: 14px 16px; font-size: 13.5px }
-  .start-intro > div { column-gap: 14px; row-gap: 3px }
   .start-page .start-main { padding-block: 16px 28px }
   .start-page .start-columns, .start-page .start-setup, .start-page .start-work,
   .start-page .start-explorer { grid-template-columns: minmax(0, 1fr) }
@@ -224,24 +208,21 @@
   .start-page .start-copy-actions { gap: 12px }
 }
 @media (max-width: 650px) {
-  .start-resources { flex-direction: column; align-items: flex-start }
-  .start-page .start-resources a { max-width: 100% }
-  .start-page .start-resources .start-sample { max-width: 74% }
   .start-page .start-steps { grid-template-columns: repeat(2,minmax(0, 1fr)) }
   .start-steps a { justify-content: flex-start; padding: 6px 9px }
   .start-page .start-mast h1 { width: 83%; font-size: 23px }
   .start-page .start-mast p { font-size: 14px }
   .start-page .start-mast > div { width: 100% }
-  .start-page .start-mast a { font-size: 13px; max-width: 68% }
+  .start-page .start-mast .start-sample { font-size: 13px; max-width: 74% }
   .start-page .start-plane { width: 28%; max-width: 123px }
-  .start-page .start-return span { display: none }
+  .start-page .start-return { white-space: nowrap; font-size: 13px }
   .start-page .start-choice:not(.start-layout) { grid-template-columns: minmax(0, 1fr); gap: 7px; margin-block: 14px }
 }
+@media (max-width: 480px) {
+  .start-page .brand span { display: none }
+  .start-page .brand img { display: block }
+}
 @media (max-width: 450px) {
-  .start-intro { padding: 13px; margin-top: 11px }
-  .start-intro > div { flex-direction: column; gap: 5px }
-  .start-intro .start-primary { width: 100%; font-size: 13px; padding-inline: 10px }
-  .start-intro .start-quiet-link { min-height: 29px }
   .start-page { --start-pad: 14px; font-size: 14px }
   .start-page .start-main { padding-block-start: 12px }
   .start-page .start-panel, .start-page .start-skip { padding-inline: 14px }
@@ -266,5 +247,5 @@
 
 @media (max-width: 360px) {
   .start-page .start-download { font-size: 13px; padding-inline: 7px }
-  .start-page .start-mast a { max-width: 80% }
+  .start-page .start-mast .start-sample { max-width: 80% }
 }

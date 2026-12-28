@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import Select from 'antd/es/select'
+import Modal from 'antd/es/modal'
 import { ArrowUpRight, ChevronLeft, ChevronRight, Columns2, X } from 'lucide-react'
 import {
   compareRows, compareTests, comparisonLimit, entryURL, needsRightsReview, reviewURL, scopeSection, verdicts,
@@ -76,7 +76,7 @@ function ComparisonTable({ rows }: { rows: Row[] }) {
       <button onClick={() => move(1)} aria-label={t('One column right', '向右一列', '右へ1列')}><ChevronRight size={18}/></button>
     </div>}
     <div className="compare-scroll" ref={scroller} tabIndex={0} role="region" aria-label={t('Comparison results', '对比结果', '比較結果')}>
-      <table className={'cols-' + rows.length} aria-label={t('Bookmark comparison', '收藏条目对比', 'ブックマークの比較')}>
+      <table className={'cols-' + rows.length} aria-label={t('Entry comparison', '条目对比', '項目の比較')}>
         <thead><tr>{rows.map(({ item }) => <th key={item.id} scope="col">
           <ResourceLink id={item.id}>{item.title[lang]} <ArrowUpRight size={14}/></ResourceLink>
           {item.version && <small>{item.version}</small>}
@@ -99,26 +99,38 @@ function ComparisonTable({ rows }: { rows: Row[] }) {
 }
 
 export function Comparison() {
-  const { index, t, lang, saved } = useShelf()
-  const [ids, setIds] = useState<string[]>([])
-  const rows = compareRows(index, saved, ids)
-  const options = [...saved].map(id => ({ value: id, label: index.byId.get(id)!.item.title[lang] }))
-  const prompt = t('Choose 2–4 bookmarks', '选择 2 至 4 个收藏', 'ブックマークを2〜4件選択')
-  if (!saved.size) return null
-  return <section className="comparison" aria-labelledby="compare-title">
-    <div className="compare-bar">
-      <h2 id="compare-title"><Columns2 size={18}/>{t('Compare', '并排对比', '比較')}</h2>
-      {saved.size < 2 ? <span className="quiet">{t('Bookmark one more entry to compare cost, platforms, terms and tests.', '再收藏一项，就能对比费用、平台、许可和实测结果。', 'もう1件登録すると、料金・対応環境・ライセンス・検証結果を比較できます。')}</span>
-      : <>
-        <Select<string[]> className="compare-select" aria-label={prompt} placeholder={prompt}
-          mode="multiple" maxCount={comparisonLimit} maxTagTextLength={24}
-          showSearch={{ optionFilterProp: ['label', 'value'] }} virtual={false}
-          value={rows.map(row => row.item.id)} onChange={setIds} options={options} />
-        <span className="quiet" role="status">{rows.length === 1 ? t('Pick another', '再选一项', 'あと1件選択') : rows.length + ' / ' + comparisonLimit}</span>
-        {rows.length ? <button className="clear" onClick={() => setIds([])}><X size={14}/> {t('Clear comparison', '清空对比', '比較を解除')}</button>
-          : <button className="clear" onClick={() => setIds([...saved].slice(0, 2))}>{t('Compare first two', '对比前两项', '最初の2件を比較')}</button>}
-      </>}
-    </div>
-    {rows.length > 1 && <ComparisonTable key={rows.map(r => r.item.id).join('/')} rows={rows}/>}
-  </section>
+  const { index, saved, route } = useShelf()
+  const rows = compareRows(index, saved, [...saved])
+  if (!rows.length || route.detail) return null
+  return <ComparisonDock rows={rows}/>
+}
+
+function ComparisonDock({ rows }: { rows: Row[] }) {
+  const { t, lang, save, clearComparison } = useShelf()
+  const [open, setOpen] = useState(false)
+  const title = t('Compare entries', '并排对比', '項目を比較')
+  return <>
+    <section className="compare-dock" aria-label={title}>
+      <strong role="status"><Columns2 size={18}/>{rows.length} / {comparisonLimit}</strong>
+      <div className="compare-picks">
+        {rows.map(({ item }) => {
+          const label = t('Remove ', '移出对比 · ', '比較から外す · ') + item.title[lang]
+          return <button key={item.id} title={label} aria-label={label} onClick={() => save(item.id)}>
+            <span>{item.title[lang]}</span><X size={15}/>
+          </button>
+        })}
+      </div>
+      <button className="compare-clear" onClick={clearComparison}>
+        {t('Clear', '清空对比', '比較を解除')}
+      </button>
+      <button className="compare-open" disabled={rows.length < 2} onClick={() => setOpen(true)}>
+        {rows.length < 2 ? t('Pick one more', '再选一项', 'あと1件選択') : t('Compare', '开始对比', '比較する')}
+      </button>
+    </section>
+    <Modal open={open} onCancel={() => setOpen(false)} title={title} centered destroyOnHidden
+      closable={{ 'aria-label': t('Close', '关闭', '閉じる') }} footer={null} width={rows.length === 2 ? 820 : 1160}
+      styles={{ container: { paddingInline: 'clamp(10px, 2vw, 24px)' }, body: { maxHeight: '72vh', overflowY: 'auto' } }}>
+      <div className="comparison"><ComparisonTable rows={rows}/></div>
+    </Modal>
+  </>
 }

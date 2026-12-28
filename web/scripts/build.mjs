@@ -53,10 +53,10 @@ with ZipFile(BytesIO(sys.stdin.buffer.read())) as archive:
     print(json.dumps([n.split("/", 1)[1] for n in names]))
 `], { cwd: repo, input: archive, encoding: 'utf8' }))
 
-// The copyable prompt pins the exact same bytes that the visitor can download.
+// Only the camper recipe pins source and film hashes in its copyable prompt.
 const intro = new Map()
 const hashes = {}
-for (const name of ['highland.py', 'highland.mp4', 'highland.jpg', 'idea.webp', 'camera.webp', 'movie.webp']) {
+for (const name of ['highland.py', 'highland.mp4', 'highland.jpg', 'paper-plane.webp', 'idea.webp', 'camera.webp', 'movie.webp']) {
   const file = 'examples/' + name
   const source = path.join(web, file)
   if (realpathSync(source) !== source) throw Error('Indirect example path: ' + file)
@@ -67,12 +67,32 @@ for (const name of ['highland.py', 'highland.mp4', 'highland.jpg', 'idea.webp', 
   if (name === 'highland.py' || name === 'highland.mp4') hashes[name] = digest
 }
 
+// Render each reviewed source once for both the in-context help and legacy URLs.
+const pagesByLanguage = new Map()
+const sections = new Map()
+for (const lang of ['en', 'zh', 'ja']) {
+  const pages = manuals.map(manual => {
+    const source = manual.source[lang]
+    if (!Object.hasOwn(documents, source)) throw Error('Unreviewed manual: ' + source)
+    const html = renderManual(repo, manual, lang, manuals)
+    // Section links are ordinal. A missing heading could redirect a translated link.
+    const count = html.match(/<h2>/g)?.length ?? 0
+    if (lang === 'en') sections.set(manual.id, count)
+    if (count !== sections.get(manual.id)) throw Error('Mismatched section count: ' + source)
+    return { ...manual, html }
+  })
+  pagesByLanguage.set(lang, pages)
+}
+const articles = Object.fromEntries([...pagesByLanguage].map(([lang, pages]) =>
+  [lang, Object.fromEntries(pages.map(({ id, html }) => [id, html]))]))
+
 const bundle = await build({
   absWorkingDir: web, entryPoints: ['src/main.tsx', 'src/style.css'],
   outdir: 'assets', entryNames: 'app', write: false, metafile: true,
   bundle: true, format: 'iife', platform: 'browser', target: 'es2021',
-  minify: true, legalComments: 'inline', define: {
+  minify: true, charset: 'utf8', legalComments: 'inline', define: {
     'process.env.NODE_ENV': '"production"',
+    __AVT_ARTICLES__: JSON.stringify(articles),
     __AVT_SERIES_FILES__: JSON.stringify(archivePaths),
     __AVT_DRIVE_HASHES__: JSON.stringify(hashes),
   },
@@ -129,18 +149,7 @@ if (createHash('sha256').update(demo).digest('hex') !== documents['web/' + examp
 }
 payload.set(example, demo)
 const revision = createHash('sha256').update(reviewed).digest('hex')
-const sections = new Map()
-for (const lang of ['en', 'zh', 'ja']) {
-  const pages = manuals.map(manual => {
-    const source = manual.source[lang]
-    if (!Object.hasOwn(documents, source)) throw Error('Unreviewed manual: ' + source)
-    const html = renderManual(repo, manual, lang, manuals)
-    // Section links are ordinal. A missing heading could redirect a translated link.
-    const count = html.match(/<h2>/g)?.length ?? 0
-    if (lang === 'en') sections.set(manual.id, count)
-    if (count !== sections.get(manual.id)) throw Error('Mismatched section count: ' + source)
-    return { ...manual, html }
-  })
+for (const [lang, pages] of pagesByLanguage) {
   const page = manualPage(lang, pages, groups)
   if (!page.includes('</head>')) throw Error('Missing manual page head')
   payload.set('manuals/' + lang + '.html',

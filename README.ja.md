@@ -2,23 +2,32 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · 日本語
 
-撮りたい映像を Codex に伝えましょう。**Agent Video Toolkit** には、ツール、素材、実際に試した制作手順がそろっています。AI エージェントが手元のパソコンでシーンを作り、音を付けて、動画と編集用のプロジェクトを出力します。
+空のフォルダーを新しく作り、Codex で開きます。[ホーム](https://leechen298.github.io/agent-video-toolkit/?lang=ja)で「Codex 用にコピー」を押し、そのフォルダーのチャットに貼り付けて送信します。まずは撮りたい場面を Codex に伝えましょう。
 
-<a href="https://leechen298.github.io/agent-video-toolkit/?lang=ja"><img src="web/examples/highland.jpg" alt="次は雪山へ。雪山のふもとを走る赤いキャンピングカー。" width="520"></a>
+ホームの 15 秒の無音アニメで、やりとりの例を見られます。赤い小さな車が雪山を越える場面を頼み、最初のカットを見てから、夕暮れにして車を少し遅くするように伝えます。一時停止や場面の移動もできます。再生中に動画の生成は行いません。
 
-**[音声付きの 4 秒の 3D 作例を見て、車の色を変えてみる →](https://leechen298.github.io/agent-video-toolkit/?lang=ja)**
+ホームの「雪山の車」で 4 秒の 3D 動画を、「屋根と紙飛行機」で 5 秒の 2D アニメを見られます。再生を押すと、それぞれのオリジナル曲が流れます。どちらの画面でも Codex 用の依頼文を確認してコピーできます。紙飛行機のアニメと音楽は、オフラインで再生できる単一ファイル `paper-plane.html` に収めています。
 
-## 3 ステップで作る最初の動画
+**Agent Video Toolkit** には、ツール、素材、実際に試した制作手順がそろっています。AI エージェントが手元のパソコンでシーンを作り、音を付けて、動画と編集用のプロジェクトを出力します。
 
-1. **見る。** ブラウザーで「音声付きで再生」を押します。英語の声と走行音が流れ、字幕はページの言語に合わせて変わります。
-2. **色を選ぶ。** 赤、ターコイズ、黄色から選び、「Codex 用の依頼文をコピー」を押します。ツール集の外に新しい空のフォルダーを作り、Codex で開いて貼り付け、送信します。
+[ツール一覧](https://leechen298.github.io/agent-video-toolkit/#/browse?lang=ja)
+
+<details>
+<summary>音声付きの 4 秒の 3D 作例を再現する</summary>
+
+ホームの「雪山の車」または[ツール一覧 → 制作レシピ](https://leechen298.github.io/agent-video-toolkit/#/browse?kind=recipe&lang=ja)の「車の3D作例」を開きます。プレーヤーから MP4 をダウンロードできます。Blender スクリプトへのリンクはオンライン版だけに表示されます。
+
+<a href="https://leechen298.github.io/agent-video-toolkit/#/browse?kind=recipe&lang=ja"><img src="web/examples/highland.jpg" alt="次は雪山へ。雪山のふもとを走る赤いキャンピングカー。" width="520"></a>
+
+1. **見る。** ブラウザーで「音声付きで再生」を押します。英語の声、走行音、音楽が流れ、字幕はページの言語に合わせて変わります。
+2. **作例を再現する。** 「Codex 用の依頼文をコピー」を押します。ツール集の外に新しい空のフォルダーを作り、Codex で開いて貼り付け、送信します。
 3. **確かめる。** `MyDrive/highland.mp4` を再生します。`MyDrive/highland.blend` が編集用です。「山頂が見えるように少しカメラを引いて」と頼んでみましょう。
 
 再生にはブラウザーだけで十分です。制作時は Codex が Blender と FFmpeg を確認し、インストールの前に許可を求めます。映像は新しく描画し、音声には作例の音を使います。
 
-ツール集一式をオフラインで使う場合は `docs/index.html` を開き、`docs/examples/` の `highland.py` と `highland.mp4` を新しいフォルダーにコピーして、ページの依頼文を使います。
+オフラインでは、Codex がまず現在のフォルダーを確認します。ファイルが足りない場合は、手元のツール集の場所を尋ね、`docs/examples/` から不足分だけをコピーします。ネットワーク接続も上書きも行いません。
 
-[初めての Codex](templates/series-project/START-HERE.ja.md) · [ツール一覧](https://leechen298.github.io/agent-video-toolkit/#/browse?lang=ja)
+</details>
 
 <details>
 <summary>空のテンプレートで自分の物語を作る</summary>
@@ -27,12 +36,12 @@
 
 [新しいパソコンでここから始める](templates/series-project/START-HERE.ja.md) · [プロジェクトの使い方](templates/series-project/README.ja.md)
 
-まず完成例を見たい場合は、ツールキット全体を展開して `docs/index.html` を開き、日本語に切り替えます。「はじめに → Codex でアニメを作る → 紙飛行機の作例を見る（5 秒）」から「再生」を押します。オフラインでも再生でき、空のプロジェクト ZIP には作例が含まれません。
+まず完成例を見たい場合は、ツールキット全体を展開して `docs/index.html` を開き、日本語に切り替えます。「ツール一覧 → 制作レシピ → Codex でアニメを作る → 紙飛行機の作例を見る（5 秒）」から「再生」を押します。オフラインでも再生でき、空のプロジェクト ZIP には作例が含まれません。
 
 [ChatGPT デスクトップアプリ](https://learn.chatgpt.com/docs/app)を開き、ログインして **Codex** を選びます。すでに使っていれば次のどちらかへ進みます。端末操作は不要です。
 
 - **空のシリーズ ZIP**　[series-project.zip を入手](docs/downloads/series-project.zip)します。GitHub のファイル画面では[右上のダウンロードアイコン](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-files-from-github#downloading-a-single-file)を使います。展開後、`AGENTS.md`、`Make/`、`Studio/` が並ぶフォルダーをツールキット外に移し、「**屋根と紙飛行機**」に改名します。`START-HERE.html` をダブルクリックするとオフラインで案内を読めます。Codex で「**屋根と紙飛行機**」を直接開きます。ここが作品のプロジェクトです。
-- **ツールキット一式**　リポジトリのトップで [Code → Download ZIP](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives) を選び、すべて展開して `docs/index.html` をダブルクリックします。日本語に切り替え、「はじめに」から「[Codex でアニメを作る](docs/index.html#start/ja) → Codex を使っている → ツールキット一式がある → シリーズ」を選びます。ツールキットの外に「**自分のアニメ**」を作って Codex で開きます。サイトに戻って作品名「屋根と紙飛行機」と `avt` のあるツールキットの場所を入力します。「依頼文をコピー」を押し、そのフォルダーの Codex チャットに貼って送ります。サイトは文章を作るだけです。Codex がプロジェクトを作るには Python 3.11 以上が必要です。返信後は Codex で新しい「**自分のアニメ → 屋根と紙飛行機**」を開き直します。
+- **ツールキット一式**　リポジトリのトップで [Code → Download ZIP](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives) を選び、すべて展開して `docs/index.html` をダブルクリックします。日本語に切り替え、「ツール一覧 → 制作レシピ」から「[Codex でアニメを作る](docs/index.html#start/ja/ready) → Codex を使っている → ツールキット一式がある → シリーズ」を選びます。ツールキットの外に「**自分のアニメ**」を作って Codex で開きます。サイトに戻って作品名「屋根と紙飛行機」と `avt` のあるツールキットの場所を入力します。「依頼文をコピー」を押し、そのフォルダーの Codex チャットに貼って送ります。サイトは文章を作るだけです。Codex がプロジェクトを作るには Python 3.11 以上が必要です。返信後は Codex で新しい「**自分のアニメ → 屋根と紙飛行機**」を開き直します。
 
 **作品フォルダーで** Codex の新規チャットに次の文を貼り付けます。空のプロジェクトでこの練習をするのに Python や Blender は不要です。
 
@@ -81,11 +90,11 @@ Agent Video Toolkit は、映像制作者、アニメーター、AI エージェ
 
 リポジトリをダウンロードし、[docs](docs/) フォルダーを丸ごと残して **`docs/index.html`** を開きます。JavaScript が有効なブラウザーで、サーバー、ログイン、CDN、追加のインストールなしで閲覧できます。初期表示は英語です。言語メニューで日本語か簡体字中国語を選べます。リンクに言語指定があればそちらが優先されます。GitHub のリポジトリ内で HTML ファイルを開くとソースが表示されます。
 
-[日本語のガイド](docs/manuals/ja.html#first-animation)では、入門手順、2 ショットの練習、ツールの使い方をオフラインで読めます。言語を切り替えても同じ記事が開きます。
+[ホーム](docs/index.html#/home?lang=ja)で依頼文をコピーできます。テンプレートや紙飛行機の作例は「ツール一覧 → 制作レシピ → Codex でアニメを作る」にあります。ツールの詳細で使い方を、制作ガイドの各章で 2 ショットの練習を開けます。ホームとツール一覧のフッターには「開発者向け資料」があります。
 
 「ツール一覧」で **KTX2** を検索し、関連テストのある素材に絞って **街路灯** を開きます。[最初のテスト](benchmarks/compatibility.json)では形式上のエラーは 0 件でしたが、圧縮拡張が二つ未検査で、Blender への直接の読み込みに失敗しました。[圧縮を解除したコピー](benchmarks/glb-imports.json)ではテクスチャが 3 枚読み込まれ、警告は 2 件残りました。夜景の照明は別に試す必要があります。
 
-候補を 2～4 件ブックマークし、一覧で費用、利用条件、検証結果を比較できます。ページ下部の JSON 出力では索引全体を保存できます。ブックマークや検索履歴は出力に含まれません。
+各項目の「比較に追加」で 2〜4 件を選び、画面下部のバーから比較表を開くと、費用、利用条件、検証結果を並べて確認できます。選択は 1 件ずつでも一括でも解除できます。ブラウザのローカルストレージが利用できる場合は選択内容が保存されます。ページ下部の JSON 出力には索引全体が含まれ、選択内容や検索履歴は含まれません。
 
 ## 制作プロジェクトから使う
 

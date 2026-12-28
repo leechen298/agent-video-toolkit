@@ -10,6 +10,9 @@ export function say(lang: Locale) {
   return (en: string, zh: string, ja: string) => ({ en, zh, ja })[lang]
 }
 
+export const startLabel = { en: 'Start creating', zh: '开始制作', ja: '制作を始める' }
+export const developerLabel = { en: 'Developer docs', zh: '开发者文档', ja: '開発者向け資料' }
+
 export const collection: Record<Kind, Localized> = {
   catalog: { en: 'Resources', zh: '第三方资源', ja: '外部リソース' },
   tool: { en: 'Toolkit', zh: '自研工具', ja: '独自ツール' },

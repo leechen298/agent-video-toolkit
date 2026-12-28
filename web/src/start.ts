@@ -1,5 +1,5 @@
 import { say } from './labels.ts'
-import type { Locale } from './library.ts'
+import { repoURL, type Locale } from './library.ts'
 import { shotPath, episodePath } from './startFolders.ts'
 
 export const steps = ['ready', 'project', 'preview', 'folders'] as const
@@ -14,19 +14,40 @@ export type Project = {
   idea: string
 }
 
-export function startHref(lang: Locale, step: Step = 'ready') {
-  return '#start' + (lang === 'en' ? '' : '/' + lang) + (step === 'ready' ? '' : '/' + step)
+export function startHref(lang: Locale, step: Step | 'create' = 'create') {
+  return '#start' + (lang === 'en' ? '' : '/' + lang) + (step === 'create' ? '' : '/' + step)
 }
 
 // Only the language and step are addressable. Personal fields never enter navigation.
 export function startRoute(hash: string) {
   if (hash.startsWith('#start')) {
     for (const lang of ['en', 'zh', 'ja'] as const) {
+      if (hash === startHref(lang)) return { lang, step: 'create' as const }
       for (const step of steps) {
         if (hash === startHref(lang, step) || hash === '#start/' + lang + '/' + step) return { lang, step }
       }
     }
   }
+}
+
+export function creationTitle(lang: Locale) {
+  return say(lang)('What story would you like to tell?', '你想拍一个什么样的故事？', 'どんな物語をアニメにしたいですか？')
+}
+
+export function creationPrompt(lang: Locale) {
+  const t = say(lang)
+  return [
+    t('Help me make an animation with Agent Video Toolkit. First ask me what I want to film.',
+      '我想用 Agent Video Toolkit 做动画。请先问我想拍什么。',
+      'Agent Video Toolkit でアニメを作りたいです。まずどんな物語にしたいか聞いてください。'),
+    repoURL,
+    t('Get the toolkit if needed, check my setup and create a separate project folder. Choose a method that fits my story and show me the first shot so we can refine it together.',
+      '请按需获取工具库，检查环境，单独建立作品工程，选好制作方式。先给我看第一镜，我们边看边改。',
+      '必要に応じてツールキットを入手し、環境を確認して作品用のフォルダーを別に作ってください。物語に合う方法を選び、最初のカットを見せてください。一緒に調整しましょう。'),
+    t('Handle the technical details for me. Ask my permission before installing software, spending money or using external services.',
+      '技术细节交给你。安装软件、付费或使用外部服务前，请先征得我的同意。',
+      '技術的なことはお任せします。ソフトのインストール、支払い、外部サービスの利用には事前に私の同意を得てください。'),
+  ].join('\n\n')
 }
 
 export function startTitle(lang: Locale) {

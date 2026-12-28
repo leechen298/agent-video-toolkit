@@ -2,23 +2,32 @@
 
 [English](README.md) · 简体中文 · [日本語](README.ja.md)
 
-你说想拍什么，Codex 动手做。**Agent Video Toolkit** 把工具、素材和实测过的制作方法整理在一起，方便 AI 助手在你的电脑上搭场景、加声音，交给你一条视频和一份能接着改的工程。
+新建一个空文件夹，用 Codex 打开。在[首页](https://leechen298.github.io/agent-video-toolkit/?lang=zh)点「复制给 Codex」，回到对话框粘贴并发送，接着说说你想拍的第一个画面。
 
-<a href="https://leechen298.github.io/agent-video-toolkit/?lang=zh"><img src="web/examples/highland.jpg" alt="下一站，雪山。一辆红色露营车驶过雪山脚下。" width="520"></a>
+首页的 15 秒无声动画演示了这段对话。先说想让一辆红色小车穿过雪山，看到第一镜后，再让车开慢一点，把时间换成日落。演示可以暂停或跳段，播放时不会实际生成影片。
 
-**[播放 4 秒有声 3D 短片，给小车换个颜色 →](https://leechen298.github.io/agent-video-toolkit/?lang=zh)**
+在首页点「雪山小车」看 4 秒 3D 短片，或点「屋顶纸飞机」看 5 秒 2D 动画。点播放才会听到各自的原创配乐。两个弹窗都能查看和复制对应的 Codex 指令。纸飞机动画和配乐都在一个可离线播放的网页文件 `paper-plane.html` 里。
 
-## 三步做出你的第一条短片
+**Agent Video Toolkit** 把工具、素材和实测过的制作方法整理在一起，方便 AI 助手在你的电脑上搭场景、加声音，交给你一条视频和一份能接着改的工程。
 
-1. **先看片。** 在浏览器里点「播放有声示例」，听英文配音和行车声。网页字幕跟随你选择的语言。
-2. **选车色。** 选珊瑚红、湖蓝或向日葵黄，点「复制给 Codex 的指令」。在工具库外新建一个空文件夹，用 Codex 打开，粘贴并发送。
+[浏览工具库](https://leechen298.github.io/agent-video-toolkit/#/browse?lang=zh)
+
+<details>
+<summary>照着示例制作 4 秒有声 3D 小车短片</summary>
+
+在首页点「雪山小车」，或进入[浏览工具库 → 制作方案](https://leechen298.github.io/agent-video-toolkit/#/browse?kind=recipe&lang=zh)，展开「3D 小车示例」。可从播放区下载 MP4，只有在线版显示 Blender 脚本链接。
+
+<a href="https://leechen298.github.io/agent-video-toolkit/#/browse?kind=recipe&lang=zh"><img src="web/examples/highland.jpg" alt="下一站，雪山。一辆红色露营车驶过雪山脚下。" width="520"></a>
+
+1. **先看片。** 在浏览器里点「播放有声示例」，听英文配音、行车声和配乐。网页字幕跟随你选择的语言。
+2. **照着做。** 点「复制给 Codex 的指令」。在工具库外新建一个空文件夹，用 Codex 打开，粘贴并发送。
 3. **看自己的版本。** 打开 `MyDrive/highland.mp4`，留好能继续修改的 `MyDrive/highland.blend`。还可以说“镜头退远一点，让我看到山顶”。
 
 看示例只要浏览器。自己做时，Codex 会检查 Blender 和 FFmpeg，缺软件会先问你是否安装。小车的画面会重新渲染，声音沿用示例。
 
-离线使用完整工具库时，先打开 `docs/index.html`，把 `docs/examples/` 里的 `highland.py` 和 `highland.mp4` 复制到新文件夹，再用本地页面的指令。
+离线时，Codex 先检查当前文件夹。如果缺少文件，它会询问本机工具库的位置，只从 `docs/examples/` 复制缺少的文件，不联网，也不覆盖已有文件。
 
-[第一次用 Codex？从这里开始](templates/series-project/START-HERE.zh-CN.md) · [浏览工具库](https://leechen298.github.io/agent-video-toolkit/#/browse?lang=zh)
+</details>
 
 <details>
 <summary>用空白模板做自己的故事</summary>
@@ -27,12 +36,12 @@
 
 [从这里开始，新电脑也能跟着做](templates/series-project/START-HERE.zh-CN.md) · [工程使用指南](templates/series-project/README.zh-CN.md)
 
-想先看看效果？解压完整工具库，双击 `docs/index.html`，切换到简体中文，点「新手指南 → 使用 Codex 创建我的动画 → 看 5 秒纸飞机示例」，再点「播放」。这段示例可以离线观看，空白工程 ZIP 里不含示例作品。
+想先看看效果？解压完整工具库，双击 `docs/index.html`，切换到简体中文，点「浏览工具库 → 制作方案 → 使用 Codex 创建我的动画 → 看 5 秒纸飞机示例」，再点「播放」。这段示例可以离线观看，空白工程 ZIP 里不含示例作品。
 
 打开 [ChatGPT 桌面应用](https://learn.chatgpt.com/docs/app)，登录后选择 **Codex**。已经有 Codex 就直接选下面一种方式。两种都不用自己敲命令。
 
 - **只下载多集空白工程**　[获取 series-project.zip](docs/downloads/series-project.zip)。在 GitHub 文件页可点[右上角的下载图标](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-files-from-github#downloading-a-single-file)。解压后找到同时含 `AGENTS.md`、`Make/`、`Studio/` 的文件夹，把它移到工具库外，改名为「**屋顶纸飞机**」。双击 `START-HERE.html` 可以离线看指南。在 Codex 直接打开「**屋顶纸飞机**」，这就是你的工程，无需再建一层。
-- **下载完整工具库**　在仓库首页点 [Code → Download ZIP](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives)，全部解压后双击 `docs/index.html`。切到简体中文，点「新手指南」打开「[使用 Codex 创建我的动画](docs/index.html#start/zh) → 我已有 Codex → 我有完整工具库 → 多集动画」。在工具库外新建「**我的动画**」文件夹，用 Codex 打开。回向导填作品名「屋顶纸飞机」和含 `avt` 的工具库位置，点「复制提示词」，粘贴到当前文件夹的 Codex 对话框里发送。网页只生成文字。Codex 创建工程需要 Python 3.11 或更新版本。收到回复后，在 Codex 改为打开新建的「**我的动画 → 屋顶纸飞机**」。
+- **下载完整工具库**　在仓库首页点 [Code → Download ZIP](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives)，全部解压后双击 `docs/index.html`。切到简体中文，点「浏览工具库 → 制作方案」打开「[使用 Codex 创建我的动画](docs/index.html#start/zh/ready) → 我已有 Codex → 我有完整工具库 → 多集动画」。在工具库外新建「**我的动画**」文件夹，用 Codex 打开。回向导填作品名「屋顶纸飞机」和含 `avt` 的工具库位置，点「复制提示词」，粘贴到当前文件夹的 Codex 对话框里发送。网页只生成文字。Codex 创建工程需要 Python 3.11 或更新版本。收到回复后，在 Codex 改为打开新建的「**我的动画 → 屋顶纸飞机**」。
 
 **在作品文件夹里**新建 Codex 聊天，粘贴下面这段。用空白工程做这个练习，无需 Python 或 Blender。
 
@@ -81,11 +90,11 @@ Agent Video Toolkit 帮助视频创作者、动画师和 AI Agent 查找工具�
 
 下载仓库后，保留完整的 [docs](docs/) 文件夹，双击 **`docs/index.html`** 即可离线查看。浏览器需启用 JavaScript。网页默认英文，可在语言菜单切换简体中文或日文。指定语言的链接会优先使用链接里的语言。无需启动服务、登录或安装前端依赖。在 GitHub 仓库里点 HTML 文件会看到源码。
 
-打开[中文手册](docs/manuals/zh.html#first-animation)，可以离线阅读入门指南、双镜头练习和工具说明。切换语言时会保留当前篇目。
+在[首页](docs/index.html#/home?lang=zh)就能复制指令。想用模板或看纸飞机示例，点「浏览工具库 → 制作方案 → 使用 Codex 创建我的动画」。工具详情里可以展开使用说明，制片指南章节里可以展开两镜练习。首页和工具库页脚都能打开「开发者文档」。
 
 点「浏览工具库」，试着搜 **KTX2**，筛选有关联实测的资源，打开「街灯」。[第一次测试](benchmarks/compatibility.json)显示格式检查零错误，Blender 却导入失败。校验器没覆盖两项压缩扩展。[解压后](benchmarks/glb-imports.json)成功读入三张纹理，仍有两条警告。用在夜景前，还得单独测试灯光。
 
-收藏两到四个候选，在「我的收藏」里并排比较费用、许可和测试结果。页脚的「导出全部条目 · JSON」会导出完整索引，收藏和搜索记录不会写入文件。
+在 2 到 4 个条目上点击「加入对比」，从底栏打开对比表，并排查看费用、许可和测试结果。你可以移除单项或清空选择。浏览器允许时，选择会保存在本地。页脚的「导出全部条目 · JSON」会导出完整索引，不含对比选择和搜索记录。
 
 ## 在制作工程里调用
 

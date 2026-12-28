@@ -2,13 +2,14 @@ import { createContext, useContext, useEffect, useRef, useState } from 'react'
 import type { ComponentProps, MouseEvent } from 'react'
 import Select from 'antd/es/select'
 import {
-  Aperture, ArrowUpRight, AudioLines, BadgeCheck, BadgeInfo, BookOpen, Bookmark,
+  Aperture, ArrowUpRight, AudioLines, BadgeCheck, BadgeInfo, BookOpen, Columns2,
   Box, Boxes, Braces, Check, CircleAlert, CircleCheck, CircleDashed, ClipboardCheck,
   Clapperboard, CloudFog, Copy, Cpu, Database, Feather, FileText, Film, FlaskConical, FolderKanban,
   Frame, Globe, Headphones, Layers, LibraryBig, Mountain, Network, Orbit, Paintbrush, Palette,
   Pencil, ScanEye, Shapes, Sparkles, SquarePlay, SquareTerminal, Sun, Users, Video, Waypoints,
   Workflow, Wrench, X, type LucideIcon,
 } from 'lucide-react'
+import { comparisonLimit } from './library.ts'
 import type { RecordItem, Index, Kind, Locale, Row, Route } from './library.ts'
 import { hashFor, isMeasured, matchesEvidence, needsRightsReview } from './library.ts'
 import { collection, findings, languages, pricing, proof, say, typeLabel } from './labels.ts'
@@ -18,8 +19,10 @@ export interface State {
   index: Index
   route: Route
   go: Action
+  visitStart: (e: MouseEvent<HTMLAnchorElement>) => void
   saved: Set<string>
   save: (id: string) => void
+  clearComparison: () => void
   language: (lang: Locale) => void
 }
 export const Shelf = createContext<State | null>(null)
@@ -94,12 +97,14 @@ export function ResourceLink({ id, ...props }: Omit<ComponentProps<'a'>, 'href' 
   return <a {...props} href={hashFor({ ...route, detail: id })} onClick={visit} />
 }
 
-export function BookmarkButton({ item }: { item: RecordItem }) {
+export function CompareButton({ item }: { item: RecordItem }) {
   const { saved, save, lang, t } = useShelf()
   const active = saved.has(item.id)
-  const label = active ? t('Remove bookmark', '取消收藏', 'ブックマークを外す') : t('Bookmark', '收藏', 'ブックマークに追加')
-  return <button className="bookmark" aria-pressed={active} aria-label={label + ' · ' + item.title[lang]}
-    title={label} onClick={() => save(item.id)}><Bookmark size={18} fill={active ? 'currentColor' : 'none'} /></button>
+  const full = !active && saved.size >= comparisonLimit
+  const label = full ? t('Compare up to 4 entries', '最多对比 4 项', '比較は4件までです')
+    : active ? t('Remove from comparison', '移出对比', '比較から外す') : t('Add to comparison', '加入对比', '比較に追加')
+  return <button className="compare-toggle" aria-pressed={active} disabled={full} aria-label={label + ' · ' + item.title[lang]}
+    title={label} onClick={() => save(item.id)}>{active ? <Check size={18}/> : <Columns2 size={18}/>}</button>
 }
 
 export function Proof({ row, direct = false }: { row: Row; direct?: boolean }) {
@@ -141,7 +146,7 @@ export function Card({ row }: { row: Row }) {
         </span>
       </div>
     </div>
-    <BookmarkButton item={item} />
+    <CompareButton item={item} />
     <p className="card-description">{item.summary[lang]}</p>
     <div className="card-foot">
       <span className="tag">{index.categories.get(item.categories[0])?.[lang]}</span>

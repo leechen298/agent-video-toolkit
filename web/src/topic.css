@@ -1,0 +1,51 @@
+.topic {
+  scroll-margin-top: 12px; margin-block: 16px; min-width: 0; max-width: 100%; border: 1px solid var(--rule);
+  border-radius: 12px; background: white; color: var(--ink); overflow-wrap: anywhere;
+}
+.topic > summary, .topic-back {
+  display: flex; align-items: center; gap: 8px; cursor: pointer;
+  font-size: 14px; font-weight: 600; line-height: 1.5;
+}
+.topic > summary { justify-content: space-between; padding: 13px 16px; list-style: none; border-radius: inherit }
+.topic > summary::-webkit-details-marker { display: none }
+.topic > summary svg, .topic > summary:hover, .topic-back { color: var(--accent) }
+.topic[open] > summary { background: #f7f8fa; border-radius: 12px 12px 0 0 }
+.topic[open] > summary svg { transform: rotate(180deg) }
+.topic > .topic-body { padding: clamp(12px, 2vw, 20px) }
+.topic-body {
+  min-width: 0; max-width: 100%; color: #394457; font-size: 14px; line-height: 1.8;
+  overflow-wrap: anywhere; scroll-margin-top: 18px;
+}
+.topic-body:focus { outline: none }
+.topic-back { margin-bottom: 14px; min-height: 32px; text-align: left }
+.topic-body .topic-text :is(h2, h3, h4) {
+  display: block; margin: 1.5em 0 .55em; line-height: 1.45; letter-spacing: normal;
+  color: var(--ink); font-weight: 650; font-size: 16px; text-wrap: initial;
+}
+.topic-body .topic-text h2 { font-size: 18px }
+.topic-body .topic-text p { margin: .8em 0; white-space: normal }
+.topic-body .topic-text > :first-child { margin-top: 0 }
+.topic-body .topic-text > :last-child { margin-bottom: 0 }
+.topic-body :is(ol, ul) { padding-inline-start: 1.65em; margin-block: .8em }
+.topic-body li + li { margin-top: .35em }
+.topic-body blockquote { margin: 14px 0; border-left: 3px solid #e37d4c; padding-left: 13px }
+.topic-body :is(a, .topic-link) { color: #275f91; text-decoration: underline; text-underline-offset: 3px }
+.topic-body :is(a, .topic-link):hover { color: var(--accent) }
+.topic-body .topic-link { display: inline; text-align: inherit }
+.topic-body code { font: .92em/1.6 var(--code) }
+.topic-body :not(pre) > code { border-radius: 4px; background: #eff2f6; padding: .1em .25em }
+.topic-body .snippet { margin-block: 14px; min-width: 0; font-size: 13px }
+.topic-body .snippet pre { max-width: 100%; overflow-x: auto; white-space: pre; tab-size: 4 }
+.topic-body pre code { font: inherit }
+.topic-table { overflow-x: auto; max-width: 100%; margin-block: 14px }
+.topic-table table { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.6 }
+.topic-table :is(th, td) {
+  min-width: 9em; padding: 8px 10px; border: 1px solid var(--rule); text-align: left; vertical-align: top;
+}
+.topic-table th { background: #f5f7fa; font-weight: 620 }
+.topic > summary:focus-visible, .topic-body :is(.topic-table, pre):focus-visible {
+  outline: 2px solid #ed845d; outline-offset: -2px;
+}
+
+:is(.start-topics .topic, .start-topics .topic-body) { scroll-margin-top: calc(var(--bar) + 12px) }
+.start-topics > .topic { margin-block: 0 }

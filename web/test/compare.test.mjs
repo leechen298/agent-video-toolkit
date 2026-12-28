@@ -17,12 +17,12 @@ test('the published index uses real translations in titles, summaries and guide 
     [item.title, item.summary, ...item.sections.flatMap(section => [section.heading, section.body])])]
   for (const label of all) assert.ok(['en', 'zh', 'ja'].every(lang => label[lang]?.trim()))
   for (const word of ['街路灯', '街灯', 'Street lamp', 'ＫＴＸ２', '街路灯 KTX2 street 街灯']) {
-    assert.ok(selectRows(index, { ...filters, q: word }, new Set()).some(r => r.item.id === 'tevy-street-lamp'))
+    assert.ok(selectRows(index, { ...filters, q: word }).some(r => r.item.id === 'tevy-street-lamp'))
   }
 })
 
 test('the download contains only canonical data, independent of local browsing state', async () => {
-  const blob = exportLibrary({ ...book, bookmarks: ['example'], history: 'query', lang: 'zh' })
+  const blob = exportLibrary({ ...book, comparison: ['example'], history: 'query', lang: 'zh' })
   assert.equal(blob.type, 'application/json')
   assert.deepEqual(JSON.parse(await blob.text()), book)
 })
@@ -56,12 +56,12 @@ test('the reading order is independent of text-match score and file order', () =
     const numbers = reverse.guides.map(item => Number.parseInt(item.title[lang], 10))
     assert.deepEqual(numbers, numbers.map((_, i) => i + 1))
   }
-  const rows = selectRows(reverse, { ...filters, kind: 'guide', q: '制作' }, new Set())
+  const rows = selectRows(reverse, { ...filters, kind: 'guide', q: '制作' })
   assert.ok(rows.length > 1)
   assert.deepEqual(rows.map(r => r.item.id), ordered.filter(id => rows.some(r => r.item.id === id)))
 })
 
-test('only distinct, current bookmarks participate in a comparison, at most four', () => {
+test('only distinct, current entries participate in a comparison, at most four', () => {
   const keys = book.items.slice(0, 6).map(x => x.id)
   const saved = new Set(keys.slice(0, 5))
   const ids = selection => compareRows(index, saved, selection).map(row => row.item.id)
@@ -71,11 +71,11 @@ test('only distinct, current bookmarks participate in a comparison, at most four
   saved.delete(keys[0])
   assert.deepEqual(ids(keys), keys.slice(1, 5))
   const reversed = new Set([...saved].reverse())
-  assert.deepEqual(selectRows(index, { ...filters, saved: true }, reversed).map(r => r.item.id), [...reversed])
+  assert.deepEqual(compareRows(index, reversed, [...reversed]).map(r => r.item.id), [...reversed])
 })
 
 test('a tested model with a preview comes first in its lane only when browsing', () => {
-  const all = selectRows(index, filters, new Set())
+  const all = selectRows(index, filters)
   const first = all.find(row => row.item.kind === 'catalog' && row.item.type === 'model')
   assert.ok(first.item.thumbnail && first.reports.length)
   assert.equal(needsRightsReview(first.item), false)
@@ -83,7 +83,7 @@ test('a tested model with a preview comes first in its lane only when browsing',
   assert.deepEqual(all.slice(0, 7).map(r => r.item.kind),
     ['catalog', 'tool', 'catalog', 'recipe', 'benchmark', 'guide', 'showcase'])
   const restricted = all.find(row => row.item.type === 'model' && needsRightsReview(row.item))
-  assert.equal(selectRows(index, { ...filters, q: restricted.item.id }, new Set())[0], restricted)
+  assert.equal(selectRows(index, { ...filters, q: restricted.item.id })[0], restricted)
 })
 
 test('manual review applies to the marked entry, including showcases, not all its neighbors', () => {

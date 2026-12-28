@@ -2,8 +2,9 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { execFileSync } from 'node:child_process'
 import {
-  startHref, startRoute, validName, effectiveLayout, projectPrompt, nextPrompt, previewPath, prompts,
+  creationTitle, creationPrompt, startHref, startRoute, validName, effectiveLayout, projectPrompt, nextPrompt, previewPath, prompts,
 } from '../src/start.ts'
+import { repoURL } from '../src/library.ts'
 import { makeFolders, shotPath, folderNote } from '../src/startFolders.ts'
 
 const langs = ['en', 'zh', 'ja']
@@ -13,12 +14,38 @@ test('starter links only contain a known locale and section, with no collisions 
   assert.equal(startHref('en'), '#start')
   assert.equal(startHref('zh'), '#start/zh')
   assert.equal(startHref('ja'), '#start/ja')
+  for (const lang of langs) {
+    assert.equal(startHref(lang, 'create'), startHref(lang))
+    assert.deepEqual(startRoute(startHref(lang)), { lang, step: 'create' })
+    assert.equal(startHref(lang, 'ready'), startHref(lang) + '/ready')
+  }
   for (const lang of langs) for (const step of ['ready', 'project', 'preview', 'folders']) {
     assert.deepEqual(startRoute(startHref(lang, step)), { lang, step })
     assert.deepEqual(startRoute('#start/' + lang + '/' + step), { lang, step })
   }
-  for (const hash of ['#start/private', '#starter', '#/browse?lang=ja', '#/item/start', '#start/zh?name=secret', '#start/zh//project', '#start/../', '#start/%00']) {
+  for (const hash of ['#start/create', '#start/zh/create', '#start/ready/extra', '#start/private', '#starter', '#/browse?lang=ja', '#/item/start', '#start/zh?name=secret', '#start/zh//project', '#start/../', '#start/%00']) {
     assert.equal(startRoute(hash), undefined)
+  }
+})
+
+test('the creation prompt starts with the story and asks permission for external actions in each locale', () => {
+  const opening = { en: /First ask me/, zh: /先问我想拍什么/, ja: /まずどんな物語/ }
+  const consent = {
+    en: /permission.*installing software.*spending money.*external services/,
+    zh: /安装软件.*付费.*外部服务.*同意/,
+    ja: /インストール.*支払い.*外部サービス.*同意/,
+  }
+  assert.equal(creationTitle('zh'), '你想拍一个什么样的故事？')
+  for (const lang of langs) {
+    assert.match(creationTitle(lang), /[?？]$/)
+    const paragraphs = creationPrompt(lang).split('\n\n')
+    assert.equal(paragraphs.length, 4)
+    assert.match(paragraphs[0], /Agent Video Toolkit/)
+    assert.match(paragraphs[0], opening[lang])
+    assert.equal(paragraphs[1], repoURL)
+    assert.match(paragraphs[2], /project folder|作品工程|作品用のフォルダー/)
+    assert.match(paragraphs[2], /first shot|第一镜|最初のカット/)
+    assert.match(paragraphs[3], consent[lang])
   }
 })
 

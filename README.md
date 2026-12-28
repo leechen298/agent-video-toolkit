@@ -2,23 +2,32 @@
 
 English · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
-Tell Codex what to film. **Agent Video Toolkit** brings together tools, assets and tested workflows so an AI agent can build a scene, add sound and export an editable project and a video on your computer.
+Open a new empty folder in Codex. On the [homepage](https://leechen298.github.io/agent-video-toolkit/?lang=en), click **Copy for Codex**. Paste the message into that folder’s chat, send it and describe the first scene you want to see.
 
-<a href="https://leechen298.github.io/agent-video-toolkit/?lang=en"><img src="web/examples/highland.jpg" alt="Next stop, the mountains. A red camper drives past snowy peaks." width="520"></a>
+The silent 15-second animation shows how the conversation can go. Describe a little red car crossing the snowy mountains, watch the first shot, then ask for a sunset and a slower drive. You can pause or jump between scenes. The browser draws this example locally. Playing it doesn’t generate a video.
 
-**[Play the four-second 3D film and try your own color →](https://leechen298.github.io/agent-video-toolkit/?lang=en)**
+Open **Mountain drive** on the homepage for a four-second 3D film or **Paper Flight** for a five-second 2D animation. Press Play to hear each example’s original score. You can read and copy the Codex prompt in either preview. Paper Flight includes the music in a single offline file, `paper-plane.html`.
 
-## Make your first film
+**Agent Video Toolkit** brings together tools, assets and tested workflows so an AI agent can build a scene, add sound and export an editable project and a video on your computer.
 
-1. **Watch.** Play the demo in your browser. It has English dialogue, road sounds and captions in the language you choose on the site.
-2. **Pick a color.** Choose red, lake blue or yellow and click **Copy prompt for Codex**. Open a new empty folder outside the toolkit in Codex, paste and send.
+[Browse library](https://leechen298.github.io/agent-video-toolkit/#/browse?lang=en)
+
+<details>
+<summary>Recreate the four-second 3D camper film</summary>
+
+Open **Mountain drive** on the homepage or go to [Browse library → Recipes](https://leechen298.github.io/agent-video-toolkit/#/browse?kind=recipe&lang=en) and expand **3D camper example**. You can download the MP4 from the player. The Blender script link appears online only.
+
+<a href="https://leechen298.github.io/agent-video-toolkit/#/browse?kind=recipe&lang=en"><img src="web/examples/highland.jpg" alt="Next stop, the mountains. A red camper drives past snowy peaks." width="520"></a>
+
+1. **Watch.** Play the demo in your browser. It has English dialogue, road sounds, music and captions in the language you choose on the site.
+2. **Recreate the film.** Click **Copy prompt for Codex**. Open a new empty folder outside the toolkit in Codex, paste the message and send it.
 3. **See what you made.** Open `MyDrive/highland.mp4`. Keep `MyDrive/highland.blend` for edits. Try asking “Pull the camera back so I can see the mountaintops.”
 
 Playback only needs a browser. To make your version, Codex checks for Blender and FFmpeg and asks before installing missing software. The example renders new frames and reuses the soundtrack.
 
-Offline with the full toolkit? Open `docs/index.html`, copy `highland.py` and `highland.mp4` from `docs/examples/` into the new folder and use the prompt on that page.
+Offline, Codex checks the current folder first. If anything is missing, it asks where you keep the toolkit and copies only the missing files from `docs/examples/`, without going online or overwriting files.
 
-[New to Codex? Start here](templates/series-project/START-HERE.md) · [Browse the library](https://leechen298.github.io/agent-video-toolkit/#/browse?lang=en)
+</details>
 
 <details>
 <summary>Build your own story with a blank template</summary>
@@ -27,12 +36,12 @@ Offline with the full toolkit? Open `docs/index.html`, copy `highland.py` and `h
 
 [Start here, even on a new computer](templates/series-project/START-HERE.md) · [Project guide](templates/series-project/README.md)
 
-Want to see the result first? Open `docs/index.html` in the extracted toolkit. Choose **Getting started → Create my animation with Codex → Watch the 5-second example**. Press **Play** to see the paper plane dive and climb. The example runs offline and stays outside the blank ZIP.
+Want to see the result first? Open `docs/index.html` in the extracted toolkit. Choose **Browse library → Recipes → Create my animation with Codex → Watch the 5-second example**. Press **Play** to see the paper plane dive and climb. The example runs offline and stays outside the blank ZIP.
 
 Open the [ChatGPT desktop app](https://learn.chatgpt.com/docs/app), sign in and select **Codex**. Already have it? Pick one route. Both routes work without typing commands.
 
 - **Blank series ZIP** — [Get series-project.zip](docs/downloads/series-project.zip). On GitHub use the [download icon at the top right](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-files-from-github#downloading-a-single-file) if needed. Extract it, find the folder with `AGENTS.md`, `Make/` and `Studio/`, and move it outside the toolkit. Rename it **Paper Flight**. Double-click `START-HERE.html` for the offline guide. Open **Paper Flight** directly in Codex. This is already your project.
-- **Full toolkit** — Choose [Code → Download ZIP](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives) on the repository home. Extract everything and double-click `docs/index.html`. Choose **Getting started** to open [Create my animation with Codex](docs/index.html#start) → **I have Codex → I have the full toolkit → Series**. Outside the toolkit, create **My animations** and open it in Codex. Enter **Paper Flight** and the toolkit folder containing `avt` in the wizard. Click **Copy prompt** and send it in that folder’s Codex chat. The site only generates text. Codex needs Python 3.11+ to create the project. Open the new **My animations → Paper Flight** folder in Codex when it replies.
+- **Full toolkit** — Choose [Code → Download ZIP](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives) on the repository home. Extract everything and double-click `docs/index.html`. Choose **Browse library → Recipes** to open [Create my animation with Codex](docs/index.html#start/ready) → **I have Codex → I have the full toolkit → Series**. Outside the toolkit, create **My animations** and open it in Codex. Enter **Paper Flight** and the toolkit folder containing `avt` in the wizard. Click **Copy prompt** and send it in that folder’s Codex chat. The site only generates text. Codex needs Python 3.11+ to create the project. Open the new **My animations → Paper Flight** folder in Codex when it replies.
 
 **In the film folder**, paste this in a new Codex chat. The blank project can do this exercise without Python or Blender.
 
@@ -81,11 +90,11 @@ Agent Video Toolkit helps filmmakers, animators and AI agents find tools and ass
 
 Download the repository, keep the entire [docs](docs/) folder together and open **`docs/index.html`** in a browser with JavaScript enabled. No server, login, CDN or package installation is required to browse. The site starts in English. Use the language menu to switch to Simplified Chinese or Japanese. A link can also specify a language. The checked-in HTML viewer on GitHub shows the source code.
 
-Open [Docs](docs/manuals/en.html#first-animation) for the offline manuals. Start with your first animation, a two-shot exercise or a tool. Switching languages keeps the same article.
+Copy the message directly from the [homepage](docs/index.html#/home?lang=en). For templates and the paper plane example, choose **Browse library → Recipes → Create my animation with Codex**. Open a tool for its instructions or a production guide chapter for the two-shot exercise. The homepage and library both have **Developer docs** in the footer.
 
 In **Browse library**, try **KTX2**. Filter to resources with linked tests and open **Street lamp**. The [first check](benchmarks/compatibility.json) reported zero format errors but Blender could not import the raw file. Two compressed extensions had gone unchecked. The [unpacked copy](benchmarks/glb-imports.json) imported with three textures and two remaining warnings. Night lighting still needs a separate test.
 
-Bookmark two to four candidates and compare costs, terms and results under **Bookmarks**. Use **Export library · JSON** at the bottom of the page to take the complete index with you. Bookmarks and search history stay private.
+Use **Add to comparison** on two to four entries, then open the comparison from the bottom bar to see costs, terms and test results side by side. You can remove individual entries or clear the selection. This browser saves your selection locally when storage is available. **Export library · JSON** in the footer includes the complete index without your selection or search history.
 
 ## Use the library from a project
 

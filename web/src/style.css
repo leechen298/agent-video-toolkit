@@ -1,5 +1,9 @@
+@import './comparison.css';
 @import './start.css';
+@import './create.css';
 @import './home.css';
+@import './exampleDialog.css';
+@import './topic.css';
 
 :root {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans CJK SC", sans-serif;
@@ -54,19 +58,11 @@ footer>*, .copy, .record-top, .relation, .group-label, .navigation>button,
 .brand img { display: block }
 .top-actions { margin-left: auto; gap: 12px; font-size: 13.5px; color: #384151; font-weight: 540 }
 .top-actions>* { gap: 7px; border-radius: 8px; min-height: 35px; padding-inline: 9px }
-.top-actions button:hover, .manual-link:hover, .icon-button:hover, footer button:hover { color: var(--accent); background: var(--tint) }
-.manual-link { white-space: nowrap }
-.navigation .manual-link {
-  display: none; align-items: center; gap: 12px; min-height: 42px; padding: 6px 13px;
-  color: var(--accent); border-radius: 9px; margin-bottom: 15px; font-weight: 580;
-}
-.navigation .manual-link svg:last-child { margin-left: auto }
-.top-actions .github { background: var(--ink); color: #fff; padding-inline: 13px; font-weight: 560; gap: 8px }
-.top-actions .github .anticon { font-size: 17px }
-.top-actions .github:hover { background: #3c4451 }
-.top-actions .divider { height: 20px; min-height: 0; width: 1px; padding: 0; background: #dfe3e8 }
-.saved[aria-pressed="true"] { color: var(--accent) }
-.saved b { display: inline-grid; place-items: center; height: 20px; min-width: 20px; border-radius: 6px; font-size: 12px; font-weight: 550; font-variant-numeric: tabular-nums; padding-inline: 5px; color: #515e6e; background: #f0f2f5 }
+.top-actions button:hover, .icon-button:hover, footer button:hover { color: var(--accent); background: var(--tint) }
+#start-link { color: var(--accent); background: var(--tint); font-weight: 600; white-space: nowrap }
+#start-link:hover { background: #ffe1cf }
+.developer-topics { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px }
+.developer-topics .topic { margin: 0 }
 .menu, .mobile-filter { display: none }
 
 /* Browse */
@@ -90,7 +86,7 @@ html[lang="en"] .group-label { font-size: 11px }
   margin-left: auto; color: #757e8d; font-size: 12px; font-weight: 450; font-variant-numeric: tabular-nums;
 }
 .navigation>button.stage { min-height: 36px; font-size: 13.5px; font-weight: 440 }
-:is(html:lang(zh), html:lang(ja)) :is(.navigation>button span, .card h3 a, .record h2, .relation strong) { text-wrap: balance }
+:is(html:lang(zh), html:lang(ja)) :is(.navigation>button span, .card h3 a, .record>h2, .relation strong) { text-wrap: balance }
 .navigation>button.stage:lang(ja) { font-size: 13px; gap: 9px; padding-inline: 11px }
 .navigation>button.stage svg { width: 16px; height: 16px }
 .navigation>button.dim { color: #818a96 }
@@ -121,8 +117,8 @@ html[lang="en"] .hero h1 { letter-spacing: -.033em; font-weight: 660 }
   color: var(--ink); font-size: 15px; border: 0;
 }
 .searchbox input::placeholder { letter-spacing: .01em }
-.searchbox button, .icon-button, .bookmark, .views button, .frame-navigation button { place-items: center; border-radius: 7px }
-.searchbox button, .bookmark, .views button, .frame-navigation button { display: grid }
+.searchbox button, .icon-button, .compare-toggle, .views button, .frame-navigation button { place-items: center; border-radius: 7px }
+.searchbox button, .compare-toggle, .views button, .frame-navigation button { display: grid }
 .searchbox button { height: 28px; width: 28px }
 .searchbox button:hover { background: #f4f5f7 }
 .searchbox kbd {
@@ -228,10 +224,11 @@ html[lang="en"] .facets .facet.platform, html[lang="en"] .facets .facet.verdict 
 .card:has(h3 a:hover) h3, .card:has(h3 a:hover) .card-arrow { color: var(--accent) }
 .subline { color: var(--quiet); font-size: 12px; gap: 7px; padding-top: 3px; line-height: 17px }
 .subline i, footer i { width: 3px; height: 3px; border-radius: 100%; margin-block: auto; background: #adb5c0; flex: none }
-.bookmark { width: 31px; height: 31px; color: #89929f; flex-shrink: 0 }
-.card .bookmark { position: absolute; top: 13px; right: 12px; z-index: 2 }
-.bookmark:hover { background: var(--tint); color: var(--accent) }
-.bookmark[aria-pressed=true] { color: var(--accent) }
+.compare-toggle { width: 31px; height: 31px; color: #89929f; flex-shrink: 0 }
+.card .compare-toggle { position: absolute; top: 13px; right: 12px; z-index: 2 }
+.compare-toggle:enabled:hover { background: var(--tint); color: var(--accent) }
+.compare-toggle[aria-pressed=true] { background: var(--tint); color: var(--accent) }
+.compare-toggle:disabled { opacity: .45; cursor: not-allowed }
 .card-description {
   margin-block: 14px 17px; color: #586272; font-size: 14px; line-height: 1.65;
   height: 3.3em; white-space: pre-line; overflow-wrap: anywhere;
@@ -255,7 +252,7 @@ html[lang="en"] .facets .facet.platform, html[lang="en"] .facets .facet.verdict 
   display: grid; grid-template-columns: minmax(205px, 32%) minmax(15%, 1fr) minmax(200px, 24%);
   align-items: center; gap: 18px; padding: 16px 60px 16px 18px; border: 0; box-shadow: none;
 }
-.list .card .bookmark { top: 50%; transform: translateY(-50%); right: 15px }
+.list .card .compare-toggle { top: 50%; transform: translateY(-50%); right: 15px }
 .list .card-heading { padding-right: 0 }
 .list .card h3 { font-size: 15px }
 .list .tile { width: 40px; height: 40px; border-radius: 10px }
@@ -291,8 +288,8 @@ footer button { padding: 6px 8px; border-radius: 6px }
 .record, .not-found { padding: 30px 33px 42px; color: #343e4d; overflow-wrap: anywhere }
 .record-top { gap: 12px; color: var(--quiet); font-size: 13px }
 .record-top .proof { border-left: 1px solid var(--rule); padding-left: 12px }
-.record h2 { margin-block: 14px 10px; color: var(--ink); font-size: 27px; font-weight: 670; line-height: 1.35; letter-spacing: -.015em }
-.record h2:focus { outline: none }
+.record>h2 { margin-block: 14px 10px; color: var(--ink); font-size: 27px; font-weight: 670; line-height: 1.35; letter-spacing: -.015em }
+.record>h2:focus { outline: none }
 .record .intro { color: #435063; font-size: 15.5px; line-height: 1.75 }
 .record-actions { flex-wrap: wrap; gap: 10px; margin-block: 20px }
 .rights-note { border-left: 3px solid #d87d19; padding: 10px 14px; margin: 16px 0; background: #fff6e8; color: #7a4107; font-size: 14px; line-height: 1.65 }
@@ -308,8 +305,8 @@ html[lang="en"] .meta dt { min-width: 5em }
 html[lang="ja"] .meta dt { min-width: 6em }
 .meta dd { color: var(--ink); font-weight: 520 }
 .taxonomy, .keywords { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px }
-.record section { margin-top: 28px }
-.record section>h3 { font-size: 17px; font-weight: 650; line-height: 1.4; color: var(--ink); margin-bottom: 10px }
+.record>section { margin-top: 28px }
+.record>section>h3 { font-size: 17px; font-weight: 650; line-height: 1.4; color: var(--ink); margin-bottom: 10px }
 .section p { font-size: 14.5px; line-height: 1.85; white-space: pre-wrap }
 .snippet { border-radius: 11px; background: #1d232d; color: #f1f7fd; margin-top: 12px; padding: 12px 15px 16px }
 .snippet-head { justify-content: space-between; color: #c1cbd8 }
@@ -348,6 +345,12 @@ html[lang="ja"] .meta dt { min-width: 6em }
 .guide-start strong { font-size: 18px; font-weight: 600 }
 .guide-start p { color: #d7dbe3; font-size: 13px }
 .guide-start:hover strong { color: #ffc2a7 }
+.project-guide-link svg { flex-shrink: 0 }
+.record-actions .project-guide-link {
+  display: inline-flex; gap: 7px; align-items: center; padding: 6px 10px;
+  border-radius: 8px; color: var(--accent); background: var(--tint);
+}
+.record-actions .project-guide-link:hover { text-decoration: underline }
 .chapters { border-block: 1px solid var(--rule); padding-block: 6px; margin-block: 13px; font-size: 13px }
 .chapters>div { float: right; display: flex; gap: 12px }
 .chapters>div a, .chapters summary { gap: 3px; min-height: 35px; font-weight: 550; width: fit-content }
@@ -358,21 +361,8 @@ html[lang="ja"] .meta dt { min-width: 6em }
 .chapters details a:hover, .chapters [aria-current] { background: var(--tint) }
 .chapters [aria-current], .chapters a:hover, .chapters summary:hover { color: var(--accent) }
 
-/* Saved entries. Keep comparison controls out of the main search view. */
-.saved-hero .hero-content {
-  width: 100%; padding: 22px 28px; display: flex; align-items: center; gap: 24px;
-}
-.saved-hero .suggestions { display: none }
-.saved-hero h1 { font-size: 25px; flex: none }
-.saved-hero .searchbox { margin: 0; max-width: 610px; height: 42px }
 .comparison { margin-top: 18px; background: #fff; border: 1px solid var(--rule); border-radius: 13px; overflow: hidden }
-.compare-bar, .compare-bar h2, .compare-bar button, .compare-pan { display: flex; align-items: center; gap: 8px }
-.compare-bar { padding: 13px 17px; gap: 14px; font-size: 13px; flex-wrap: wrap }
-.compare-bar h2 { font-weight: 620; font-size: 15px }
-.compare-bar h2 svg { color: var(--accent) }
-.compare-bar .clear { gap: 3px }
-.compare-bar .quiet { font-variant-numeric: tabular-nums }
-.compare-select { flex: 1; min-width: 0 }
+.compare-pan { display: flex; align-items: center; gap: 8px }
 .comparison .quiet { color: var(--quiet) }
 .compare-scroll { overflow-x: auto; scrollbar-width: thin; scroll-padding-inline: 4px }
 .compare-scroll:focus-visible, .comparison summary:focus-visible, .chapters summary:focus-visible {
@@ -416,7 +406,7 @@ html[lang="ja"] .meta dt { min-width: 6em }
   .results.grid { gap: 12px }
   .card { padding: 16px }
   .card-heading { gap: 10px }
-  .card .bookmark { top: 10px; right: 8px }
+  .card .compare-toggle { top: 10px; right: 8px }
   .card-foot { gap: 7px }
   .list .card { gap: 14px; grid-template-columns: minmax(205px, 32%) 1fr 183px }
   .list .card-foot { gap: 5px }
@@ -452,21 +442,14 @@ html[lang="ja"] .meta dt { min-width: 6em }
 }
 @media (min-width: 791px) and (max-width: 870px) {
   .top-actions { gap: 6px }
-  .top-actions .github span:not(.anticon), .top-actions .github svg.lucide { display: none }
 }
 @media (max-width: 790px) {
   .language-short { display: inline }
   .language-full { display: none }
-  .compare-bar { gap: 10px }
-  .compare-select { order: 1; min-width: 100% }
-  .compare-bar .clear { margin-left: auto }
   .guide-start strong { font-size: 15px }
   .guide-start { width: 34%; inset: 18px 16px 18px auto; padding-left: 3% }
   .comparison th, .comparison td { padding-inline: 11px }
-  .top-actions .github span:not(.anticon), .top-actions .github svg.lucide, .top-actions .saved span { display: none }
-  .top-actions .github { padding-inline: 10px }
   .top-actions { gap: 5px }
-  .top-actions .divider { margin-right: 2px }
   .hero-content { width: 62%; padding: 24px }
   .hero h1 { font-size: 26px }
   .searchbox { margin-block: 16px 10px; height: 44px }
@@ -490,8 +473,6 @@ html[lang="ja"] .meta dt { min-width: 6em }
 }
 @media (max-width: 680px) {
   :root { --bar: 58px; --edge: 15px }
-  .top-actions .divider { display: none }
-  .top-actions .github { min-height: 31px; padding-inline: 7px }
   .top-actions>* { padding-inline: 7px; gap: 4px }
   .language .ant-select-prefix { display: none }
   .language.ant-select { padding-inline: 5px; font-size: 12px }
@@ -509,18 +490,12 @@ html[lang="ja"] .meta dt { min-width: 6em }
   }
   .guide-start p { display: none }
   .guide-start strong { font-size: 14px }
-  .saved-hero .hero-content { display: block; padding: 18px }
-  .saved-hero h1 { font-size: 21px; margin-bottom: 12px }
   .comparison { margin-top: 13px }
   .comparison table.cols-3 { width: 150% }
   .comparison table.cols-4 { width: 200% }
   .compare-scroll { scroll-snap-type: x mandatory; scroll-padding-inline: 0 }
   .comparison thead th { scroll-snap-align: start }
   .comparison thead th { font-size: 14px; padding-block: 10px }
-  .compare-bar { padding: 10px 11px; gap: 7px }
-  .compare-bar h2 { font-size: 14px; gap: 5px }
-  .compare-bar .quiet { font-size: 12px }
-  .compare-bar .clear { padding: 7px 0; font-size: 12px }
   .compare-pan { display: flex; padding: 0 11px 8px; font-size: 12px; color: var(--quiet) }
   .compare-pan span { margin-right: auto }
   .compare-pan button { width: 32px; height: 32px; background: #f3f5f8; border-radius: 7px }
@@ -547,10 +522,10 @@ html[lang="ja"] .meta dt { min-width: 6em }
   .results.grid { grid-template-columns: minmax(0, 1fr) }
   .card h3 { font-size: 16px }
   .card { padding: 16px 17px }
-  .card .bookmark { top: 10px; right: 10px }
+  .card .compare-toggle { top: 10px; right: 10px }
   .card-description { margin-block: 12px; height: auto }
   .list .card { padding-right: 44px; gap: 6px }
-  .list .card .bookmark { right: 7px }
+  .list .card .compare-toggle { right: 7px }
   .list .tile { width: 33px; height: 33px; border-radius: 8px }
   .list .tile svg { height: 19px; width: 19px }
   .list .proof { font-size: 11px }
@@ -558,7 +533,7 @@ html[lang="ja"] .meta dt { min-width: 6em }
   .reader .ant-drawer-header { padding-inline: 12px }
   .reader-tools { gap: 3px }
   .record, .not-found { padding: 22px 19px 36px }
-  .record h2 { font-size: 23px }
+  .record>h2 { font-size: 23px }
   .meta { grid-template-columns: 1fr }
   .record-actions { gap: 6px }
   .selected-filters { margin-block: 0 12px }
@@ -569,17 +544,15 @@ html[lang="ja"] .meta dt { min-width: 6em }
   .manual-copy { inset-inline: 10px }
 }
 @media (max-width: 535px) {
-  .top-actions .manual-link { display: none }
-  .navigation .manual-link { display: flex }
+  .bar-content:has(#start-link) .brand span { display: none }
+  .bar-content:has(#start-link) .brand img { display: block }
+  #start-link { padding-inline: 10px; font-size: 13px }
 }
 @media (max-width: 405px) {
   .bar-content { gap: 4px; padding-right: 9px }
   .top-actions { gap: 0 }
   .brand { font-size: 15px; letter-spacing: -.6px }
   .brand img { width: 26px; height: 26px }
-  .top-actions .github { background: transparent; color: var(--ink) }
-  .top-actions .github:hover { background: var(--tint) }
-  .top-actions .github .anticon { font-size: 20px }
   .hero-content { padding-inline: 15px }
   .suggestions button:nth-of-type(4) { display: none }
   .reader .copy span { display: none }
@@ -602,7 +575,6 @@ html[lang="ja"] .meta dt { min-width: 6em }
 @media (max-width: 362px) {
   .language.ant-select { padding-inline: 3px }
   .top-actions .language .ant-select-suffix { margin-inline-start: 3px }
-  .top-actions .saved { gap: 2px }
   .mobile-filter { padding-inline: 9px }
   html[lang="ja"] .toolbar h2 { font-size: 14px }
   .chapters, .guide-start span { font-size: 12px }
@@ -618,5 +590,5 @@ html[lang="ja"] .meta dt { min-width: 6em }
   .searchbox input::placeholder { font-size: 12px }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important }
+  *, *::before, *::after { transition-duration: 0s !important; animation-duration: .01ms !important }
 }

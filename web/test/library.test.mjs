@@ -31,15 +31,22 @@ const book = {
   ],
 }
 const index = makeIndex(book)
-const ids = (change, saved = new Set()) => selectRows(index, { ...filters, ...change }, saved).map(r => r.item.id)
+const ids = change => selectRows(index, { ...filters, ...change }).map(r => r.item.id)
 
 test('round-trips multilingual searches, direct links, selected filters and view state', () => {
   const route = { ...initial, detail: 'grade-fail', kind: 'benchmark', lang: 'en', platform: 'Linux',
-    category: 'compositing', type: 'render-test', verdict: 'fail', q: '透明 & alpha + #黑?', view: 'list', page: 4, saved: true }
+    category: 'compositing', type: 'render-test', verdict: 'fail', q: '透明 & alpha + #黑?', view: 'list', page: 4 }
   assert.deepEqual(routeFromHash(hashFor(route)), route)
   assert.equal(routeFromHash('#/item/emboss', 'en').detail, 'emboss')
   assert.equal(routeFromHash('#/item/emboss', 'en').lang, 'en')
   assert.deepEqual(routeFromHash('#/browse?kind=n/a&cost=abc&page=-1&verdict=other&view=bad'), initial)
+})
+
+test('legacy saved links return to browsing without restricting results', () => {
+  const route = routeFromHash('#/browse?saved=1&lang=zh')
+  assert.deepEqual(route, { ...initial, lang: 'zh' })
+  assert.equal(hashFor(route), '#/browse?lang=zh')
+  assert.deepEqual(ids(route), ids(filters))
 })
 
 test('matches all keywords across languages, full text and tags, with Unicode normalization', () => {
@@ -48,8 +55,8 @@ test('matches all keywords across languages, full text and tags, with Unicode no
   assert.deepEqual(ids({ q: '合成', kind: 'catalog', platform: 'Linux', cost: 'paid' }), [])
   assert.deepEqual(ids({ q: '合成', kind: 'catalog', platform: 'Linux', cost: 'free' }), ['emboss'])
   assert.deepEqual(ids({ q: '插件' }), ['emboss'])
-  assert.deepEqual(suggestions(index, { ...filters, verdict: 'pass' }, new Set(), ['missing', '渲染测试']), ['渲染测试'])
-  assert.deepEqual(suggestions(index, { ...filters, cost: 'paid' }, new Set(), ['渲染测试']), [])
+  assert.deepEqual(suggestions(index, { ...filters, verdict: 'pass' }, ['missing', '渲染测试']), ['渲染测试'])
+  assert.deepEqual(suggestions(index, { ...filters, cost: 'paid' }, ['渲染测试']), [])
   assert.equal(ids({ q: 'emboss' })[0], 'emboss')
   assert.equal(counts(index.rows).get('compositing'), 5)
 })
@@ -72,11 +79,19 @@ test('verdict and evidence must come from one test, never a related comparison',
   assert.deepEqual(ids({ evidence: 'production', kind: 'benchmark' }), ['grade-pass'])
 })
 
-test('unknown bookmarks and malformed storage do not destabilize navigation', () => {
+test('comparison storage ignores malformed, unknown and duplicate IDs', () => {
   assert.equal(readSaved('[', index).size, 0)
   assert.equal(readSaved('{"id":"emboss"}', index).size, 0)
   const saved = readSaved('["gone","emboss",null,"emboss"]', index)
-  assert.deepEqual(ids({ saved: true }, saved), ['emboss'])
+  assert.deepEqual([...saved], ['emboss'])
+})
+
+test('comparison storage restores the first four distinct valid entries in order', () => {
+  const stored = ['gone', 'grade-pass', 'grade-pass', 'emboss', null, 'other-report', 'grade-fail', 'official-report']
+  assert.deepEqual([...readSaved(JSON.stringify(stored), index)], ['grade-pass', 'emboss', 'other-report', 'grade-fail'])
+})
+
+test('pagination clamps to available pages', () => {
   assert.deepEqual(pageSlice([], 10), { page: 1, visible: [] })
   const rows = Array.from({ length: pageSize + 1 }, (_, i) => i)
   assert.deepEqual(pageSlice(rows, 99), { page: 2, visible: [pageSize] })

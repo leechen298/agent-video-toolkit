@@ -14,7 +14,7 @@ const read = name => fs.readFileSync(path.join(repo, name),'utf8')
 
 test('the first-shot example works offline and stays out of blank projects', () => {
   const sample = read('web/examples/paper-plane.html')
-  assert.ok(Buffer.byteLength(sample) <= 48 * 1024)
+  assert.ok(Buffer.byteLength(sample) <= 160 * 1024)
   assert.doesNotMatch(sample, /<script[^>]*\ssrc=|<(?:audio|video|iframe|embed|form|img|link)\b|https?:|file:\/\/|\/Users\/|\b(?:fetch|localStorage|sessionStorage|XMLHttpRequest|WebSocket)\b/i)
   assert.match(sample, /<html lang="en">/)
   assert.match(sample, /type="range"[^>]*max="5"/)
@@ -23,6 +23,24 @@ test('the first-shot example works offline and stays out of blank projects', () 
   }
   assert.ok(!starterPage(repo).includes('paper-plane.html'))
   assert.ok(!fs.existsSync(path.join(repo, 'templates/series-project/first-look.html')))
+})
+
+test('the paper plane score is a single inline MP3 with a valid frame header', () => {
+  const sample = read('web/examples/paper-plane.html')
+  assert.equal(sample.match(/data:audio\//gi)?.length, 1)
+  const payload = /new Audio\('data:audio\/mpeg;base64,([a-zA-Z0-9+/]+={0,2})'\)/.exec(sample)?.[1]
+  assert.ok(payload, 'Missing base64 MP3')
+  const mp3 = Buffer.from(payload, 'base64')
+  assert.equal(mp3.toString('base64'), payload)
+  // A leading ID3v2 tag stores its payload size in four seven-bit bytes.
+  let offset = 0
+  if (mp3.toString('ascii', 0, 3) === 'ID3') {
+    offset = 10 + mp3.subarray(6, 10).reduce((size, byte) => size * 128 + byte, 0)
+  }
+  assert.ok(mp3.length > offset + 4)
+  assert.equal(mp3[offset], 0xff)
+  assert.equal(mp3[offset + 1] & 0xe6, 0xe2) // MPEG sync and Layer III
+  assert.notEqual(mp3[offset + 2] & 0x0c, 0x0c) // reserved sample rate
 })
 
 test('the self-contained guide matches all three reviewed sources and opens without JavaScript', () => {

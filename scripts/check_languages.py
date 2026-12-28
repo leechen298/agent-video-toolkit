@@ -19,9 +19,10 @@ LOCALES = ("en", "zh", "ja")
 # Every new tool with a manual uses siblings unless listed as a shared manual.
 SERIES = "templates/series-project/"
 ARCHIVE = "downloads/series-project.zip"
-# The two starter files and the illustrations are published only as website examples.
+# Website examples and previews stay outside the blank project download.
+PAPER_PLANE_KIB = 160  # The offline HTML includes the 5-second MP3.
 INTRO_KIB = {"highland.py": 32, "highland.mp4": 512, "highland.jpg": 256,
-             "idea.webp": 32, "camera.webp": 32, "movie.webp": 32}
+             "paper-plane.webp": 64, "idea.webp": 32, "camera.webp": 32, "movie.webp": 32}
 MANUALS = ("README.md", "production-guide/README.md", "guides/cli.md",
            SERIES + "README.md", SERIES + "FORMAT.md", SERIES + "START-HERE.md",
            "guides/test-report.md", "guides/project-starter.md", "guides/architecture.md",
@@ -95,7 +96,7 @@ def snapshot(root):
         documents["docs/" + ARCHIVE] = hashlib.sha256(build_archive(root)).hexdigest()
         # A single multilingual example accompanies the site, outside the blank project.
         sample = "web/examples/paper-plane.html"
-        payload = safe_path(root, sample, limit=48 * 1024).read_bytes()
+        payload = safe_path(root, sample, limit=PAPER_PLANE_KIB * 1024).read_bytes()
         require(all(re.search(pattern, payload.decode("utf-8")) for pattern in PROSE),
                 "Missing language in the paper plane example")
         documents[sample] = hashlib.sha256(payload).hexdigest()
@@ -104,7 +105,7 @@ def snapshot(root):
             data = safe_path(root, name, limit=limit * 1024).read_bytes()
             require(data, f"Empty example {name}")
             documents[name] = hashlib.sha256(data).hexdigest()
-        for name in ("web/src/home.tsx", "web/src/firstFilm.ts"):
+        for name in ("web/src/home.tsx", "web/src/firstFilm.ts", "web/src/create.tsx", "web/src/exampleDialog.tsx"):
             data = safe_path(root, name).read_bytes()
             require(all(re.search(pattern, data.decode("utf-8")) for pattern in PROSE),
                     f"Missing language in {name}")

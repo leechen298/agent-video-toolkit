@@ -3,10 +3,12 @@ import Drawer from 'antd/es/drawer'
 import Button from 'antd/es/button'
 import { ArrowUpRight, BookOpen, Check, ChevronDown, ChevronLeft, ChevronRight, Download, Link2, Terminal, X } from 'lucide-react'
 import { entryURL, hashFor, initial, isMeasured, needsRightsReview, reviewURL, visibleTags } from './library.ts'
-import { manualForItem, manualHref } from './manuals.ts'
+import { startHref, startTitle } from './start.ts'
+import { manualForItem } from './manuals.ts'
+import { Topic } from './topic.tsx'
 import type { RecordItem, Row } from './library.ts'
 import { collection, licenseLabel, linkLabel, platformLabel, pricing, proof, typeLabel } from './labels.ts'
-import { BookmarkButton, CopyButton, LanguagePicker, Proof, ResourceLink, Tile, useShelf } from './ui.tsx'
+import { CompareButton, CopyButton, LanguagePicker, Proof, ResourceLink, Tile, useShelf } from './ui.tsx'
 
 function Snippet({ text }: { text: string }) {
   const { t } = useShelf()
@@ -57,7 +59,7 @@ function Chapters({ item }: { item: RecordItem }) {
 }
 
 function RecordDetails({ row }: { row: Row }) {
-  const { lang, index, t } = useShelf()
+  const { lang, index, t, visitStart } = useShelf()
   const { item, reports, relations } = row
   const {
     id, title, summary, kind, type, categories, tags, evidence, links, license, cost,
@@ -69,7 +71,7 @@ function RecordDetails({ row }: { row: Row }) {
   const source = entryURL(entry, offline)
   const sourceLabel = entry?.startsWith('examples/') ? t('Example file', '示例文件', 'サンプル')
     : entry?.endsWith('.csv') ? t('Data table', '数据表', 'データ表')
-    : entry?.endsWith('.md') ? t('Read guide', '打开文档', '資料を開く')
+    : entry?.endsWith('.md') ? t('Source file', '源文件', 'ソースファイル')
     : offline ? t('Local source', '本地源码', 'ローカルのソース') : t('View source', '仓库源码', 'ソースを見る')
   const [first, ...others] = links
   const meta = [
@@ -106,8 +108,11 @@ function RecordDetails({ row }: { row: Row }) {
       {first && <Button type="primary" href={first.url} target="_blank" rel="noreferrer noopener">
         {linkLabel(first.label, lang)} <ArrowUpRight size={15} />
       </Button>}
-      {manual && <Button type={first || launch ? 'default' : 'primary'} href={manualHref(lang, manual)}>
-        <BookOpen size={15} aria-hidden/>{t('Read manual', '阅读手册', 'ガイドを読む')}
+      {id === 'series-project' && <a className="project-guide-link" href={startHref(lang, 'ready')} onClick={visitStart}>
+        <BookOpen size={15} aria-hidden/>{startTitle(lang)}
+      </a>}
+      {id === 'series-project' && <Button type="primary" href="./downloads/series-project.zip" download="series-project.zip">
+        <Download size={15} aria-hidden/>{t('Download blank series ZIP', '下载多集空白工程 ZIP', '空のシリーズ ZIP をダウンロード')}
       </Button>}
       {source && !(offline && launch) && <Button href={source} target="_blank" rel="noreferrer noopener" type={first || launch || manual ? 'default' : 'primary'}>
         {sourceLabel} <ArrowUpRight size={15} />
@@ -116,6 +121,7 @@ function RecordDetails({ row }: { row: Row }) {
         {t('Test reports', '查看实测', '検証レポート')} · {reports.length}
       </Button>}
     </div>
+    {manual && <Topic key={id} id={manual} label={kind === 'tool' ? t('How to use', '使用说明', '使い方') : undefined}/>}
     {thumbnail && <div className="preview"><img src={'./' + thumbnail} alt={title[lang]} /></div>}
     <dl className="meta">
       {meta.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
@@ -173,7 +179,7 @@ export function Details({ close }: { close: () => void }) {
     extra={<div className="reader-tools">
       <LanguagePicker />
       {row && <><CopyButton label={local ? t('Copy relative path', '复制相对路径', '相対パスをコピー') : t('Copy link', '复制链接', 'リンクをコピー')} value={link} />
-      <BookmarkButton item={row.item} /></>}
+      <CompareButton item={row.item} /></>}
     </div>}>
     {row ? <RecordDetails row={row} /> :
       <div className="not-found"><h2>{t('Entry not found', '没有找到该条目', '項目が見つかりません')}</h2>

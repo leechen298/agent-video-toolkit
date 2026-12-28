@@ -1,3 +1,4 @@
+import type { Step } from './start.ts'
 import type { Localized, Locale, RecordItem } from './library.ts'
 
 export const groups = {
@@ -36,6 +37,16 @@ export const manuals: Manual[] = [
   def('contributing', 'web', 'web/README', 'Website', '前端工程', 'ウェブ開発'),
 ]
 
+export const startTopics: Record<Step, string[]> = {
+  ready: ['first-animation'],
+  project: ['project-starter', 'series-project'],
+  preview: ['series-format'],
+  folders: ['series-project'],
+}
+
+export const developerTopics = manuals.filter(m => m.id === 'cli' || m.group === 'contributing')
+
+// Older, shareable links still work without JavaScript.
 export function manualHref(lang: Locale, id = 'production') {
   if (!['en','zh','ja'].includes(lang) || !manuals.some(m => m.id === id)) {
     throw Error('Unknown manual or locale')

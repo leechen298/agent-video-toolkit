@@ -313,7 +313,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-@rc-component/async-validator 6.0.1
+@rc-component/async-validator 6.0.1, @rc-component/dialog 1.10.0
 
 The MIT License (MIT)
 

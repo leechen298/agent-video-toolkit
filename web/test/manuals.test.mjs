@@ -4,7 +4,7 @@ import { readFileSync, realpathSync } from 'node:fs'
 import path from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
-import { manualForItem, manualHref, manuals, groups } from '../src/manuals.ts'
+import { developerTopics, manualForItem, manualHref, manuals, groups, startTopics } from '../src/manuals.ts'
 
 const root = fileURLToPath(new URL('../../', import.meta.url))
 const locales = ['en', 'zh', 'ja']
@@ -60,4 +60,14 @@ test('match every helper in the export and jump to planning or setup when releva
     if (item.kind === 'catalog') assert.equal(manualForItem(item), undefined)
   }
   assert.equal(manualForItem({kind: 'tool', id: '../../bad'}), undefined)
+})
+
+test('all reviewed articles have an in-app home and the developer footer stays focused', () => {
+  const developer = developerTopics.map(m => m.id)
+  assert.deepEqual(developer, ['cli', 'contribute', 'architecture', 'adapters', 'languages', 'implementation', 'web'])
+  const steps = new Set(Object.values(startTopics).flat())
+  assert.deepEqual(steps, new Set(['first-animation', 'project-starter', 'series-project', 'series-format']))
+  const details = book.items.map(manualForItem).filter(Boolean)
+  assert.ok(developer.every(id => !details.includes(id) && !steps.has(id)))
+  assert.deepEqual(new Set([...steps, ...details, ...developer]), new Set(manuals.map(m => m.id)))
 })

@@ -98,6 +98,8 @@ python3 -B scripts/check_languages.py --json
 
 静态产物包含 `.nojekyll`、使用相对路径的资源、许可声明、引用的缩略图和载有导出数据的普通脚本。可断网打开 `docs/index.html`。GitHub Pages 可从项目子路径提供同一目录。请验证 `#/item/ffprobe?lang=ja` 等直达链接和页脚的 JSON 导出。
 
-网站用复核过的 Markdown 文件生成 20 篇手册。可从 `docs/` 下的 `manuals/zh.html#production` 开始阅读。切换语言时用固定编号定位到同一篇。构建会先校验语言复核记录，再把同一个复核摘要写入各语言手册。
+首页（`?lang=zh` 或 `#/home?lang=zh`）与旧链接 `#start/zh` 打开同一屏，显示 15 秒无声演示和可复制给 Codex 的指令。演示由浏览器在本地绘制。首页两个示例采用相同的弹窗布局，都能播放示例、查看和复制对应的 Codex 指令。「雪山小车」与「浏览工具库 → 制作方案 → 3D 小车示例」（`#/browse?kind=recipe&lang=zh`）共用包含英文配音、行车声和配乐的 4 秒 3D 短片、MP4 下载和照原片制作的指令。「屋顶纸飞机」保留独立播放页，5 秒 2D 动画和配乐内嵌在同一个离线文件 `paper-plane.html` 中。两个示例都在点击播放后才出声。工程向导保留原来的分步链接。
+
+构建时从已复核的 Markdown 内嵌 20 篇离线文档。「浏览工具库 → 制作方案 → 使用 Codex 创建我的动画」（`#start/zh/ready`）的四步向导中有 4 篇，工具说明有 8 篇，制片指南附 1 篇两镜练习，首页和工具库页脚的「开发者文档」收录 7 篇。为兼容旧链接，构建仍生成 `docs/manuals/{en,zh,ja}.html#<id>` 对应的静态页。三语页面使用固定的文档编号和同一份语言复核摘要。
 
 随网站打包的唯一工具须同时满足 `id` 为 `video-review`、`kind` 为 `tool`、`entry` 为 `tools/video-review/index.html`，且文件不超过 512 KiB。其他源码入口保留在构建目录外。发布前验证三语界面、窄屏布局、独立样例和既有使用方的集成。安装、上传、仓库操作和部署均须分别获得授权。

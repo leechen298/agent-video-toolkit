@@ -46,7 +46,7 @@ test('search Japanese, English and Chinese together and preserve original source
   const source = {version: 1, categories: [{id: 'animation', title}], items: [subject]}
   const before = JSON.stringify(source)
   const index = makeIndex(source)
-  const hits = q => selectRows(index, { ...filters, q }, new Set())
+  const hits = q => selectRows(index, { ...filters, q })
   assert.equal(hits('ﾏｯﾄ 形状 matte 背景').length, 1)
   assert.equal(hits('プラグイン').length, 1)
   assert.equal(hits('ﾏｯﾄ unrelated').length, 0)

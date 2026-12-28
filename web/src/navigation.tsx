@@ -1,56 +1,41 @@
 import { useState } from 'react'
-import type { MouseEventHandler, Ref } from 'react'
-import GithubOutlined from '@ant-design/icons/es/icons/GithubOutlined'
+import type { Ref } from 'react'
 import Select from 'antd/es/select'
 import {
-  ArrowRight, ArrowUpRight, Bookmark, BookOpen, ChevronDown, ChevronLeft, ChevronRight, FolderTree,
+  ArrowRight, ArrowUpRight, BookOpen, ChevronDown, ChevronLeft, ChevronRight,
   Grid2X2, LayoutGrid, ListFilter, Menu, Rows3, Search, SlidersHorizontal, X,
 } from 'lucide-react'
-import { collection, findings, platformLabel, pricing, proof, typeLabel } from './labels.ts'
-import { costs, counts, evidence, filters, kinds, repoURL, selectRows, suggestions, verdicts } from './library.ts'
+import { collection, findings, platformLabel, pricing, proof, startLabel, typeLabel } from './labels.ts'
+import { costs, counts, evidence, filters, kinds, selectRows, suggestions, verdicts } from './library.ts'
 import type { Filters } from './library.ts'
-import { manualHref } from './manuals.ts'
 import { homeHref } from './firstFilm.ts'
 import { startHref, startTitle } from './start.ts'
 import { kindIcons, LanguagePicker, ResourceLink, stageIcons, useShelf } from './ui.tsx'
 
 export function Header({ openMenu }: { openMenu: () => void }) {
-  const { go, route, lang, saved, t } = useShelf()
+  const { lang, t, visitStart } = useShelf()
   return <header className="topbar">
     <div className="limit bar-content">
       <button className="menu icon-button" onClick={openMenu} aria-label={t('Open navigation', '展开导航', 'ナビゲーションを開く')}><Menu size={21} /></button>
-      <a className="brand" href={homeHref(lang)}>
+      <a className="brand" aria-label="Agent Video Toolkit" href={homeHref(lang)} onClick={visitStart}>
         <img src="./assets/mark.svg" width="36" height="36" alt=""/>
         <span>Agent Video Toolkit</span>
       </a>
       <nav className="top-actions">
-        <a className="manual-link" href={manualHref(lang)}>
-          <BookOpen size={17} aria-hidden/>{t('Docs', '手册', 'ガイド')}
+        <a id="start-link" href={homeHref(lang)} onClick={visitStart}>
+          {startLabel[lang]} <ArrowRight size={15} aria-hidden/>
         </a>
-        <button className="saved" onClick={() => go({ ...filters, saved: !route.saved })} aria-pressed={route.saved}
-          title={t('Bookmarks and comparisons', '打开收藏和对比', 'ブックマークと比較を開く')}
-          aria-label={t('Bookmarks', '我的收藏', 'ブックマーク') + ' ' + saved.size}>
-          <Bookmark size={17} fill={route.saved ? 'currentColor' : 'none'} />
-          <span>{t('Bookmarks', '我的收藏', 'ブックマーク')}</span><b>{saved.size}</b>
-        </button>
-        <i className="divider" />
         <LanguagePicker />
-        <a className="github" href={repoURL} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-          <GithubOutlined /><span>GitHub</span><ArrowUpRight size={14} />
-        </a>
       </nav>
     </div>
   </header>
 }
 
 export function LeftNav({ done }: { done?: () => void }) {
-  const { index, route, lang, go, saved, t } = useShelf()
-  const kindCounts = counts(selectRows(index, { ...route, kind: '' }, saved))
-  const stageCounts = counts(selectRows(index, { ...route, category: '' }, saved))
+  const { index, route, lang, go, t } = useShelf()
+  const kindCounts = counts(selectRows(index, { ...route, kind: '' }))
+  const stageCounts = counts(selectRows(index, { ...route, category: '' }))
   return <nav className="navigation" aria-label={t('Browse by section', '分类浏览', '分類から探す')}>
-    {done && <a className="manual-link" href={manualHref(lang)}>
-      <BookOpen size={18} aria-hidden/>{t('Docs', '手册', 'ガイド')}<ChevronRight size={16} aria-hidden/>
-    </a>}
     <div className="group-label">{t('Collections', '内容分类', 'コンテンツ')}</div>
     {(['', ...kinds] as const).map(kind => {
       const Icon = kind ? kindIcons[kind] : LayoutGrid
@@ -101,6 +86,15 @@ function Viewport() {
   </div>
 }
 
+function ProjectGuideLink() {
+  const { lang, t, visitStart } = useShelf()
+  return <a className="guide-start project-guide-link" href={startHref(lang, 'ready')} onClick={visitStart}>
+    <span><BookOpen size={17}/>{t('Project guide', '工程指南', '制作の手引き')}</span>
+    <strong>{startTitle(lang)} <ChevronRight size={17}/></strong>
+    <p>{t('Templates, folders and a 5-second preview', '工程模板、目录说明和 5 秒纸飞机预演', 'テンプレート、フォルダー構成、紙飛行機の5秒の試写')}</p>
+  </a>
+}
+
 function GuideStart() {
   const { index, t, lang } = useShelf()
   const first = index.guides[0]
@@ -112,23 +106,22 @@ function GuideStart() {
   </ResourceLink>
 }
 
-export function Hero({ inputRef, visitStart }: { inputRef: Ref<HTMLInputElement>; visitStart: MouseEventHandler<HTMLAnchorElement> }) {
-  const { route, index, lang, saved, go, t } = useShelf()
-  const { q, saved: bookmarks, kind } = route
+export function Hero({ inputRef }: { inputRef: Ref<HTMLInputElement> }) {
+  const { route, index, lang, go, t } = useShelf()
+  const { q, kind } = route
   const choices = [
     'Blender', 'FFmpeg', 'glTF', t('Rendering', '渲染', 'レンダリング'), t('Ocean', '海水', '海面'), t('Materials', '材质', '素材'),
     'GLB', t('Check', '检查', '検査'), t('Audio', '音频', '音声'), t('Editing', '剪辑', '編集'),
   ]
-  const options = suggestions(index, route, saved, choices)
-  return <><section className={bookmarks ? 'hero saved-hero' : 'hero'}>
+  const options = suggestions(index, route, choices)
+  return <section className="hero">
     <div className="hero-content">
-      <h1>{bookmarks ? t('Bookmarks', '我的收藏', 'ブックマーク') : kind ? collection[kind][lang] : t('Video production toolkit', '视频制作工具库', '映像制作ツール集')}</h1>
+      <h1>{kind ? collection[kind][lang] : t('Video production toolkit', '视频制作工具库', '映像制作ツール集')}</h1>
       <div className="searchbox" role="search">
         <Search size={20} />
         <input ref={inputRef} value={q} maxLength={200} autoCapitalize="off" autoComplete="off" spellCheck="false"
           aria-label={t('Search entries', '搜索条目', '項目を検索')}
-          placeholder={bookmarks ? t('Search your bookmarks', '在收藏中搜索', 'ブックマーク内を検索') :
-            kind ? t('Search ' + collection[kind].en.toLowerCase(), '在' + collection[kind].zh + '中搜索', collection[kind].ja + 'を検索') :
+          placeholder={kind ? t('Search ' + collection[kind].en.toLowerCase(), '在' + collection[kind].zh + '中搜索', collection[kind].ja + 'を検索') :
               t('Search tools, recipes or tests…', '搜索工具、模型、制作方案或实测…', 'ツール、素材、検証結果を検索…')}
           onKeyDown={e => {
             if (e.nativeEvent.isComposing) return
@@ -147,22 +140,8 @@ export function Hero({ inputRef, visitStart }: { inputRef: Ref<HTMLInputElement>
           : <span>{t('Try combining multiple keywords', '可用多个关键词组合搜索', '複数のキーワードで検索できます')}</span>}
       </div>
     </div>
-    {!bookmarks && (kind === 'guide' ? <GuideStart /> : <Viewport />)}
+    {kind === 'guide' ? <GuideStart /> : kind === 'recipe' ? <ProjectGuideLink/> : <Viewport />}
   </section>
-  {!bookmarks && !kind && !route.category && <section className="start-intro">
-    <p>{t(
-      'Creators and AI agents can find video tools, assets, recipes and test results here. Pick a template and work with Codex in your own folder outside the library.',
-      '这里为创作者和 AI 助手整理了视频工具、素材、制作方法和实测结果。选好模板后，和 Codex 在工具库外的个人文件夹里创作。',
-      '映像制作者と AI エージェントのためのツール、素材、制作手順、検証結果を探せます。テンプレートを選び、ライブラリの外にある自分のフォルダーで Codex と制作を始めましょう。')}</p>
-    <div>
-      <a className="start-primary" id="start-link" href={startHref(lang)} onClick={visitStart}>
-        {startTitle(lang)} <ArrowRight size={17} aria-hidden/>
-      </a>
-      <a className="start-quiet-link" href={startHref(lang, 'folders')} onClick={visitStart}>
-        <FolderTree size={16} aria-hidden/>{t('Template folders', '模板目录', 'フォルダー構成')}
-      </a>
-    </div>
-  </section>}</>
 }
 
 type Facet = 'type' | 'cost' | 'evidence' | 'platform' | 'verdict'
@@ -197,7 +176,6 @@ export function Toolbar({ count, onOpenFilters }: { count: number; onOpenFilters
   const { index, go, route, lang, t } = useShelf()
   const facets = useFacets()
   const chips: [keyof Filters, string][] = []
-  if (route.saved) chips.push(['saved', t('Bookmarks', '我的收藏', 'ブックマーク')])
   if (route.kind) chips.push(['kind', collection[route.kind][lang]])
   if (route.category) chips.push(['category', index.categories.get(route.category)?.[lang] || route.category])
   for (const field of facets) {
