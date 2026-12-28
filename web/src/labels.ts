@@ -158,6 +158,9 @@ export function linkLabel(label: string, lang: Locale) {
 // Translate the short scope notes while leaving license codes verbatim.
 // Unrecognized qualifications remain visible as written by the contributor.
 const qualifications: Names = {
+  'Public Domain': { zh: '公有领域', ja: 'パブリックドメイン' },
+  'Apache-2.0 (tool). Check Blender and asset terms separately.': { zh: '工具为 Apache-2.0。Blender 与素材条款需另行核对。', ja: 'ツールは Apache-2.0。Blender と素材の規約は個別に確認。' },
+  'Apache-2.0 (tool). Review FFmpeg separately.': { zh: '工具为 Apache-2.0。FFmpeg 许可需另行核对。', ja: 'ツールは Apache-2.0。FFmpeg のライセンスは個別に確認。' },
   'ActionVFX license': { zh: 'ActionVFX 许可', ja: 'ActionVFX ライセンス' },
   'Check source': { zh: '请查阅原始条款', ja: '配布元の規約を確認' },
   'Check source by edition': { zh: '按版本查阅原始条款', ja: 'エディション別に配布元で確認' },

@@ -1259,6 +1259,18 @@
           "zh": "单独量一株从根到梢的高度。放到预计最远位置，逆光横移，观察针叶是否结成黑团或闪成亮点。",
           "ja": "木を 1 本選び、根元から梢までの高さを測る。予定している最遠の距離で逆光を受けながらカメラを移動し、針葉が黒い塊や光の粒に見えないか確かめる。"
         }
+      },
+      {
+        "heading": {
+          "en": "Shot distance and format check",
+          "zh": "试拍景别与格式检查",
+          "ja": "画角別の試写と形式検査"
+        },
+        "body": {
+          "en": "The sampled file failed validation with 3 errors and 12 warnings, including errors for three texture slots that require the missing TEXCOORD_0 on /meshes/2/primitives/3. Repair the UVs on a copy and validate it again before any camera test, then check distant crowns and midrange branches and replace the asset for close shots if the needles still show flat patches.",
+          "zh": "抽检版本未通过格式检查，记录 3 个错误、12 条警告，三个纹理槽都需要 /meshes/2/primitives/3 缺失的 TEXCOORD_0。各景别试拍前先在副本上修复 UV 并重新验证，再看远景树冠和中景枝条，近景若针叶仍成片失去纹理就换用其他资产。",
+          "ja": "検査した版はエラー 3 件、警告 12 件で形式検査に不合格となり、3 つのテクスチャスロットが必要とする TEXCOORD_0 が /meshes/2/primitives/3 にない。試写の前にコピー上で UV を修復して再検査し、遠景で樹冠、中景で枝を見て、近景で針葉の模様が部分的に抜ける場合は別の素材に替える。"
+        }
       }
     ],
     "license": "CC0 1.0",
@@ -1408,6 +1420,18 @@
           "en": "Distribute clumps across a break in slope and inspect roots from the side. Check an overhead frame for repeated rows of identical headings.",
           "zh": "把草簇沿坡折处排开，侧看根部是否离地。用俯视图排查成排重复的方向。",
           "ja": "斜面の傾きが変わるところに株を散らし、横から根元を見る。真上からも確認し、同じ向きの株が列になっていないか調べる。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Shot distance and format check",
+          "zh": "试拍景别与格式检查",
+          "ja": "画角別の試写と形式検査"
+        },
+        "body": {
+          "en": "The glTF sample passed format checks with 0 errors and 5 warnings, but appearance and motion remain unverified. Compare patches at long range and blade clusters at medium range, replacing blades that vanish edge-on with curved strips only in the close foreground.",
+          "zh": "glTF 样本通过格式检查，0 个错误、5 条警告，外观和运动仍待试拍。远景看草地斑块，中景看草束，近景若叶片一转到侧面就消失，只将镜头前的叶片换成带弧度的条带。",
+          "ja": "glTF サンプルはエラー 0 件、警告 5 件で形式検査に合格し、外観と動きは未確認。遠景で草地の斑、中景で草の束を見て、近景で真横から葉が消える場合は手前の葉だけを曲面の帯に置き換える。"
         }
       }
     ],
@@ -1934,6 +1958,18 @@
           "en": "Assemble two storeys and one corner. Look for coplanar flicker in side light and inspect the view through the widest doorway for a missing interior.",
           "zh": "组装两层和一个转角，侧光下检查重面闪烁。通过最宽门洞确认后方有墙体或内部遮挡。",
           "ja": "2 階分と角を 1 か所組む。側光で重なった面のちらつきを探し、最も幅の広い開口部から空っぽの内部が見えないか確かめる。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Shot distance and format check",
+          "zh": "试拍景别与格式检查",
+          "ja": "画角別の試写と形式検査"
+        },
+        "body": {
+          "en": "The glTF sample passed format checks with 0 errors and 263 warnings, but appearance and motion remain unverified. Check the roofline from afar and panel joins at medium range, then align texture scale and UV orientation on adjacent modules if the grain changes direction across a close-up seam.",
+          "zh": "glTF 样本通过格式检查，0 个错误、263 条警告，外观和运动仍待试拍。远景看屋顶线，中景看墙板拼接，近景若接缝两边的纹理突然转向，统一相邻模块的贴图尺度和 UV 朝向。",
+          "ja": "glTF サンプルはエラー 0 件、警告 263 件で形式検査に合格し、外観と動きは未確認。遠景で屋根の線、中景で壁パネルの継ぎ目を見て、近景で継ぎ目を境に模様の向きが変わる場合は隣り合う部材のテクスチャの縮尺と UV の向きをそろえる。"
         }
       }
     ],
@@ -2535,6 +2571,18 @@
           "en": "Set one sapling before a mature pine and compare trunk width and branching. Check that branch tips remain distinct in a distant playback.",
           "zh": "把一株放在成年松树前，比较树干粗细与分枝密度。远景回放时核对枝端不会熔成一团。",
           "ja": "松の成木の前に 1 本立て、幹の太さと枝分かれを比べる。遠景で再生し、枝先が重なってつぶれずに見えるか確かめる。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Shot distance and format check",
+          "zh": "试拍景别与格式检查",
+          "ja": "画角別の試写と形式検査"
+        },
+        "body": {
+          "en": "The glTF sample passed format checks with 0 errors and 6 warnings, but appearance and motion remain unverified. Test groups against the skyline from afar and branch tiers at medium distance, then anchor the roots and increase deformation weights toward the tips if a close wind test bends the trunk at its base.",
+          "zh": "glTF 样本通过格式检查，0 个错误、6 条警告，外观和运动仍待试拍。远景看树群与天际线的关系，中景看分枝层次，近景试风时若树干从根部折弯，固定根部并向枝梢逐渐增加形变权重。",
+          "ja": "glTF サンプルはエラー 0 件、警告 6 件で形式検査に合格し、外観と動きは未確認。遠景で空を背景にした群生、中景で枝の段を見て、近景の風テストで幹が根元から折れ曲がる場合は根元を固定し、枝先ほど変形のウェイトを高くする。"
         }
       }
     ],
@@ -3506,6 +3554,18 @@
           "zh": "沿路肩摆三簇，移动到车窗高度，确认枝叶遮挡有间断且底部贴地。",
           "ja": "路肩に 3 株置き、車窓の高さから見る。葉の隙間から奥が見えるか、根元が地面に付いているか確認する。"
         }
+      },
+      {
+        "heading": {
+          "en": "Shot distance and format check",
+          "zh": "试拍景别与格式检查",
+          "ja": "画角別の試写と形式検査"
+        },
+        "body": {
+          "en": "The glTF sample passed format checks with 0 errors and 1 warning, but appearance and motion remain unverified. Check the hedge outline at long range and gaps between branches at medium range, then inspect the opacity mask and pad leaf colors beyond the cutout if pale edges appear in close-up.",
+          "zh": "glTF 样本通过格式检查，0 个错误、1 条警告，外观和运动仍待试拍。远景看灌木带轮廓，中景看枝间空隙，近景若叶缘出现白边，检查透明遮罩并将叶片颜色向遮罩外扩展。",
+          "ja": "glTF サンプルはエラー 0 件、警告 1 件で形式検査に合格し、外観と動きは未確認。遠景で植え込みの輪郭、中景で枝の隙間を見て、近景で葉に白い縁が出たら不透明度マスクを確認し、葉の色を切り抜きの外側まで延ばす。"
+        }
       }
     ],
     "license": "CC0 1.0",
@@ -3803,6 +3863,18 @@
           "en": "Track past a backlit window and inspect flicker between branches. Try a simplified version in the back row and compare crown silhouettes.",
           "zh": "放到窗前逆光平移，检查枝隙闪烁和遮挡变化。远排树先试简化版，比较树梢外轮廓。",
           "ja": "逆光の窓の前をカメラで通り過ぎ、枝の隙間のちらつきを確認する。奥の列には簡略版を試し、樹冠の輪郭を比べる。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Shot distance and format check",
+          "zh": "试拍景别与格式检查",
+          "ja": "画角別の試写と形式検査"
+        },
+        "body": {
+          "en": "The glTF sample passed format checks with 0 errors and 3 warnings, but appearance and motion remain unverified. Check the rhythm of distant crowns and the trunk against a wall at medium distance, then break up repeated bark bands on the camera-facing UVs if they become obvious in close-up.",
+          "zh": "glTF 样本通过格式检查，0 个错误、3 条警告，外观和运动仍待试拍。远景看树冠疏密，中景对着墙面看树干，近景若树皮出现等距重复的横纹，调整朝向相机一侧的 UV 排布。",
+          "ja": "glTF サンプルはエラー 0 件、警告 3 件で形式検査に合格し、外観と動きは未確認。遠景で樹冠の間隔、中景で壁を背景にした幹を見て、近景で樹皮の横縞が等間隔に繰り返す場合はカメラ側の UV 配置を調整する。"
         }
       }
     ],
@@ -4173,6 +4245,18 @@
           "zh": "用独立货柜比对箱列间距。若要做货物滑动，先在副本中检查货柜能否逐个分离。",
           "ja": "独立したコンテナを基準に積み荷の間隔を比べる。積み荷が滑る動きを付ける前に、コピー上でコンテナを個別に切り離せるか確かめる。"
         }
+      },
+      {
+        "heading": {
+          "en": "Shot distance and format check",
+          "zh": "试拍景别与格式检查",
+          "ja": "画角別の試写と形式検査"
+        },
+        "body": {
+          "en": "The glTF sample passed format checks with 0 errors and 1 warning, but appearance and motion remain unverified. Read the stacks as blocks in a wide shot and check their gaps in a medium shot, adding recessed seams to the nearest row for close shots if side light makes it look like one flat wall.",
+          "zh": "glTF 样本通过格式检查，0 个错误、1 条警告，外观和运动仍待试拍。远景看箱组体块，中景看箱间缝隙，近景若侧光下整排像一面平墙，给最近一排补出凹入的接缝。",
+          "ja": "glTF サンプルはエラー 0 件、警告 1 件で形式検査に合格し、外観と動きは未確認。遠景で積み荷のまとまり、中景でコンテナ間の隙間を見て、近景で横から光を当てても一枚の壁に見える場合は手前の列に溝を作る。"
+        }
       }
     ],
     "license": "CC0 1.0",
@@ -4318,6 +4402,18 @@
           "en": "Check forward orientation along the nose-to-exhaust line. Bank in both directions to catch wings disappearing from bad normals.",
           "zh": "用机鼻和尾喷口连线检查俯仰轴向。做一次左右倾斜试镜，确认机翼不因法线问题消失。",
           "ja": "機首と排気口を結ぶ線を基準に前方の向きを確認する。左右に機体を傾け、法線の不具合で翼が消えないかを見る。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Shot distance and format check",
+          "zh": "试拍景别与格式检查",
+          "ja": "画角別の試写と形式検査"
+        },
+        "body": {
+          "en": "The glTF sample passed format checks with 0 errors and 1 warning, but appearance and motion remain unverified. Check the gap between the fins in a wide shot and the canopy in a medium shot, then test a close pass only after separating glass from paint if a single highlight sweeps across both.",
+          "zh": "glTF 样本通过格式检查，0 个错误、1 条警告，外观和运动仍待试拍。远景看双尾翼间的空隙，中景看座舱盖，若同一片高光从玻璃扫到机身漆面，先分开两种材质再试近景掠过。",
+          "ja": "glTF サンプルはエラー 0 件、警告 1 件で形式検査に合格し、外観と動きは未確認。遠景で双尾翼の隙間、中景でキャノピーを見て、ガラスから機体の塗装まで一筋の反射が走る場合は両者の材質を分けてから機体が間近を通るカットを試す。"
         }
       }
     ],
@@ -4536,6 +4632,18 @@
           "zh": "按原页 326 米船长核单位。沿甲板低角度平移，检查标线闪烁和舰岛方向。",
           "ja": "読み込んだ全長を配布元記載の 326 m と照合する。甲板上を低く移動し、標示のちらつきと艦橋の向きを確認する。"
         }
+      },
+      {
+        "heading": {
+          "en": "Shot distance and format check",
+          "zh": "试拍景别与格式检查",
+          "ja": "画角別の試写と形式検査"
+        },
+        "body": {
+          "en": "The glTF sample passed format checks with 0 errors and 0 warnings, but appearance and motion remain unverified. Check deck width from afar and the overhang in a medium shot, then add underside thickness on a close-up copy if the deck turns into a paper edge when seen from below.",
+          "zh": "glTF 样本通过格式检查，0 个错误、0 条警告，外观和运动仍待试拍。远景看甲板宽度，中景看舷侧外挑部分，近景仰拍若甲板薄得像纸，给特写副本的底面补出厚度。",
+          "ja": "glTF サンプルはエラー 0 件、警告 0 件で形式検査に合格し、外観と動きは未確認。遠景で甲板の幅、中景で舷側の張り出しを見て、近景で見上げたときに甲板が紙のように薄ければ寄り用のコピーで下面に厚みをつける。"
+        }
       }
     ],
     "license": "CC BY 4.0",
@@ -4607,6 +4715,18 @@
           "zh": "按原页 154 米船长校准后与同场舰艇并排，检查舰桥比例和水线高度。",
           "ja": "記載の全長 154 m に合わせて縮尺を調整する。別の艦船と並べ、艦橋の大きさと喫水線の高さを比べる。"
         }
+      },
+      {
+        "heading": {
+          "en": "Shot distance and format check",
+          "zh": "试拍景别与格式检查",
+          "ja": "画角別の試写と形式検査"
+        },
+        "body": {
+          "en": "The glTF sample passed format checks with 0 errors and 0 warnings, but appearance and motion remain unverified. Check mast spacing in a wide shot and deck rails in a medium shot, merging rails that shimmer into a simpler strip for that distance and restoring individual posts for close shots.",
+          "zh": "glTF 样本通过格式检查，0 个错误、0 条警告，外观和运动仍待试拍。远景看桅杆间距，中景看甲板栏杆，若栏杆闪成一串亮点，给这一景别换用简化条带，近景再恢复独立立柱。",
+          "ja": "glTF サンプルはエラー 0 件、警告 0 件で形式検査に合格し、外観と動きは未確認。遠景でマストの間隔、中景で甲板の手すりを見て、手すりが点滅する場合はその距離用に帯状にまとめ、近景では支柱を個別に戻す。"
+        }
       }
     ],
     "license": "CC BY 4.0",
@@ -4677,6 +4797,18 @@
           "en": "Compare scale with the listed 136 m length. Watch for deckhouse edges lost to excessive smoothing in a slow turn.",
           "zh": "按原页 136 米船长核对大小。缓慢转向时检查舰桥棱线是否因过度平滑消失。",
           "ja": "記載の全長 136 m を基準に縮尺を確認する。ゆっくり旋回させ、過度のスムージングで甲板室の稜線が消えていないか確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Shot distance and format check",
+          "zh": "试拍景别与格式检查",
+          "ja": "画角別の試写と形式検査"
+        },
+        "body": {
+          "en": "The glTF sample passed format checks with 0 errors and 0 warnings, but appearance and motion remain unverified. Test the bow outline at long range and the transition from hull to deckhouse at medium range, then try narrow bevels on a close-up copy if highlights jump between flat faces.",
+          "zh": "glTF 样本通过格式检查，0 个错误、0 条警告，外观和运动仍待试拍。远景看舰艏轮廓，中景看船壳到甲板室的过渡，近景若高光在平面之间跳变，试给特写副本的转折边加窄倒角。",
+          "ja": "glTF サンプルはエラー 0 件、警告 0 件で形式検査に合格し、外観と動きは未確認。遠景で艦首の輪郭、中景で船体と甲板室のつながりを見て、近景でハイライトが面から面へ飛ぶ場合は寄り用のコピーで稜線に小さな面取りを試す。"
         }
       }
     ],

@@ -22,7 +22,7 @@ test('the first-shot example works offline and stays out of blank projects', () 
     assert.ok(sample.includes(text))
   }
   assert.ok(!starterPage(repo).includes('paper-plane.html'))
-  assert.ok(!fs.existsSync(path.join(repo, 'templates/series-project/first-look.html')))
+  assert.ok(!fs.existsSync(path.join(repo, 'templates/video-project/first-look.html')))
 })
 
 test('the paper plane score is a single inline MP3 with a valid frame header', () => {
@@ -46,7 +46,7 @@ test('the paper plane score is a single inline MP3 with a valid frame header', (
 test('the self-contained guide matches all three reviewed sources and opens without JavaScript', () => {
   verifyStarterPage(repo)
   const html = starterPage(repo)
-  assert.equal(html,read('templates/series-project/START-HERE.html'))
+  assert.equal(html,read('templates/video-project/START-HERE.html'))
   assert.doesNotMatch(html,/<(?:script|link|iframe|form|input|video|img|object|embed)\b|@import|url\(|file:\/\/|\/Users\//i)
   assert.equal((html.match(/<article id=/g) || []).length, 3)
   for (const l of ['en','zh','ja']) {
@@ -66,7 +66,7 @@ test('a reader can reach the correct preview from the README, wizard or ZIP', ()
     const intro = read('README'+suffix+'.md')
     const guide = read(first.source[l])
     assert.ok(intro.includes(first.source[l]))
-    assert.ok(intro.includes('docs/downloads/series-project.zip'))
+    assert.ok(intro.includes('docs/downloads/video-project.zip'))
     for (const text of [intro,guide]) {
       assert.ok(text.includes(startTitle(l)))
       assert.ok(text.includes(clip))

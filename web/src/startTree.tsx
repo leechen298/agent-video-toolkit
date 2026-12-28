@@ -72,17 +72,17 @@ export function TemplateTree({ download }: { download: ReactNode }) {
 
   return <section className="start-panel">
     <div className="start-heading">
-      <h2>{t('Inside the blank series project', '多集空白工程里有什么？', '空のシリーズプロジェクトの中身')}</h2>
+      <h2>{t('Inside the blank project', '空白工程里有什么？', '空のプロジェクトの中身')}</h2>
       {download}
     </div>
     <p>{t(
-      'Explore the actual files in series-project.zip. Choose a folder to see what belongs there. Empty folders are shown without their .gitkeep placeholders.',
-      '这里展示 series-project.zip 里的实际文件。点文件夹可以查看用途。空目录保留，隐藏了占位用的 .gitkeep。',
-      'series-project.zip に入っている実際のファイルです。フォルダーを選ぶと使い方が表示されます。空のフォルダーも表示し、.gitkeep は省いています。')}</p>
+      'Explore the actual files in video-project.zip. Choose a folder to see what belongs there. Empty folders are shown without their .gitkeep placeholders.',
+      '这里展示 video-project.zip 里的实际文件。点文件夹可以查看用途。空目录保留，隐藏了占位用的 .gitkeep。',
+      'video-project.zip に入っている実際のファイルです。フォルダーを選ぶと使い方が表示されます。空のフォルダーも表示し、.gitkeep は省いています。')}</p>
     <div className="start-explorer">
       <div className="start-folders" ref={tree}>
         <div className="start-folder-head">
-          <strong>series-project/</strong>
+          <strong>video-project/</strong>
           <button type="button" onClick={() => {
             setExpanded(new Set(spine))
             select(shotPath)
@@ -96,15 +96,15 @@ export function TemplateTree({ download }: { download: ReactNode }) {
           <p>{folderNote(lang, selection)}</p>
         </div>
         <div className="start-retain">
-          <h3>{t('What you add later', '以后会补入哪些内容', '制作中に加えるもの')}</h3>
+          <h3>{t('Adapt the folders to your story', '按创作需要整理文件', '作品に合わせて整理する')}</h3>
           <p>{t(
-            'The ZIP starts with one planned shot. Save your method and settings under Processing/v001/Build/. After approval keep the effective method, locked asset and tool lists, review record and output together in Finished/.',
-            'ZIP 里有一个待制作的镜头。做法和参数写在 Processing/v001/Build/。定稿时，把生效的方法、素材和工具锁定清单、验收记录与镜头成片一起放到 Finished/。',
-            'ZIP には計画段階のカットが一つあります。手順と設定は Processing/v001/Build/ に記録します。確定時は採用した手順、素材とツールの固定リスト、承認記録、出力を Finished/ に残します。')}</p>
+            'The template starts with one episode and one shot. Tell Codex what happens next. It can add shots and episodes, adjust the folders or keep an existing structure.',
+            '模板从一集一镜开始。告诉 Codex 后续剧情，它可以按需加镜头、加集，调整目录，也可以沿用已有工程的结构。',
+            'テンプレートは第 1 話の最初の 1 カットから始まります。物語の続きを伝えれば、Codex がカットや話を追加し、既存の構成を活かしながらフォルダーを調整できます。')}</p>
           <p>{t(
-            'Keep originals in Materials/. Assemble the episode in Editing/ and export it to Delivery/. Back up your sources and test a rebuild before considering cleanup.',
-            '原件保存在 Materials/。整集在 Editing/ 剪辑，导出到 Delivery/。考虑清理前先备份原件并验证重建。',
-            '原本は Materials/ に保管し、話全体を Editing/ で編集して Delivery/ に出力します。整理の前にバックアップを取り、再構築を試します。')}</p>
+            'For example, Codex can keep originals in Materials/, drafts in Processing/ and exports in Delivery/. Keep a separate backup before cleanup.',
+            '例如，Codex 可以把原件放在 Materials/、草稿放在 Processing/、成片放在 Delivery/。清理前请另做备份。',
+            '例えば Codex は原本を Materials/、作業中の版を Processing/、完成映像を Delivery/ に整理できます。削除の前に別途バックアップを取ってください。')}</p>
         </div>
       </aside>
     </div>

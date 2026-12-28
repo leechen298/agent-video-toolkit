@@ -1,18 +1,26 @@
 {
-  "title": "风筝 / Paper Kite",
-  "example": true,
+  "title": "",
+  "example": false,
   "units": [
     {
-      "id": "open",
-      "path": "Make/SEQ01/open"
+      "id": "S01",
+      "path": "Make/S01",
+      "kind": "season"
     },
     {
-      "id": "lift",
-      "path": "Make/SEQ01/open/Shots/lift"
+      "id": "S01_EP001",
+      "path": "Make/S01/EP001",
+      "kind": "episode"
     },
     {
-      "id": "drift",
-      "path": "Make/SEQ01/open/Shots/drift"
+      "id": "S01_EP001_SQ010",
+      "path": "Make/S01/EP001/Sequences/SQ010",
+      "kind": "sequence"
+    },
+    {
+      "id": "S01_EP001_SQ010_SH0010",
+      "path": "Make/S01/EP001/Sequences/SQ010/Shots/SH0010",
+      "kind": "shot"
     }
   ]
 }

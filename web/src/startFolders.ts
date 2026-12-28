@@ -13,9 +13,7 @@ export function makeFolders(files: string[]) {
   const roots: FolderNode[] = []
   const rank = (node: FolderNode) => {
     const pos = order.indexOf(node.name)
-    if (node.path.startsWith('Make/')) {
-      if (node.name === 'AGENTS.md' || node.name === 'Studio') return order.length
-    }
+    if (node.path.startsWith('Make/') && node.name === 'Studio') return order.length
     return pos >= 0 ? pos : order.length + (node.directory ? 0 : 1)
   }
   for (const file of files) {
@@ -51,9 +49,9 @@ export function folderNote(lang: Locale, path: string): string {
   const name = path.split('/').at(-1)
   switch (name) {
     case 'AGENTS.md': return t(
-      'Codex starts here. Rules apply down the folder tree. An empty file adds no extra instructions.',
-      'Codex 开工先读这里。上层规则向下沿用，空文件表示本级没有补充要求。',
-      'Codex が最初に読む指示です。上位の指示を引き継ぎ、空なら追加の指示はありません。')
+      'One note at the project root for Codex. You direct the story. Codex handles the technical work and organizes files as needed.',
+      '工程根目录给 Codex 的一份简短说明。你负责创意，Codex 处理技术工作，按需整理文件。',
+      'プロジェクトのルートにある Codex 向けのメモです。物語はあなたが決め、技術面とファイル整理は Codex が引き受けます。')
     case 'Design': return t('Plan the story, characters, locations, visual style and format here.', '在这里规划故事、角色、场景、美术风格和画幅。', '物語、登場人物、舞台、美術の方針、画面の仕様を決めます。')
     case 'Materials': return t(
       'Keep one versioned copy of each shared original here. Removing a shot’s reference never removes the original. Back up these files.',
@@ -63,9 +61,9 @@ export function folderNote(lang: Locale, path: string): string {
       ? t('The project register tracks the title, production units, assets, tools and decisions.', '项目登记处，记录片名、各级制作单元、素材、工具和决定。', '作品名、制作単位、素材、ツール、決定事項を登録します。')
       : t('Keep notes and status for this part of the production. Start here when you resume.', '保存本级说明和进度。下次续做时先看这里。', 'この制作単位のメモと進捗を残します。再開時はここから確認します。')
     case 'project.json': return t('Title and paths for all registered seasons, episodes, sequences and shots.', '项目片名以及已登记的季、集、段落、镜头路径。', '作品名と登録されたシーズン、話、シーケンス、カットの場所です。')
-    case 'status.json': return t('Record the current goal, stage and feedback. For shots also record draft and release versions.', '记录目标、阶段和反馈。镜头还要登记工作版和定稿版。', '目標、進行状況、指摘を記録し、カットには作業版と確定版も登録します。')
+    case 'status.json': return t('Codex can note progress, feedback and versions here.', 'Codex 可以在这里记录进度、反馈和版本。', 'Codex が進捗、フィードバック、版を記録できる場所です。')
     case 'assets.json': case 'tools.json': return path.startsWith('Studio/')
-      ? t('Register sources and versions for the project. Keep old versions needed by approved work.', '登记全项目使用的来源与版本，保留定稿依赖的旧版本。', 'プロジェクトで使う出所と版を登録し、確定版が参照する古い版も守ります。')
+      ? t('Codex can track sources and versions here to help reproduce approved work.', 'Codex 可以在这里记录来源与版本，方便重建定稿。', 'Codex が確定版を再現するための出所と版を記録できます。')
       : t('Pin exact inputs by ID, version, path and digest so this version can be rebuilt.', '用编号、版本、路径和摘要锁定本版输入，供以后重建。', '再現のため、入力を ID、版、パス、ハッシュで固定します。')
     case 'Make': case 'S01': return t('Season one contains its episodes. Keep the story arc and continuity across episodes in its Studio folder.', '第一季包含各集。跨集剧情和连续性写在季的 Studio 文件夹。', '第 1 シーズンに各話をまとめます。話をまたぐ筋書きとつながりはシーズンの Studio に残します。')
     case 'EP001': return t('Episode one has a script, storyboards, sequences, one edit and a delivery folder.', '第一集有剧本、分镜、剧情段落，也有本集的剪辑和交付目录。', '第 1 話の脚本、絵コンテ、シーケンスと、この話の編集・納品用フォルダーです。')
@@ -100,7 +98,7 @@ export function folderNote(lang: Locale, path: string): string {
     case 'manifest.json': case 'Output': return t('Record timing, size and the chosen output file in manifest.json before signing off.', '在 manifest.json 中记录帧数、帧率、尺寸和选定输出，再确认定稿。', '確定前にフレーム数、フレームレート、サイズ、選んだ出力を manifest.json に記録します。')
     case 'Logs': case 'Reports': case 'Experiments': return t('Keep test results, logs and review notes for this draft. Carry only approved decisions into the release.', '保留工作版的实验、日志和审阅记录。定稿时只带入已确认的结果。', '作業版の試験、ログ、レビューを保管し、確定版には承認済みの内容だけを移します。')
     case 'Archive': case 'holds.json': case 'Records': return t('Preserve retained inputs, receipts and recovery notes, including those for older releases.', '保护归档指定的输入、回执和恢复说明，包括旧版仍需的原件。', '旧版で必要なものも含め、保管指定の入力、受領記録、復元メモを守ります。')
-    case 'Tools': return t('Local project helpers. Choose and check the production software separately as needed.', '随工程提供的小工具。制作软件按需另选并核实。', '付属の補助ツールです。制作ソフトは必要に応じて別途選び、確認します。')
+    case 'Tools': return t('Codex can use these utilities as needed or choose other tools that fit the job.', 'Codex 可以按需使用随附的小工具，也可以选用其他更合适的工具。', 'Codex は必要に応じて付属のツールを使い、ほかに適したものがあれば選べます。')
     case 'check.py': return t('Checks project records. The report does not authorize deletion.', '检查工程登记。报告不代表准许删除。', '登録情報を確認します。結果は削除の許可を意味しません。')
     case 'stage_release.py': case 'verify_release.py': return t('Prepare or verify an isolated shot rehearsal. You still need to run the actual rebuild and check playback.', '准备或核对独立的镜头恢复演练。实际重建和播放验收仍需单独进行。', '独立したカットの復元テストを準備または検査します。実際の再構築と再生確認は別に行います。')
     case 'add_shot.py': return t('Create a new shot and any missing parent units in your copy.', '在个人副本中新建镜头和缺少的上层单元。', '自分のコピーにカットを追加し、不足する上位の制作単位も作成します。')
@@ -108,7 +106,7 @@ export function folderNote(lang: Locale, path: string): string {
     case 'LICENSE': return t('The terms for this template.', '模板的许可条款。', 'テンプレートのライセンスです。')
     case '.gitignore': case '.gitattributes': return t('Version control settings. Keep hidden files with the rest of the project. Back up artwork and exports separately.', '用于版本管理，复制时保留隐藏文件。作品与导出文件另行备份。', '版管理の設定です。隠しファイルも一緒にコピーし、素材と出力は別途バックアップします。')
   }
-  if (path === 'Rules' || path.startsWith('Rules/')) return t('Step-by-step production rules for the relevant task. Read these before making changes.', '对应任务的具体制作规则。操作前先读适用的部分。', '作業に応じた制作手順です。変更前に該当する項目を読みます。')
+  if (path === 'Rules' || path.startsWith('Rules/')) return t('Optional production notes. Use the parts that fit your project.', '制作流程参考，按工程需要选用。', '制作手順の参考資料です。作品に合う部分を必要に応じて使います。')
   if (path.startsWith('Design/')) return t('Use this blank space for your own story, references or designs.', '这里的空白位置用来写自己的故事、参考和设计。', '作品の物語、参考資料、デザインを書き込むための空欄です。')
   if (path.startsWith('Make/')) return t('Add the intent, continuity notes or review criteria for this part of your production.', '在这里补充本级创作意图、连续性或验收要求。', 'この制作単位のねらい、つながり、確認基準を書き込みます。')
   if (name === 'decisions.md') return t('Keep decisions and approvals for the project here.', '记录项目决策和确认结果。', 'プロジェクトの決定と承認を記録します。')

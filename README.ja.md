@@ -2,15 +2,15 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · 日本語
 
-空のフォルダーを新しく作り、Codex で開きます。[ホーム](https://leechen298.github.io/agent-video-toolkit/?lang=ja)で「Codex 用にコピー」を押し、そのフォルダーのチャットに貼り付けて送信します。まずは撮りたい場面を Codex に伝えましょう。
+**Agent Video Toolkit** は、映像制作者と AI エージェントのための公開資料集です。制作の進め方はそのままに、必要なツール、モデル、素材、手法、検証レポートを選べます。
+
+[ツール一覧](https://leechen298.github.io/agent-video-toolkit/#/browse?lang=ja) · [エージェント向け利用ガイド](guides/agents.ja.md)
+
+既存のプロジェクトか新しいフォルダーを Codex で開きます。[ホーム](https://leechen298.github.io/agent-video-toolkit/?lang=ja)で「Codex 用にコピー」を押し、そのフォルダーのチャットに貼り付けて送信します。まずは撮りたい場面を Codex に伝えましょう。
 
 ホームの 15 秒の無音アニメで、やりとりの例を見られます。赤い小さな車が雪山を越える場面を頼み、最初のカットを見てから、夕暮れにして車を少し遅くするように伝えます。一時停止や場面の移動もできます。再生中に動画の生成は行いません。
 
 ホームの「雪山の車」で 4 秒の 3D 動画を、「屋根と紙飛行機」で 5 秒の 2D アニメを見られます。再生を押すと、それぞれのオリジナル曲が流れます。どちらの画面でも Codex 用の依頼文を確認してコピーできます。紙飛行機のアニメと音楽は、オフラインで再生できる単一ファイル `paper-plane.html` に収めています。
-
-**Agent Video Toolkit** には、ツール、素材、実際に試した制作手順がそろっています。AI エージェントが手元のパソコンでシーンを作り、音を付けて、動画と編集用のプロジェクトを出力します。
-
-[ツール一覧](https://leechen298.github.io/agent-video-toolkit/#/browse?lang=ja)
 
 <details>
 <summary>音声付きの 4 秒の 3D 作例を再現する</summary>
@@ -34,24 +34,24 @@
 
 ## 最初のアニメを作る
 
-[新しいパソコンでここから始める](templates/series-project/START-HERE.ja.md) · [プロジェクトの使い方](templates/series-project/README.ja.md)
+[新しいパソコンでここから始める](templates/video-project/START-HERE.ja.md) · [プロジェクトの使い方](templates/video-project/README.ja.md)
 
 まず完成例を見たい場合は、ツールキット全体を展開して `docs/index.html` を開き、日本語に切り替えます。「ツール一覧 → 制作レシピ → Codex でアニメを作る → 紙飛行機の作例を見る（5 秒）」から「再生」を押します。オフラインでも再生でき、空のプロジェクト ZIP には作例が含まれません。
 
 [ChatGPT デスクトップアプリ](https://learn.chatgpt.com/docs/app)を開き、ログインして **Codex** を選びます。すでに使っていれば次のどちらかへ進みます。端末操作は不要です。
 
-- **空のシリーズ ZIP**　[series-project.zip を入手](docs/downloads/series-project.zip)します。GitHub のファイル画面では[右上のダウンロードアイコン](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-files-from-github#downloading-a-single-file)を使います。展開後、`AGENTS.md`、`Make/`、`Studio/` が並ぶフォルダーをツールキット外に移し、「**屋根と紙飛行機**」に改名します。`START-HERE.html` をダブルクリックするとオフラインで案内を読めます。Codex で「**屋根と紙飛行機**」を直接開きます。ここが作品のプロジェクトです。
-- **ツールキット一式**　リポジトリのトップで [Code → Download ZIP](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives) を選び、すべて展開して `docs/index.html` をダブルクリックします。日本語に切り替え、「ツール一覧 → 制作レシピ」から「[Codex でアニメを作る](docs/index.html#start/ja/ready) → Codex を使っている → ツールキット一式がある → シリーズ」を選びます。ツールキットの外に「**自分のアニメ**」を作って Codex で開きます。サイトに戻って作品名「屋根と紙飛行機」と `avt` のあるツールキットの場所を入力します。「依頼文をコピー」を押し、そのフォルダーの Codex チャットに貼って送ります。サイトは文章を作るだけです。Codex がプロジェクトを作るには Python 3.11 以上が必要です。返信後は Codex で新しい「**自分のアニメ → 屋根と紙飛行機**」を開き直します。
+- **空のプロジェクト ZIP**　[video-project.zip を入手](docs/downloads/video-project.zip)します。GitHub のファイル画面では[右上のダウンロードアイコン](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-files-from-github#downloading-a-single-file)を使います。展開後、`AGENTS.md`、`Make/`、`Studio/` が並ぶフォルダーをツールキット外に移し、「**屋根と紙飛行機**」に改名します。`START-HERE.html` をダブルクリックするとオフラインで案内を読めます。Codex で「**屋根と紙飛行機**」を直接開きます。ここが作品のプロジェクトです。
+- **ツールキット一式**　リポジトリのトップで [Code → Download ZIP](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives) を選び、すべて展開して `docs/index.html` をダブルクリックします。日本語に切り替え、「ツール一覧 → 制作レシピ」から「[Codex でアニメを作る](docs/index.html#start/ja/ready) → Codex を使っている → ツールキット一式がある」を選びます。ツールキットの外に「**自分のアニメ**」を作って Codex で開きます。練習では作品名に「屋根と紙飛行機」と入力できます。作品名も物語の案も任意です。「依頼文をコピー」を押し、そのフォルダーの Codex チャットに貼って送ります。サイトは文章を作るだけです。Codex がプロジェクトを作るには Python 3.11 以上が必要です。返信後は Codex で新しい「**自分のアニメ → 屋根と紙飛行機**」を開き直します。
 
 **作品フォルダーで** Codex の新規チャットに次の文を貼り付けます。空のプロジェクトでこの練習をするのに Python や Blender は不要です。
 
-> ツールキットの外にある自分の空のシリーズ用コピーか確認し、AGENTS.md と最初のカットの計画を読んでください。オレンジの紙飛行機が屋根をかすめ、降下してまた上昇する 5 秒の試写を作ってください。再生とリプレイができる単独のオフラインページを Make/S01/EP001/Sequences/SQ010/Shots/SH0010/Processing/v001/Previews/first-look.html に保存します。空の試写フォルダーだけに書き込み、.gitkeep があれば残し、作品があれば止めてください。ダウンロード、インストール、上書きはせず、再生を確認してリンクをください。
+> ツールキットの外にある自分の空のプロジェクトか確認し、AGENTS.md と最初のカットの計画を読んでください。オレンジの紙飛行機が屋根をかすめ、降下してまた上昇する 5 秒の試写を作ってください。再生とリプレイができる単独のオフラインページを Make/S01/EP001/Sequences/SQ010/Shots/SH0010/Processing/v001/Previews/first-look.html に保存します。空の試写フォルダーだけに書き込み、.gitkeep があれば残し、作品があれば止めてください。ダウンロード、インストール、上書きはせず、再生を確認してリンクをください。
 
 ブラウザーで開いて 2 回再生し、何秒目のどこを変えたいか伝えます。翌日は同じプロジェクトを開いて進捗の確認と前回の試写を頼みます。本番を見てカットごとに承認し、1 話分の出力を `Make/S01/EP001/Delivery/` に保存してもらいます。
 
-### 空のシリーズプロジェクトの中身
+### 空のプロジェクトの中身
 
-サイトの「フォルダー構成」を開くと、各階層をたどれます。よく使う場所を抜粋します。
+最初は 1 話、1 シーケンス、1 カットです。短編はその 1 話で完結できます。物語に合わせてカットや話を追加します。
 
 ```text
 AGENTS.md                    Codex への指示
@@ -69,7 +69,7 @@ Make/
                 └── Finished/         確定まで空のまま
 ```
 
-確定版ごとに採用手順、設定、固定した入力、確認記録を保管します。別途バックアップし、[復元テスト](templates/series-project/FORMAT.ja.md)を終えてから整理を許可するか決めます。完成映像が再生できても `Processing/` を空にしないでください。
+確定版ごとに採用手順、設定、固定した入力、確認記録を保管します。別途バックアップし、[復元テスト](templates/video-project/FORMAT.ja.md)を終えてから整理を許可するか決めます。完成映像が再生できても `Processing/` を空にしないでください。
 
 <a href="benchmarks/glb-imports.json"><img src="benchmarks/images/tevy-hatchback.png" width="28%" alt="赤いハッチバックの読み込みテスト"></a>
 <a href="benchmarks/glb-imports.json"><img src="benchmarks/images/tevy-street-lamp.png" width="28%" alt="形状とテクスチャの圧縮を解除した街路灯"></a>
@@ -82,9 +82,9 @@ Make/
 <details>
 <summary>ツールの検索、検証、開発への参加</summary>
 
-Agent Video Toolkit は、映像制作者、アニメーター、AI エージェントがツールや素材、制作方法、実際の検証結果を調べるためのツール集です。オフラインの検索サイト、Python のコマンドライン、[エージェント用スキル](skills/agent-video-toolkit/SKILL.md) は英語、簡体字中国語、日本語の同じデータを参照します。
+オフラインサイトと Python のコマンドラインでは、英語、簡体字中国語、日本語の同じデータを参照できます。エージェントはコマンドラインで検索するか、出力した JSON を直接読めます。
 
-**ツールキットは資料として参照します。** 作品ごとにテンプレートから独立したプロジェクトを作り、その中で Codex に試写、修正、編集を頼みます。素材の原本、作業データ、キャッシュ、完成映像は自分のプロジェクトに保管します。
+**カットごとに作業を再開しやすくします。** いつもの構成を使っても、[ファイル整理のヒント](templates/video-project/README.ja.md)を参考にしても構いません。素材の場所、最新の試写、編集で使った版をエージェントに記録してもらいましょう。
 
 ## ブラウザーですぐに見る
 
@@ -100,7 +100,11 @@ Agent Video Toolkit は、映像制作者、アニメーター、AI エージェ
 
 Python 3.10 以降の標準ライブラリだけで検索できます。初期言語は英語です。日本語は `--lang ja`、簡体字中国語は `--lang zh` を指定します。次の例はリポジトリのルートで実行します。ほかの作業場所では `avt` をツール集の起動ファイルへのパスに置き換えます。参照には固定 ID を使い、素材の保存場所、作業用コピー、使用の承認は制作プロジェクト内で管理します。
 
+質感がプラスチックのように見えたら、気になる箇所を Codex に伝えます。[質感の診断](docs/index.html#/item/material-lookdev?lang=ja)から始め、条件を一つずつ変えて同一フレームを比較します。
+
 ```sh
+python3 avt show material-lookdev --lang ja
+python3 avt related material-lookdev --kind recipe --json
 python3 avt search KTX2 --kind catalog --tested --lang ja
 python3 avt related tevy-street-lamp --kind benchmark --json
 python3 avt show raw-street-lamp --lang ja
@@ -119,18 +123,17 @@ python3 avt export
 | 目的 | 入口 | 確認できること |
 | --- | --- | --- |
 | 一連の動作を設計し、確認する | [全 13 章の制作ガイド](production-guide/README.ja.md) | カードを手渡す 2 ショットで 144 フレームと 288,000 サンプルをそろえる |
-| シリーズを作る | [シリーズ用ひな形](templates/series-project/README.ja.md) · [復元手順](templates/series-project/FORMAT.ja.md) | シーズンを作り、カットを追加し、素材を共有して別の場所で確定版を検証する |
-| 短編を作る | [テンプレートを選ぶ](guides/project-starter.ja.md) | 簡易構成を使うか、凧のアニメーション 2 ショットで復元を練習する |
+| 短編やシリーズを作る | [プロジェクトの作成](guides/project-starter.ja.md) · [使い方](templates/video-project/README.ja.md) · [復元手順](templates/video-project/FORMAT.ja.md) | カットを追加し、素材を共有して別の場所で確定版を検証する |
 | ツールや素材を探す | [カタログ](catalog/) · [18 の制作分類](schemas/categories.json) | 出所、版、利用条件、動作環境、最初の試し方 |
 | 手法を再現する | [制作手順](recipes/) | 入力、固定する条件、最小限の比較 |
 | 他の制作者に学ぶ | [作品分析](showcase/) | 作者の公開資料、手法、まだ再現していない点 |
 | 根拠を比べる | [検証報告](benchmarks/) · [31 モデルの一次検査](benchmarks/gltf-sample.csv) | 検査範囲、失敗、未解決の警告 |
 | 自分の環境で再検査する | [テスト報告の生成](guides/test-report.ja.md) | 実測結果、足りない依存関係、処理時間 |
 
-新しいシリーズを作る場合はツールキットのルートで Python 3.11 以降を使って次を一度実行し、作成先の README を開きます。
+スクリプトで空のプロジェクトを作りたい場合は、ツールキットのルートで Python 3.11 以降を使って次を実行し、作成先の README を開きます。
 
 ```sh
-python3 -B templates/new_project.py --layout series ../MySeries
+python3 -B templates/new_project.py ../MyFilm
 ```
 
 ## ツールを実行する
@@ -141,6 +144,9 @@ python3 -B templates/new_project.py --layout series ../MySeries
 | --- | --- | --- |
 | [素材台帳](tools/asset-ledger/README.ja.md) | ファイルを削除せずに依存先と重複候補を探す | POSIX 環境の Python |
 | [glTF 検査](tools/gltf-inspector/README.ja.md) | モデルを検査して圧縮解除版の GLB を別に作る | Python、Node.js、固定された npm 依存パッケージ |
+| [同一フレームの比較](tools/frame-compare/README.ja.md) | 2 組の PNG で修正対象と保護範囲の変化を検査 | Python、FFmpeg |
+| [モデルのテスト撮影](tools/model-audition/README.ja.md) | 3 距離で元の材質、グレー、側光を比較し、必要なら周回も撮影 | Blender、Cycles |
+| [遮蔽と接触の検査](tools/contact-check/README.ja.md) | CSV で深度、可視 ID、接触面の間隔を照合 | Python |
 | [EXR 検査](tools/exr-check/README.ja.md) | レイヤー、チャンネル、画素値を確認する | Python、OpenEXR、NumPy |
 | [多言語パッケージ化](tools/media-packager/README.ja.md) | 1 本の映像を複数言語で共用する | Python、FFmpeg、FFprobe |
 | [映像の品質検査](tools/video-qc/README.ja.md) | 映像パケット、時刻、デコード結果を比較する | Python、FFmpeg、FFprobe |

@@ -9,9 +9,9 @@
       "ja": "元の赤い凧を再現できるか"
     },
     "summary": {
-      "en": "The 96-frame digest matched the locked manifest. A new blank project had no demonstration records.",
-      "zh": "96 帧的像素摘要与定稿清单一致。另建的空白工程没有带入演示记录。",
-      "ja": "96 フレームのハッシュ値が確定版のマニフェストと一致しました。新規作成した空のプロジェクトにはデモ用の記録が混入していませんでした。"
+      "en": "The kite example matched the locked digest for 96 frames. The blank project check covered the former generator only.",
+      "zh": "风筝示例的 96 帧像素摘要与定稿清单一致。空白工程检查只覆盖当时的旧版生成器。",
+      "ja": "凧の作例の 96 フレームのハッシュ値は確定版と一致しました。空のプロジェクトの検査は旧生成ツールだけが対象です。"
     },
     "categories": [
       "pipeline",
@@ -42,11 +42,11 @@
           "ja": "検証方法"
         },
         "body": {
-          "en": "On macOS arm64 with Python 3.14.7, copy the sample and ledger tool to a temporary checkout. Run the template suite, inspect consumers and rebuild the locked edit. Create and validate a separate blank project. With FFmpeg and FFprobe 9.1, also encode the cut and the draft to separate files. Count decoded frames and retry the same output paths.",
-          "zh": "macOS arm64、Python 3.14.7。在独立临时目录使用示例工程和资产清单工具。运行模板测试，另查使用关系，按已锁定的清单重算，再另建一个空白项目检查。另用 FFmpeg 和 FFprobe 9.1 分别编码定稿和返工，解码计帧后再试写相同路径。",
-          "ja": "macOS arm64 と Python 3.14.7 で、サンプルとアセット台帳ツールを一時的な作業コピーに配置しました。テンプレートのテスト一式を実行し、参照元を調べ、確定済みの編集版を再構築しました。別途、空のプロジェクトを新規作成して検証しました。さらに FFmpeg と FFprobe 9.1 で確定版と作業版を別々にエンコードし、デコードしたフレーム数を数え、同じパスへの再出力を試みました。"
+          "en": "On macOS arm64 with Python 3.14.7, we ran the original test suite in a temporary checkout, checked consumers, rebuilt the locked edit and validated a separate blank project from the old generator. With FFmpeg and FFprobe 9.1, we encoded the cut and draft separately, counted decoded frames and retried both paths. The command below repeats only the raw frame check.",
+          "zh": "在 macOS arm64 和 Python 3.14.7 下用临时副本运行当时的测试套件，检查引用，重建定稿，并核验旧生成器另建的空白工程。用 FFmpeg 和 FFprobe 9.1 分别编码定稿和返工，解码计帧后再试写相同路径。下方命令仅复查原始帧。",
+          "ja": "macOS arm64 と Python 3.14.7 で一時コピーを使って当時のテスト一式を実行し、参照元を調べ、確定版を復元し、旧生成ツールで別途作成した空のプロジェクトを検証しました。FFmpeg と FFprobe 9.1 で確定版と作業版を別々にエンコードし、デコード後のフレーム数を数え、同じパスへの再出力を試みました。次のコマンドで再検査するのは圧縮前のフレームのみです。"
         },
-        "code": "python3 -B templates/test_template.py -q"
+        "code": "python3 -B examples/paper-kite/Tools/kite_v1.py Make/SEQ01/open/Finished/v001"
       },
       {
         "heading": {
@@ -75,6 +75,6 @@
     ],
     "date": "2026-12-25",
     "verdict": "pass",
-    "entry": "templates/test_template.py"
+    "entry": "examples/paper-kite/Tools/kite_v1.py"
   }
 ]

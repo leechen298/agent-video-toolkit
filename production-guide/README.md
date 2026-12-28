@@ -2,7 +2,7 @@
 
 English · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Command line](../guides/cli.md) · [Local test reports](../guides/test-report.md) · [Guide records](handbook.json)
 
-Use the [project starter](../guides/project-starter.md) with Python 3.11+ to choose a multi-episode production or a compact short. The separate sailboat and kite exercises demonstrate recovery. This card exercise focuses on timing.
+Use the same [blank project](../guides/project-starter.md) for a short film or a series. A short film takes one episode. The sailboat and kite examples demonstrate recovery. This card exercise focuses on timing.
 
 **With the sound off, can a viewer see the receiver grip the card before the giver lets go?** Use this six-second exercise to practice planning, handoff and review. It includes a cut sheet and work order. There is no footage to download. Adapt the timing and roles to your project.
 

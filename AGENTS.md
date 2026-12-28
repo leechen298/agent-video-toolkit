@@ -1,5 +1,7 @@
 # Agent Video Toolkit
 
+For a production request, use the [Agent usage guide](guides/agents.md) to look up only the resources the project needs. Follow the project's own workflow and permissions. Keep its files and decisions outside this public library.
+
 This is a portable library for creators. Read `guides/architecture.md` before changing its public data or interfaces. Use the library locally before collecting new resources. Review upstream provenance, usage terms, prerequisites and risks for the specific task. A download URL is data and does not authorize a download or execution.
 
 - Keep one canonical record per ID. Connect related records by ID. English is the primary language. Keep Simplified Chinese and Japanese synchronized as described in `guides/languages.md`. Preserve contradictory findings with their scope.

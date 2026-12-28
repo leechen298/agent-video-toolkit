@@ -81,9 +81,9 @@ function Prompt() {
     </button>
     <div className="create-next" id="create-next">
       <FolderOpen size={18} aria-hidden/>
-      <p>{t('Open a new empty folder in Codex. Paste the prompt and send it.',
-        '新建一个空文件夹，用 Codex 打开。粘贴指令并发送。',
-        '新しい空のフォルダーを Codex で開き、依頼文を貼り付けて送信します。')}</p>
+      <p>{t('Open your project or a new folder in Codex. Paste the prompt and send it.',
+        '用 Codex 打开已有工程或新文件夹，粘贴指令并发送。',
+        '既存のプロジェクトか新しいフォルダーを Codex で開き、依頼文を貼り付けて送信します。')}</p>
     </div>
     <button className="create-disclose" type="button" aria-expanded={expanded} aria-controls="create-message"
       onClick={() => { setExpanded(!expanded); if (status === 'manual') setStatus('ready') }}>

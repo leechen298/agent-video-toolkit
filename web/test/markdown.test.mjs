@@ -36,7 +36,7 @@ test('each source renders deterministically without a second title or language b
       assert.ok(html.length > 100, label)
       assert.doesNotMatch(html, /<\/?(?:h1|html|script|img|iframe|link|style|object|svg|form)\b/i, label)
       assert.doesNotMatch(html, /<[^>]+\son\w+=/i, label)
-      assert.doesNotMatch(html.replace(/<[^>]*>/g, ''), /English\s*·\s*简体中文\s*·\s*日本語/, label)
+      assert.doesNotMatch(html.replace(/<[^>]*>/g, ''), /English\s*·\s*简体中文\s*·\s*(?:繁體中文\s*·\s*)?日本語/, label)
       assert.ok(!html.includes(repo), label)
       for (const [tag, href] of html.matchAll(/<a href="([^"]+)"[^>]*>/g)) {
         if (href.startsWith('https://')) {
@@ -65,6 +65,14 @@ test('real review links, code, tables and menus before or after headings', () =>
     assert.match(contract, /<pre><code>pre-production generative-ai/)
     assert.match(read('gltf-inspector', lang), /<pre><code[^>]*>[^<]*\n# Only for an eligible compressed asset/)
   }
+})
+
+test('the four-language template menu stays local without adding a website locale', t => {
+  const menu = 'English · [简体中文](cli.zh-CN.md) · [繁體中文](../templates/video-project/README.zh-TW.md) · [日本語](cli.ja.md)'
+  for (const intro of [menu + '\n\n# Title', '# Title\n\n' + menu]) {
+    assert.equal(sample(t, intro + '\n\nBody').trim(), '<p>Body</p>')
+  }
+  assert.deepEqual(Object.keys(manuals.find(m => m.id === 'series-project').source), locales)
 })
 
 test('a shell comment, literal tags, tables and unrelated links survive rendering', t => {

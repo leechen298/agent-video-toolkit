@@ -1,0 +1,18 @@
+{
+  "title": "风筝 / Paper Kite",
+  "example": true,
+  "units": [
+    {
+      "id": "open",
+      "path": "Make/SEQ01/open"
+    },
+    {
+      "id": "lift",
+      "path": "Make/SEQ01/open/Shots/lift"
+    },
+    {
+      "id": "drift",
+      "path": "Make/SEQ01/open/Shots/drift"
+    }
+  ]
+}

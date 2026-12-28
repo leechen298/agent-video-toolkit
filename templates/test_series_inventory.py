@@ -32,7 +32,7 @@ class Inventory(unittest.TestCase):
     def setUp(self):
         area = tempfile.TemporaryDirectory(prefix="a-")
         self.addCleanup(area.cleanup)
-        self.root = shutil.copytree(HERE / "series-project", Path(area.name).resolve() / "Show",
+        self.root = shutil.copytree(HERE / "video-project", Path(area.name).resolve() / "Show",
                                     symlinks=True)
 
     def read(self, name):

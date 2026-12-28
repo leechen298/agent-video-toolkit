@@ -12,6 +12,28 @@ const book = JSON.parse(execFileSync(process.env.PYTHON || 'python3', ['-B', 'av
 }))
 const index = makeIndex(book)
 
+test('look development connects symptoms to recipes without granting approval to assets', () => {
+  const diagnosis = index.byId.get('material-lookdev')
+  for (const q of ['塑料感', 'plastic look', '質感の診断']) {
+    assert.equal(selectRows(index, { ...filters, q })[0], diagnosis)
+  }
+  const related = new Set(diagnosis.relations.map(item => item.id))
+  for (const id of ['hard-surface-lookdev', 'model-shot-fit', 'facade-depth', 'water-contact',
+    'terrain-relief', 'vegetation-motion', 'cloud-depth', 'lava-crust', 'ice-parallax']) {
+    assert.ok(related.has(id), id)
+  }
+  for (const id of ['model-audition', 'frame-compare', 'contact-check']) {
+    assert.ok(related.has(id), id)
+    assert.ok(index.byId.get(id).reports.some(r => r.id === id + '-test'))
+  }
+  for (const id of ['geo-mola-megdr', 'nasa-europa-double-ridges']) {
+    const row = index.byId.get(id)
+    assert.equal(needsRightsReview(row.item), true)
+    assert.equal(row.item.download, undefined)
+    assert.ok(row.relations.some(r => r.id === 'ice-parallax'))
+  }
+})
+
 test('the published index uses real translations in titles, summaries and guide sections', () => {
   const all = [...book.categories.map(c => c.title), ...book.items.flatMap(item =>
     [item.title, item.summary, ...item.sections.flatMap(section => [section.heading, section.body])])]

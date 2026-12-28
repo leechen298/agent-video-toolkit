@@ -17,23 +17,21 @@ ROOT = Path(__file__).resolve().parents[1]
 LOCK = "schemas/languages.lock.json"
 LOCALES = ("en", "zh", "ja")
 # Every new tool with a manual uses siblings unless listed as a shared manual.
-SERIES = "templates/series-project/"
-ARCHIVE = "downloads/series-project.zip"
+TEMPLATE = "templates/video-project/"
+ARCHIVE = "downloads/video-project.zip"
 # Website examples and previews stay outside the blank project download.
 PAPER_PLANE_KIB = 160  # The offline HTML includes the 5-second MP3.
 INTRO_KIB = {"highland.py": 32, "highland.mp4": 512, "highland.jpg": 256,
              "paper-plane.webp": 64, "idea.webp": 32, "camera.webp": 32, "movie.webp": 32}
-MANUALS = ("README.md", "production-guide/README.md", "guides/cli.md",
-           SERIES + "README.md", SERIES + "FORMAT.md", SERIES + "START-HERE.md",
+MANUALS = ("README.md", "production-guide/README.md", "guides/agents.md", "guides/cli.md",
+           TEMPLATE + "README.md", TEMPLATE + "FORMAT.md", TEMPLATE + "START-HERE.md",
            "guides/test-report.md", "guides/project-starter.md", "guides/architecture.md",
            "guides/adapters.md", "guides/implementation.md", "guides/languages.md")
 # Several production checklists travel with the standalone starter. Read them in
 # the repository or the copied project, without making each one a website page.
 SHARED = ("CONTRIBUTING.md", "tools/render-queue/README.md", "web/README.md", "templates/README.md",
-          "templates/video-project/AGENTS.md", "templates/START.md",
-          *(SERIES + name for name in ("AGENTS.md", "Materials/AGENTS.md", "Make/AGENTS.md",
-                                      "Tools/README.md", "Materials/README.md", "Archive/README.md")),
-          *(SERIES + "Rules/" + name + ".md" for name in (
+          *(TEMPLATE + name for name in ("Tools/README.md", "Materials/README.md", "Archive/README.md")),
+          *(TEMPLATE + "Rules/" + name + ".md" for name in (
               "Assets", "Initialization", "Production", "Release", "Research", "Review",
               "Revision", "ShotPlanning", "Storage", "Workflow")))
 EXAMPLES = {"examples/production/handoff.json": "brief"}
@@ -63,10 +61,13 @@ def record_hash(entry):
 def manual_hashes(root, manuals, shared):
     groups = {}
     for family in manuals:
-        names = [family.removesuffix(".md") + suffix for suffix in SUFFIXES]
+        variants = list(zip(SUFFIXES, PROSE))
+        if family == TEMPLATE + "README.md":
+            variants.append((".zh-TW.md", r"[製檔庫鏡]"))
+        names = [family.removesuffix(".md") + suffix for suffix, _ in variants]
         copies = [safe_path(root, name).read_text(encoding="utf-8") for name in names]
-        require(len(set(copies)) == 3, f"Identical manual translations in {family}")
-        for name, body, pattern in zip(names, copies, PROSE):
+        require(len(set(copies)) == len(names), f"Identical manual translations in {family}")
+        for name, body, (_, pattern) in zip(names, copies, variants):
             require(re.search(pattern, body), f"Check the language of {name}")
             groups[name] = fingerprint(body)
     for name in shared:
@@ -89,7 +90,11 @@ def snapshot(root):
         if family not in manuals and family not in shared:
             manuals.append(family)
     documents = manual_hashes(root, manuals, shared)
-    if SERIES + "README.md" in manuals:
+    if TEMPLATE + "README.md" in manuals:
+        # The only agent instructions in the template are in English. The
+        # project README contains the localized guidance and folder examples.
+        instructions = TEMPLATE + "AGENTS.md"
+        documents[instructions] = fingerprint(safe_path(root, instructions).read_text(encoding="utf-8"))
         # Review the actual public download, including the standalone tools,
         # before the site build can publish a different set of files.
         from series_archive import build_archive

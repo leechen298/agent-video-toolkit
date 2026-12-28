@@ -96,7 +96,7 @@ function switcher(tokens, start) {
   if (tokens[start]?.type !== 'paragraph_open') return false
   const children = tokens[start + 1]?.children ?? []
   const text = children.filter(t => t.type === 'text').map(t => t.content).join('')
-  return /^English\s*·\s*简体中文\s*·\s*日本語(?:\s*·|$)/u.test(text) &&
+  return /^English\s*·\s*简体中文\s*·\s*(?:繁體中文\s*·\s*)?日本語(?:\s*·|$)/u.test(text) &&
     children.filter(t => t.type === 'link_open').length >= 2
 }
 

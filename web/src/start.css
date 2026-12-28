@@ -103,8 +103,6 @@
 }
 .start-page .start-fields > p:first-child { margin-top: 0 }
 .start-page .start-fields, .start-page .start-handoff { font-size: 14px }
-.start-page .start-fields .start-layout { margin: 17px 0 }
-.start-layout .start-option { font-size: 14px; justify-content: center; padding: 10px }
 .start-fields label { display: block; font-weight: 620; margin-top: 12px; color: #303d4f }
 .start-fields label small { font-size: 12px; font-weight: 430; color: #596577 }
 .start-page .start-fields input, .start-page textarea {
@@ -216,7 +214,7 @@
   .start-page .start-mast .start-sample { font-size: 13px; max-width: 74% }
   .start-page .start-plane { width: 28%; max-width: 123px }
   .start-page .start-return { white-space: nowrap; font-size: 13px }
-  .start-page .start-choice:not(.start-layout) { grid-template-columns: minmax(0, 1fr); gap: 7px; margin-block: 14px }
+  .start-page .start-choice { grid-template-columns: minmax(0, 1fr); gap: 7px; margin-block: 14px }
 }
 @media (max-width: 480px) {
   .start-page .brand span { display: none }

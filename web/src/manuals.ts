@@ -16,14 +16,18 @@ const def = (group: Manual['group'], id: string, base: string, en: string, zh: s
 
 export const manuals: Manual[] = [
   def('production', 'production', 'production-guide/README', 'Plan a short sequence', '用两镜练习制片', '2 ショットで学ぶ映像制作'),
-  def('production', 'first-animation', 'templates/series-project/START-HERE', 'Your first animation', '从零制作第一段动画', '初めてのアニメ制作'),
-  def('production', 'project-starter', 'guides/project-starter', 'Choose a template', '选择工程模板', 'テンプレートを選ぶ'),
-  def('production', 'series-project', 'templates/series-project/README', 'Start a series', '多集动画工程', 'シリーズを始める'),
-  def('production', 'series-format', 'templates/series-project/FORMAT', 'Shot and release files', '镜头清单与定稿恢复', 'カットの管理と復元'),
+  def('production', 'first-animation', 'templates/video-project/START-HERE', 'Your first animation', '从零制作第一段动画', '初めてのアニメ制作'),
+  def('production', 'project-starter', 'guides/project-starter', 'Create a project', '创建工程', 'プロジェクトを作る'),
+  def('production', 'series-project', 'templates/video-project/README', 'Organizing your project files', '工程文件整理建议', 'プロジェクトファイルの整理のヒント'),
+  def('production', 'series-format', 'templates/video-project/FORMAT', 'Shot and release files', '镜头清单与定稿恢复', 'カットの管理と復元'),
+  def('production', 'agents', 'guides/agents', 'Agent usage guide', 'Agent 使用说明', 'エージェント向け利用ガイド'),
   def('production', 'cli', 'guides/cli', 'Search from the CLI', '命令行检索', 'コマンドライン検索'),
   def('tools', 'asset-ledger', 'tools/asset-ledger/README', 'Asset ledger', '素材台账', '素材台帳'),
   def('tools', 'gltf-inspector', 'tools/gltf-inspector/README', 'glTF inspector', 'glTF 模型检查', 'glTF 検査'),
   def('tools', 'render-queue', 'tools/render-queue/README', 'Render queue', '渲染队列', 'レンダーキュー'),
+  def('tools', 'model-audition', 'tools/model-audition/README', 'Model audition', '三维模型试镜', 'モデルのテスト撮影'),
+  def('tools', 'frame-compare', 'tools/frame-compare/README', 'Frame comparison', '同帧画面对照', '同一フレームの比較'),
+  def('tools', 'contact-check', 'tools/contact-check/README', 'Occlusion and contact', '遮挡与接触检查', '遮蔽と接触の検査'),
   def('tools', 'exr-check', 'tools/exr-check/README', 'EXR check', 'EXR 图层检查', 'EXR チャンネル検査'),
   def('tools', 'media-packager', 'tools/media-packager/README', 'Media packager', '多语封装', '多言語パッケージ化'),
   def('tools', 'video-qc', 'tools/video-qc/README', 'Video QC', '视频质检', '映像の品質検査'),
@@ -44,7 +48,7 @@ export const startTopics: Record<Step, string[]> = {
   folders: ['series-project'],
 }
 
-export const developerTopics = manuals.filter(m => m.id === 'cli' || m.group === 'contributing')
+export const developerTopics = manuals.filter(m => m.id === 'agents' || m.id === 'cli' || m.group === 'contributing')
 
 // Older, shareable links still work without JavaScript.
 export function manualHref(lang: Locale, id = 'production') {

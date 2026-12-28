@@ -54,7 +54,7 @@
           "zh": "在 macOS arm64 上分别用 Python 3.11.16 和 3.14.7 运行原创帆船示例，临时创建两个镜头。每份定稿带有已锁定的工具、素材、可编辑参数与模拟验收记录。黄昏镜头移走成片，夜景镜头移走整个输出目录。",
           "ja": "macOS arm64 で Python 3.11.16 と 3.14.7 を使い、オリジナルの帆船の例で二つの一時カットを作成しました。ツール、素材、編集可能な設定、練習用の承認記録を固定し、夕景は映像だけ、夜景は出力ディレクトリ全体を取り除きました。"
         },
-        "code": "python3 -B templates/series_demo.py --json"
+        "code": "python3 -B examples/series_demo.py --json"
       },
       {
         "heading": {
@@ -67,7 +67,7 @@
           "zh": "重建的两份 APNG 各 48 帧，480 × 270，每帧 1/24 秒。本机重建文件的 SHA-256 分别与各自原版一致。导出预览需用新目录。不同压缩器即便像素相同，也可能生成不同的文件。",
           "ja": "復元した APNG は各 48 フレーム、480 × 270、1 フレーム 1/24 秒です。この環境ではそれぞれの SHA-256 が元と一致しました。プレビューには新しいフォルダーを使います。別の圧縮方式では同じ画素でもファイルが異なる場合があります。"
         },
-        "code": "python3 -B templates/series_demo.py --json --preview ../SailboatPreview"
+        "code": "python3 -B examples/series_demo.py --json --preview ../SailboatPreview"
       },
       {
         "heading": {
@@ -109,8 +109,8 @@
     ],
     "date": "2026-12-25",
     "verdict": "pass",
-    "entry": "templates/series_demo.py",
+    "entry": "examples/series_demo.py",
     "thumbnail": "benchmarks/images/series-sailboat.png",
-    "command": "python3 -B templates/series_demo.py --json"
+    "command": "python3 -B examples/series_demo.py --json"
   }
 ]

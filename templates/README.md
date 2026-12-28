@@ -1,30 +1,28 @@
-# Project templates · 工程模板 · 制作テンプレート
+# Blank project · 空白工程 · 空のプロジェクト
 
-From the toolkit root, use Python 3.11+ and a new destination. Both layouts work without an account or network connection. Run `Tools/check.py` from the new project root.
+[Project guide](video-project/README.md) · [工程指南](video-project/README.zh-CN.md) · [繁體中文](video-project/README.zh-TW.md) · [使い方](video-project/README.ja.md)
 
-在工具库根目录使用 Python 3.11 或更高版本，目标必须尚不存在。两种结构均可离线工作，进入新目录后运行 `Tools/check.py`。
+Copy `templates/video-project/` including hidden files outside the toolkit and open your copy. Or run the commands below from the toolkit root with Python 3.11+ and a new destination.
 
-ツールキットのルートで Python 3.11 以降を使います。未作成のディレクトリを指定してください。どちらもオフラインで使えます。作成後はプロジェクト直下で `Tools/check.py` を実行します。
+将 `templates/video-project/` 连同隐藏文件复制到工具库外，直接打开副本。也可以在工具库根目录用 Python 3.11 或更新版本执行下方命令，目标目录必须尚不存在。
 
-## 1. Animated series · 多集动画 · シリーズ制作
-
-[Start a series](series-project/README.md) · [新建多集工程](series-project/README.zh-CN.md) · [シリーズを始める](series-project/README.ja.md)
+`templates/video-project/` を隠しファイルごとツールキットの外にコピーし、コピーを開きます。代わりにツールキットのルートで Python 3.11 以降を使い、未作成のフォルダーを指定して次のコマンドを実行できます。
 
 ```sh
-python3 -B templates/new_project.py --layout series ../MySeries
-(cd ../MySeries && python3 -B Tools/check.py --json)
+python3 -B templates/new_project.py ../MyFilm
+(cd ../MyFilm && python3 -B Tools/check.py --json)
 ```
 
-You can also copy `series-project/` in full, including hidden files. Start with a blank episode and a first shot. A sequence can span locations. Only shots have drafts and releases. See [release recovery](series-project/FORMAT.md).
+Start with one episode, one sequence and one shot. A short film uses that episode. Add shots or episodes as needed. See [release recovery](video-project/FORMAT.md).
 
-也可整目录复制 `series-project/`，包括隐藏文件。以空白首集和首镜开始，段落可以跨场景，只有镜头区分在制与定稿。见[定稿与恢复](series-project/FORMAT.zh-CN.md)。
+工程从一集、一个段落、一个镜头开始。短片用这一集即可，按需添加镜头或集数。见[定稿与恢复](video-project/FORMAT.zh-CN.md)。
 
-隠しファイルを含めて `series-project/` 全体をコピーしても使えます。最初は空の第 1 話と 1 カットです。シーケンスは複数の場面にまたがれます。作業版と確定版は各カットにのみ置きます。[復元手順](series-project/FORMAT.ja.md)を参照してください。
+最初は 1 話、1 シーケンス、1 カットです。短編はその 1 話で完結できます。必要に応じてカットや話を追加します。[復元手順](video-project/FORMAT.ja.md)も参照してください。
 
-### Two-shot rehearsal · 双镜头演练 · 2 カットの復元練習
+## Two-shot rehearsal · 双镜头演练 · 2 カットの復元練習
 
 ```sh
-python3 -B templates/series_demo.py --json
+python3 -B examples/series_demo.py --json
 ```
 
 Two shots share a palette. Only this exercise creates fictional review records, inside a temporary project. Add `--preview ../SailboatPreview` to save just the two rebuilt animations in a new folder.
@@ -33,33 +31,14 @@ Two shots share a palette. Only this exercise creates fictional review records, 
 
 2 カットでパレットを共有します。練習用の承認記録は一時プロジェクト内だけに作成します。`--preview ../SailboatPreview` を追加すると、復元した 2 本のアニメーションだけを新しいフォルダーに保存できます。
 
-## 2. Compact short · 精简短片 · 短編
+## Independent example · 独立参考案例 · 独立した作例
 
-[Worked example](video-project/README.md) · [风筝示例](video-project/README.zh-CN.md) · [短編の手順](../guides/project-starter.ja.md) · [First task](START.md) · [Manifest fields](video-project/FORMAT.md)
-
-```sh
-python3 -B templates/new_project.py --layout compact ../MyFilm
-(cd ../MyFilm && python3 -B Tools/check.py)
-```
-
-For compatibility, omitting `--layout` selects this compact layout. The following checks use the existing kite example with its fictional edit history.
-
-省略 `--layout` 会沿用精简结构。以下命令使用带有完整虚构修改记录的风筝示例。
-
-互換性のため `--layout` を省略すると簡易構成になります。次の検査では編集履歴のある凧のサンプルを使います。
+[Paper kite](../examples/paper-kite/README.md) · [纸风筝](../examples/paper-kite/README.zh-CN.md) · [紙の凧](../guides/project-starter.ja.md)
 
 ```sh
-python3 -B templates/video-project/Tools/check.py
-python3 -B templates/video-project/Tools/stage_release.py Make/SEQ01/open/Shots/drift/Processing/v002
-```
-
-### Recover the compact edit · 恢复短片定稿 · 短編を復元する
-
-[Locked cut](video-project/Make/SEQ01/open/Finished/v001/manifest.json) · [Draft review](video-project/Make/SEQ01/open/Shots/drift/Processing/v002/Reports/release.json)
-
-```sh
-cd templates/video-project
-python3 -B Tools/kite_v1.py Make/SEQ01/open/Finished/v001
+python3 -B examples/paper-kite/Tools/check.py
+python3 -B examples/paper-kite/Tools/stage_release.py Make/SEQ01/open/Shots/drift/Processing/v002
+python3 -B examples/paper-kite/Tools/kite_v1.py Make/SEQ01/open/Finished/v001
 ```
 
 The default checks raw frames without writing. In a separate copy, append `--write` to make an MP4 with FFmpeg and libx264. Existing outputs are protected.
@@ -70,15 +49,17 @@ The default checks raw frames without writing. In a separate copy, append `--wri
 
 ### Shared inputs · 共用素材 · 素材の共有
 
-From the toolkit root on POSIX, use the [asset ledger](../tools/asset-ledger/README.md) on the compact sample. The shared sky feeds three shot versions directly and one cut indirectly. Check the compact example's `Archive/holds.json` separately. This export creates a disposable local index.
+From the toolkit root on POSIX, use the [asset ledger](../tools/asset-ledger/README.md) on the kite example. The shared sky feeds three shot versions directly and one cut indirectly. Check the kite example's `Archive/holds.json` separately. Run the export in a temporary copy to keep the original intact.
 
-在 POSIX 系统上从工具库根目录运行[依赖检查](../tools/asset-ledger/README.zh-CN.md)。天空素材直接关联三个镜头版本，间接关联一个剪辑版本。精简示例须另查 `Archive/holds.json`。导出会在本地写入临时索引。
+在 POSIX 系统上从工具库根目录运行[依赖检查](../tools/asset-ledger/README.zh-CN.md)。天空素材直接关联三个镜头版本，间接关联一个剪辑版本。风筝示例须另查 `Archive/holds.json`。在临时副本中导出索引，保留原件。
 
-POSIX ではツールキットのルートから[素材台帳](../tools/asset-ledger/README.ja.md)を試せます。空の素材は三つのカット版と、間接的に一つの編集版で使われます。短編では `Archive/holds.json` も別に確認します。ローカルに一時索引が作成されます。
+POSIX ではツールキットのルートから[素材台帳](../tools/asset-ledger/README.ja.md)を試せます。空の素材は三つのカット版と、間接的に一つの編集版で使われます。凧の作例では `Archive/holds.json` も別に確認します。一時コピーの中で索引を書き出し、元の作例を保ちます。
 
 ```sh
-python3 -B templates/video-project/Tools/check.py --ledger > templates/video-project/ledger.generated.json
-python3 -B tools/asset-ledger/asset_ledger.py templates/video-project/ledger.generated.json --impact sky-v1
+work=$(mktemp -d) &&
+cp -R examples/paper-kite "$work/kite" &&
+python3 -B "$work/kite/Tools/check.py" --ledger > "$work/kite/ledger.generated.json" &&
+python3 -B tools/asset-ledger/asset_ledger.py "$work/kite/ledger.generated.json" --impact sky-v1
 ```
 
 ## Tests · 测试 · テスト

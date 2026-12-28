@@ -1,0 +1,99 @@
+[
+  {
+    "id": "contact-check",
+    "kind": "tool",
+    "type": "quality-control",
+    "title": {
+      "en": "Occlusion and contact probes",
+      "zh": "遮挡与接触检查",
+      "ja": "遮蔽と接触の検査"
+    },
+    "summary": {
+      "en": "Check opaque visibility against layer depths and flag gaps or intersections at intended contacts.",
+      "zh": "用分层深度核对不透明物体的遮挡顺序，在应接触的位置标出悬浮与穿模。",
+      "ja": "不透明な物体の前後関係をレイヤー別の深度と照合し、接触するはずの箇所の浮きやめり込みを示します。"
+    },
+    "categories": [
+      "quality-control",
+      "compositing",
+      "simulation"
+    ],
+    "tags": [
+      "occlusion",
+      "clearance",
+      "depth",
+      "collision",
+      "遮挡",
+      "穿模",
+      "悬浮",
+      "船体",
+      "水线",
+      "粒子",
+      "穿越",
+      "接触",
+      "水体交互",
+      "めり込み"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Blender · Passes",
+        "url": "https://docs.blender.org/manual/en/latest/render/layers/passes.html"
+      }
+    ],
+    "related": [
+      "exr-check",
+      "production-motion",
+      "flip-obstacle-test",
+      "video-review"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Try the six samples",
+          "zh": "用六个采样点试跑",
+          "ja": "6 点のサンプルを試す"
+        },
+        "body": {
+          "en": "Use Python 3.10+ from the toolkit root. Inspect JSON findings by frame and pixel. Multiple flags can refer to one point. Exit 0 means the CSV was processed, even when issues were found. Invalid inputs return 2.",
+          "zh": "在工具库根目录使用 Python 3.10 以上版本。JSON 的 findings 按帧号和像素定位问题，一个点可能触发多项标记。退出码 0 表示已处理，可能仍有问题。输入无效返回 2。",
+          "ja": "ツールキットのルートで Python 3.10 以上を使います。JSON の findings でフレームと座標を確認します。1 点に複数の指摘が付くことがあります。終了コード 0 は処理完了を意味し、指摘を含む場合があります。不正な入力は 2 です。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Export aligned probes",
+          "zh": "按同一机位导出采样点",
+          "ja": "同一カメラの計測点を出力"
+        },
+        "body": {
+          "en": "Sample two isolated depth passes and a combined ID pass at the same frame and pixel. Masked layers have blank depths. Use positive linear distances increasing away from the camera. Set expected only for a planned visible ID (A, B or empty). Supply gap only for intended contact, measured separately along the surface normal.",
+          "zh": "同一帧同一像素，取两个独立物体的深度和合并后的可见编号。遮罩外的深度留空，用离相机越远数值越大的正线性距离。仅在计划可见编号已知时填 expected（A、B 或 empty）。仅对应当接触的部位，另沿表面法线量出间距 gap。",
+          "ja": "同じフレームと画素で物体別の深度と合成時の可視 ID を取得します。マスク外は空欄にし、カメラから遠いほど大きい正の線形距離を使います。想定する ID（A、B、empty）が決まっていれば expected を、接触が必要な点だけ法線方向に別途測った距離を gap に記入します。"
+        },
+        "code": "frame,x,y,z_a,z_b,visible,expected,gap\n0,20,35,1,2,A,A,0\n1,20,35,1,2,B,A,-0.03"
+      },
+      {
+        "heading": {
+          "en": "Limits",
+          "zh": "适用范围",
+          "ja": "制約"
+        },
+        "body": {
+          "en": "A depth tie or an unknown or third layer leaves depth order unresolved. Only samples supplied are checked. For spray, glass or volumes, review transmittance and separate layers in motion. A beauty pass alone cannot establish collision.",
+          "zh": "深度接近、可见编号未知或有第三层时，前后关系待复核。只检查输入的采样点。水花、玻璃和体积还需原速检查透过率和分层画面。仅凭合成图不能判断碰撞。",
+          "ja": "深度が近い場合、可視 ID が不明な場合や別のレイヤーがある場合は前後関係の判定を保留します。検査は入力点に限ります。飛沫やガラス、ボリュームは透過率と各層を通常速度で確認します。完成画像だけでは衝突を判定できません。"
+        }
+      }
+    ],
+    "entry": "tools/contact-check/check.py",
+    "command": "python3 -B tools/contact-check/check.py examples/contact-check/probes.csv --depth-epsilon 0.001 --gap-epsilon 0.01",
+    "license": "Apache-2.0",
+    "cost": "free",
+    "platforms": [
+      "macOS",
+      "Linux",
+      "Windows"
+    ]
+  }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "id": "model-audition",
+    "kind": "tool",
+    "type": "model-inspection",
+    "title": {
+      "en": "Model audition at three distances",
+      "zh": "三档景别模型试镜",
+      "ja": "3 段階の距離でモデルをテスト撮影"
+    },
+    "summary": {
+      "en": "Render a local GLB from far, medium and near positions. Compare original shading, neutral gray and side light at each position, then check the projected width and a short camera move.",
+      "zh": "用远、中、近三个机位试拍本地 GLB。在同一机位对照原材质、灰模与侧光，再核对模型在画面里占多宽，以及运镜时的表现。",
+      "ja": "ローカルの GLB を遠景、中景、近景で撮影します。各位置で元の質感、グレー、側光を見比べ、画面上の幅とカメラ移動時の見え方を確認します。"
+    },
+    "categories": ["3d-modeling", "materials", "cinematography", "rendering", "quality-control"],
+    "tags": ["Blender", "Cycles", "GLB", "glTF", "lookdev", "silhouette", "screen space", "模型试镜", "景别", "灰模", "侧光", "塑料感", "テスト撮影", "質感"],
+    "evidence": "research",
+    "links": [],
+    "related": ["blender", "gltf-inspector", "gltf-intake", "material-lookdev", "denoise-motion-check"],
+    "sections": [
+      {
+        "heading": {
+          "en": "Start with a synthetic case",
+          "zh": "先试拍内置器材箱",
+          "ja": "内蔵の機材ケースで試す"
+        },
+        "body": {
+          "en": "Run from the repository root with Blender 5.2.2 LTS on PATH. The script builds a case, ground and lighting, then writes nine 320×180 PNGs and report.json in a new directory. Cycles uses the CPU. Four samples are enough to check framing but leave visible noise.",
+          "zh": "将 Blender 5.2.2 LTS 加入 PATH，从仓库根目录运行。脚本生成器材箱、地面与灯光，在新目录写出九张 320×180 PNG 和 report.json。Cycles 使用 CPU，4 采样可核对构图，画面仍有明显噪声。",
+          "ja": "Blender 5.2.2 LTS に PATH を通し、リポジトリのルートから実行します。機材ケース、地面、照明を生成し、新しいフォルダーに 320×180 の PNG 9 枚と report.json を出力します。Cycles の CPU レンダリングを使います。4 サンプルで構図は確認できますが、ノイズが残ります。"
+        },
+        "code": "blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P tools/model-audition/audition.py -- --demo --out case-preview"
+      },
+      {
+        "heading": {
+          "en": "Try your own model",
+          "zh": "换成本地模型",
+          "ja": "手元のモデルに切り替える"
+        },
+        "body": {
+          "en": "Use a trusted GLB 2.0 with buffer and image data packed into binary chunks. Keep the Blender glTF importer and the toolkit’s gltf-inspector folder available. Use a new output name for each run. Here the camera also orbits 30° around a static model over 24 medium frames.",
+          "zh": "使用可信的 GLB 2.0，缓冲区和图像须打包进二进制块。需有 Blender 的 glTF 导入器并保留工具库的 gltf-inspector 目录。每次使用新的输出目录名。本例还会绕静止模型拍摄 24 帧中景，机位转过 30°。",
+          "ja": "バッファーと画像がバイナリチャンクに入った信頼できる GLB 2.0 を使います。Blender の glTF インポーターとツールキットの gltf-inspector フォルダーが必要です。毎回新しい出力先を指定します。この例では静止モデルの周囲をカメラが 30° 回り込む中景も 24 フレーム出力します。"
+        },
+        "code": "blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P tools/model-audition/audition.py -- --glb model.glb --out model-preview --width 640 --samples 16 --frames 24"
+      },
+      {
+        "heading": {
+          "en": "Judge one change at a time",
+          "zh": "一次只比较一个变量",
+          "ja": "条件を一つずつ比較する"
+        },
+        "body": {
+          "en": "Compare the gray version with the original for contact and edge thickness. Compare side light with the original for highlights. The projected width covers mesh vertices, including hidden ones. Review imports, material fidelity, flicker and suitability for the actual shot separately.",
+          "zh": "用灰模对照原材质，检查接地和边缘厚度。用侧光对照原材质，检查高光形状。投影宽度按网格顶点计算，包含被遮挡的部分。导入情况、材质还原、闪烁和目标镜头适用性要分别复核。",
+          "ja": "元の画像とグレーを比べて接地や縁の厚みを、元の画像と側光を比べてハイライトの形を確認します。投影幅には隠れた頂点も含みます。読み込み結果、質感の再現、ちらつき、本番カットへの適合性は個別に確認してください。"
+        }
+      }
+    ],
+    "version": "1.0.0",
+    "license": "Apache-2.0 (tool). Check Blender and asset terms separately.",
+    "cost": "free",
+    "platforms": ["macOS"],
+    "entry": "tools/model-audition/audition.py",
+    "command": "blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P tools/model-audition/audition.py -- --demo --out case-preview"
+  }
+]

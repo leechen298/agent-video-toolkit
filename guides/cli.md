@@ -1,6 +1,6 @@
 # Find a resource and check the evidence
 
-English · [简体中文](cli.zh-CN.md) · [日本語](cli.ja.md) · [Production guide](../production-guide/README.md) · [Local test reports](test-report.md) · [Library contract](architecture.md) · [Agent instructions](../skills/agent-video-toolkit/SKILL.md)
+English · [简体中文](cli.zh-CN.md) · [日本語](cli.ja.md) · [Production guide](../production-guide/README.md) · [Local test reports](test-report.md) · [Library contract](architecture.md) · [Agent usage guide](agents.md)
 
 From the checkout root, use Python 3.10+ with its standard library. On Unix you can also run `./avt`. The reader locates the six public collections relative to the launcher and reads them on each query. It needs no database, package installation, download, account or network connection.
 

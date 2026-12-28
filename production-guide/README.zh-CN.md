@@ -2,7 +2,7 @@
 
 [English](README.md) · 简体中文 · [日本語](README.ja.md) · [命令行用法](../guides/cli.zh-CN.md) · [本地复测报告](../guides/test-report.zh-CN.md) · [指南原文](handbook.json)
 
-使用[工程模板](../guides/project-starter.zh-CN.md)（Python 3.11 或更新版本）可选择多集动画或精简短片。帆船和风筝示例分别演示两种结构的恢复方法。下方递卡练习侧重动作时序。
+短片和系列动画共用一个[空白工程](../guides/project-starter.zh-CN.md)，短片按一集制作。帆船和风筝示例演示恢复方法，下方递卡练习侧重动作时序。
 
 **把声音关掉，能看清接卡人握稳了，递卡人才松手吗？** 用一个六秒钟的递卡动作，练习如何立项、交接和审片。示例提供剪辑表和任务单，无需下载影片。时长和分工可以按项目调整。
 

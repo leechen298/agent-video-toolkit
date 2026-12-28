@@ -9,9 +9,9 @@
       "ja": "原本の再利用と確定版の復元"
     },
     "summary": {
-      "en": "Try a two-shot project. Change the paper in the second shot and see whether the locked edit can still be rebuilt.",
-      "zh": "一个可复制的两镜工程。试着替换第二镜的纸色，核对旧版还能否按原样重建。",
-      "ja": "二つのショットで構成したプロジェクトを試します。二番目のショットで紙を差し替え、確定した編集版を再構築できるか確認します。"
+      "en": "In the standalone kite example, change the paper in the second shot and see whether the locked edit can still be rebuilt.",
+      "zh": "在独立的风筝示例中替换第二镜的纸色，核对旧版还能否按原样重建。",
+      "ja": "独立した凧の作例で 2 カット目の紙を差し替え、確定した編集版を再構築できるか確認します。"
     },
     "categories": [
       "pre-production",
@@ -20,7 +20,6 @@
       "quality-control"
     ],
     "tags": [
-      "项目模板",
       "项目管理",
       "制片",
       "资源",
@@ -29,9 +28,11 @@
       "存储",
       "归档",
       "starter",
-      "template",
       "workflow",
-      "recovery"
+      "recovery",
+      "kite",
+      "风筝",
+      "凧"
     ],
     "evidence": "research",
     "links": [],
@@ -50,11 +51,11 @@
           "ja": "作成済みのプロジェクトを確認する"
         },
         "body": {
-          "en": "Use Python 3.11 or later. Work in a separate copy of this starter. Both shots share the sky. The locked cut uses red paper. Blue paper is confined to the second shot in progress. Check who uses which version.",
-          "zh": "使用 Python 3.11 以上版本。把工具库中的演示工程复制到隔离位置。在模板里，天空由两镜共用，红纸属于已定稿版本，蓝纸仅用于第二镜的返工。先查谁用了哪个版本。",
-          "ja": "Python 3.11 以上を使い、スターターの作業用コピーを別の場所に作ります。両ショットで同じ空の背景素材を使います。確定版には赤い紙、作業中の二番目のショットだけに青い紙を使っています。各バージョンをどのショットが参照しているか調べます。"
+          "en": "Run the check at the toolkit root with Python 3.11+. Make changes only in a separate copy. Both shots share the sky. The locked cut uses red paper. Only the revised draft of the second shot uses blue paper.",
+          "zh": "从工具库根目录用 Python 3.11 或更新版本运行检查。修改时另用副本。两镜共用天空素材，定稿使用红纸，只有第二镜的返工用了蓝纸。",
+          "ja": "ツールキットのルートで Python 3.11 以降を使って確認します。変更は別のコピーで行います。両カットで空の背景を共有し、確定版には赤い紙、2 カット目の作業版だけに青い紙を使っています。"
         },
-        "code": "python3 -B templates/video-project/Tools/check.py"
+        "code": "python3 -B examples/paper-kite/Tools/check.py"
       },
       {
         "heading": {
@@ -67,24 +68,24 @@
           "zh": "进入示例工程，直接读取定稿清单，不用最新试做替换已确认的原件。以下命令核对 96 帧的原始像素摘要，不写交付视频。",
           "ja": "サンプルのルートから確定版のマニフェストを読みます。新しい作業版があっても、承認済みの原本への参照は固定しておきます。動画ファイルを書き出さずに、96 フレーム分の生の画素データのハッシュ値を照合します。"
         },
-        "code": "cd templates/video-project\npython3 -B Tools/kite_v1.py Make/SEQ01/open/Finished/v001"
+        "code": "cd examples/paper-kite\npython3 -B Tools/kite_v1.py Make/SEQ01/open/Finished/v001"
       },
       {
         "heading": {
-          "en": "Start a compact short",
-          "zh": "创建精简短片工程",
-          "ja": "短編のプロジェクトを作る"
+          "en": "Start your own project",
+          "zh": "新建自己的工程",
+          "ja": "自分のプロジェクトを作る"
         },
         "body": {
-          "en": "Return to the toolkit root. Choose a new destination in place of the example MyFilm directory. Review the generated README.md and AGENTS.md before starting the first shot.",
-          "zh": "回到工具库根目录。下例会在旁边新建 MyFilm 目录，请改成你选定的空位置。先读随工程生成的 README.md 和 AGENTS.md，再开始首镜。",
-          "ja": "ツールキットのルートに戻り、例の MyFilm ディレクトリの代わりに新しい出力先を指定します。最初のショットに取りかかる前に、生成された README.md と AGENTS.md を確認してください。"
+          "en": "For your own film, return to the toolkit root and create a blank project in a new folder. The kite files stay in the example. Open the new folder and read README.md and AGENTS.md.",
+          "zh": "制作自己的影片时，回到工具库根目录，在尚不存在的目录中创建空白工程。风筝文件留在示例里。打开新目录，读 README.md 和 AGENTS.md。",
+          "ja": "自分の作品を作るときはツールキットのルートに戻り、新しいフォルダーに空のプロジェクトを作成します。凧のファイルは作例に残ります。新しいフォルダーを開き、README.md と AGENTS.md を読みます。"
         },
-        "code": "python3 -B templates/new_project.py --layout compact ../MyFilm"
+        "code": "python3 -B templates/new_project.py ../MyFilm"
       }
     ],
-    "entry": "templates/README.md",
-    "command": "python3 -B templates/video-project/Tools/check.py"
+    "entry": "examples/paper-kite/README.md",
+    "command": "python3 -B examples/paper-kite/Tools/check.py"
   },
   {
     "id": "denoise-motion-check",

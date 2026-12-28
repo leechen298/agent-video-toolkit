@@ -1,96 +1,86 @@
-# 清单怎么填 / Manifest fields
+# Shot files and release recovery
 
-工程只维护一份素材登记。每个版本记录自己实际使用的部分。以下文件均为 UTF-8 JSON，路径相对工程根，使用 `/`。版本内部的 `output` 和 `locks` 键相对该版本。摘要取文件原始字节的 SHA-256，写成小写十六进制。清单中不要保存账户凭据。
+English · [简体中文](FORMAT.zh-CN.md) · [日本語](FORMAT.ja.md)
 
-Maintain one material registry. Pin the subset consumed by each version. Use UTF-8 JSON and project-relative paths with forward slashes. Output paths and lock keys are relative to the version. Hash raw bytes using lowercase SHA-256. Keep credentials out of all records.
+[Start here](README.md) · [Production rules](Rules/Production.md) · [Asset intake](Materials/README.md)
 
-## 1. 登记 / Register
+## Pin the inputs
 
-- `Studio/project.json` 中的 `units` 是 `{id, path}` 数组。单元 ID 在工程内唯一，使用字母、数字、短横线或下划线。真实项目保持 `example: false`。 / Give each unit a unique ASCII ID and path. Keep example mode disabled for actual work.
-- `<unit>/Studio/status.json` 记录 `id`、`kind`、`goal`、`feedback`、`Processing`、`Finished` 和 `selected`。后两个版本列表必须与目录一致。同一版本号只在一处出现。未定稿时选用版本为 null。 / Track intent and feedback. Match both version lists to disk. A version belongs to one stage. Select a released version or null before first release.
-- `Studio/assets.json` 每个文件一条。用 `depends_on` 列出派生文件的输入 ID。来源和授权必须有相应核对依据。待核项不得伪填已核。检查器遇到待核项会停止。 / Use one row per file. A derived row names input IDs. Record actual source and usage evidence. A pending review stops the check.
+Use UTF-8 JSON, project-relative paths with `/`, regular files and lowercase SHA-256 of the actual bytes. Give each revision its own ID and path. For a change, register a new revision and repin the working shot. Keep the version used by earlier releases intact.
 
-以下是字段示意，省略值必须替换。 / Replace all placeholders with real values.
+Choose machine IDs using `[A-Za-z0-9][A-Za-z0-9._-]*`. Leave titles and notes in your production language. Assets, versions and edit nodes share an ID space in exports. For example, use `sky-v1` for the first sky and `sky-v2` for the revision.
 
-```json
-[
-  {
-    "id": "cloth-v1",
-    "kind": "original",
-    "path": "Materials/Textures/cloth-v1/albedo.png",
-    "bytes": 0,
-    "sha256": "<file digest>",
-    "depends_on": [],
-    "source": {"status": "pending", "note": "<creator and source>"},
-    "rights": {"status": "pending", "note": "<license, use and attribution>"}
-  }
-]
-```
+1. [Studio/assets.json](Studio/assets.json) is a list. Each row has `id`, `version` (string), `path` under `Materials/<category>/<version-folder>/`, `bytes`, `sha256`, `kind` and `depends_on`. An `original` has an empty list. A `derived` item names all direct inputs by ID. Document both `source` and `rights` as objects with `status` set to `reviewed` and a factual `note` after review. Only mark `rebuildable: true` after a successful rebuild.
 
-实际核对后才把对应的 `status` 改为 `reviewed`。修改原件要新建 ID。 / Mark a field reviewed only after checking it. Use a new ID when replacing an input.
+2. [Studio/tools.json](Studio/tools.json) maps each tool ID to `id`, `version`, `path`, `sha256`, `helpers` (path to digest map), `environment` (nonempty object with runtime versions) and `command` (for human review). Place trusted scripts and helpers under `Tools/`. Document external software separately. The package does not install it.
 
-## 2. 锁定一版 / Pin one version
+3. Inside `Processing/v001/`, copy the tool rows you use to `tools.json` under their IDs. In `assets.json` map each required ID, including every upstream input, to its exact `version`, `path`, `sha256` and `depends_on`. At least one tool and one asset are required for a ready version.
 
-- `assets.json` 以素材 ID 为键，值为同一 `path` 和 `sha256`。整段只引用子镜时可留空对象。 / Map asset IDs to their registered path and digest. Assemblies with only child inputs can use an empty object.
-- `Studio/tools.json` 以工具 ID 为键，每项记录一个可复用的构建入口。版本内的 `tools.json` 存所选入口的完整值。未开工可用空对象并保留 `Build/recipe.json` 中的 `state: planning`。 / Register entry points by ID. Copy the chosen record into the version's tools file. An empty tool record is allowed while planning.
+## From plan to review
 
-```json
-{
-  "id": "build-v1",
-  "path": "Tools/build_v1.py",
-  "sha256": "<script digest>",
-  "helpers": {"Tools/encode_v1.py": "<helper digest>"},
-  "environment": {"python": "<version>", "renderer": "<version and settings>"},
-  "command": "python3 -B Tools/build_v1.py <version-folder>"
-}
-```
-
-- `manifest.json` 中 `size` 是宽高，`fps` 是帧率分子与分母，`frames` 是帧数。单镜的 `children` 为空数组。段落按顺序填入 `{"unit":"first","version":"v001"}` 等定稿引用。 / Record width and height, rational frame rate and frame count. A shot has no children. An assembly lists its pinned releases in order.
-- `Build/` 收录生效的工程文件，`recipe.json` 写明如何重建。不可重复生成的音画先登记为素材。 / Include effective project files and a rebuild recipe. Register irreplaceable results as materials.
-
-## 3. 准备定稿 / Prepare a release
-
-在工程根运行。下面第一条命令对应空白工程的首镜，需先登记实际输入与工具。第二条用于查看缓存。
-
-Run at the project root. The first command targets a new project's first shot after inputs and tools are registered. The second measures draft caches.
+Keep only the effective recipe, parameters and editable sources in `Build/`. Leave experiments, logs and caches outside it. In `manifest.json` set positive `frames`, `fps` as a rational pair, `size` as width and height, `children` to an empty list and `output` to the chosen `Output/` file. Complete `decision`, `steps` and `acceptance` in `Build/recipe.json` before setting `state` to `ready`.
 
 ```sh
-python3 -B Tools/check.py --locks Make/SEQ01/open/Shots/first/Processing/v001
+shot=Make/S01/EP001/Sequences/SQ010/Shots/SH0010
+draft=$shot/Processing/v001
+python3 -B Tools/check.py --locks "$draft"
+```
+
+After actual sign-off, create `Reports/release.json` inside the draft. Use the returned `locks` object unchanged, `review` set to `approved`, `approval_ref` pointing to the decision and `outputs` mapping only the reviewed `Output/...` paths to their hashes. Keep that decision separately. A checksum verifies bytes. Human review establishes approval.
+
+## Rehearse recovery
+
+First preview the file list and keep the trusted `report_sha256` outside the rehearsal. Stage to a **new sibling directory**. Run these commands in the same shell. Use a different destination if `Review` already exists.
+
+```sh
+python3 -B Tools/stage_release.py "$draft"
+python3 -B Tools/stage_release.py "$draft" --to ../Review
+(cd ../Review && python3 -B Tools/verify_release.py "$shot/Finished/v001")
+```
+
+Add `--report-sha256` followed by the trusted digest to verify against your separate record. For a rebuild test use an isolated copy without the output. Verify with `--inputs-only`, review the code and environment, then rebuild from the released recipe using only the staged files. Run full verification again and inspect the result in motion. A mismatch requires investigation. Never change a lock to hide it.
+
+Keep each rehearsal to one shot. Store notes, logs and digests outside. Unlisted files, including `.DS_Store`, fail verification. `--inputs-only` allows a missing delivery file or directory. Any outputs still present must match. A build should create a missing output directory and refuse to replace existing files.
+
+## Adopt and retain
+
+When approved, bring only the checked `Finished/v001/` back under its shot without overwriting any version. Add `v001` to the shot’s `Studio/status.json` list `Finished` and set `selected` if chosen. Keep working versions registered while they exist. Pin each episode edit to its exact shot version. A minimal track inside `Editing/timeline.json`’s `tracks` array looks like this.
+
+```json
+{"id":"picture","clips":[{"unit":"S01_EP001_SQ010_SH0010","version":"v001"}]}
+```
+
+```sh
+python3 -B Tools/check.py --json
+python3 -B Tools/check.py --require-outputs --json
 python3 -B Tools/check.py --cache-report
 ```
 
-`--locks` 打印三份清单和 Build 下的文件摘要。先核对每一项确实要留下，再把结果中的 `locks` 放入本版 `Reports/release.json`。另记验收范围、恢复命令、输出校验结果和局限。实际验收后才记录 `review` 为 `approved` 和非空的 `approval_ref`。检查器只能核对字段和摘要，签核人由项目负责人核实。
+Inspect `incomplete` even when `ok` is true. Ordinary inventory permits missing releases for recovery. `--require-outputs` checks every registered Finished output, even alternates. An empty project also passes, so check `versions.Finished` against the intended cut. Neither check proves that a scene can be rebuilt.
 
-The locks command prints hashes for the three manifests and Build files. Inspect every item before adding the locks to this version's `Reports/release.json` alongside scope, restore command, output checks and limits. After actual review, record approved status and a non-empty approval reference. A person must verify the sign-off.
+### Account for editing inputs
 
-在报告的 `outputs` 对象中逐个列出交付文件和 SHA-256。主输出名要与 `manifest.json` 的 `output` 一致。按需保留观看版。以下仅示意报告中的一个字段，须填写真实摘要。
+Work inside the episode’s `Editing/`. Check the actual edit for dependencies, including music, dialogue, sound effects, captions, fonts, color transforms and external media. Record every additional asset and its upstream inputs in `assets.json` using the shot pin format. Use `{}` only after confirming that the edit uses no extra assets. Copy any registered tool rows from `Studio/tools.json` to the optional `tools.json`. Keep editable sources under `Project/`. Check embedded and external links manually.
 
-List each required deliverable and SHA-256 in the report's outputs map. Include the primary output named in the manifest. Keep a viewing copy only when required. Replace the example values below with actual digests.
+From the project root, run `python3 -B Tools/check.py --edit-locks S01_EP001` for a read-only proposal. Review the paths, hashes and references. Keep open questions as text in the `unresolved` list. Save the checked record to `Editing/inventory.json` for this episode. Never redirect the command to that file. It reads the previous record to preserve open questions. Recheck after any change. The inventory covers the timeline, declarations and non-cache inputs, excluding the inventory itself, blank instruction files and placeholder markers. Keep only replaceable cache files in the top-level `Editing/Cache/`.
 
-```json
-{
-  "outputs": {
-    "Output/master.mov": "<master digest>",
-    "Output/preview.mp4": "<preview digest>"
-  }
-}
-```
+Only a new, empty edit may use `{"state":"unstarted"}`. A missing record, an added, removed, renamed or changed input, or an unresolved link can put the episode in `pending_edits` even when `ok` is true. Any pending edit pauses shared asset suggestions for the entire project. The ledger still shows known users and protects otherwise unused inputs under `Archive.pending-edits`. `--require-outputs` checks shot releases. Verify the episode delivery separately.
 
-## 4. 从在制版提取定稿 / Stage the selected version
+[Holds](Archive/holds.json) protect inputs and their dependencies. Only unreferenced derivatives explicitly marked rebuildable reach `review_candidates`. Embedded references and running jobs need manual checks. Unpinning one shot never deletes a file. Cleanup requires separate authorization. For a registered asset list, `--ledger` exports a read-only dependency view for the toolkit’s `asset-ledger` at this project root.
 
-第一条命令预览迁移清单。加 `--to` 才会写入工程外全新的目录。命令不会创建签核、切换版本、覆盖旧文件或删除原件。
+## Recover a stored shot
 
-Preview first. Only `--to` writes to a fresh directory outside the working project. The script never approves, switches versions, overwrites or removes the source.
+If a draft is gone, start at its surviving `Finished` version. Keep the pinned `Materials/` and `Tools/` at their recorded paths. Use a fresh sibling directory. In the commands below set `REVIEW_SHA256` from the trusted record you saved during review.
 
 ```sh
-python3 -B Tools/stage_release.py Make/SEQ01/open/Shots/first/Processing/v001
-python3 -B Tools/stage_release.py Make/SEQ01/open/Shots/first/Processing/v001 --to ../review-first
+shot=Make/S01/EP001/Sequences/SQ010/Shots/SH0010
+release=$shot/Finished/v001
+python3 -B Tools/stage_release.py "$release" --inputs-only --to ../Restore --report-sha256 "$REVIEW_SHA256"
+(cd ../Restore && python3 -B Tools/verify_release.py "$release" --inputs-only --report-sha256 "$REVIEW_SHA256")
 ```
 
-目标为 `../review-first/Make/SEQ01/open/Shots/first/Finished/v001/`。只选取本版已核对的 Build、三份清单、交付文件和验收报告。临时报告不会随行。示例工程允许 `review: example` 和空的输出表，真实工程须含已验收的主输出。
+Only reviewed inputs are staged. Check `Build/recipe.json` and the locked tool configuration before running your own rebuild inside `Restore`. The verifier never executes commands from manifests. Then verify all output hashes. Keep existing versions intact until the rebuilt film has also passed playback review.
 
-The target is `../review-first/Make/SEQ01/open/Shots/first/Finished/v001/`. It receives the locked recipe and project files, three manifests, selected outputs and the release report. Other reports stay behind. Only a fictional example can use example status and omit the primary output.
-
-共用的 Materials、Tools 和子镜定稿继续按锁定版本引用。演练时另备这些依赖，在副本中移开 Output 并执行重建。按[定稿和恢复规则](Rules/Release.md)完成复验和版本切换，再运行 `python3 -B Tools/check.py`。若整理中断，`pending/` 仅含未完成的副本，不能直接作为定稿。
-
-Shared materials, tools and child releases remain separate. Supply the pinned versions for rehearsal. Set Output aside in the copy and rebuild. Follow the [release rules](Rules/Release.md) for verification and promotion, then rerun the inventory. An interrupted copy in `pending/` is incomplete.
+```sh
+(cd ../Restore && python3 -B Tools/verify_release.py "$release" --report-sha256 "$REVIEW_SHA256")
+```

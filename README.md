@@ -2,15 +2,15 @@
 
 English · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
-Open a new empty folder in Codex. On the [homepage](https://leechen298.github.io/agent-video-toolkit/?lang=en), click **Copy for Codex**. Paste the message into that folder’s chat, send it and describe the first scene you want to see.
+**Agent Video Toolkit** is a public reference library for filmmakers and AI agents. Pick the tools, models, assets, techniques and test reports that fit your project. Keep your own production workflow.
+
+[Browse library](https://leechen298.github.io/agent-video-toolkit/#/browse?lang=en) · [Agent usage guide](guides/agents.md)
+
+Open your project or a new folder in Codex. On the [homepage](https://leechen298.github.io/agent-video-toolkit/?lang=en), click **Copy for Codex**. Paste the message into that folder’s chat, send it and describe the first scene you want to see.
 
 The silent 15-second animation shows how the conversation can go. Describe a little red car crossing the snowy mountains, watch the first shot, then ask for a sunset and a slower drive. You can pause or jump between scenes. The browser draws this example locally. Playing it doesn’t generate a video.
 
 Open **Mountain drive** on the homepage for a four-second 3D film or **Paper Flight** for a five-second 2D animation. Press Play to hear each example’s original score. You can read and copy the Codex prompt in either preview. Paper Flight includes the music in a single offline file, `paper-plane.html`.
-
-**Agent Video Toolkit** brings together tools, assets and tested workflows so an AI agent can build a scene, add sound and export an editable project and a video on your computer.
-
-[Browse library](https://leechen298.github.io/agent-video-toolkit/#/browse?lang=en)
 
 <details>
 <summary>Recreate the four-second 3D camper film</summary>
@@ -34,24 +34,24 @@ Offline, Codex checks the current folder first. If anything is missing, it asks 
 
 ## Make your first animation
 
-[Start here, even on a new computer](templates/series-project/START-HERE.md) · [Project guide](templates/series-project/README.md)
+[Start here, even on a new computer](templates/video-project/START-HERE.md) · [Project guide](templates/video-project/README.md)
 
 Want to see the result first? Open `docs/index.html` in the extracted toolkit. Choose **Browse library → Recipes → Create my animation with Codex → Watch the 5-second example**. Press **Play** to see the paper plane dive and climb. The example runs offline and stays outside the blank ZIP.
 
 Open the [ChatGPT desktop app](https://learn.chatgpt.com/docs/app), sign in and select **Codex**. Already have it? Pick one route. Both routes work without typing commands.
 
-- **Blank series ZIP** — [Get series-project.zip](docs/downloads/series-project.zip). On GitHub use the [download icon at the top right](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-files-from-github#downloading-a-single-file) if needed. Extract it, find the folder with `AGENTS.md`, `Make/` and `Studio/`, and move it outside the toolkit. Rename it **Paper Flight**. Double-click `START-HERE.html` for the offline guide. Open **Paper Flight** directly in Codex. This is already your project.
-- **Full toolkit** — Choose [Code → Download ZIP](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives) on the repository home. Extract everything and double-click `docs/index.html`. Choose **Browse library → Recipes** to open [Create my animation with Codex](docs/index.html#start/ready) → **I have Codex → I have the full toolkit → Series**. Outside the toolkit, create **My animations** and open it in Codex. Enter **Paper Flight** and the toolkit folder containing `avt` in the wizard. Click **Copy prompt** and send it in that folder’s Codex chat. The site only generates text. Codex needs Python 3.11+ to create the project. Open the new **My animations → Paper Flight** folder in Codex when it replies.
+- **Blank project ZIP** — [Get video-project.zip](docs/downloads/video-project.zip). On GitHub use the [download icon at the top right](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-files-from-github#downloading-a-single-file) if needed. Extract it, find the folder with `AGENTS.md`, `Make/` and `Studio/`, and move it outside the toolkit. Rename it **Paper Flight**. Double-click `START-HERE.html` for the offline guide. Open **Paper Flight** directly in Codex. This is already your project.
+- **Full toolkit** — Choose [Code → Download ZIP](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives) on the repository home. Extract everything and double-click `docs/index.html`. Choose **Browse library → Recipes** to open [Create my animation with Codex](docs/index.html#start/ready) → **I have Codex → I have the full toolkit**. Outside the toolkit, create **My animations** and open it in Codex. You can enter **Paper Flight** for the exercise. Both name and idea are optional. Click **Copy prompt** and send it in that folder’s Codex chat. The site only generates text. Codex needs Python 3.11+ to create the project. Open the new **My animations → Paper Flight** folder in Codex when it replies.
 
 **In the film folder**, paste this in a new Codex chat. The blank project can do this exercise without Python or Blender.
 
-> Check that this is my own blank series copy outside the toolkit. Read AGENTS.md and the first shot’s plan. Make a five-second preview of an orange paper plane dipping and climbing over rooftops. Save a single offline page with Play and Replay at Make/S01/EP001/Sequences/SQ010/Shots/SH0010/Processing/v001/Previews/first-look.html. Use only the empty preview folder. Keep any .gitkeep placeholder. Stop if it holds work. No downloads, installs or overwrites. Check playback and send me the link.
+> Check that this is my own blank project outside the toolkit. Read AGENTS.md and the first shot’s plan. Make a five-second preview of an orange paper plane dipping and climbing over rooftops. Save a single offline page with Play and Replay at Make/S01/EP001/Sequences/SQ010/Shots/SH0010/Processing/v001/Previews/first-look.html. Use only the empty preview folder. Keep any .gitkeep placeholder. Stop if it holds work. No downloads, installs or overwrites. Check playback and send me the link.
 
 Open the file in a browser and play it twice. Tell Codex which second to change. Tomorrow, open the same project and ask it to read the shot status and show the last preview. Review each final shot before approving it. Ask for the completed episode in `Make/S01/EP001/Delivery/`.
 
-### Inside the blank series project
+### Inside the blank project
 
-Explore **Template folders** in the wizard. These are the main places you’ll use.
+Every project starts with one episode, one sequence and one shot. A short film fits in that episode. Add shots or episodes as the story grows.
 
 ```text
 AGENTS.md                    Instructions for Codex
@@ -69,7 +69,7 @@ Make/
                 └── Finished/         Empty until a version is approved
 ```
 
-Keep the approved method, settings, locked inputs and review record with each release. [Rehearse recovery](templates/series-project/FORMAT.md) separately before authorizing any cleanup. Keep a backup. A playable export alone cannot replace `Processing/`.
+Keep the approved method, settings, locked inputs and review record with each release. [Rehearse recovery](templates/video-project/FORMAT.md) separately before authorizing any cleanup. Keep a backup. A playable export alone cannot replace `Processing/`.
 
 <a href="benchmarks/glb-imports.json"><img src="benchmarks/images/tevy-hatchback.png" width="28%" alt="Red hatchback, isolated import test"></a>
 <a href="benchmarks/glb-imports.json"><img src="benchmarks/images/tevy-street-lamp.png" width="28%" alt="Street lamp after geometry and texture decompression"></a>
@@ -82,15 +82,15 @@ Keep the approved method, settings, locked inputs and review record with each re
 <details>
 <summary>Find tools, run checks and contribute</summary>
 
-Agent Video Toolkit helps filmmakers, animators and AI agents find tools and assets, follow production methods and check what others actually tested. The offline site, Python CLI and [agent skill](skills/agent-video-toolkit/SKILL.md) share the same records in English, Simplified Chinese and Japanese.
+The offline site and Python CLI read the same records in English, Simplified Chinese and Japanese. Agents can query the CLI or read the exported JSON directly.
 
-**Keep the toolkit as your reference library.** Use a template to start a separate project for each film. Ask Codex to make previews, revise shots and prepare a cut in that project. Your originals, working files, caches and finished videos stay there.
+**Make each shot easy to resume.** Keep your own layout or adapt the [project guide](templates/video-project/README.md). Ask the agent to record where the inputs are, which preview is current and which version is in the cut.
 
 ## Start in a browser
 
 Download the repository, keep the entire [docs](docs/) folder together and open **`docs/index.html`** in a browser with JavaScript enabled. No server, login, CDN or package installation is required to browse. The site starts in English. Use the language menu to switch to Simplified Chinese or Japanese. A link can also specify a language. The checked-in HTML viewer on GitHub shows the source code.
 
-Copy the message directly from the [homepage](docs/index.html#/home?lang=en). For templates and the paper plane example, choose **Browse library → Recipes → Create my animation with Codex**. Open a tool for its instructions or a production guide chapter for the two-shot exercise. The homepage and library both have **Developer docs** in the footer.
+Copy the message directly from the [homepage](docs/index.html#/home?lang=en). For the blank project and the paper plane example, choose **Browse library → Recipes → Create my animation with Codex**. Open a tool for its instructions or a production guide chapter for the two-shot exercise. The homepage and library both have **Developer docs** in the footer.
 
 In **Browse library**, try **KTX2**. Filter to resources with linked tests and open **Street lamp**. The [first check](benchmarks/compatibility.json) reported zero format errors but Blender could not import the raw file. Two compressed extensions had gone unchecked. The [unpacked copy](benchmarks/glb-imports.json) imported with three textures and two remaining warnings. Night lighting still needs a separate test.
 
@@ -100,7 +100,11 @@ Use **Add to comparison** on two to four entries, then open the comparison from 
 
 English is the default. Add `--lang zh` or `--lang ja` for translated output. Run from this repository with Python 3.10+ and its standard library. From a different checkout, point Python to this checkout’s `avt` file. Keep stable IDs in your project and leave private paths, local copies and approval decisions there.
 
+If a shot looks like plastic, tell Codex which part feels wrong. Start with [the diagnostic workflow](docs/index.html#/item/material-lookdev?lang=en) and compare the same frame before and after a single change.
+
 ```sh
+python3 avt show material-lookdev
+python3 avt related material-lookdev --kind recipe --json
 python3 avt search KTX2 --kind catalog --tested
 python3 avt related tevy-street-lamp --kind benchmark --json
 python3 avt show raw-street-lamp
@@ -119,18 +123,17 @@ Read the [CLI guide](guides/cli.md) for a Python client and the [export schema](
 | Goal | Start here | What to check |
 | --- | --- | --- |
 | Plan and review a sequence | [13 production chapters](production-guide/README.md) | Trace a two-shot handoff through 144 frames and 288,000 audio samples |
-| Plan a series | [Multi-episode template](templates/series-project/README.md) · [Recovery](templates/series-project/FORMAT.md) | Create a season, add shots, share originals and verify a release in isolation |
-| Make a short video | [Project starter](guides/project-starter.md) | Use the compact layout or practice recovering a two-shot kite animation |
+| Make a short film or a series | [Project starter](guides/project-starter.md) · [Project guide](templates/video-project/README.md) · [Recovery](templates/video-project/FORMAT.md) | Add shots, share originals and verify a release in isolation |
 | Research a tool or resource | [Catalog](catalog/) · [18 stages](schemas/categories.json) | Source, version, access terms, platform and what to try |
 | Reproduce a technique | [Recipes](recipes/) | Inputs, fixed conditions and the smallest useful comparison |
 | Learn from a production | [Breakdowns](showcase/) | Creator sources, methods and what has yet to be replicated |
 | Compare evidence | [Reports](benchmarks/) · [31-model screening](benchmarks/gltf-sample.csv) | Exact test scope, failures and unresolved warnings |
 | Repeat local checks | [Reproduction reports](guides/test-report.md) | Compare observed results, missing dependencies and runtime |
 
-For a new animated series, run this once in the toolkit root with Python 3.11+. Open the new folder and follow its README.
+To generate a blank project with the optional script, run this in the toolkit root with Python 3.11+. Open the README in the new folder.
 
 ```sh
-python3 -B templates/new_project.py --layout series ../MySeries
+python3 -B templates/new_project.py ../MyFilm
 ```
 
 ## Run a tool
@@ -141,6 +144,9 @@ Only set up the dependencies needed for your task. Each tool includes a programm
 | --- | --- | --- |
 | [Asset ledger](tools/asset-ledger/README.md) | Trace dependents and flag duplicate content without deleting files | Python on POSIX |
 | [glTF inspector](tools/gltf-inspector/README.md) | Check a model and prepare a separate unpacked GLB | Python, Node.js and locked npm dependencies |
+| [Frame comparison](tools/frame-compare/README.md) | Review changes inside target and protected areas in paired PNGs | Python and FFmpeg |
+| [Model audition](tools/model-audition/README.md) | Render three distances, gray and side lighting, plus an optional orbit | Blender with Cycles |
+| [Occlusion and contact](tools/contact-check/README.md) | Check depth order, visible IDs and measured contact gaps from a CSV | Python |
 | [EXR check](tools/exr-check/) | Check image layers, channels and numerical values | Python, OpenEXR and NumPy |
 | [Media packager](tools/media-packager/README.md) | Share one picture track across languages | Python, FFmpeg and FFprobe |
 | [Video QC](tools/video-qc/README.md) | Compare picture packets, timing and decoding | Python, FFmpeg and FFprobe |

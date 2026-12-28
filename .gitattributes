@@ -1,8 +1,8 @@
 # Preserve byte-for-byte input reproducibility in the public starter download.
 /LICENSE text eol=lf
-/templates/series-project/.gitattributes text eol=lf
-/templates/series-project/.gitignore text eol=lf
-/docs/downloads/series-project.zip binary
+/templates/video-project/.gitattributes text eol=lf
+/templates/video-project/.gitignore text eol=lf
+/docs/downloads/video-project.zip binary
 # The starter prompt and language review verify the bytes of these files across operating systems.
 /web/examples/highland.py text eol=lf
 /docs/examples/highland.py text eol=lf

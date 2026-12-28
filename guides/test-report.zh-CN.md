@@ -20,12 +20,12 @@ python3 -B scripts/test_report.py --all --json
 | [media-packager](../examples/media/demo.py) | `--all` · 在 PATH 中可找到 [FFmpeg 和 FFprobe](../tools/media-packager/README.zh-CN.md) | 封装后仍有 48 个视频包，解出 48 帧，含 2 条音轨和 2 条字幕轨。示例比对时序与包内容，并验证程序拒绝覆盖已有输出。 |
 | [exr-check](../examples/exr-check/demo.py) | `--all` · 当前解释器可导入 [OpenEXR 和 NumPy](../tools/exr-check/README.zh-CN.md) | 6×4 基础图像中，Alpha 非零的像素占 0.666667，完全不透明的占 0.333333。多层文件中指定的 8 个通道通过，扫描全部 16 个通道后，在 `[3, 1]` 发现 1 处刻意放入的非有限深度值。 |
 
-### 另测多集定稿恢复
+### 另测两镜定稿恢复
 
-多集制作可单独用 Python 3.11 或更新版本做[定稿恢复演练](../templates/series-project/FORMAT.zh-CN.md)。v1 报告仍按原有五项统计，方便前后比较。演练的 JSON 需核对 `finished_rebuilt`、两镜各自的 `identical` 和 `shared.archive_only`。
+可单独用 Python 3.11 或更新版本做[定稿恢复演练](../templates/video-project/FORMAT.zh-CN.md)。v1 报告仍按原有五项统计，方便前后比较。演练的 JSON 需核对 `finished_rebuilt`、两镜各自的 `identical` 和 `shared.archive_only`。
 
 ~~~sh
-python3 -B templates/series_demo.py --json
+python3 -B examples/series_demo.py --json
 ~~~
 
 脚本只运行预先指定的程序和参数，不执行资源条目中的命令，也不安装依赖。Python 子解释器以隔离模式启动，忽略用户包目录和 `PYTHONPATH`。选测所需的 Python 包可使用已准备好的虚拟环境。请确认外部程序可信，且 `PATH` 中列出的程序所在目录为绝对路径。

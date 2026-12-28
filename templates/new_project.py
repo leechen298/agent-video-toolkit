@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import argparse
 from contextlib import ExitStack
-import json
+from json import JSONDecodeError
 import os
 from pathlib import Path
 from runpy import run_path
@@ -12,7 +12,6 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 TEMPLATE = HERE / "video-project"
-SERIES = HERE / "series-project"
 
 
 def starter(source):
@@ -32,31 +31,30 @@ def series_files(target):
     # No recursive copy. Only the shipped instructions and programs are inputs.
     # Build new records from the same blank defaults as Tools/add_shot.py.
     names = [
-        ".gitattributes", ".gitignore", "AGENTS.md", "Make/AGENTS.md", "Materials/AGENTS.md",
+        ".gitattributes", ".gitignore", "AGENTS.md",
+        "README.md", "README.zh-CN.md", "README.zh-TW.md", "README.ja.md",
+        "FORMAT.md", "FORMAT.zh-CN.md", "FORMAT.ja.md",
         "Archive/README.md", "Materials/README.md", "Tools/README.md",
         "Tools/check.py", "Tools/add_shot.py", "Tools/stage_release.py", "Tools/verify_release.py",
     ]
-    names += [title + suffix for title in ("README", "FORMAT")
-              for suffix in (".md", ".zh-CN.md", ".ja.md")]
     guides = ["START-HERE.md", "START-HERE.zh-CN.md", "START-HERE.ja.md", "START-HERE.html"]
     # A detached older starter may predate these guides. Never copy a partial set.
-    if library_at(HERE.parent) or any(os.path.lexists(SERIES / name) for name in guides):
+    if library_at(HERE.parent) or any(os.path.lexists(TEMPLATE / name) for name in guides):
         names.extend(guides)
     names += [f"Rules/{rule}.md" for rule in (
         "Assets", "Initialization", "Production", "Release", "Research", "Review",
         "Revision", "ShotPlanning", "Storage", "Workflow")]
-    files = {Path(name): starter(SERIES / name).read_bytes() for name in names}
+    files = {Path(name): starter(TEMPLATE / name).read_bytes() for name in names}
 
     # Only load the bundled helper, never a module found on the search path.
-    helper = run_path(str(starter(SERIES / "Tools/add_shot.py")))
+    helper = run_path(str(starter(TEMPLATE / "Tools/add_shot.py")))
     rows = helper["hierarchy"]("S01_EP001_SQ010_SH0010")
     files.update(helper["blank_files"](rows))
     for name in (
-        "Design/AGENTS.md", "Design/ArtDirection.md", "Design/Brief.md", "Design/README.md",
+        "Design/ArtDirection.md", "Design/Brief.md", "Design/README.md",
         "Design/Story.md", "Design/Technical.md", "Design/Characters/README.md",
         "Design/Environments/README.md", "Design/References/README.md", "Design/Storyboards/README.md",
-        "Studio/AGENTS.md", "Studio/decisions.md", "Tools/AGENTS.md",
-        "Archive/AGENTS.md", "Archive/Records/README.md",
+        "Studio/decisions.md", "Archive/Records/README.md",
     ):
         files[Path(name)] = b""
     for name, data in (
@@ -79,7 +77,7 @@ def library_at(folder):
 
 
 def series_destination(destination):
-    """Check both layouts. Allow leading ../ and the two standard macOS aliases."""
+    """Check the destination. Allow leading ../ and the two standard macOS aliases."""
     parts = list(destination.parts)
     while parts and parts[0] == "..":
         parts.pop(0)
@@ -105,66 +103,35 @@ def series_destination(destination):
     return target
 
 
-def compact_files(target):
-    copies = {
-        TEMPLATE / name: name for name in
-        ("AGENTS.md", "FORMAT.md", ".gitignore", ".gitattributes", "Materials/AGENTS.md", "Archive/README.md",
-         "Rules/Production.md", "Rules/Assets.md", "Rules/Release.md",
-         "Tools/check.py", "Tools/stage_release.py")
-    }
-    copies[HERE / "START.md"] = "README.md"
-    files = {Path(name): starter(source).read_bytes() for source, name in copies.items()}
-
-    def write(name, value):
-        files[Path(name)] = (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
-
-    def empty(name):
-        files[Path(name) / ".gitkeep"] = b""
-
-    write("Studio/assets.json", [])
-    write("Studio/tools.json", {})
-    write("Archive/holds.json", [])
-    segment = "Make/SEQ01/open"
-    units = [{"id": "open", "path": segment}, {"id": "first", "path": segment + "/Shots/first"}]
-    write("Studio/project.json", {"title": target.name, "example": False, "units": units})
-    for unit in units:
-        path = unit["path"]
-        write(path + "/Studio/status.json", {
-            "id": unit["id"], "kind": "segment" if path == segment else "shot",
-            "goal": "", "feedback": [], "Processing": ["v001"], "Finished": [], "selected": None,
-        })
-        empty(path + "/Finished")
-        draft = path + "/Processing/v001"
-        write(draft + "/manifest.json", {
-            "unit": unit["id"], "version": "v001", "frames": 0, "fps": [24, 1],
-            "size": [1920, 1080], "children": [], "output": "Output/movie.mp4",
-        })
-        write(draft + "/assets.json", {})
-        write(draft + "/tools.json", {})
-        write(draft + "/Build/recipe.json", {
-            "state": "planning", "decision": "", "steps": [], "acceptance": [],
-        })
-        write(draft + "/Research/sources.json", [])
-        write(draft + "/Plans/plan.json", {"goal": "", "experiments": [], "budget": {}, "checkpoints": []})
-        for subdir in ("Experiments", "Cache/Simulation", "Cache/Renders", "Cache/Proxies",
-                       "Previews", "Reports", "Logs", "Output"):
-            empty(draft + "/" + subdir)
-    return files
+def optional_record(helper, root):
+    """Only missing or malformed library data may disable the automatic link."""
+    try:
+        return helper["snapshot"](root)[0]
+    except FileNotFoundError as exc:
+        # A file vanishing during a collection scan is a conflict, not a missing installation.
+        required = ("scripts", "schemas", "catalog", "avt", "scripts/avt_cli.py",
+                    "scripts/avt_catalog.py", "schemas/categories.json")
+        if exc.filename not in {str(root / name) for name in required}:
+            raise
+        return None
+    except (helper["InvalidCatalog"], JSONDecodeError, UnicodeDecodeError, KeyError, TypeError, RecursionError):
+        return None
 
 
-def create(destination, layout="compact"):
-    if layout not in ("compact", "series"):
-        raise ValueError("Choose compact or series")
+def create(destination, layout=None):
+    # Older callers supplied a layout. Both names now select the same blank project.
+    if layout not in (None, "compact", "series"):
+        raise ValueError("Unknown legacy layout")
     if Path(__file__).stat().st_nlink != 1:
         raise ValueError("Use the original generator")
     target = series_destination(destination.expanduser())
-    files = series_files(target) if layout == "series" else compact_files(target)
-    linked = library_at(HERE.parent)
-    tool = SERIES / "Tools/toolkit.py"
-    # Older detached copies may only have the compact starter.
-    if linked or os.path.lexists(tool):
-        files[Path("Tools/toolkit.py")] = starter(tool).read_bytes()
-    link = run_path(str(starter(tool)))["link"] if linked else None
+    files = series_files(target)
+    tool = starter(TEMPLATE / "Tools/toolkit.py")
+    files[Path("Tools/toolkit.py")] = tool.read_bytes()
+    record = None
+    if library_at(HERE.parent):
+        helper = run_path(str(tool))
+        record = optional_record(helper, HERE.parent)
     with ExitStack() as undo:
         target.mkdir(mode=0o700)
         undo.callback(target.rmdir)
@@ -182,8 +149,8 @@ def create(destination, layout="compact"):
             with path.open("xb") as out:
                 undo.callback(path.unlink)
                 out.write(content)
-        if link is not None:
-            link(target, HERE.parent)
+        if record is not None:
+            helper["update"](target, None, record)
         undo.pop_all()
     return target
 
@@ -191,14 +158,15 @@ def create(destination, layout="compact"):
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("destination", type=Path, help="A new directory under an existing parent")
-    cli.add_argument("--layout", choices=("compact", "series"), default="compact",
-                     help="Compact video (default) or multi-episode series")
+    cli.add_argument("--layout", choices=("compact", "series"), help=argparse.SUPPRESS)
     args = cli.parse_args()
     try:
         target = create(args.destination, args.layout)
     except (ValueError, OSError, RuntimeError, TypeError, KeyError) as exc:
         sys.exit(f"Stopped. No existing project was replaced. {exc}")
-    print(f"Created {target}\nRead README.md and AGENTS.md. Run python3 -B Tools/check.py there.")
+    if not (target / "Studio/toolkit.local.json").exists():
+        print("No local toolkit linked. You can continue without it.")
+    print(f"Created {target}\nTell your agent what you want to film. See README.md for tips on organizing your files.")
 
 
 if __name__ == "__main__":

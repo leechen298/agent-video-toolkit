@@ -64,7 +64,7 @@ test('match every helper in the export and jump to planning or setup when releva
 
 test('all reviewed articles have an in-app home and the developer footer stays focused', () => {
   const developer = developerTopics.map(m => m.id)
-  assert.deepEqual(developer, ['cli', 'contribute', 'architecture', 'adapters', 'languages', 'implementation', 'web'])
+  assert.deepEqual(developer, ['agents', 'cli', 'contribute', 'architecture', 'adapters', 'languages', 'implementation', 'web'])
   const steps = new Set(Object.values(startTopics).flat())
   assert.deepEqual(steps, new Set(['first-animation', 'project-starter', 'series-project', 'series-format']))
   const details = book.items.map(manualForItem).filter(Boolean)

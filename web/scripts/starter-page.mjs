@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 import { manuals } from '../src/manuals.ts'
 import { renderManual } from './markdown.mjs'
 
-const file = 'templates/series-project/START-HERE.html'
+const file = 'templates/video-project/START-HERE.html'
 const headings = {en:'English', zh:'简体中文', ja:'日本語'}
 const locale = {en:'en', zh:'zh-CN', ja:'ja'}
 const css = `
@@ -48,7 +48,7 @@ export function starterPage(repo) {
     const body = renderManual(repo,manual,lang,manuals).replace(/href="([^"]+)"/g, (_, href) => {
       if (href.startsWith('https://')) return 'href="'+href+'"'
       const topic = manuals.find(t => '#'+t.id === href)
-      if (topic?.source[lang].startsWith('templates/series-project/')) {
+      if (topic?.source[lang].startsWith('templates/video-project/')) {
         return 'href="./'+path.basename(topic.source[lang])+'"'
       }
       throw Error('The first steps must work inside the standalone starter. Check link '+href)

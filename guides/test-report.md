@@ -20,12 +20,12 @@ python3 -B scripts/test_report.py --all --json
 | [media-packager](../examples/media/demo.py) | `--all` · [FFmpeg and FFprobe](../tools/media-packager/README.md) on PATH | The copy retains 48 video packets and decodes 48 frames, with 2 audio and 2 subtitle tracks. The example compares timing and packet data, then verifies refusal to overwrite existing output. |
 | [exr-check](../examples/exr-check/demo.py) | `--all` · [OpenEXR and NumPy](../tools/exr-check/README.md) in the selected interpreter | The 6×4 base image has 0.666667 coverage and a 0.333333 opaque fraction. In the multilayer file, the 8 selected channels pass. Scanning all 16 finds 1 deliberately non-finite depth value at `[3, 1]`. |
 
-### Additional series rehearsal
+### Two-shot recovery rehearsal
 
-For an episodic production, run the [series rehearsal](../templates/series-project/FORMAT.md) separately with Python 3.11+. The five checks in the v1 report stay comparable. Inspect `finished_rebuilt`, both `identical` values and `shared.archive_only` in the exercise’s JSON.
+Run the [recovery rehearsal](../templates/video-project/FORMAT.md) separately with Python 3.11+. The five checks in the v1 report stay comparable. Inspect `finished_rebuilt`, both `identical` values and `shared.archive_only` in the exercise’s JSON.
 
 ~~~sh
-python3 -B templates/series_demo.py --json
+python3 -B examples/series_demo.py --json
 ~~~
 
 The runner calls fixed programs with literal arguments. It never runs commands from the catalog or installs dependencies. Child Python interpreters run in isolated mode and ignore user site packages and `PYTHONPATH`. Use an existing virtual environment for optional Python packages. External programs must be trusted and reachable through absolute `PATH` entries.

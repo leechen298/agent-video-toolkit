@@ -35,10 +35,10 @@ for (const { entry } of book.items) {
 // Include the exact archive inventory. Never scan the project folders at runtime.
 const reviewed = read(path.join(repo, 'schemas/languages.lock.json'))
 const { documents } = JSON.parse(reviewed)
-const seriesFile = 'downloads/series-project.zip'
+const projectFile = 'downloads/video-project.zip'
 const archive = execFileSync(process.env.PYTHON || 'python3',
   ['-B', 'scripts/series_archive.py', '--stdout'], { cwd: repo, maxBuffer: 256 * 1024 })
-if (createHash('sha256').update(archive).digest('hex') !== documents['docs/' + seriesFile]) {
+if (createHash('sha256').update(archive).digest('hex') !== documents['docs/' + projectFile]) {
   throw Error('The starter changed after review. Verify the source before rebuilding.')
 }
 verifyStarterPage(repo)
@@ -48,7 +48,7 @@ import json, sys
 from zipfile import ZipFile
 with ZipFile(BytesIO(sys.stdin.buffer.read())) as archive:
     names = archive.namelist()
-    if archive.testzip() or not names or any(not n.startswith("series-project/") for n in names):
+    if archive.testzip() or not names or any(not n.startswith("video-project/") for n in names):
         raise ValueError("Expected a valid starter bundle")
     print(json.dumps([n.split("/", 1)[1] for n in names]))
 `], { cwd: repo, input: archive, encoding: 'utf8' }))
@@ -139,7 +139,7 @@ const payload = new Map([
 for (const file of bundle.outputFiles) payload.set('assets/' + path.basename(file.path), file.contents)
 
 // Render only the public, reviewed Markdown set. Nothing resolves a path supplied by a reader.
-payload.set(seriesFile, archive)
+payload.set(projectFile, archive)
 const example = 'examples/paper-plane.html'
 const exampleSource = path.join(web, example)
 if (realpathSync(exampleSource) !== exampleSource) throw Error('Expected a regular example inside web/')

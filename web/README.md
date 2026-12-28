@@ -6,7 +6,7 @@ Open [the prebuilt library](../docs/index.html) in a browser with JavaScript ena
 
 The interface starts in English. Use the language menu in the header or entry details to choose English, 简体中文 or 日本語. The entry link (e.g. `#/item/video-review?lang=ja`) takes precedence over the page query (e.g. `?lang=zh`). Both take precedence over the saved language. Changing language keeps the search, filters and selection. Explicit links alone do not overwrite browser preferences.
 
-Open a new empty folder in Codex. On the homepage, use **View prompt** to read the message or click **Copy for Codex** right away. Paste it into the folder’s chat and send it, then tell Codex what you want to film.
+Open your project or a new folder in Codex. On the homepage, use **View prompt** to read the message or click **Copy for Codex** right away. Paste it into the folder’s chat and send it, then tell Codex what you want to film.
 
 The silent 15-second animation shows how the conversation can go. Describe a little red car crossing the snowy mountains, watch the first shot, then ask for a sunset and a slower drive. You can pause or jump between scenes. The browser draws this example locally. Playing it doesn’t generate a video.
 
@@ -18,13 +18,13 @@ We generated a separate instrumental score for each example with Sound. We made 
 
 ## Read instructions as you work
 
-For the paper plane example and project templates, choose **Browse library** (`#/browse?lang=en`) → **Recipes → Create my animation with Codex** (`#start/ready`). The `series-project` entry also opens this four-step guide. Expand the instructions to [make your first animation](../templates/series-project/START-HERE.md), choose a template, set up a series or manage shot lists and recover releases. The folder list comes from the verified download. Form entries stay on the page.
+For the paper plane example and the project template, choose **Browse library** (`#/browse?lang=en`) → **Recipes → Create my animation with Codex** (`#start/ready`). The `series-project` entry also opens this four-step guide. Expand the instructions to [make your first animation](../templates/video-project/START-HERE.md), start with one episode and one shot, add more as needed, manage shot lists and recover releases. The folder list comes from the verified download. Form entries stay on the page.
 
 In the library, expand the instructions in a tool’s details or try the two-shot exercise inside a production guide chapter.
 
-The [series guide](../templates/series-project/README.md) includes an offline download. The build packages only the reviewed template and its license into `docs/downloads/series-project.zip`. The ZIP has a 256 KiB limit. It excludes demonstration projects, test outputs and any extra files in a working copy.
+The [project guide](../templates/video-project/README.md) includes an offline download. The build packages only the reviewed template and its license into `docs/downloads/video-project.zip`. The ZIP has a 256 KiB limit. It excludes demonstration projects, test outputs and any extra files in a working copy.
 
-Open **Developer docs** in the footer of the homepage or library for seven articles on the CLI, contributing, catalog format, tool integration, language review, acceptance checks and web development. The homepage footer links to GitHub, Developer docs and Licenses.
+Open **Developer docs** in the footer of the homepage or library for eight articles on using the library with an agent, the CLI, contributing, catalog format, tool integration, language review, acceptance checks and web development. The homepage footer links to GitHub, Developer docs and Licenses.
 
 Reading the bundled manuals works offline. To open source files locally, keep the full checkout. Links to GitHub or external resources require a network connection.
 
@@ -43,7 +43,7 @@ Reading the bundled manuals works offline. To open source files locally, keep th
 
 ## Development
 
-After editing the three `templates/series-project/START-HERE*.md` guides, run `node scripts/starter-page.mjs --write` from `web/`. Open the generated `START-HERE.html` in each language and check the steps. From the repository root, review the translations and follow [the language checklist](../guides/languages.md) before recording the review. The folder explorer is built from the verified blank ZIP member list. It never scans a creator’s project.
+After editing the three `templates/video-project/START-HERE*.md` guides, run `node scripts/starter-page.mjs --write` from `web/`. Open the generated `START-HERE.html` in each language and check the steps. From the repository root, review the translations and follow [the language checklist](../guides/languages.md) before recording the review. The folder explorer is built from the verified blank ZIP member list. It never scans a creator’s project.
 
 The optional five-second example lives in `web/examples/paper-plane.html`. It plays on request with English, Chinese or Japanese controls. Verify the three language links and the local preview before recording a review. The site build checks the file against the review record and keeps it out of the blank ZIP. The single HTML file includes the music and must fit within 160 KiB.
 
@@ -71,6 +71,6 @@ Check all three languages on both an offline checkout and a site under a subpath
 3. Search for `manual-review`. Check the rights notice in both the results and the reader.
 4. Open the first chapter, advance one chapter, jump to the last chapter and return to the list. The page and reader should fit the screen. Only the table with three or four columns should scroll sideways.
 5. Change languages in the open entry and return to results. Verify a deep link overrides the saved language. Open the reviewer in each language and compare the JSON download with `python3 -B avt export`.
-6. Check the homepage and its earlier `#start` link. Pause the demo, jump to each scene and copy the prompt without filling out a form. Play both homepage previews, verify that each copied prompt matches the displayed text and close each preview to return. Check that the paper plane prompt requests `paper-plane.html` and that the standalone page still plays. Compare the camper prompts and MP4 downloads on the homepage and in Recipes. Check that only the online version shows a source link and that the offline prompt uses local files. Check both links to the four-step guide and its existing step links. Play the paper plane example. Check offline that both examples stay quiet until Play, that music stays in sync on replay and that closing the preview stops the audio. Expand the four guides, a tool’s instructions and the two-shot exercise. Check both footer links and all seven developer articles. Repeat offline and verify the language of each article.
+6. Check the homepage and its earlier `#start` link. Pause the demo, jump to each scene and copy the prompt without filling out a form. Play both homepage previews, verify that each copied prompt matches the displayed text and close each preview to return. Check that the paper plane prompt requests `paper-plane.html` and that the standalone page still plays. Compare the camper prompts and MP4 downloads on the homepage and in Recipes. Check that only the online version shows a source link and that the offline prompt uses local files. Check both links to the four-step guide and its existing step links. Play the paper plane example. Check offline that both examples stay quiet until Play, that music stays in sync on replay and that closing the preview stops the audio. Expand the four guides, a tool’s instructions and the two-shot exercise. Check both footer links and all eight developer articles. Repeat offline and verify the language of each article.
 
 If the repository owner enables GitHub Pages, the publishing source can be `main` → `/docs`. Building the site does not publish it.

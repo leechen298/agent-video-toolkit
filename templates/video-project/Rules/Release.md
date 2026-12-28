@@ -1,8 +1,7 @@
-# 定稿和恢复 / Release and recover
+# Release and restore · 定稿与恢复 · 確定と復元
 
-1. 从已确认的 `Processing/vNNN` 提取同号定稿。先逐件复核 Build 和三份清单，移出废案。用 `Tools/stage_release.py` 预览，再按 [FORMAT.md](../FORMAT.md) 在隔离目录组装。只迁移锁定的 Build、三份清单、列入验收的 Output 文件，并将 `Reports/release.json` 存为 `report.json`。禁止整目录搬运。上级剪辑固定子镜的 Finished 版本。定稿不得依赖在制区。
-   From a signed-off draft, prepare the same release number. Inspect Build and the three manifests first. Keep discarded methods out. Preview with `Tools/stage_release.py` and stage separately as described in [the manifest guide](../FORMAT.md). Transfer only locked Build files, the three manifests, named deliverables and the release record as `report.json`. Never promote a draft directory wholesale. Pin child releases and eliminate all draft dependencies.
-2. 在没有 Processing、旧输出和缓存的干净副本里，从锁定素材、工具和定稿方法重建。核对帧数、时钟、首尾、切点、音轨和字幕。确定性输出比摘要，其他输出按记录的容差复看。技术通过不能代替审片。缺任一必要输入，保留在制版。
-   Rebuild a clean copy without drafts, old outputs or caches. Check frame count, timing, boundaries, cuts, sound and subtitles as applicable. Compare hashes for deterministic output and documented tolerances otherwise. Technical checks never approve creative work. Retain the draft on failure.
-3. 恢复演练通过后再切换。暂停写入，把这一版在制工作暂存到工程外，装入新定稿，同步更新该单元的两份版本列表、选用版本和引用索引。复验失败恢复原状态。成功后按授权清掉相应暂存，废案和缓存不用另存。并行版本和旧定稿保持原样。找回缺片时只补缺失的输出。
-   After a successful rehearsal, pause writes and hold that one draft outside the project. Install the new release, update both version lists, the selection and the usage index. Roll back on failure. After verification, retire the held draft within authorization. Discarded trials and caches need no additional archive. Preserve parallel drafts and previous releases. Restore only missing outputs.
+Check the reviewed manifests, effective `Build/`, selected outputs and approval reference. Stage into a fresh directory. Verify input hashes and rehearse reconstruction there using only the locked method, shared originals and tools. Keep the expected output hashes in a separate trusted record. Confirm the restored delivery and the joins before adopting a new version. Staging never updates the live edit or deletes a draft.
+
+核对三份清单、生效的 `Build/`、选定交付和审批凭据。转存到新目录，检查输入摘要，只用锁定方法、共用原件和工具演练恢复。预期成片摘要另存到可信记录。核对恢复结果和前后接点，再决定是否采用新版本。转存不会更新当前剪辑或清理在制版。
+
+確認したマニフェスト、採用した `Build/`、納品物と承認記録を照合します。新しい場所に取り出して入力を検証し、固定した方法、共有原本、ツールだけで復元を試します。出力の期待値は信頼できる別の記録にも残します。復元した納品物と前後のつながりを確認してから採用を決めます。取り出しても現在の編集や作業版は変わりません。

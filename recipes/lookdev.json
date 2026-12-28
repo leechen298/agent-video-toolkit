@@ -1,0 +1,725 @@
+[
+  {
+    "id": "model-shot-fit",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "How close can the camera get?",
+      "zh": "模型试镜 · 镜头能推多近？",
+      "ja": "モデルのテスト撮影でカメラの寄りを決める"
+    },
+    "summary": {
+      "en": "Measure screen coverage and record separate limits for stills, motion and file compatibility.",
+      "zh": "用成片里的像素占宽决定制作精度，分开记录格式、静帧和运动的适用范围。",
+      "ja": "納品画面での投影幅から作り込みを決め、形式、静止画、動きの限界を別々に記録します。"
+    },
+    "categories": [
+      "3d-modeling",
+      "cinematography",
+      "quality-control"
+    ],
+    "tags": [
+      "lookdev",
+      "LOD",
+      "画面占比",
+      "远中近",
+      "景别",
+      "闪烁",
+      "近景",
+      "テスト撮影"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "model-audition",
+      "gltf-inspector",
+      "gltf-intake",
+      "asset-ledger",
+      "material-lookdev",
+      "ph-snowy-forest",
+      "ph-snowy-hillside-02"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Check the actual file",
+          "zh": "先核对要拍的那份文件",
+          "ja": "使用するファイルを確認"
+        },
+        "body": {
+          "en": "Record source, license, revision and digest. Inspect scale, texture paths, UVs, normals and unsupported compression. Read the linked report for this revision. A successful import says nothing about a close-up.",
+          "zh": "登记出处、许可、版本和文件摘要，检查比例、贴图路径、UV、法线及不支持的压缩。读取对应版本的测评。能导入只说明格式这一关有结果。",
+          "ja": "配布元、利用条件、版、ダイジェストを記録し、縮尺、テクスチャ参照、UV、法線、未対応の圧縮を確認します。同じ版の検証結果を読みます。読み込み成功だけではアップの可否は分かりません。"
+        },
+        "code": "python3 -B avt related ph-fir-tree-01 --kind benchmark --json"
+      },
+      {
+        "heading": {
+          "en": "Step closer",
+          "zh": "按画面占宽分配细节",
+          "ja": "画面上の幅に応じて作り込む"
+        },
+        "body": {
+          "en": "Start with the synthetic case. At each distance compare the original, gray and side-lit views. At long range check silhouette and balance. At medium range look for floating feet or missing attachments. Up close inspect rim thickness, seams and the backs of openings. Recheck on the actual lens with final crop.",
+          "zh": "先用合成工具箱试跑。每档对照原材质、灰模和侧光。远景看轮廓和重心，中景看支脚是否落地、附件是否齐全，近景看边缘厚度、接缝和开口内部。再用正式焦距和最终裁切复查。",
+          "ja": "合成の工具箱で試し、各距離で元の材質、グレー、側光を比較します。遠景は輪郭と重心、中景は脚の接地と付属物、近景は縁の厚み、継ぎ目、開口部の奥を見ます。本番の焦点距離とトリミングでも再確認します。"
+        },
+        "code": "blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P tools/model-audition/audition.py -- --demo --width 320 --samples 64 --frames 12 --out case-test"
+      },
+      {
+        "heading": {
+          "en": "Write the limit",
+          "zh": "写清可用范围",
+          "ja": "適用範囲を残す"
+        },
+        "body": {
+          "en": "Log image width, subject width in pixels, view angle and first visible defect. Orbit or track past thin edges at delivery speed. Try a second sky with exposure fixed. Keep the last acceptable framing and the first failing one. Mark untested views explicitly.",
+          "zh": "记录画幅宽度、主体像素宽度、视角和最先暴露的问题。原速环绕或横移看薄边，再固定曝光换一次天光。保留最后能用与首次露馅的两个景别，没测过的角度单独标出。",
+          "ja": "画面幅、被写体の投影幅、角度、最初に目立つ欠点を記録します。周回や横移動を通常速度で見て、露出を固定したまま空を替えます。使えた最後の画角と破綻した最初の画角を残し、未確認の角度を明記します。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hard-surface-lookdev",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Paint, metal and openings on aircraft and ships",
+      "zh": "硬表面材质 · 飞机和舰船的开口、漆面与金属",
+      "ja": "機体と船体の塗装、金属、開口部を調整する"
+    },
+    "summary": {
+      "en": "Check why an intake looks like a black decal or a painted hull looks like plastic.",
+      "zh": "进气道像黑贴纸、船壳像玩具时，逐层找出凹陷和分件消失在哪一步。",
+      "ja": "吸気口が黒いシールに見えたり船体がプラスチックのように見えたりするとき、どの工程で奥行きや部品の境界が消えるか調べます。"
+    },
+    "categories": [
+      "materials",
+      "3d-modeling",
+      "rendering"
+    ],
+    "tags": [
+      "lookdev",
+      "硬表面",
+      "舰船",
+      "飞机",
+      "战斗机",
+      "进气道",
+      "塑料感",
+      "漆面",
+      "roughness"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Blender · Principled BSDF",
+        "url": "https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/principled.html"
+      }
+    ],
+    "related": [
+      "material-lookdev",
+      "model-shot-fit",
+      "glb-modern-fighter-jet",
+      "tevy-delta-fighter",
+      "glb-vinish-guided-missile-destroyer",
+      "glb-vinish-stealth-frigate",
+      "glb-vinish-missile-corvette",
+      "glb-vinish-aircraft-carrier",
+      "ph-corrugated-iron-03",
+      "ph-rusty-metal-02"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Read the cavity in gray",
+          "zh": "用灰模找开口",
+          "ja": "グレーで開口部を読む"
+        },
+        "body": {
+          "en": "Track a highlight across the lip with a small sideways move. If it stays flat even in gray, inspect the return edge, inner wall, baffles, normals and occlusion. Build just the surfaces that affect silhouette, parallax or shadow at the intended size.",
+          "zh": "横移一点，看高光能否沿卷边绕入内壁。灰模也扁平，就查翻边、内壁、挡板、法线和遮挡。按实际景别，只补会影响轮廓、视差或投影的结构。",
+          "ja": "少し横移動してハイライトが縁から内壁へ回り込むか見ます。グレーでも平らなら折り返し、内壁、仕切り、法線、遮蔽を確認します。予定の画角で輪郭、視差、影に効く形だけを足します。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Restore one surface at a time",
+          "zh": "分区换回材质",
+          "ja": "材質を一つずつ戻す"
+        },
+        "body": {
+          "en": "If the gray opening reads, restore glass, seals, paint and exposed metal separately. Keep intact paint distinct from bare metal. Test roughness alone, then lighting alone, then both. If the cavity disappears again, inspect material assignments, normal strength and fill light before altering geometry.",
+          "zh": "灰模有纵深时，依次恢复玻璃、胶条、完整漆层和裸露金属，分别看反射。先只改粗糙度，再只改灯光，最后合并。开口再次糊成一片时，先查材质分配、法线强度和补光。",
+          "ja": "グレーで奥行きが出たらガラス、ゴム、塗膜、露出した金属を順に戻して反射を比べます。粗さだけ、照明だけ、両方の順に試します。開口部が潰れたら材質割り当て、法線の強さ、補助光を確認します。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Check the marked spot",
+          "zh": "回到用户圈出的部位",
+          "ja": "指摘箇所に戻る"
+        },
+        "body": {
+          "en": "Place separate targets on the rim and the core. If the rim changed and the core stayed bright, switch off emission, bloom and compositing one at a time. Compare a strip inside the recess with a strip outside in the same display transform. Keep the measurements local to that shot.",
+          "zh": "把外缘和中心分别设为目标区。外缘变了而中心亮斑不动，就依次旁路自发光、辉光和合成。在相同显示变换下比较开口内外各一条窄带的亮度，只在当前镜头内解释差异。",
+          "ja": "外縁と中心を別の対象領域にします。縁だけ変わり中心の輝点が残るなら発光、グロー、合成を個別に外します。同じ表示変換で開口部の内外の細い帯を比べ、明るさの差はそのカット内で解釈します。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "facade-depth",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Give windows, roof vents and broken walls depth",
+      "zh": "建筑细节 · 窗洞、屋顶设备与破碎断面",
+      "ja": "窓、屋上設備、壁の破断面に奥行きを出す"
+    },
+    "summary": {
+      "en": "Test foreground roof equipment independently of changes to the building behind it.",
+      "zh": "把前景设备和中景墙体分开检查，避免改完整栋楼却漏了用户指出的风口。",
+      "ja": "手前の設備と中景の壁を別々に検査し、建物を直しても指摘された通気口が変わらない事態を防ぎます。"
+    },
+    "categories": [
+      "3d-modeling",
+      "environments",
+      "quality-control"
+    ],
+    "tags": [
+      "建筑",
+      "屋顶",
+      "接触阴影",
+      "窗洞",
+      "断面",
+      "facade",
+      "破碎"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "SideFX · RBD Material Fracture",
+        "url": "https://www.sidefx.com/docs/houdini/nodes/sop/rbdmaterialfracture.html"
+      }
+    ],
+    "related": [
+      "material-lookdev",
+      "frame-compare",
+      "city-base",
+      "tevy-aircraft-hangar",
+      "ph-modular-factory-facade",
+      "ph-exterior-aircon-unit",
+      "ph-clay-roof-tiles-02",
+      "ph-painted-concrete",
+      "ph-broken-brick-wall",
+      "ph-rough-plaster-broken",
+      "ph-brick-gravel"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Slide past the facade",
+          "zh": "贴着立面横移",
+          "ja": "外壁に沿って移動"
+        },
+        "body": {
+          "en": "Use a raking light. Give a window a reveal, a sill and a recessed pane. Check that a near jamb hides different parts of the interior as the camera moves. On a roof, separate a grille from its cavity and add feet with contact shadows.",
+          "zh": "打掠射光，给窗户补侧壁、窗台和后退的玻璃。移动时近侧窗框应逐渐遮住室内不同部位。屋顶百叶和风道内腔要分开，设备底脚应有接触阴影。",
+          "ja": "斜めの光で窓の見込み、窓台、奥まったガラスを見せます。移動に伴い手前の枠が室内の異なる箇所を隠すか確認します。屋上のルーバーと通風路の奥を分け、脚に接地影を付けます。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Inspect a break at three times",
+          "zh": "断裂前后各看一帧",
+          "ja": "破断の前後を確認"
+        },
+        "body": {
+          "en": "Compare the last intact frame, first opening and settled debris. Check thickness, exposed layers, inner faces and rubble resting on supports. A dark line painted on the front will not hold up when the camera crosses the break.",
+          "zh": "对照完好末帧、刚裂开和碎片落定三个时刻，检查墙厚、材料层次、内侧面和碎块落点。镜头越过缺口时，正面的黑线无法交代背面的结构。",
+          "ja": "破断直前、開いた瞬間、破片の静止後で、壁厚、素材の層、内面、破片の接地を確認します。カメラが穴を通ると表側に描いた線だけでは裏の構造を示せません。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Set separate targets",
+          "zh": "逐处复验",
+          "ja": "対象を分けて再確認"
+        },
+        "body": {
+          "en": "Box each vent and wall patch separately. Allow room for cast shadows, reflections and motion blur before defining a protected patch of sky. Move the boxes with the subject or split the sequence into short ranges.",
+          "zh": "风口与墙面各画一个框。留出投影、反射和运动模糊的影响范围，再圈一块不该改变的天空。物体移动时要跟着换框，或分段比较。",
+          "ja": "通気口と壁を別の枠で指定します。影や反射、モーションブラーの範囲を避けて空の保護領域を選びます。被写体に合わせて枠を変えるか短い区間に分けて比べます。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "water-contact",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Make waves wrap around a hull",
+      "zh": "海水像塑料板，船像浮在水面上",
+      "ja": "海面の硬さと船の浮きすぎを直す"
+    },
+    "summary": {
+      "en": "Separate near ripples, distant reflections and moving foam. Check the order of hull and water at the waterline.",
+      "zh": "拆开近处涟漪、远处倒影和移动的白沫，沿水线检查船体与浪的遮挡。",
+      "ja": "手前のさざ波、遠景の反射、動く泡を分け、水際で船体と波の前後関係を確認します。"
+    },
+    "categories": [
+      "environments",
+      "simulation",
+      "materials"
+    ],
+    "tags": [
+      "water",
+      "sea",
+      "ocean",
+      "海面",
+      "波浪",
+      "水体",
+      "反射",
+      "透光",
+      "白沫",
+      "船水接触"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "pbrt · Texture sampling",
+        "url": "https://www.pbr-book.org/4ed/Textures_and_Materials/Texture_Sampling_and_Antialiasing"
+      },
+      {
+        "label": "SideFX · Whitewater",
+        "url": "https://www.sidefx.com/docs/houdini/fluid/sopwhitewater.html"
+      }
+    ],
+    "related": [
+      "material-lookdev",
+      "contact-check",
+      "blender-ocean",
+      "flip-obstacle-test",
+      "ph-ocean-view-lookout",
+      "glb-cargo-container-ship",
+      "glb-vinish-diesel-attack-submarine"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Use three wave scales",
+          "zh": "按成片大小分三层浪",
+          "ja": "画面に応じた波の三段階"
+        },
+        "body": {
+          "en": "Build silhouette changes in geometry. Use normals for smaller resolved ripples. Fold subpixel variation into filtered highlights. Track sideways and compare near water with a distant patch at the same exposure. Keep the distant reflection stable as the foreground gains contrast.",
+          "zh": "影响轮廓的浪做几何，依然能看清的小波用法线，更细的波纹过滤后只影响高光宽度。固定曝光横移，分别观察近处和远处各一块水面。近处增强层次时，远处倒影应保持稳定。",
+          "ja": "輪郭が動く波は形状で、識別できる細波は法線で表現し、画素より細かい揺れはフィルタリングしてハイライト幅に反映します。露出を固定して横移動し、手前に起伏を加えても遠景の反射が安定するか見ます。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Remove the foam first",
+          "zh": "先关白沫再查水线",
+          "ja": "泡を外して喫水線を見る"
+        },
+        "body": {
+          "en": "Compare the dry hull, water only and the composite without mist. Check the leading edge, broadside and wake before and after a crest passes. For an opaque proxy, compare first-hit IDs with isolated depths. For clear water inspect transmission, submerged shape and the collision proxy separately.",
+          "zh": "对照干船体、单独水层和去雾合成。浪峰经过前后看船首、舷侧和尾流。用不透明替身时，核对首个可见编号和独立深度。透明水还要分开检查透射、水下轮廓和碰撞替身。",
+          "ja": "船体のみ、水のみ、霧なしの合成を比べます。波頭が通過する前後の船首、舷側、航跡を見ます。不透明な代理形状では最前面の ID と個別の深度を照合し、透明な水では透過、水中の輪郭、衝突用形状を別に確認します。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Follow a patch of foam",
+          "zh": "盯住一小片泡沫",
+          "ja": "一塊の泡を追う"
+        },
+        "body": {
+          "en": "Keep light coming through the body of the wave. Trace one patch from breaking crest to surface foam and dispersal. Spray may detach. If foam stays locked to the hull, inspect advection and particle age.",
+          "zh": "保留浪腰透光。从卷破处跟到贴水泡沫散开，区分离水喷溅。白沫若始终贴着同一块船漆，复查流场输运和粒子年龄。",
+          "ja": "波の中腹に透過光を残します。砕けた波頭から水面の泡が散るまで追い、飛沫と区別します。泡が船体の同じ位置に張り付いたら移流と粒子の経過時間を確認します。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "terrain-relief",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Break up flat terrain with relief and drainage",
+      "zh": "地形与地面 · 岩层、侵蚀和湿润变化",
+      "ja": "地表の起伏、侵食、湿り方を作る"
+    },
+    "summary": {
+      "en": "Use the profile and drainage to decide where displacement, cracks and damp patches belong.",
+      "zh": "沿地形轮廓与汇水路径安排高差、裂隙和潮湿区，避免整片山体像贴纸。",
+      "ja": "地形の輪郭と水の流れから、変位、亀裂、湿りの位置を決めます。"
+    },
+    "categories": [
+      "environments",
+      "3d-modeling",
+      "materials"
+    ],
+    "tags": [
+      "terrain",
+      "rock",
+      "erosion",
+      "岩石",
+      "地表",
+      "地形",
+      "侵蚀",
+      "贴图",
+      "山体"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "SideFX · HeightField Mask by Feature",
+        "url": "https://www.sidefx.com/docs/houdini/nodes/sop/heightfield_maskbyfeature.html"
+      }
+    ],
+    "related": [
+      "material-lookdev",
+      "city-base",
+      "ph-dark-rock",
+      "ph-rock-boulder-dry",
+      "ph-snowy-hillside-02",
+      "geo-etopo"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Start with the profile",
+          "zh": "先看山脊轮廓",
+          "ja": "尾根の輪郭から始める"
+        },
+        "body": {
+          "en": "Remove color and sweep a low light across the ridge. Large shelves should interrupt the skyline or cast a shadow. Align fractures to the strata and carry gullies downhill. Reserve small grain for the surface.",
+          "zh": "去掉颜色，用低角度光横扫山脊。大台阶应能改变天际线或投下阴影。让断裂与岩层方向有关系，沟谷向下游延伸。细颗粒留给材质。",
+          "ja": "色を外し、低い光を尾根に沿って動かします。大きな段差は稜線か影に現れるようにします。割れ目は地層に沿わせ、谷筋を下流につなげます。微細な粒は材質で表します。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Compare a dry crest with a hollow",
+          "zh": "对照干燥凸面和积水洼地",
+          "ja": "乾いた尾根と窪地を比べる"
+        },
+        "body": {
+          "en": "Use slope and low spots as starting masks. Add runoff and tide marks where water can reach. Vary color and roughness separately. Move the camera along the ground to find texture sliding, obvious repeats and sparkling detail. Check snow against both shaded and open sky.",
+          "zh": "用坡度和低洼处起遮罩，在水能到达的地方补冲刷和潮线。分开调整颜色与粗糙度。贴地横移，查贴图漂移、重复拼块与亮点闪烁。雪地再换林下和开阔天光各看一次。",
+          "ja": "傾斜や窪みをマスクの起点にし、水が届く範囲に流れや潮の跡を置きます。色と粗さは別々に調整します。低い視点で滑り、反復、ちらつきを探します。雪は林内と開けた空の下で比較します。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "vegetation-motion",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Make a stand of trees move in one wind",
+      "zh": "植被像排刷 · 分布、透光与风场",
+      "ja": "植生の配置と葉の透過光、風の連動"
+    },
+    "summary": {
+      "en": "Break the grid, anchor the roots and let the same gust reach neighboring plants at different times.",
+      "zh": "打散整齐排列，固定根部，让同一阵风先后吹过相邻草木。",
+      "ja": "均等な並びを崩し、根元を固定し、同じ突風が隣の草木に順に届くようにします。"
+    },
+    "categories": [
+      "environments",
+      "animation",
+      "materials"
+    ],
+    "tags": [
+      "foliage",
+      "vegetation",
+      "wind",
+      "草地",
+      "树木",
+      "叶片",
+      "植被",
+      "草丛",
+      "风场"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "NVIDIA · GPU Gems 3, Chapter 16",
+        "url": "https://developer.nvidia.com/gpugems/gpugems3/part-iii-rendering/chapter-16-vegetation-procedural-animation-and-shading-crysis"
+      }
+    ],
+    "related": [
+      "material-lookdev",
+      "denoise-motion-check",
+      "ph-grass-medium-02",
+      "ph-shrub-01",
+      "ph-pine-sapling-small",
+      "ph-fir-tree-01",
+      "ph-tree-small-02",
+      "ph-rainforest-trail",
+      "ph-rolling-hills"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Separate clumps and light",
+          "zh": "先分草丛，再看逆光",
+          "ja": "群落と逆光を確認"
+        },
+        "body": {
+          "en": "Place clumps along moisture and traffic boundaries. Leave gaps and vary height within each clump. Check roots against the ground and vines against trunks. Backlight a leaf and compare front and reverse sides with transmission on and off.",
+          "zh": "按水分和踩踏边界分簇，留空隙，簇内有高低。检查根贴地、藤蔓贴树干。用一片逆光叶子，分别开关透光，对照叶片正反面。",
+          "ja": "水分や踏み跡の境で群落を分け、隙間と高さの差を作ります。根元と地面、つると幹の接触を確認します。逆光の葉で透過の有無を切り替え、表裏を比べます。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Watch a gust pass",
+          "zh": "跟着一阵风看",
+          "ja": "風が通り抜ける様子を見る"
+        },
+        "body": {
+          "en": "Animate one gust in world space. Let trunks bend slowly and tips respond with small delays. Scrub a silhouette against the sky, then play at final size. If thin blades flash, compare a static plant, a fixed camera and a denoiser bypass before raising samples.",
+          "zh": "让一阵风穿过世界空间。主干缓弯，枝梢有细小延迟。逐帧看天空前的剪影，再按交付尺寸原速播。细草闪烁时，分别冻结植被、固定相机、旁路降噪，定位后再加采样。",
+          "ja": "ワールド空間を突風が通るようにします。幹をゆっくり曲げ、枝先に少し遅れを付けます。空に抜ける輪郭をコマ送りし、納品サイズで通常再生します。細い草がちらつけば、植物の静止、カメラ固定、デノイズ無効を個別に試してからサンプル数を見直します。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "cloud-depth",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Keep clouds and dust in the scene",
+      "zh": "云雾烟尘 · 避免贴在屏幕上",
+      "ja": "雲や砂煙に奥行きを与える"
+    },
+    "summary": {
+      "en": "Use a crossing ridge and a moving camera to test volume depth, self-shadowing and continuity.",
+      "zh": "让山脊切进云层，用移动镜头查体积光、自遮挡和跨镜连续性。",
+      "ja": "尾根と交差する雲を移動カメラで撮り、光の散乱、自己遮蔽、カット間の連続性を調べます。"
+    },
+    "categories": [
+      "vfx",
+      "rendering",
+      "compositing"
+    ],
+    "tags": [
+      "volume",
+      "clouds",
+      "smoke",
+      "dust",
+      "云层",
+      "雾",
+      "烟尘",
+      "沙尘暴",
+      "体积光"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Guerrilla · Nubis",
+        "url": "https://www.guerrilla-games.com/read/nubis-authoring-real-time-volumetric-cloudscapes-with-the-decima-engine"
+      }
+    ],
+    "related": [
+      "material-lookdev",
+      "vdb-contact-test",
+      "openvdb",
+      "usgs-ash-plume",
+      "usgs-dust-wall",
+      "denoise-motion-check"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Use a ridge as a depth cue",
+          "zh": "借山脊判断距离",
+          "ja": "尾根を奥行きの目印にする"
+        },
+        "body": {
+          "en": "Place the ridge between two cloud banks. Compare volume only, terrain only and combined. A passing ridge should hide the far bank while the near bank softens its silhouette. Build broad masses before fine erosion. Turn self-shadowing off once to see where light leaks through.",
+          "zh": "把山脊放在前后两团云之间，分别看云、地形和合成。远云应被山脊挡住，近云则削弱山脊轮廓。先做大体块再破边，临时关掉自遮挡检查漏光。",
+          "ja": "二つの雲の間に尾根を置き、雲のみ、地形のみ、合成を比べます。遠い雲は尾根に隠れ、手前の雲は尾根の輪郭を弱めます。大きな塊から細部へ進み、自己遮蔽を一度外して光漏れを見ます。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Follow the front across a cut",
+          "zh": "跟踪尘墙如何过切点",
+          "ja": "カットをまたいで先端を追う"
+        },
+        "body": {
+          "en": "Keep the foot of the plume on the terrain. Advect detail in world space. Match direction, clock and leading edge across cuts. Inspect a fast pan for ghosting and a slow move for boiling grain. Time the densest interval as well as the whole clip.",
+          "zh": "让尘墙底部沿地势推进，细节跟随空间流场。切镜时对齐风向、世界时间和前沿位置。快摇看拖影，慢移看噪点翻跳。最浓的一段和全片分别计时。",
+          "ja": "砂煙の下端を地形に沿わせ、細部をワールド空間の流れで運びます。カット間で風向き、時刻、先端位置を合わせます。速いパンでは残像、遅い移動では粒のちらつきを見ます。最も濃い区間と全体の時間を別々に測ります。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Composite once",
+          "zh": "检查是否重复衰减",
+          "ja": "減衰の二重適用を調べる"
+        },
+        "body": {
+          "en": "For a single isolated volume in linear light, add accumulated in-scattered radiance to background radiance multiplied by transmittance. Verify how the renderer stores the pass before applying attenuation. Check the clear limit against the background.",
+          "zh": "单独一层体积在线性光下合成时，背景辐亮度乘透过率，再加已累积的入散射辐亮度。先核对渲染层是否已含衰减，避免重复。无雾时应还原背景。",
+          "ja": "単独のボリュームをリニアで合成する場合、背景の放射輝度に透過率を掛け、積算済みの入射散乱光を加えます。減衰の重複を避けるためパスの定義を調べ、霧がないときは背景に戻るか確認します。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "lava-crust",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Make crust move with a lava flow",
+      "zh": "熔岩像发光胶 · 冷却、开裂与堆积",
+      "ja": "溶岩とともに冷えた表皮を動かす"
+    },
+    "summary": {
+      "en": "Track one cooling patch as it breaks, slides and piles up at the leading edge.",
+      "zh": "跟住一块冷却暗壳，看它如何裂开、滑动并在前缘堆积。",
+      "ja": "冷えた表皮の一片を追い、割れ、滑り、先端での堆積を確認します。"
+    },
+    "categories": [
+      "simulation",
+      "materials",
+      "vfx"
+    ],
+    "tags": [
+      "lava",
+      "molten",
+      "crust",
+      "熔岩",
+      "岩浆",
+      "暗壳",
+      "裂缝",
+      "自发光"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "USGS · Kīlauea",
+        "url": "https://www.usgs.gov/media/images/october-7-2021-kilauea-eruption-1"
+      },
+      {
+        "label": "SideFX · Emit Lava",
+        "url": "https://www.sidefx.com/docs/houdini/shelf/emitlava.html"
+      }
+    ],
+    "related": [
+      "material-lookdev",
+      "terrain-relief",
+      "production-motion",
+      "frame-compare"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Follow a patch of crust",
+          "zh": "追踪一块暗壳",
+          "ja": "表皮の一片を追う"
+        },
+        "body": {
+          "en": "Give crust, melt, displaced rock and steam distinct debug colors. Move the cooling pattern with the surface. Expose a bright layer at a fresh tear, then darken the aging surface. Disable glow to check that an old crack stays closed as steam fades.",
+          "zh": "给暗壳、熔体、被推开的岩块和蒸汽分别上识别色。冷却纹理跟随表面，新裂口露出亮层，旧表面逐渐变暗。关闭辉光，检查蒸汽淡去时旧裂口是否重新露亮。",
+          "ja": "表皮、溶融部、押された岩、蒸気を識別色で分けます。冷却模様を表面に追従させ、新しい裂け目で明るい層を見せ、時間とともに暗くします。グローを切り、蒸気が消えても古い亀裂が再び光らないか見ます。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Check the side view",
+          "zh": "侧面看重量",
+          "ja": "横から重さを確かめる"
+        },
+        "body": {
+          "en": "At a step, watch for buildup before a slump, rotating chunks and a new resting surface. Compare side silhouettes before and after the fall. Treat the footage as a visual reference only. Screen brightness cannot establish temperature or mass.",
+          "zh": "在台阶处看滑塌前是否堆高、碎块是否翻面、落定后有没有新的支撑面。对照滑落前后的侧面轮廓。实拍仅供外观参考，不能用画面亮度推算温度或质量。",
+          "ja": "段差で崩れる前の盛り上がり、岩片の回転、落ち着いた後の支持面を見ます。前後の側面の輪郭を比較します。実写は見た目の参考に限り、画面の明るさから温度や質量は推定できません。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ice-parallax",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Test planetary relief and a passage through ice particles",
+      "zh": "星球与冰层 · 地表视差和粒子穿越",
+      "ja": "惑星の地形の視差と氷粒を通過する動き"
+    },
+    "summary": {
+      "en": "Check terrain parallax on a low pass. Use a separate synthetic crossing test for displaced particles and a closing gap.",
+      "zh": "低空掠过检查地形视差，另用合成小球穿过粒子层，看带出物和缺口如何恢复。",
+      "ja": "低空移動で視差を確認し、別の合成テストで球に引かれる粒と穴の閉じ方を見ます。"
+    },
+    "categories": [
+      "environments",
+      "simulation",
+      "cinematography"
+    ],
+    "tags": [
+      "planet",
+      "parallax",
+      "ice",
+      "星球",
+      "行星",
+      "冰层",
+      "冰脊",
+      "视差",
+      "粒子",
+      "穿越"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "NAOJ · 4D2U",
+        "url": "https://4d2u.nao.ac.jp/t/var/download/SaturnRingWake_e.html"
+      }
+    ],
+    "related": [
+      "material-lookdev",
+      "solar-system-scope",
+      "geo-mola-megdr",
+      "nasa-europa-double-ridges",
+      "production-motion",
+      "contact-check"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Test relief independently",
+          "zh": "地形单独试拍",
+          "ja": "起伏を単独で撮る"
+        },
+        "body": {
+          "en": "Verify the target body, map projection, units and height reference. In a low lateral move the near ridge should hide the far trough and uncover it again. Check UV seams at grazing light. Keep Mars elevation and Europa stereo observations on separate subjects.",
+          "zh": "核对天体、投影、单位和高程基准。低空横移时，近脊应暂时挡住远沟，随后让它重新露出。用掠射光查贴图接缝。火星高程和木卫二立体观测分别用于各自的天体。",
+          "ja": "対象天体、投影法、単位、標高基準を確認します。低い位置から横に移動し、手前の尾根が遠い溝を隠した後に再び見えるか調べます。斜光で継ぎ目を確認し、火星の標高とエウロパの立体観測を混用しません。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Check the wake",
+          "zh": "看穿过之后留下了什么",
+          "ja": "通過後の変化を追う"
+        },
+        "body": {
+          "en": "Pass a sphere through a thin particle layer. Mark approach, occlusion, emergence, trailing particles and recovery. Compare occupancy inside the path with an adjacent untouched patch. Review the gap at speed and record whether recovery was intended. Separate animation choices from observational data and ring simulations.",
+          "zh": "让球穿过一层薄粒子，标记接近、遮住、穿出、带料和恢复。把路径内的覆盖率与邻近未扰动区域对照。原速看缺口是否可读，按创意要求决定是否回填。将动画设定、观测和行星环模拟分开记录。",
+          "ja": "薄い粒子層に球を通し、接近、遮蔽、出現、後を引く粒、回復を記録します。通過域の被覆率を隣の乱れていない部分と比較します。通常再生で穴が見えるか確認し、埋め戻す演出かどうかを明記します。演出、観測、環のシミュレーションは区別します。"
+        }
+      }
+    ]
+  }
+]

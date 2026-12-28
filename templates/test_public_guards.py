@@ -15,7 +15,7 @@ else:
     import test_series_inventory as series
 
 SHOT = "S01_EP001_SQ010_SH0020"
-COMPACT = "Make/SEQ01/open/Shots/drift/Processing/v002"
+KITE = "Make/SEQ01/open/Shots/drift/Processing/v002"
 STAGE = "Tools/stage_release.py"
 ADD = "Tools/add_shot.py"
 
@@ -29,9 +29,9 @@ class PublicGuardTests(unittest.TestCase):
         self.base = self.private.parent
         self.kit = self.base / "Public 工具"
         boundary.kit_copy(self.kit)
-        self.public = self.kit / "templates/series-project"
-        self.demo = self.kit / "templates/series_demo.py"
-        shutil.copyfile(Path(__file__).with_name("series_demo.py"), self.demo)
+        self.public = self.kit / "templates/video-project"
+        self.demo = self.kit / "examples/series_demo.py"
+        shutil.copyfile(boundary.ROOT / "examples/series_demo.py", self.demo)
 
     def test_wrong_shot_script_stops_before_creating_pending_file(self):
         before = boundary.snapshot(self.kit)
@@ -60,16 +60,16 @@ class PublicGuardTests(unittest.TestCase):
             boundary.run(copy, ADD, SHOT, ok=False)
             self.assertEqual(boundary.snapshot(home), before)
         (self.base / "avt").touch()  # A single unrelated filename is not a toolkit.
-        detached = shutil.copytree(self.public, self.base / "templates/series-project")
+        detached = shutil.copytree(self.public, self.base / "templates/video-project")
         boundary.run(detached, ADD, SHOT)
         boundary.run(detached, "Tools/check.py")
 
     def test_both_stagers_block_public_tree_with_no_partial_output(self):
         self.series.release()
-        compact = shutil.copytree(self.kit / "templates/video-project", self.base / "My compact")
+        kite = shutil.copytree(self.kit / "examples/paper-kite", self.base / "My kite")
         (self.kit / "output").mkdir()
         before = boundary.snapshot(self.kit)
-        for project, draft in ((self.private, series.DRAFT), (compact, COMPACT)):
+        for project, draft in ((self.private, series.DRAFT), (kite, KITE)):
             boundary.run(project, STAGE, draft)
             for name in ("incoming", "templates/unused", "catalog/copy", "output/private"):
                 target = self.kit / name
@@ -78,8 +78,8 @@ class PublicGuardTests(unittest.TestCase):
             boundary.run(project, STAGE, draft, "--to", "../Reviewed " + project.name)
             self.assertTrue((self.base / ("Reviewed " + project.name)).is_dir())
         boundary.run(self.private, STAGE, series.RELEASE, "--inputs-only", "--to", self.kit / "restore", ok=False)
-        # Compact demo is readable from the library without installing a bytecode cache.
-        boundary.run(self.private, self.kit / "templates/video-project" / STAGE, COMPACT)
+        # Kite demo is readable from the library without installing a bytecode cache.
+        boundary.run(self.private, self.kit / "examples/paper-kite" / STAGE, KITE)
         self.assertEqual(boundary.snapshot(self.kit), before)
 
     @unittest.skipUnless(os.name == "posix", "link privileges vary on Windows")
@@ -94,7 +94,7 @@ class PublicGuardTests(unittest.TestCase):
         before = boundary.snapshot(self.kit)
         for target in targets:
             boundary.run(self.private, STAGE, series.DRAFT, "--to", target, ok=False)
-            boundary.run(self.private, self.kit / "templates/video-project" / STAGE, COMPACT,
+            boundary.run(self.private, self.kit / "examples/paper-kite" / STAGE, KITE,
                          "--to", target, ok=False)
             boundary.run(self.private, self.demo, "--preview", target, ok=False)
         self.assertEqual(boundary.snapshot(self.kit), before)

@@ -1,0 +1,954 @@
+[
+  {
+    "id": "tevy-aircraft-hangar",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Aircraft Hangar",
+      "zh": "飞机库",
+      "ja": "航空機格納庫"
+    },
+    "summary": {
+      "en": "Use the 43 m door opening to frame a parked aircraft against the trusses.",
+      "zh": "以 43 米宽的门洞为取景框，观察停放的飞机与桁架能否分开。",
+      "ja": "幅 43 m の開口部を額縁にして、駐機中の機体とトラスの見分けやすさを調べる。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "tevy",
+      "GLB",
+      "LOD",
+      "hangar",
+      "机库",
+      "格納庫",
+      "建筑",
+      "钢结构"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Aircraft Hangar · tevy",
+        "url": "https://tevy.dev/models/aircraft-hangar"
+      }
+    ],
+    "related": [
+      "tevy",
+      "gltf-validator",
+      "tevy-delta-fighter",
+      "tevy-factory-hall"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and use",
+          "zh": "来源与使用",
+          "ja": "出典と利用条件"
+        },
+        "body": {
+          "en": "tevy lists three GLB levels under CC0 1.0. Keep the model name, revision and level with the scene. Attribution is optional.",
+          "zh": "tevy 提供三档 GLB，采用 CC0 1.0，无需署名。随场景记录模型名、版本和细节等级。",
+          "ja": "tevy は 3 段階の GLB を CC0 1.0 で配布している。クレジットは任意。シーンと一緒にモデル名、版、詳細度を記録する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Scene check",
+          "zh": "场景检查",
+          "ja": "シーンでの確認"
+        },
+        "body": {
+          "en": "Check the six sliding leaves at both stops. Compare the roof outline and the light between trusses at the intended screen size before simplifying the model.",
+          "zh": "将六扇推拉门分别移到行程两端，检查穿插。简化前按目标画幅比较屋顶轮廓和桁架间的透光。",
+          "ja": "引き戸 6 枚を開閉し、両端で干渉を確認する。簡略化の前に、上映サイズで屋根の輪郭とトラスの隙間から入る光を比べる。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "tevy-delta-fighter",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Delta-Wing Fighter",
+      "zh": "三角翼战斗机",
+      "ja": "デルタ翼戦闘機"
+    },
+    "summary": {
+      "en": "An original canard jet with a 10.1 m span for checking canopy highlights and wing silhouettes.",
+      "zh": "翼展 10.1 米的原创鸭式战机，适合检查座舱盖高光和机翼剪影。",
+      "ja": "翼幅 10.1 m のオリジナルのカナード機。キャノピーのハイライトと翼のシルエットを確認できる。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "tevy",
+      "GLB",
+      "LOD",
+      "fighter",
+      "canard",
+      "战斗机",
+      "三角翼",
+      "戦闘機"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Delta-Wing Fighter · tevy",
+        "url": "https://tevy.dev/models/delta-fighter"
+      }
+    ],
+    "related": [
+      "tevy",
+      "gltf-validator",
+      "tevy-aircraft-hangar",
+      "tevy-stealth-fighter"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and use",
+          "zh": "来源与使用",
+          "ja": "出典と利用条件"
+        },
+        "body": {
+          "en": "tevy lists three GLB levels under CC0 1.0. Keep the model name, revision and level with the scene. Attribution is optional.",
+          "zh": "tevy 提供三档 GLB，采用 CC0 1.0，无需署名。随场景记录模型名、版本和细节等级。",
+          "ja": "tevy は 3 段階の GLB を CC0 1.0 で配布している。クレジットは任意。シーンと一緒にモデル名、版、詳細度を記録する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Scene check",
+          "zh": "场景检查",
+          "ja": "シーンでの確認"
+        },
+        "body": {
+          "en": "Inspect the canopy, canard and landing gear pivots after import. Test the silhouette through a bank before adding panel lines. Treat the design as fictional.",
+          "zh": "导入后检查座舱盖、鸭翼和起落架的转轴。先试侧倾时的轮廓，再加蒙皮分缝。按虚构机型使用。",
+          "ja": "読み込み後にキャノピー、カナード、降着装置の回転軸を確認する。機体を傾けたときの輪郭を見てから外板の継ぎ目を加える。架空機として扱う。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "glb-vinish-missile-corvette",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Missile Corvette",
+      "zh": "导弹轻型护卫舰",
+      "ja": "ミサイルコルベット"
+    },
+    "summary": {
+      "en": "A 90 m ship for staging a mast, deckhouse and low stern against the horizon.",
+      "zh": "90 米长的舰船，可用海平线检查桅杆、上层建筑和低矮舰尾的层次。",
+      "ja": "全長 90 m の艦艇。水平線を背景にマスト、甲板室、低い艦尾の重なりを確認する。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "vinish.dev",
+      "GLB",
+      "船舶",
+      "艦船",
+      "corvette",
+      "军舰",
+      "轻型护卫舰"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Missile Corvette · vinish.dev",
+        "url": "https://vinish.dev/free-3d-models/warships#missile-corvette"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "related": [
+      "gltf-validator",
+      "vinish-warships",
+      "glb-vinish-stealth-frigate"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and use",
+          "zh": "来源与使用",
+          "ja": "出典と利用条件"
+        },
+        "body": {
+          "en": "Use the credit supplied by vinish.dev in asset.copyright or CREDITS.txt. Include the source and CC BY 4.0 links and identify edits, including changes to materials.",
+          "zh": "采用 vinish.dev 在 asset.copyright 或 CREDITS.txt 中提供的署名，附上来源和 CC BY 4.0 链接，注明材质等改动。",
+          "ja": "vinish.dev が asset.copyright または CREDITS.txt に記したクレジットを使う。出典と CC BY 4.0 のリンクを添え、材質の変更などを明記する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Scene check",
+          "zh": "场景检查",
+          "ja": "シーンでの確認"
+        },
+        "body": {
+          "en": "Set the waterline in a side view. At the widest framing check whether mast bars flicker, then simplify their spacing or thickness on a copy.",
+          "zh": "先在侧视图定水线。拉到最远景检查桅杆细条是否闪烁，在副本上调整间距或粗细。",
+          "ja": "側面から喫水線を決める。最も引いた画角でマストの細い部材のちらつきを調べ、コピー上で間隔や太さを調整する。"
+        }
+      }
+    ],
+    "license": "CC BY 4.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "glb-vinish-diesel-attack-submarine",
+    "kind": "catalog",
+    "type": "model",
+    "title": {
+      "en": "Diesel Attack Submarine",
+      "zh": "柴电攻击潜艇",
+      "ja": "ディーゼル電気推進の攻撃型潜水艦"
+    },
+    "summary": {
+      "en": "A dark 69 m hull with an X-shaped tail for testing underwater contrast.",
+      "zh": "约 69 米长的深色艇身配 X 形尾翼，可用来判断水下反差。",
+      "ja": "全長約 69 m の暗い船体と X 字尾翼で水中のコントラストを確認する。"
+    },
+    "categories": [
+      "asset-libraries",
+      "3d-modeling"
+    ],
+    "tags": [
+      "vinish.dev",
+      "GLB",
+      "船舶",
+      "艦船",
+      "submarine",
+      "柴电潜艇",
+      "潜水艦"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Diesel Attack Submarine · vinish.dev",
+        "url": "https://vinish.dev/free-3d-models/submarines-and-submersibles#diesel-attack-submarine"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "related": [
+      "gltf-validator",
+      "glb-vinish-missile-corvette"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and use",
+          "zh": "来源与使用",
+          "ja": "出典と利用条件"
+        },
+        "body": {
+          "en": "Use the credit supplied by vinish.dev in asset.copyright or CREDITS.txt. Include the source and CC BY 4.0 links and identify edits, including changes to materials.",
+          "zh": "采用 vinish.dev 在 asset.copyright 或 CREDITS.txt 中提供的署名，附上来源和 CC BY 4.0 链接，注明材质等改动。",
+          "ja": "vinish.dev が asset.copyright または CREDITS.txt に記したクレジットを使う。出典と CC BY 4.0 のリンクを添え、材質の変更などを明記する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Scene check",
+          "zh": "场景检查",
+          "ja": "シーンでの確認"
+        },
+        "body": {
+          "en": "Keep exposure fixed while changing water depth. Check the sail and stern against the water before adjusting hull roughness. Treat the listed length as a model reference.",
+          "zh": "固定曝光，改变入水深度。先看围壳和艇尾能否从水中分辨，再调艇身粗糙度。标注长度只作模型尺度参考。",
+          "ja": "露出を固定し、水深を変える。セイルと艦尾が水中で見分けられるか確認してから船体の粗さを調整する。記載の長さはモデルの縮尺の目安とする。"
+        }
+      }
+    ],
+    "license": "CC BY 4.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-rainforest-trail",
+    "kind": "catalog",
+    "type": "hdri",
+    "title": {
+      "en": "Rainforest Trail",
+      "zh": "雨林小径",
+      "ja": "熱帯雨林の小道"
+    },
+    "summary": {
+      "en": "Soft canopy light for comparing the two sides of a leaf.",
+      "zh": "树冠下的柔光，适合比较叶片正反面的明暗。",
+      "ja": "樹冠下の柔らかい光で葉の表裏の明るさを比べる。"
+    },
+    "categories": [
+      "environments",
+      "rendering",
+      "materials"
+    ],
+    "tags": [
+      "Poly Haven",
+      "HDRI",
+      "环境光",
+      "環境光",
+      "Dimitrios Savva",
+      "Jarod Guest",
+      "rainforest",
+      "雨林",
+      "树冠",
+      "透光"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Dimitrios Savva, Jarod Guest",
+        "url": "https://polyhaven.com/a/rainforest_trail"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-fern-02",
+      "blender-translucent"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and use",
+          "zh": "来源与使用",
+          "ja": "出典と利用条件"
+        },
+        "body": {
+          "en": "The HDRI asset is CC0. Credit is optional. Use the floating-point map for lighting. Separate terms apply to website content such as preview renders.",
+          "zh": "HDRI 素材采用 CC0，无需署名。照明使用浮点环境图。网站预览渲染等页面内容另有条款。",
+          "ja": "HDRI 素材は CC0 でクレジットは任意。照明には浮動小数点の環境マップを使う。サイトのプレビュー画像などには別の規約が適用される。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Scene check",
+          "zh": "场景检查",
+          "ja": "シーンでの確認"
+        },
+        "body": {
+          "en": "Turn the brightest gap behind a branch. Compare leaf transmission at fixed exposure. Use local geometry for branch shadows that must move across the trail.",
+          "zh": "把最亮的林隙转到树枝后方，固定曝光比较叶片透光。需要在小径上移动的枝影应由场景里的树枝投下。",
+          "ja": "最も明るい木漏れ日の方向を枝の背後に合わせ、露出を固定して葉の透過光を比べる。道を横切る動く影にはシーン内の枝を使う。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-rolling-hills",
+    "kind": "catalog",
+    "type": "hdri",
+    "title": {
+      "en": "Rolling Hills",
+      "zh": "起伏草丘",
+      "ja": "草原の丘陵"
+    },
+    "summary": {
+      "en": "Low, warm sunlight and long shadows for reading grass clumps against a slope.",
+      "zh": "低角度暖阳与长阴影，适合看清坡面上的草丛。",
+      "ja": "低い位置の暖かな日差しと長い影で、斜面の草のまとまりを見分ける。"
+    },
+    "categories": [
+      "environments",
+      "rendering",
+      "materials"
+    ],
+    "tags": [
+      "Poly Haven",
+      "HDRI",
+      "环境光",
+      "環境光",
+      "Dimitrios Savva",
+      "Jarod Guest",
+      "grassland",
+      "草丘",
+      "低角度日光",
+      "斜光"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Dimitrios Savva, Jarod Guest",
+        "url": "https://polyhaven.com/a/rolling_hills"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-grass-medium-01",
+      "ph-grass-medium-02"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and use",
+          "zh": "来源与使用",
+          "ja": "出典と利用条件"
+        },
+        "body": {
+          "en": "The HDRI asset is CC0. Credit is optional. Use the floating-point map for lighting. Separate terms apply to website content such as preview renders.",
+          "zh": "HDRI 素材采用 CC0，无需署名。照明使用浮点环境图。网站预览渲染等页面内容另有条款。",
+          "ja": "HDRI 素材は CC0 でクレジットは任意。照明には浮動小数点の環境マップを使う。サイトのプレビュー画像などには別の規約が適用される。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Scene check",
+          "zh": "场景检查",
+          "ja": "シーンでの確認"
+        },
+        "body": {
+          "en": "Align the sun with a test post’s shadow. Disable any second sun while checking grass tips for clipped highlights. The source description and time-of-day tag disagree, so use light direction as the guide.",
+          "zh": "用测试杆的投影校准太阳方向。检查草尖高光是否过曝时先关掉额外的太阳灯。来源页的时段描述和标签不一致，以光向为准。",
+          "ja": "棒の影で太陽の向きを合わせる。追加の太陽光を切り、草の先端の白飛びを確認する。配布ページの説明と時間帯タグが一致しないため、光の方向を基準にする。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-ocean-view-lookout",
+    "kind": "catalog",
+    "type": "hdri",
+    "title": {
+      "en": "Ocean View Lookout",
+      "zh": "海湾观景台",
+      "ja": "海を望む展望台"
+    },
+    "summary": {
+      "en": "Cool coastal light under broken clouds for comparing water and painted hull reflections.",
+      "zh": "云隙下的冷色海岸光，用来比较水面与船漆的反射。",
+      "ja": "雲間から差す海岸の冷たい光で、水面と塗装した船体の反射を比べる。"
+    },
+    "categories": [
+      "environments",
+      "rendering",
+      "materials"
+    ],
+    "tags": [
+      "Poly Haven",
+      "HDRI",
+      "环境光",
+      "環境光",
+      "Jenelle van Heerden",
+      "Greg Zaal",
+      "coast",
+      "海湾",
+      "海面",
+      "反射"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Jenelle van Heerden, Greg Zaal",
+        "url": "https://polyhaven.com/a/ocean_view_lookout"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "blender-ocean",
+      "tevy-fishing-trawler"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and use",
+          "zh": "来源与使用",
+          "ja": "出典と利用条件"
+        },
+        "body": {
+          "en": "The HDRI asset is CC0. Credit is optional. Use the floating-point map for lighting. Separate terms apply to website content such as preview renders.",
+          "zh": "HDRI 素材采用 CC0，无需署名。照明使用浮点环境图。网站预览渲染等页面内容另有条款。",
+          "ja": "HDRI 素材は CC0 でクレジットは任意。照明には浮動小数点の環境マップを使う。サイトのプレビュー画像などには別の規約が適用される。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Scene check",
+          "zh": "场景检查",
+          "ja": "シーンでの確認"
+        },
+        "body": {
+          "en": "Align the horizon and rotate the sky until its bright patch appears on the water. Keep nearby cliffs out of open-sea reflections. Use scene geometry for the wake and moving hull.",
+          "zh": "先对齐地平线，转动天空让亮区映入水面。远海镜头要排除近岸崖壁的倒影。尾流和移动船身使用场景几何。",
+          "ja": "水平線を合わせ、空を回して明るい部分を水面に映す。沖合のカットでは近くの崖の映り込みを避ける。航跡と動く船体にはシーンの形状を使う。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-snowy-forest",
+    "kind": "catalog",
+    "type": "hdri",
+    "title": {
+      "en": "Snowy Forest",
+      "zh": "积雪森林",
+      "ja": "雪の森"
+    },
+    "summary": {
+      "en": "Overcast woodland with patchy snow for balancing shaded bark and bright ground.",
+      "zh": "阴天林下的斑块积雪，适合平衡背阴树皮和明亮地面。",
+      "ja": "雪がまだらに残る曇天の森で、日陰の樹皮と明るい地面の露出を合わせる。"
+    },
+    "categories": [
+      "environments",
+      "rendering",
+      "materials"
+    ],
+    "tags": [
+      "Poly Haven",
+      "HDRI",
+      "环境光",
+      "環境光",
+      "Adrian Kubasa",
+      "snow",
+      "forest",
+      "雪林",
+      "积雪"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Adrian Kubasa",
+        "url": "https://polyhaven.com/a/snowy_forest"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-fir-tree-01",
+      "ph-chinese-cedar-bark"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and use",
+          "zh": "来源与使用",
+          "ja": "出典と利用条件"
+        },
+        "body": {
+          "en": "The HDRI asset is CC0. Credit is optional. Use the floating-point map for lighting. Separate terms apply to website content such as preview renders.",
+          "zh": "HDRI 素材采用 CC0，无需署名。照明使用浮点环境图。网站预览渲染等页面内容另有条款。",
+          "ja": "HDRI 素材は CC0 でクレジットは任意。照明には浮動小数点の環境マップを使う。サイトのプレビュー画像などには別の規約が適用される。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Scene check",
+          "zh": "场景检查",
+          "ja": "シーンでの確認"
+        },
+        "body": {
+          "en": "Compare gray and chrome spheres beside a trunk. Check whether the reflected trees duplicate the foreground. Use separate geometry for trees that shift during a camera move.",
+          "zh": "在树干旁比较灰球和镜面球，检查倒影里的树是否与前景重复。移动机位时，需要视差的树应单独建模。",
+          "ja": "幹の横にグレー球とミラーボールを置き、映り込む木と前景の重複を調べる。カメラ移動で視差が必要な木は個別に作る。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "ph-snowy-hillside-02",
+    "kind": "catalog",
+    "type": "hdri",
+    "title": {
+      "en": "Snowy Hillside 02",
+      "zh": "雪坡 02",
+      "ja": "雪の斜面 02"
+    },
+    "summary": {
+      "en": "Diffuse midday light for checking the transition from snow to a muddy path.",
+      "zh": "阴天正午的漫射光，可检查雪面向泥路的过渡。",
+      "ja": "曇天の正午の拡散光で、雪面からぬかるんだ道への移り変わりを見る。"
+    },
+    "categories": [
+      "environments",
+      "rendering",
+      "materials"
+    ],
+    "tags": [
+      "Poly Haven",
+      "HDRI",
+      "环境光",
+      "環境光",
+      "Andreas Mischok",
+      "snow",
+      "雪坡",
+      "泥路",
+      "雪原"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Poly Haven · Andreas Mischok",
+        "url": "https://polyhaven.com/a/snowy_hillside_02"
+      },
+      {
+        "label": "Poly Haven · CC0",
+        "url": "https://polyhaven.com/license"
+      }
+    ],
+    "related": [
+      "poly-haven",
+      "ph-snow-field-aerial",
+      "ph-snowy-forest"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and use",
+          "zh": "来源与使用",
+          "ja": "出典と利用条件"
+        },
+        "body": {
+          "en": "The HDRI asset is CC0. Credit is optional. Use the floating-point map for lighting. Separate terms apply to website content such as preview renders.",
+          "zh": "HDRI 素材采用 CC0，无需署名。照明使用浮点环境图。网站预览渲染等页面内容另有条款。",
+          "ja": "HDRI 素材は CC0 でクレジットは任意。照明には浮動小数点の環境マップを使う。サイトのプレビュー画像などには別の規約が適用される。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Scene check",
+          "zh": "场景检查",
+          "ja": "シーンでの確認"
+        },
+        "body": {
+          "en": "Lock exposure on the snow and compare dry and wet path samples at a grazing angle. Let a foreground bank cast its own contact shadow.",
+          "zh": "以雪面锁定曝光，贴近地面比较干湿路面的反光。前景雪堆的接触阴影由局部几何产生。",
+          "ja": "雪面を基準に露出を固定し、地面すれすれの角度で乾いた道と濡れた道の反射を比べる。手前の雪の盛り上がりには形状に沿った接地影を付ける。"
+        }
+      }
+    ],
+    "license": "CC0 1.0",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "usgs-ash-plume",
+    "kind": "catalog",
+    "type": "asset",
+    "title": {
+      "en": "Mount St. Helens ash plume, 1980",
+      "zh": "圣海伦斯火山灰柱特写 · 1980",
+      "ja": "セントヘレンズ山の噴煙の近景・1980年"
+    },
+    "summary": {
+      "en": "Study the light on the folds of an ash plume from the May 18 eruption.",
+      "zh": "观察 5 月 18 日喷发形成的灰柱，比较翻卷处的受光。",
+      "ja": "5 月 18 日の噴火で生じた噴煙のひだに当たる光を観察する。"
+    },
+    "categories": [
+      "pre-production",
+      "vfx"
+    ],
+    "tags": [
+      "USGS",
+      "photo",
+      "实拍",
+      "写真",
+      "Donald A. Swanson",
+      "ash",
+      "plume",
+      "volcano",
+      "火山灰",
+      "噴煙"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "USGS · Donald A. Swanson",
+        "url": "https://www.usgs.gov/media/images/ash-plume-close-may-18-1980-mount-st-helens-plume-move"
+      }
+    ],
+    "related": [
+      "usgs-dust-wall",
+      "openvdb"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and use",
+          "zh": "来源与使用",
+          "ja": "出典と利用条件"
+        },
+        "body": {
+          "en": "USGS marks this photograph by Donald A. Swanson as public domain. Keep the photographer’s name, page link and crop history with the reference.",
+          "zh": "USGS 将 Donald A. Swanson 拍摄的这张照片标为公有领域。随参考图保留摄影者姓名、来源链接和裁切记录。",
+          "ja": "USGS は Donald A. Swanson 撮影のこの写真をパブリックドメインと明記している。参考画像に撮影者名、出典リンク、切り抜きの履歴を添える。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Scene check",
+          "zh": "场景检查",
+          "ja": "シーンでの確認"
+        },
+        "body": {
+          "en": "Compare broad folds and fine edge breakup separately. For a moving volume, anchor any derived detail to the flow and compute shadowing from the scene. The photograph provides no depth or velocity field.",
+          "zh": "分开观察大尺度翻卷和边缘细碎起伏。制作动态体积时，让提取的细纹随流场运动，遮光由场景计算。照片不提供深度场或速度场。",
+          "ja": "大きなうねりと輪郭の細かな崩れを別々に観察する。動くボリュームでは抽出した細部を流れに追従させ、遮光はシーンから計算する。写真から深度場や速度場は得られない。"
+        }
+      }
+    ],
+    "license": "Public Domain",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "usgs-dust-wall",
+    "kind": "catalog",
+    "type": "asset",
+    "title": {
+      "en": "Dust storm near Winslow, Arizona, 2011",
+      "zh": "亚利桑那州温斯洛附近的沙尘暴 · 2011",
+      "ja": "アリゾナ州ウィンズロー近郊の砂嵐・2011年"
+    },
+    "summary": {
+      "en": "An April dust storm for studying the contrast between the leading edge and the hazy distance.",
+      "zh": "用 4 月的沙尘暴实拍比较尘墙前沿与远处薄雾的反差。",
+      "ja": "4 月の砂嵐の写真で、砂塵の前縁と遠くのかすみのコントラストを比べる。"
+    },
+    "categories": [
+      "pre-production",
+      "vfx"
+    ],
+    "tags": [
+      "USGS",
+      "photo",
+      "实拍",
+      "写真",
+      "Seth Munson",
+      "dust",
+      "storm",
+      "尘墙",
+      "沙尘暴",
+      "砂塵"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "USGS · Seth Munson",
+        "url": "https://www.usgs.gov/media/images/dust-storm-near-winslow-arizona-april-2011-3"
+      }
+    ],
+    "related": [
+      "usgs-ash-plume",
+      "atmospheric-scattering"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and use",
+          "zh": "来源与使用",
+          "ja": "出典と利用条件"
+        },
+        "body": {
+          "en": "USGS marks this photograph by Seth Munson as public domain. Keep the photographer’s name, page link and crop history with the reference.",
+          "zh": "USGS 将 Seth Munson 拍摄的这张照片标为公有领域。随参考图保留摄影者姓名、来源链接和裁切记录。",
+          "ja": "USGS は Seth Munson 撮影のこの写真をパブリックドメインと明記している。参考画像に撮影者名、出典リンク、切り抜きの履歴を添える。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Scene check",
+          "zh": "场景检查",
+          "ja": "シーンでの確認"
+        },
+        "body": {
+          "en": "Compare the base and the upper edge at thumbnail size. Check the animated front against foreground occluders in the scene. A still photograph cannot establish travel speed.",
+          "zh": "缩小画面比较近地层和上缘。用场景里的前景遮挡物检查动画中的推进前沿。单张照片无法确定推进速度。",
+          "ja": "縮小して地表付近と上端を比べる。シーンの手前の物体で前縁がどう隠れるか動画で確認する。写真 1 枚から移動速度は決められない。"
+        }
+      }
+    ],
+    "license": "Public Domain",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "geo-mola-megdr",
+    "kind": "catalog",
+    "type": "dataset",
+    "title": {
+      "en": "Mars relief · MGS MOLA MEGDR",
+      "zh": "火星地形 · MGS MOLA MEGDR",
+      "ja": "火星地形・MGS MOLA MEGDR"
+    },
+    "summary": {
+      "en": "Gridded Mars Global Surveyor laser altimetry for large-scale relief and horizon profiles.",
+      "zh": "火星全球勘测者号的激光测高网格，用于大尺度地貌与地平线轮廓。",
+      "ja": "マーズ・グローバル・サーベイヤーのレーザー高度計データを格子化した資料。広域の起伏と地平線の形を確認する。"
+    },
+    "categories": [
+      "environments",
+      "3d-modeling"
+    ],
+    "tags": [
+      "NASA",
+      "PDS",
+      "MOLA",
+      "Mars",
+      "MEGDR",
+      "火星",
+      "DEM",
+      "高程",
+      "manual-review"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "PDS Geosciences Node · MGS MOLA MEGDRs",
+        "url": "https://pds-geosciences.wustl.edu/missions/mgs/megdr.html"
+      }
+    ],
+    "related": [
+      "geo-etopo",
+      "solar-system-scope"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and use",
+          "zh": "来源与使用",
+          "ja": "出典と利用条件"
+        },
+        "body": {
+          "en": "Pair each .img with its PDS4 .xml label. Record the product ID, grid and subset. Check the bundle citation and reuse terms manually before sharing data or derived meshes.",
+          "zh": "将每个 .img 与对应的 PDS4 .xml 标签配对，记录产品编号、网格和裁切范围。分享数据或派生网格前，人工核对数据包的引用要求和使用条款。",
+          "ja": "各 .img に対応する PDS4 の .xml ラベルをそろえ、製品 ID、格子、切り出し範囲を記録する。データや派生メッシュを共有する前に、引用方法と利用条件を人手で確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Scene check",
+          "zh": "场景检查",
+          "ja": "シーンでの確認"
+        },
+        "body": {
+          "en": "Use topography measured relative to the areoid. Check that the selected layer contains elevation instead of planetary radius. Global grids span 4 to 128 pixels per degree. Check projection, units and observation counts before displacing terrain. Fine rock texture needs a separate source.",
+          "zh": "用相对火星等位面的高程生成地形，避免误用行星半径。全球网格每度 4 至 128 像素。位移前检查投影、单位和观测次数。近处岩石纹理需另找来源。",
+          "ja": "地形には惑星の半径と基準等ポテンシャル面との差を使う。全球格子の解像度は 1 度あたり 4～128 画素。変位を加える前に投影法、単位、観測回数を確認する。岩肌の細部には別の素材が必要。"
+        }
+      }
+    ],
+    "license": "Check source",
+    "cost": "free",
+    "platforms": []
+  },
+  {
+    "id": "nasa-europa-double-ridges",
+    "kind": "catalog",
+    "type": "documentation",
+    "title": {
+      "en": "Europa’s double ridges · Galileo stereo views",
+      "zh": "木卫二双脊 · 伽利略号立体影像",
+      "ja": "エウロパの二重隆起・ガリレオの立体画像"
+    },
+    "summary": {
+      "en": "Compare the stereo view of icy ridges and the trough between them with the color-coded elevation view.",
+      "zh": "对照冰脊和中间沟谷的立体视图与伪彩高程图。",
+      "ja": "氷の二重の尾根と間の谷を、立体画像と標高の色分け図で見比べる。"
+    },
+    "categories": [
+      "pre-production",
+      "environments"
+    ],
+    "tags": [
+      "NASA",
+      "JPL",
+      "DLR",
+      "Galileo",
+      "Europa",
+      "木卫二",
+      "冰脊",
+      "エウロパ",
+      "manual-review"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "NASA/JPL/DLR · 3D View of Double Ridges on Europa",
+        "url": "https://science.nasa.gov/missions/europa-clipper/europa-clipper-resources/3d-view-of-double-ridges-on-europa/"
+      }
+    ],
+    "related": [
+      "solar-system-scope",
+      "space-ephemeris"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Source and use",
+          "zh": "来源与使用",
+          "ja": "出典と利用条件"
+        },
+        "body": {
+          "en": "NASA credits NASA/JPL/DLR. Keep that credit and the source link. Use for study pending a manual review of image rights before reproducing the panels or derived textures.",
+          "zh": "NASA 标注的署名为 NASA/JPL/DLR。保留署名和来源链接。先用于观察研究，复制图版或使用派生贴图前人工核对影像权利。",
+          "ja": "NASA の指定クレジットは NASA/JPL/DLR。表記と出典リンクを残す。観察資料として扱い、図版の転載や派生テクスチャの利用前に画像の権利を人手で確認する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Scene check",
+          "zh": "场景检查",
+          "ja": "シーンでの確認"
+        },
+        "body": {
+          "en": "For this site, block out a trough about 1.5 km wide and test the twin crests in side light. The elevation colors encode height. They do not describe ice color or provide a mesh.",
+          "zh": "按图示区域约 1.5 公里宽的沟谷搭出大形，用侧光检验两道脊线。高程图的颜色表示高度，不能当作冰面本色，也不是网格模型。",
+          "ja": "この地点では幅約 1.5 km の谷を仮組みし、横から光を当てて二つの稜線を調べる。標高図の色は高さを示す。氷の地色やメッシュとしては使えない。"
+        }
+      }
+    ],
+    "license": "Check source",
+    "cost": "free",
+    "platforms": []
+  }
+]

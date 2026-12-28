@@ -111,8 +111,8 @@ function RecordDetails({ row }: { row: Row }) {
       {id === 'series-project' && <a className="project-guide-link" href={startHref(lang, 'ready')} onClick={visitStart}>
         <BookOpen size={15} aria-hidden/>{startTitle(lang)}
       </a>}
-      {id === 'series-project' && <Button type="primary" href="./downloads/series-project.zip" download="series-project.zip">
-        <Download size={15} aria-hidden/>{t('Download blank series ZIP', '下载多集空白工程 ZIP', '空のシリーズ ZIP をダウンロード')}
+      {id === 'series-project' && <Button type="primary" href="./downloads/video-project.zip" download="video-project.zip">
+        <Download size={15} aria-hidden/>{t('Download blank project ZIP', '下载空白工程 ZIP', '空のプロジェクト ZIP をダウンロード')}
       </Button>}
       {source && !(offline && launch) && <Button href={source} target="_blank" rel="noreferrer noopener" type={first || launch || manual ? 'default' : 'primary'}>
         {sourceLabel} <ArrowUpRight size={15} />

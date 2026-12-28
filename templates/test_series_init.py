@@ -14,7 +14,7 @@ import unittest
 
 HERE = Path(__file__).resolve().parent
 START = HERE / "new_project.py"
-SERIES = HERE / "series-project"
+SERIES = HERE / "video-project"
 ADD = "Tools/add_shot.py"
 CHECK = "Tools/check.py"
 INDEX = "Studio/project.json"
@@ -47,7 +47,9 @@ class SeriesInitTests(unittest.TestCase):
         self.project = self.root / "新しい作品 Test"
 
     def start(self):
-        run(self.root, START, self.project, "--layout", "series")
+        message = run(self.root, START, self.project)
+        self.assertIn("README.md", message)
+        self.assertNotIn("Tools/check.py", message)
         return self.project
 
     def test_series_matches_pristine_template_except_title_and_local_link(self):
@@ -77,19 +79,39 @@ class SeriesInitTests(unittest.TestCase):
         self.assertEqual(snapshot(p / FIRST / "Finished"), {Path(".gitkeep"): b""})
         run(p, CHECK)
 
-    def test_legacy_and_explicit_compact(self):
-        p = self.project
-        run(self.root, START, p)
-        self.assertEqual(len(read(p / INDEX)["units"]), 2)
-        run(p, CHECK)
-        other = self.root / "Compact"
-        run(self.root, START, "--layout", "compact", other)
-        self.assertEqual(set(snapshot(p)), set(snapshot(other)))
-        run(other, CHECK)
+    def test_default_and_legacy_flags_make_identical_projects(self):
+        help_text = run(self.root, START, "--help")
+        self.assertNotIn("--layout", help_text)
+        self.assertNotIn("compact", help_text)
+        self.assertNotIn("series", help_text)
+        original = self.start()
+        expected = snapshot(original)
+        self.assertEqual(list(original.rglob("AGENTS*.md")), [original / "AGENTS.md"])
+        for name in ("series", "compact"):
+            with self.subTest(name=name):
+                folder = self.root / name
+                folder.mkdir()
+                other = folder / original.name
+                run(self.root, START, "--layout", name, other)
+                self.assertEqual(snapshot(other), expected)
+                self.assertEqual(list(other.rglob("AGENTS*.md")), [other / "AGENTS.md"])
+                run(other, CHECK)
+
+    def test_default_project_can_grow_without_a_new_template(self):
+        project = self.start()
+        run(project, ADD, SECOND)
+        run(project, ADD, "S01_EP002_SQ010_SH0010")
+        result = json.loads(run(project, CHECK, "--json"))
+        self.assertEqual(result["units"], {"season": 1, "episode": 2, "sequence": 2, "shot": 3})
+        self.assertEqual(read(project / "Studio/assets.json"), [])
+        self.assertEqual(list(project.rglob("release.json")), [])
+        self.assertEqual(list(project.rglob("AGENTS*.md")), [project / "AGENTS.md"])
 
     def test_copy_alone_adds_shots_without_cloning_work(self):
         p = self.project
         shutil.copytree(SERIES, p, symlinks=True, ignore=shutil.ignore_patterns("__pycache__"))
+        local_rule = p / "Make/S01/EP001/AGENTS.md"
+        local_rule.write_text("Keep this episode's custom instructions.", encoding="utf-8")
         script = p / "Make/S01/EP001/Studio/script.md"
         script.write_text("Keep the story private.", encoding="utf-8")
         (p / FIRST / "Studio/brief.md").write_text("Handwritten notes", encoding="utf-8")
@@ -101,6 +123,7 @@ class SeriesInitTests(unittest.TestCase):
         run(p, CHECK, "--json")
         project = read(p / INDEX)
         self.assertEqual(project["title"], "")
+        self.assertCountEqual(p.rglob("AGENTS*.md"), [p / "AGENTS.md", local_rule])
         self.assertEqual(len(project["units"]), 4 + 1 + 2 + 3 + 4 + 4)
         self.assertEqual(sum(row["kind"] == "shot" for row in project["units"]), 6)
         for name, data in before.items():
@@ -270,7 +293,7 @@ else:
         run(p, CHECK)
 
     def test_generator_excludes_unlisted_files_and_creative_edits(self):
-        template = self.root / "kit/series-project"
+        template = self.root / "kit/video-project"
         template.parent.mkdir()
         shutil.copyfile(START, template.parent / START.name)
         run(self.root, START, template, "--layout", "series")
@@ -303,7 +326,7 @@ else:
         kit = self.root / "kit"
         kit.mkdir()
         shutil.copyfile(START, kit / START.name)
-        (kit / "series-project").symlink_to(p)
+        (kit / "video-project").symlink_to(p)
         run(self.root, kit / START.name, self.root / "linked", "--layout", "series", ok=False)
         self.assertFalse((self.root / "linked").exists())
 

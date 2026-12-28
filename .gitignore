@@ -27,6 +27,6 @@ output/
 *.wav
 *.zip
 # Only the checked, reproducible text starter belongs to the static website.
-!docs/downloads/series-project.zip
+!docs/downloads/video-project.zip
 *.tar*
 *.7z

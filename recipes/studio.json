@@ -4,19 +4,20 @@
     "kind": "recipe",
     "type": "workflow",
     "title": {
-      "en": "Diagnose plastic surfaces in four controlled passes",
-      "zh": "排查塑料感 · 同机位分四次试拍",
-      "ja": "プラスチックのように見える原因を4段階で切り分ける"
+      "en": "Diagnose a plastic look in four controlled passes",
+      "zh": "画质诊断 · 为什么画面有塑料感？",
+      "ja": "質感の診断 · プラスチックのように見える原因を探る"
     },
     "summary": {
-      "en": "Isolate silhouette, surface, lighting and display decisions to see where a prop loses its material cues.",
-      "zh": "把轮廓、表面、照明和显示变换拆开测试，定位哪一步让道具失去材质感。",
-      "ja": "輪郭、表面、照明、表示変換を個別に検証し、小道具の材質感がどこで失われるかを見極めます。"
+      "en": "When a shot looks fake, match the camera and isolate shape, material, lighting and compositing. Check the marked detail and protect its surroundings.",
+      "zh": "画面看起来很假、塑料感太重时，固定机位，分开查结构、材质、灯光与合成。在同一帧确认目标改到了，周围也没误改。",
+      "ja": "画面が作り物に見えたらカメラを固定し、形状、材質、照明、合成を切り分けます。同一フレームで指摘箇所と周囲への影響を確認します。"
     },
     "categories": [
       "materials",
       "rendering",
-      "cinematography"
+      "cinematography",
+      "quality-control"
     ],
     "tags": [
       "lookdev",
@@ -26,14 +27,24 @@
       "PBR",
       "贴图",
       "阴影",
-      "AgX"
+      "AgX",
+      "画质优化",
+      "画面很假",
+      "同机位",
+      "局部画质",
+      "plastic surfaces",
+      "looks fake",
+      "質感改善"
     ],
     "evidence": "research",
     "links": [],
     "related": [
       "blender",
       "openexr",
-      "sprite-fright-lighting"
+      "sprite-fright-lighting",
+      "frame-compare",
+      "model-audition",
+      "contact-check"
     ],
     "sections": [
       {
@@ -43,9 +54,21 @@
           "ja": "比較条件を固定する"
         },
         "body": {
-          "en": "Pick a reference showing both an edge and a reflection. Fix camera, motion, focus, lighting, exposure and output size. Save a baseline frame and a short motion crossing a highlight.",
-          "zh": "找一张能同时看见边缘和倒影的实物参考。保留原机位、运动、景深、光线、曝光和输出尺寸。拍基线静帧，再选一个会掠过高光的短动作。",
-          "ja": "縁と映り込みを同時に確認できる参考資料を選びます。カメラ、動き、フォーカス、照明、露出、出力サイズを固定します。基準の静止画とハイライトが横切る短い動画を保存します。"
+          "en": "Pick a reference showing both an edge and a reflection. Fix camera, motion, focus, depth of field, lighting, exposure and output size. Save a baseline frame and a short motion crossing a highlight.",
+          "zh": "找一张能同时看见边缘和倒影的实物参考。保留原机位、运动、对焦距离、景深、光线、曝光和输出尺寸。拍基线静帧，再选一个会掠过高光的短动作。",
+          "ja": "縁と映り込みを同時に確認できる参考資料を選びます。カメラ、動き、フォーカス、被写界深度、照明、露出、出力サイズを固定します。基準の静止画とハイライトが横切る短い動画を保存します。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Mark what should change",
+          "zh": "把反馈变成两个可检查的区域",
+          "ja": "変える場所と守る場所を指定"
+        },
+        "body": {
+          "en": "Mark the exact feature the viewer noticed, such as the inner rim of a vent. Mark an area that should stay unchanged outside any moving shadows or reflections. Repeat the baseline with the same seed after warm-up. Fix timing, alignment or unstable caches before comparing variants.",
+          "zh": "把反馈落到具体部位，例如风口的内沿。避开会移动的投影和倒影，再圈一块应保持原样的区域。预热后用相同随机种子重复输出原版。时刻错位、画面不齐或缓存不稳时先排查这些问题。",
+          "ja": "指摘箇所を通気口の内縁などに絞ります。動く影や反射を避け、変えない領域も選びます。予備実行後に同じ乱数シードで基準版を再出力します。時刻や位置のずれ、不安定なキャッシュを先に解消します。"
         }
       },
       {
@@ -71,6 +94,19 @@
           "zh": "在光源方向不变的前提下改变面积或加画外挡板，观察高光是否随曲率移动。最后比较同一线性帧在不同显示变换下的暗部和亮部，记录变换名称。",
           "ja": "光の方向を一定に保ったまま光源の大きさを変えるか、遮光用のフラッグを加えます。曲面に沿ってハイライトが変化するか確認します。最後に、同じリニア画像に複数の表示変換を適用して暗部と明部を比較し、それぞれの変換名を記録します。"
         }
+      },
+      {
+        "heading": {
+          "en": "Read the differences",
+          "zh": "对照变化，看哪一步失效",
+          "ja": "変化が消えた工程を探す"
+        },
+        "body": {
+          "en": "If gray already looks flat, check silhouettes, contact and occlusion. If detail disappears when color returns, isolate paint, normals and fill light. If only the final composite fails, bypass glow and grading. Compare three aligned sets of opaque 8-bit PNGs. Adapt the two boxes to the shot. Inspect linear passes separately.",
+          "zh": "灰模就扁平，查轮廓、接触与遮挡。恢复颜色后才丢细节，分开查漆面、法线和补光。仅合成后出问题，分别旁路辉光和调色。用三组对齐的不透明 8 位 PNG 做对照，按实际镜头修改两个框。线性渲染层另查。",
+          "ja": "グレーでも平らなら輪郭、接触、遮蔽を調べます。色を戻すと細部が消えるなら塗膜、法線、補助光を分け、合成後だけならグローとカラー調整を個別に外します。位置を揃えた不透明な 8 ビット PNG を 3 組用意し、枠はカットに合わせます。リニアの各パスは別に確認します。"
+        },
+        "code": "python3 -B tools/frame-compare/compare.py before after --baseline repeat --out review --target 40,60,32,20 --protect 160,0,160,180"
       },
       {
         "heading": {

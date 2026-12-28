@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -13,10 +14,10 @@ import tempfile
 import unittest
 import zlib
 
-if __package__:
-    from . import series_demo as demo
-else:
-    import series_demo as demo
+EXAMPLE = Path(__file__).resolve().parents[1] / "examples/series_demo.py"
+spec = importlib.util.spec_from_file_location("series_demo", EXAMPLE)
+demo = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(demo)
 
 DRAFT = demo.SEQ + "SH0010/Processing/v001"
 RELEASE = demo.SEQ + "SH0010/Finished/v001"
@@ -354,12 +355,13 @@ class ReleaseTests(unittest.TestCase):
 
     def test_preview_rejects_its_template_tree(self):
         # Exercise the guard in a disposable copy, even if the guard regresses.
-        templates = self.root / "starter"
-        nested = templates / "series-project/Tools"
+        templates = self.root / "starter/templates"
+        nested = templates / "video-project/Tools"
         nested.mkdir(parents=True)
-        script = templates / "series_demo.py"
+        script = templates.parent / "examples/series_demo.py"
+        script.parent.mkdir()
         shutil.copyfile(demo.HERE / script.name, script)
-        for path in (templates / "watch", nested / "watch"):
+        for path in (script.parent / "watch", templates / "watch", nested / "watch"):
             reason = cli(self.root, script, "--preview", path, fail=True)
             self.assertIn("outside templates", reason)
             self.assertFalse(path.exists())

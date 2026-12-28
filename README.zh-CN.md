@@ -2,15 +2,15 @@
 
 [English](README.md) · 简体中文 · [日本語](README.ja.md)
 
-新建一个空文件夹，用 Codex 打开。在[首页](https://leechen298.github.io/agent-video-toolkit/?lang=zh)点「复制给 Codex」，回到对话框粘贴并发送，接着说说你想拍的第一个画面。
+**Agent Video Toolkit** 是面向视频创作者和 AI Agent 的公共资源库。按需查找工具、模型、素材、制作方法和测评报告，沿用自己的创作流程。
+
+[浏览工具库](https://leechen298.github.io/agent-video-toolkit/#/browse?lang=zh) · [Agent 使用说明](guides/agents.zh-CN.md)
+
+用 Codex 打开已有工程或新文件夹。在[首页](https://leechen298.github.io/agent-video-toolkit/?lang=zh)点「复制给 Codex」，回到对话框粘贴并发送，接着说说你想拍的第一个画面。
 
 首页的 15 秒无声动画演示了这段对话。先说想让一辆红色小车穿过雪山，看到第一镜后，再让车开慢一点，把时间换成日落。演示可以暂停或跳段，播放时不会实际生成影片。
 
 在首页点「雪山小车」看 4 秒 3D 短片，或点「屋顶纸飞机」看 5 秒 2D 动画。点播放才会听到各自的原创配乐。两个弹窗都能查看和复制对应的 Codex 指令。纸飞机动画和配乐都在一个可离线播放的网页文件 `paper-plane.html` 里。
-
-**Agent Video Toolkit** 把工具、素材和实测过的制作方法整理在一起，方便 AI 助手在你的电脑上搭场景、加声音，交给你一条视频和一份能接着改的工程。
-
-[浏览工具库](https://leechen298.github.io/agent-video-toolkit/#/browse?lang=zh)
 
 <details>
 <summary>照着示例制作 4 秒有声 3D 小车短片</summary>
@@ -34,24 +34,24 @@
 
 ## 做出第一段动画
 
-[从这里开始，新电脑也能跟着做](templates/series-project/START-HERE.zh-CN.md) · [工程使用指南](templates/series-project/README.zh-CN.md)
+[从这里开始，新电脑也能跟着做](templates/video-project/START-HERE.zh-CN.md) · [工程使用指南](templates/video-project/README.zh-CN.md)
 
 想先看看效果？解压完整工具库，双击 `docs/index.html`，切换到简体中文，点「浏览工具库 → 制作方案 → 使用 Codex 创建我的动画 → 看 5 秒纸飞机示例」，再点「播放」。这段示例可以离线观看，空白工程 ZIP 里不含示例作品。
 
 打开 [ChatGPT 桌面应用](https://learn.chatgpt.com/docs/app)，登录后选择 **Codex**。已经有 Codex 就直接选下面一种方式。两种都不用自己敲命令。
 
-- **只下载多集空白工程**　[获取 series-project.zip](docs/downloads/series-project.zip)。在 GitHub 文件页可点[右上角的下载图标](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-files-from-github#downloading-a-single-file)。解压后找到同时含 `AGENTS.md`、`Make/`、`Studio/` 的文件夹，把它移到工具库外，改名为「**屋顶纸飞机**」。双击 `START-HERE.html` 可以离线看指南。在 Codex 直接打开「**屋顶纸飞机**」，这就是你的工程，无需再建一层。
-- **下载完整工具库**　在仓库首页点 [Code → Download ZIP](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives)，全部解压后双击 `docs/index.html`。切到简体中文，点「浏览工具库 → 制作方案」打开「[使用 Codex 创建我的动画](docs/index.html#start/zh/ready) → 我已有 Codex → 我有完整工具库 → 多集动画」。在工具库外新建「**我的动画**」文件夹，用 Codex 打开。回向导填作品名「屋顶纸飞机」和含 `avt` 的工具库位置，点「复制提示词」，粘贴到当前文件夹的 Codex 对话框里发送。网页只生成文字。Codex 创建工程需要 Python 3.11 或更新版本。收到回复后，在 Codex 改为打开新建的「**我的动画 → 屋顶纸飞机**」。
+- **只下载空白工程**　[获取 video-project.zip](docs/downloads/video-project.zip)。在 GitHub 文件页可点[右上角的下载图标](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-files-from-github#downloading-a-single-file)。解压后找到同时含 `AGENTS.md`、`Make/`、`Studio/` 的文件夹，把它移到工具库外，改名为「**屋顶纸飞机**」。双击 `START-HERE.html` 可以离线看指南。在 Codex 直接打开「**屋顶纸飞机**」，这就是你的工程，无需再建一层。
+- **下载完整工具库**　在仓库首页点 [Code → Download ZIP](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives)，全部解压后双击 `docs/index.html`。切到简体中文，点「浏览工具库 → 制作方案」打开「[使用 Codex 创建我的动画](docs/index.html#start/zh/ready) → 我已有 Codex → 我有完整工具库」。在工具库外新建「**我的动画**」文件夹，用 Codex 打开。回到网页，练习时可以填作品名「屋顶纸飞机」。作品名和创意均可留空。点「复制提示词」，粘贴到当前文件夹的 Codex 对话框里发送。网页只生成文字。Codex 创建工程需要 Python 3.11 或更新版本。收到回复后，在 Codex 改为打开新建的「**我的动画 → 屋顶纸飞机**」。
 
 **在作品文件夹里**新建 Codex 聊天，粘贴下面这段。用空白工程做这个练习，无需 Python 或 Blender。
 
-> 请确认当前是工具库外我自己的多集动画空白副本。读 AGENTS.md 和首镜计划。做一段 5 秒预演，让橙色纸飞机掠过屋顶，先俯冲再爬升。保存为带「播放」和「重播」按钮的单个离线网页，位置是 Make/S01/EP001/Sequences/SQ010/Shots/SH0010/Processing/v001/Previews/first-look.html。只写入空的预演目录，保留可能已有的 .gitkeep 占位文件，已有作品就停下。不要下载、安装或覆盖文件。检查播放后发我链接。
+> 请确认当前是工具库外我自己的空白工程。读 AGENTS.md 和首镜计划。做一段 5 秒预演，让橙色纸飞机掠过屋顶，先俯冲再爬升。保存为带「播放」和「重播」按钮的单个离线网页，位置是 Make/S01/EP001/Sequences/SQ010/Shots/SH0010/Processing/v001/Previews/first-look.html。只写入空的预演目录，保留可能已有的 .gitkeep 占位文件，已有作品就停下。不要下载、安装或覆盖文件。检查播放后发我链接。
 
 用浏览器打开文件，连看两遍。告诉 Codex 第几秒要改哪里。第二天打开同一工程，让它读镜头状态、给你看上次的预演。逐镜看过正式画面再确认定稿，最后让它把整集成片放到 `Make/S01/EP001/Delivery/`。
 
-### 空白多集工程里有什么
+### 空白工程里有什么
 
-在向导的「模板目录」里可以逐层展开，查看每个文件夹的用途。
+工程起步时有一集、一个段落和一个镜头。短片用这一集就够了，后续按剧情需要增加镜头或集数。
 
 ```text
 AGENTS.md                    Codex 的工作说明
@@ -69,7 +69,7 @@ Make/
                 └── Finished/         定稿前为空
 ```
 
-每次定稿都要保留采用的方法、参数、锁定的输入和验收记录。另做备份，先单独[演练恢复](templates/series-project/FORMAT.zh-CN.md)，再决定是否授权清理。成片能播也不能直接清空 `Processing/`。
+每次定稿都要保留采用的方法、参数、锁定的输入和验收记录。另做备份，先单独[演练恢复](templates/video-project/FORMAT.zh-CN.md)，再决定是否授权清理。成片能播也不能直接清空 `Processing/`。
 
 <a href="benchmarks/glb-imports.json"><img src="benchmarks/images/tevy-hatchback.png" width="28%" alt="红色两厢车导入试渲"></a>
 <a href="benchmarks/glb-imports.json"><img src="benchmarks/images/tevy-street-lamp.png" width="28%" alt="解压几何和纹理后的街灯"></a>
@@ -82,9 +82,9 @@ Make/
 <details>
 <summary>查找工具、运行检查和参与贡献</summary>
 
-Agent Video Toolkit 帮助视频创作者、动画师和 AI Agent 查找工具与素材、学习制作方法、查看别人实际测过什么。离线网页、Python 命令行和 [Agent 技能](skills/agent-video-toolkit/SKILL.md) 共用英、中、日三语记录。
+离线网站和 Python 命令行共用同一套英、中、日三语条目。Agent 可以调用命令行，也可以直接读取导出的 JSON。
 
-**把公共工具库当作资料库。** 每部作品用模板另建一个独立工程，让 Codex 在里面做预演、改镜头、剪成片。原始素材、制作文件、缓存和成片都留在自己的工程里。
+**让每个镜头都能接着做。** 可以沿用自己的目录，也可以参考[工程文件整理建议](templates/video-project/README.zh-CN.md)。让 Agent 记下素材位置、最新预演和已采用的版本。
 
 ## 直接浏览
 
@@ -100,7 +100,11 @@ Agent Video Toolkit 帮助视频创作者、动画师和 AI Agent 查找工具�
 
 命令行默认英文，加 `--lang zh` 可选中文，`--lang ja` 可选日文。在工具库根目录运行下列命令，只需 Python 3.10 以上版本和标准库。在其他工程中，把 `avt` 换成工具库启动文件的路径即可。用稳定的条目编号建立关联，素材本地路径、具体工程参数、使用审批与验收结果由制作工程自己保管。
 
+画面有塑料感时，告诉 Codex 哪里看着不对。从[画质诊断](docs/index.html#/item/material-lookdev?lang=zh)开始，每次只改一项，拿同一帧的前后画面做对照。
+
 ```sh
+python3 avt show material-lookdev --lang zh
+python3 avt related material-lookdev --kind recipe --json
 python3 avt search KTX2 --kind catalog --tested --lang zh
 python3 avt related tevy-street-lamp --kind benchmark --json
 python3 avt show raw-street-lamp --lang zh
@@ -119,18 +123,17 @@ python3 avt export
 | 想做什么 | 从这里开始 | 可以查到什么 |
 | --- | --- | --- |
 | 规划一段动画并交给下一个人 | [13 篇制片指南](production-guide/README.zh-CN.md) | 两镜递卡练习，从动作到剪接，再对齐 144 帧和 288,000 个采样 |
-| 制作多集动画 | [多集工程模板](templates/series-project/README.zh-CN.md) · [恢复说明](templates/series-project/FORMAT.zh-CN.md) | 建季、加镜头、共用原件，并在独立目录核验定稿 |
-| 制作短片 | [选择工程模板](guides/project-starter.zh-CN.md) | 使用精简结构，或用两镜风筝动画练习恢复定稿 |
+| 制作短片或系列动画 | [新建工程](guides/project-starter.zh-CN.md) · [工程指南](templates/video-project/README.zh-CN.md) · [恢复说明](templates/video-project/FORMAT.zh-CN.md) | 添加镜头、共用原件，在独立目录核验定稿 |
 | 找工具、模型或素材 | [第三方资源](catalog/) · [18 个制作分类](schemas/categories.json) | 出处、版本、平台、使用范围和试用方法 |
 | 复现一种效果 | [制作方案](recipes/) | 要准备哪些输入，固定哪些条件，如何做对照 |
 | 学习其他作者的办法 | [作品与技术拆解](showcase/) | 作者原始资料、制作过程和待复现部分 |
 | 分辨哪些结论可以复用 | [测评记录](benchmarks/) · [31 件模型初筛](benchmarks/gltf-sample.csv) | 测过什么、哪里失败、还有哪些警告 |
 | 在自己的机器上复测 | [生成本机报告](guides/test-report.zh-CN.md) | 实测数值、用时、缺失依赖与跳过原因 |
 
-新建多集动画工程时，在工具库根目录使用 Python 3.11 或更新版本运行一次下面的命令，然后打开新目录中的 README。
+如果想用脚本创建空白工程，可以在工具库根目录用 Python 3.11 或更新版本运行以下命令，再打开新目录中的 README。
 
 ```sh
-python3 -B templates/new_project.py --layout series ../MySeries
+python3 -B templates/new_project.py ../MyFilm
 ```
 
 ## 运行通用工具
@@ -141,6 +144,9 @@ python3 -B templates/new_project.py --layout series ../MySeries
 | --- | --- | --- |
 | [资源清单](tools/asset-ledger/README.zh-CN.md) | 查替换影响、相同内容与缺失文件，保留原件 | Python 和支持相应操作的 POSIX 系统 |
 | [glTF 模型检查](tools/gltf-inspector/README.zh-CN.md) | 检查模型和贴图，另存解压后的 GLB | Python、Node.js 和锁定的 npm 依赖 |
+| [同帧画面对照](tools/frame-compare/README.zh-CN.md) | 对比两版 PNG，检查目标区和保护区 | Python 和 FFmpeg |
+| [三维模型试镜](tools/model-audition/README.zh-CN.md) | 远中近景对照原材质、灰模与侧光，可加环绕镜头 | Blender 和 Cycles |
+| [遮挡与接触检查](tools/contact-check/README.zh-CN.md) | 用 CSV 采样表核对深度、可见编号和接触间距 | Python |
 | [EXR 检查](tools/exr-check/README.zh-CN.md) | 核对图层、通道和数值 | Python、OpenEXR 和 NumPy |
 | [多语封装](tools/media-packager/README.zh-CN.md) | 一条画面配多种音轨和可切换字幕 | Python、FFmpeg 和 FFprobe |
 | [视频质检](tools/video-qc/README.zh-CN.md) | 比对画面数据包、时间戳和解码情况 | Python、FFmpeg 和 FFprobe |

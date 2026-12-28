@@ -1,0 +1,129 @@
+[
+  {
+    "id": "frame-compare",
+    "kind": "tool",
+    "type": "quality-control",
+    "title": {
+      "en": "Frame comparison",
+      "zh": "同帧画面对照",
+      "ja": "同一フレームの比較"
+    },
+    "summary": {
+      "en": "Compare matched PNGs before and after an edit. Flag untouched targets and changes to protected areas for visual review.",
+      "zh": "对照修改前后的同帧 PNG，找出没有变化的目标区和发生变化的保护区，供人工复核。",
+      "ja": "修正前後の同一フレームの PNG を比較し、変化のない修正対象と、変化した保護範囲を目視確認用に示します。"
+    },
+    "categories": [
+      "quality-control",
+      "compositing",
+      "rendering"
+    ],
+    "tags": [
+      "PNG",
+      "FFmpeg",
+      "RGB",
+      "MAE",
+      "frame difference",
+      "同帧",
+      "同机位对比",
+      "局部画质检查",
+      "目标区",
+      "漏改",
+      "误改",
+      "差分",
+      "保护区"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "ffmpeg",
+      "video-review",
+      "exr-check"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Try one frame",
+          "zh": "试跑一帧",
+          "ja": "1 フレームで試す"
+        },
+        "body": {
+          "en": "Use Python 3 and FFmpeg on PATH. Run from the repository root. This example adds a white rectangle to the left of a black image. Open the printed local path. Expect 640 changed pixels on the left, zero on the right and no alerts.",
+          "zh": "需要 Python 3，且 PATH 中有 FFmpeg。在仓库根目录运行。示例在黑图左侧增加一个白色矩形。打开终端输出的本地路径，左侧应有 640 个像素变化，右侧为零，两类提醒均为零。",
+          "ja": "Python 3 と PATH 上の FFmpeg が必要です。リポジトリのルートで実行します。黒い画像の左側に白い長方形を描く例です。出力されたローカルパスを開くと、左側の変化は 640 画素、右側は 0 画素で、どちらの警告もありません。"
+        },
+        "code": "(\n  set -e\n  work=$(mktemp -d)\n  ffmpeg -v error -f lavfi -i \"color=black:s=320x180\" -frames:v 1 \"$work/a.png\"\n  ffmpeg -v error -i \"$work/a.png\" -vf \"drawbox=x=40:y=60:w=32:h=20:color=white:t=fill\" \"$work/b.png\"\n  python3 -B tools/frame-compare/compare.py \"$work/a.png\" \"$work/b.png\" --out \"$work/review\" --target 0,0,160,180 --protect 160,0,160,180 --tolerance 2\n  echo \"$work/review/index.html\"\n)"
+      },
+      {
+        "heading": {
+          "en": "Match the frames",
+          "zh": "配对序列",
+          "ja": "フレームを対応させる"
+        },
+        "body": {
+          "en": "Lock the camera, timing, resolution and display transform. Supply two local PNGs or two flat directories of identically named PNGs, including case. An optional --baseline takes a repeat render of the original in the same form. The tool sorts filenames and ignores regular non-PNG files. It cannot spot a frame missing from every directory or align shots.",
+          "zh": "锁定机位、时刻、分辨率和显示变换。输入两张本地 PNG，或两个无子目录的文件夹，其中的 PNG 须逐一同名，大小写一致。可用 --baseline 加入同样形式的原版复渲。按文件名排序，忽略普通非 PNG 文件。工具无法发现所有目录共同缺失的帧，也不会自动对齐镜头。",
+          "ja": "カメラ、時刻、解像度、表示変換をそろえます。ローカルの PNG 2 枚、または大文字と小文字まで同名の PNG をそろえた 2 つのフォルダーを指定します。サブフォルダーは使えません。元の設定で再レンダリングした同形式の入力を --baseline に指定できます。ファイル名順に処理し、PNG 以外の通常ファイルは無視します。全フォルダーで欠落したフレームの検出や位置合わせはできません。"
+        },
+        "code": "python3 -B tools/frame-compare/compare.py before after --out review --target 0,0,160,180 --protect 160,0,160,180 --tolerance 2 --baseline repeat"
+      },
+      {
+        "heading": {
+          "en": "Set review regions",
+          "zh": "设置复核范围",
+          "ja": "確認範囲を設定する"
+        },
+        "body": {
+          "en": "Repeat --target and --protect for independent boxes. Use x,y,width,height in pixels from the top left, starting at zero. With neither option only the whole frame is measured. A pixel counts if its largest absolute RGB channel change exceeds both --tolerance (0–255, default 0) and the corresponding original-to-repeat change. A noisy repeat can hide small edits.",
+          "zh": "可重复传入 --target 和 --protect，各框独立统计。按 x,y,宽,高 填像素值，左上角为零点。不传框时仅统计全帧。单个像素的 RGB 三通道绝对差取最大值，同时大于 --tolerance（0–255，默认 0）和原版对复渲在该像素的最大通道差才计为变化。复渲噪声过大会掩盖小改动。",
+          "ja": "--target と --protect は複数回指定でき、各範囲を個別に集計します。左上を原点とし、x,y,幅,高さ を画素単位で指定します。省略時は画面全体のみを測定します。画素ごとの RGB 各チャンネルの絶対差の最大値が、--tolerance（0–255、既定値 0）と、元画像と再レンダリング画像の同一画素での最大差の両方を超えると変化として数えます。再レンダリング時のノイズが大きいと小さな修正を見落とすことがあります。"
+        },
+        "code": "python3 -B tools/frame-compare/compare.py a.png b.png --out check --target 40,60,32,20 --protect 0,0,40,60 --protect 160,0,160,180"
+      },
+      {
+        "heading": {
+          "en": "Read the evidence",
+          "zh": "读懂证据",
+          "ja": "結果の読み方"
+        },
+        "body": {
+          "en": "Open index.html offline for side-by-side RGB previews and the raw absolute difference amplified 4× and clipped at 255. In report.json, target_unchanged counts frames with any target at zero changed pixels. protected_changed counts frames with any protected region above zero. Check the per-frame flags and boxes against the intended edit. Pixel changes alone cannot establish visual quality. Use --lang zh or --lang ja for a translated report. Expand the slider for a same-scale wipe.",
+          "zh": "离线打开 index.html 并排查看 RGB 预览和原始绝对差图。差图放大 4 倍，最高截到 255。report.json 中 target_unchanged 统计至少一个目标框变化像素为零的帧数，protected_changed 统计至少一个保护框出现变化的帧数。结合修改意图逐帧核对标记和区域。像素变化不能证明画质提升。加 --lang zh 或 --lang ja 可生成中文或日文报告。展开滑杆能在同一比例下拖动比较。",
+          "ja": "index.html をオフラインで開き、RGB 画像と、しきい値適用前の絶対差を 4 倍にして 255 で切り詰めた差分画像を並べて確認します。report.json の target_unchanged は変化がない対象範囲が一つでもあるフレーム数、protected_changed は保護範囲に変化があるフレーム数です。フレームごとの警告と範囲を修正の意図に照らしてください。画素の変化だけでは画質の向上を判断できません。--lang zh または --lang ja で中国語または日本語のレポートを出力します。スライダーを開くと同じ縮尺で比較できます。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Metrics and limits",
+          "zh": "指标与限制",
+          "ja": "指標と制約"
+        },
+        "body": {
+          "en": "For each frame, full, targets and protected give changed_pixels out of pixel_count. mae averages absolute differences over all RGB samples and max_delta gives the largest difference, both before thresholds. baseline_max_delta is the largest repeat difference or null. Values use decoded 8-bit RGB codes. There is no profile matching, linear-light or perceptual comparison. Export opaque images with a common background and display transform first.",
+          "zh": "逐帧查看 full、targets 和 protected 下的变化像素数 changed_pixels 与总数 pixel_count。mae 为全部 RGB 样本绝对差的平均值，max_delta 为最大差，均在阈值过滤前统计。baseline_max_delta 为复渲最大差或 null。按解码后的 8 位 RGB 码值计算，无色彩配置匹配、线性光或感知比较。请先用统一背景和显示变换导出不透明图像。",
+          "ja": "フレームごとの full、targets、protected で、総画素数 pixel_count と変化した画素数 changed_pixels を確認します。mae は RGB 全成分の絶対差の平均、max_delta は最大差で、いずれもしきい値適用前の値です。baseline_max_delta は再レンダリングとの最大差、未指定時は null です。デコード後の 8 ビット RGB 値を使い、プロファイルの照合、リニア光や知覚に基づく比較は行いません。背景と表示変換を統一して不透明な画像を書き出してください。"
+        }
+      },
+      {
+        "heading": {
+          "en": "When the command stops",
+          "zh": "命令何时停止",
+          "ja": "処理が停止する場合"
+        },
+        "body": {
+          "en": "Use trusted still PNGs up to 8 bits per channel, 96 MiB, 16,777,216 pixels and 32,768 pixels per side. Choose a new --out directory under an existing parent outside input folders. Missing pairs, different dimensions, corrupt files, transparency, symlinks in the sequence or invalid boxes stop the run with exit code 2. A completed report returns 0 even with alerts.",
+          "zh": "使用可信的静态 PNG，每通道不超过 8 位，每张不超过 96 MiB、16,777,216 像素，单边最多 32,768 像素。--out 指向输入目录之外的新目录，父目录须已存在。缺少配对、尺寸不符、文件损坏、画面透明、序列含符号链接或框无效时退出码为 2。报告生成成功即返回 0，包括有提醒的情况。",
+          "ja": "信頼できる静止 PNG を使用します。上限は各チャンネル 8 ビット、1 枚 96 MiB、16,777,216 画素、1 辺 32,768 画素です。--out は入力フォルダー外の既存の親フォルダーに新しい出力先を指定します。対応ファイルの欠落、サイズ不一致、破損、透明画素、連番内のシンボリックリンク、範囲指定の誤りがあると終了コード 2 で停止します。警告があってもレポート作成完了時は 0 を返します。"
+        }
+      }
+    ],
+    "version": "1.0.0",
+    "license": "Apache-2.0 (tool). Review FFmpeg separately.",
+    "cost": "free",
+    "platforms": [
+      "macOS"
+    ],
+    "entry": "tools/frame-compare/compare.py",
+    "command": "python3 -B tools/frame-compare/compare.py --help"
+  }
+]

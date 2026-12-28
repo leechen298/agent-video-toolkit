@@ -4,14 +4,14 @@
     "kind": "recipe",
     "type": "workflow",
     "title": {
-      "en": "Start an animated series",
-      "zh": "多集动画工程模板",
-      "ja": "シリーズアニメの制作テンプレート"
+      "en": "Start a video project",
+      "zh": "新建视频工程",
+      "ja": "映像プロジェクトを作る"
     },
     "summary": {
-      "en": "Create a blank first episode. Share originals across shots, keep cuts in the episode and rehearse recovery before retiring work.",
-      "zh": "创建空白首集。不同镜头共用原件，单集管理剪辑，在清理工作版前独立演练定稿恢复。",
-      "ja": "空の第 1 話を作成し、カット間で原本を共有します。編集は各話で管理し、作業版を整理する前に確定版の復元を試します。"
+      "en": "Start with one episode, one sequence and one shot. A short film fits in that episode. Add shots or episodes as needed.",
+      "zh": "从一集、一个段落、一个镜头开始。短片用这一集即可，后续按需添加镜头或集数。",
+      "ja": "1 話、1 シーケンス、1 カットから始めます。短編はその 1 話で完結できます。必要に応じてカットや話を追加します。"
     },
     "categories": [
       "pre-production",
@@ -33,7 +33,10 @@
       "定稿恢复",
       "シリーズ",
       "カット管理",
-      "テンプレート"
+      "テンプレート",
+      "short film",
+      "短片",
+      "短編"
     ],
     "evidence": "research",
     "links": [],
@@ -53,11 +56,11 @@
           "ja": "最初のカットから始める"
         },
         "body": {
-          "en": "Download the blank ZIP in the series manual or use Python 3.11+ at the toolkit root. Check the brief, episode script and shot intent. The default shot has no assets, frame rate, output or approval.",
-          "zh": "从多集手册下载空白 ZIP，或在工具库根目录用 Python 3.11 以上版本创建。依次读创作简报、单集剧本和镜头意图。首镜未指定素材、帧率或成片，也没有验收记录。",
-          "ja": "ガイドから空の ZIP を入手するか、ツールキットのルートで Python 3.11 以降を使います。企画概要、各話の脚本、カットの狙いを順に確認します。最初のカットには素材、フレームレート、映像、承認記録がありません。"
+          "en": "Extract video-project.zip outside the toolkit or run the command below at the toolkit root with Python 3.11+. Open the new folder and read the brief, episode script and shot intent. The first shot has no assets, frame rate, output or approval.",
+          "zh": "将 video-project.zip 解压到工具库外，或在工具库根目录用 Python 3.11 或更新版本运行下方命令。打开新工程，读创作简报、单集剧本和镜头意图。首镜未指定素材、帧率或成片，也没有验收记录。",
+          "ja": "video-project.zip をツールキットの外に展開するか、ツールキットのルートで Python 3.11 以降を使って次のコマンドを実行します。新しいフォルダーを開き、企画概要、各話の脚本、カットの狙いを確認します。最初のカットには素材、フレームレート、映像、承認記録がありません。"
         },
-        "code": "python3 -B templates/new_project.py --layout series ../MySeries"
+        "code": "python3 -B templates/new_project.py ../MyFilm"
       },
       {
         "heading": {
@@ -86,7 +89,7 @@
         "code": "python3 -B Tools/check.py --require-outputs --json"
       }
     ],
-    "entry": "templates/series-project/README.md",
-    "command": "python3 -B templates/new_project.py --layout series ../MySeries"
+    "entry": "templates/video-project/README.md",
+    "command": "python3 -B templates/new_project.py ../MyFilm"
   }
 ]

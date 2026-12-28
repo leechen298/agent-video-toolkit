@@ -20,12 +20,12 @@ python3 -B scripts/test_report.py --all --json
 | [media-packager](../examples/media/demo.py) | `--all` · PATH 上の [FFmpeg と FFprobe](../tools/media-packager/README.ja.md) | 多重化後も映像パケットは 48 個、デコード結果は 48 フレームで、音声と字幕はそれぞれ 2 トラックです。タイミングとパケットの内容を照合し、既存ファイルの上書きが拒否されることも確認します。 |
 | [exr-check](../examples/exr-check/demo.py) | `--all` · 使用中の Python に [OpenEXR と NumPy](../tools/exr-check/README.ja.md) が必要 | 6×4 の基本画像で、アルファ値がゼロ以外の画素の割合は 0.666667、完全に不透明な画素の割合は 0.333333 です。複数レイヤーを持つファイルでは、指定した 8 チャンネルは合格し、全 16 チャンネルを調べると、意図的に `[3, 1]` に入れた非有限の深度値が 1 件検出されます。 |
 
-### シリーズの復元を別に試す
+### 2 カットの復元を別に試す
 
-シリーズの場合は Python 3.11 以降で[確定版の復元](../templates/series-project/FORMAT.ja.md)を別途実行します。比較できるように v1 の報告はこれまでの 5 項目を維持します。練習用の JSON では `finished_rebuilt`、両カットの `identical`、`shared.archive_only` を確認します。
+Python 3.11 以降で[確定版の復元](../templates/video-project/FORMAT.ja.md)を別途実行します。比較できるように v1 の報告はこれまでの 5 項目を維持します。練習用の JSON では `finished_rebuilt`、両カットの `identical`、`shared.archive_only` を確認します。
 
 ~~~sh
-python3 -B templates/series_demo.py --json
+python3 -B examples/series_demo.py --json
 ~~~
 
 実行するプログラムと引数はスクリプトで固定されています。カタログ内のコマンドの実行や依存パッケージのインストールは行いません。子プロセスの Python は隔離モードで起動し、ユーザーのサイトパッケージと `PYTHONPATH` を無視します。追加テストでは、必要なパッケージを導入済みの仮想環境を利用できます。外部プログラムの提供元を確認し、`PATH` にはプログラムのあるディレクトリを絶対パスで指定してください。

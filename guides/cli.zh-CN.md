@@ -1,6 +1,6 @@
 # 查找资源和核对实测
 
-[English](cli.md) · 简体中文 · [日本語](cli.ja.md) · [制片指引](../production-guide/README.zh-CN.md) · [本地复测报告](test-report.zh-CN.md) · [数据约定](architecture.zh-CN.md) · [Agent 指引](../skills/agent-video-toolkit/SKILL.md)
+[English](cli.md) · 简体中文 · [日本語](cli.ja.md) · [制片指引](../production-guide/README.zh-CN.md) · [本地复测报告](test-report.zh-CN.md) · [数据约定](architecture.zh-CN.md) · [Agent 使用说明](agents.zh-CN.md)
 
 在仓库根目录使用 Python 3.10 及以上版本即可。Unix 下也可执行 `./avt`。程序每次从入口文件所在的仓库读取六类公开条目，使用 Python 标准库，查询期间无需安装额外的包、下载素材、登录、联网或使用数据库。
 

@@ -1,6 +1,6 @@
 # リソースを探し、検証結果を読む
 
-[English](cli.md) · [简体中文](cli.zh-CN.md) · 日本語 · [映像制作ガイド](../production-guide/README.ja.md) · [ローカルでの再現テスト](test-report.ja.md) · [データ仕様](architecture.ja.md) · [エージェント向けの手順](../skills/agent-video-toolkit/SKILL.md)
+[English](cli.md) · [简体中文](cli.zh-CN.md) · 日本語 · [映像制作ガイド](../production-guide/README.ja.md) · [ローカルでの再現テスト](test-report.ja.md) · [データ仕様](architecture.ja.md) · [エージェント向け利用ガイド](agents.ja.md)
 
 リポジトリのルートで Python 3.10 以降を使います。Unix では `./avt` でも実行できます。起動スクリプトの場所を基準に、問い合わせのたびに 6 種類の公開データを読み込みます。Python 標準ライブラリだけで動作し、データベース、追加パッケージ、素材のダウンロード、アカウント、ネットワーク接続は不要です。
 

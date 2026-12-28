@@ -1,4 +1,4 @@
-"""Package the public blank series starter and its license entirely in memory."""
+"""Package the blank video project and its license entirely in memory."""
 from __future__ import annotations
 
 import argparse
@@ -19,7 +19,7 @@ else:
 
 
 LIMIT = 256 * 1024
-PREFIX = "series-project"
+PREFIX = "video-project"
 # The reviewed archive covers editable guides and tools. Pin the non-guide metadata here.
 METADATA = {
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
@@ -35,7 +35,7 @@ def manifest() -> dict[str, bytes | None]:
     Every creative placeholder and JSON record has an exact byte expectation.
     """
     public = [
-        *METADATA, "AGENTS.md", "Make/AGENTS.md", "Materials/AGENTS.md",
+        *METADATA, "AGENTS.md", "README.zh-TW.md",
         "Archive/README.md", "Materials/README.md", "Tools/README.md",
         "Tools/add_shot.py", "Tools/check.py", "Tools/stage_release.py", "Tools/verify_release.py",
         "Tools/toolkit.py", "START-HERE.html",
@@ -46,11 +46,11 @@ def manifest() -> dict[str, bytes | None]:
         "Assets", "Initialization", "Production", "Release", "Research",
         "Review", "Revision", "ShotPlanning", "Storage", "Workflow"))
     blank = [
-        "Archive/AGENTS.md", "Archive/Records/README.md", "Design/AGENTS.md",
+        "Archive/Records/README.md",
         "Design/ArtDirection.md", "Design/Brief.md", "Design/README.md", "Design/Story.md",
         "Design/Technical.md", "Design/Characters/README.md", "Design/Environments/README.md",
-        "Design/References/README.md", "Design/Storyboards/README.md", "Studio/AGENTS.md",
-        "Studio/decisions.md", "Tools/AGENTS.md",
+        "Design/References/README.md", "Design/Storyboards/README.md",
+        "Studio/decisions.md",
     ]
     units = []
     records = {
@@ -67,7 +67,7 @@ def manifest() -> dict[str, bytes | None]:
         units.append(dict(id=unit, path=path, kind=kind))
         status = dict(id=unit, kind=kind, goal="", phase="planning", feedback=[])
         records[path + "/Studio/status.json"] = status
-        blank.extend([path + "/AGENTS.md", path + "/README.md"])
+        blank.append(path + "/README.md")
         if kind == "shot":
             status.update(Processing=["v001"], Finished=[], selected=None)
             records[path + "/Studio/continuity.json"] = {}
@@ -80,8 +80,7 @@ def manifest() -> dict[str, bytes | None]:
             records[path + "/Editing/timeline.json"] = {"tracks": []}
             records[path + "/Editing/inventory.json"] = {"state": "unstarted"}
             blank.extend(path + "/" + name for name in (
-                "Studio/script.md", "Studio/storyboard.md", "Editing/AGENTS.md", "Editing/README.md",
-                "Delivery/AGENTS.md", "Delivery/README.md"))
+                "Studio/script.md", "Studio/storyboard.md", "Editing/README.md", "Delivery/README.md"))
             blank.extend(path + "/Editing/" + folder + "/.gitkeep"
                          for folder in ("Audio", "Cache", "Color", "Project", "Subtitles"))
     draft = path + "/Processing/v001/"
@@ -99,7 +98,7 @@ def manifest() -> dict[str, bytes | None]:
     files.update(dict.fromkeys(blank, b""))
     files.update((name, (json.dumps(data, indent=2) + "\n").encode("utf-8"))
                  for name, data in records.items())
-    require(len(files) == len(public) + len(blank) + len(records) == 103, "Check the series allowlist")
+    require(len(files) == len(public) + len(blank) + len(records) == 92, "Check the project allowlist")
     return files
 
 
@@ -114,7 +113,7 @@ def _source_bytes(root: Path, name: str, budget: int) -> bytes:
     try:
         for part in relative.split("/"):
             require(part not in ("", ".", "..") and "\\" not in part and ":" not in part,
-                    "Invalid series archive path")
+                    "Invalid project archive path")
             info = path.lstat()
             require(stat.S_ISDIR(info.st_mode) and not getattr(info, "st_reparse_tag", 0),
                     f"Expected plain source directories for {name}")
@@ -122,7 +121,7 @@ def _source_bytes(root: Path, name: str, budget: int) -> bytes:
         before = path.lstat()
         require(stat.S_ISREG(before.st_mode) and before.st_nlink == 1
                 and not getattr(before, "st_reparse_tag", 0), f"Expected a regular source file: {name}")
-        require(before.st_size <= budget, "Series archive exceeds 256 KiB")
+        require(before.st_size <= budget, "Project archive exceeds 256 KiB")
         flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
         with os.fdopen(os.open(path, flags), "rb") as stream:
             expected = stamp(before)
@@ -132,7 +131,7 @@ def _source_bytes(root: Path, name: str, budget: int) -> bytes:
                     expected == stamp(os.fstat(stream.fileno())) == stamp(path.lstat()),
                     f"Changed source: {name}")
     except OSError:
-        raise ValueError(f"Missing or unreadable series source: {name}") from None
+        raise ValueError(f"Missing or unreadable project source: {name}") from None
     return data
 
 
@@ -145,20 +144,20 @@ def build_archive(root: Path) -> bytes:
             if expected is None:
                 if name in METADATA:
                     require(hashlib.sha256(data).hexdigest() == METADATA[name],
-                            f"Unexpected series metadata: {name}")
+                            f"Unexpected project metadata: {name}")
                 try:
                     text(data.decode("utf-8"), name, code=True)
                 except UnicodeDecodeError:
-                    raise ValueError(f"Expected UTF-8 series text: {name}") from None
+                    raise ValueError(f"Expected UTF-8 project text: {name}") from None
             else:
-                require(data == expected, f"Expected a pristine series placeholder: {name}")
+                require(data == expected, f"Expected a pristine project placeholder: {name}")
             info = ZipInfo(f"{PREFIX}/{name}", date_time=(1980, 1, 1, 0, 0, 0))
             info.compress_type = ZIP_STORED
             info.create_system = 3
             info.create_version = info.extract_version = 20
             info.external_attr = (stat.S_IFREG | 0o644) << 16
             bundle.writestr(info, data)
-    require(output.tell() <= LIMIT, "Series archive exceeds 256 KiB")
+    require(output.tell() <= LIMIT, "Project archive exceeds 256 KiB")
     return output.getvalue()
 
 
@@ -170,7 +169,7 @@ def main() -> int:
     try:
         result = build_archive(Path(__file__).absolute().parents[1])
     except ValueError as error:
-        print(f"Series archive stopped: {error}", file=sys.stderr)
+        print(f"Project archive stopped: {error}", file=sys.stderr)
         return 1
     sys.stdout.buffer.write(result)
     return 0

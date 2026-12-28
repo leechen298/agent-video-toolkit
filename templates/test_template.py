@@ -13,7 +13,9 @@ import tempfile
 import unittest
 
 HERE = Path(__file__).resolve().parent
-SAMPLE = HERE / "video-project"
+SAMPLE = HERE.parent / "examples/paper-kite"
+TEMPLATE = HERE / "video-project"
+FIRST = Path("Make/S01/EP001/Sequences/SQ010/Shots/SH0010")
 CHECK = "Tools/check.py"
 DRAW = "Tools/kite_v1.py"
 STAGE = "Tools/stage_release.py"
@@ -52,7 +54,13 @@ class TemplateTests(unittest.TestCase):
     def test_agent_links_work_in_new_project_without_toolkit(self):
         p = self.root / "Independent"
         run(self.root, HERE / "new_project.py", p)
+        self.assertEqual(list(p.rglob("AGENTS*.md")), [p / "AGENTS.md"])
         pending = [p / "AGENTS.md"]
+        for suffix in ("", ".zh-CN", ".zh-TW", ".ja"):
+            name = f"README{suffix}.md"
+            self.assertTrue((p / name).read_bytes())
+            self.assertEqual((p / name).read_bytes(), (TEMPLATE / name).read_bytes())
+            pending.append(p / name)
         seen = set()
         while pending:
             path = pending.pop()
@@ -60,50 +68,64 @@ class TemplateTests(unittest.TestCase):
                 continue
             seen.add(path)
             for ref in re.findall(r"\]\(([^)]+)\)", path.read_text(encoding="utf-8")):
-                linked = (path.parent / ref).resolve()
-                self.assertTrue(linked.is_relative_to(p) and linked.is_file(), (path, ref))
+                if ref in ("https://github.com/leechen298/agent-video-toolkit",
+                           "https://leechen298.github.io/agent-video-toolkit/"):
+                    continue
+                if path.name.startswith("START-HERE") and ref.startswith("https://"):
+                    continue
+                local = ref.split("#", 1)[0]
+                linked = (path.parent / local).resolve() if local else path
+                self.assertTrue(linked.is_relative_to(p), (path, ref))
+                self.assertTrue(linked.is_dir() if local.endswith("/") else linked.is_file(), (path, ref))
                 if linked.suffix == ".md":
                     pending.append(linked)
-        for name in ("Materials/AGENTS.md", "Rules/Production.md", "Rules/Assets.md", "Rules/Release.md",
-                     "FORMAT.md", "Archive/README.md"):
-            self.assertIn(p / name, seen)
 
     def test_first_asset_defines_its_own_category(self):
         p = self.root / "Titles"
         run(self.root, HERE / "new_project.py", p)
         materials = p / "Materials"
-        self.assertEqual([x.name for x in materials.iterdir()], ["AGENTS.md"])
-        self.assertEqual((materials / "AGENTS.md").read_bytes(), (SAMPLE / "Materials/AGENTS.md").read_bytes())
+        self.assertEqual([x.name for x in materials.iterdir()], ["README.md"])
+        self.assertEqual((materials / "README.md").read_bytes(), (TEMPLATE / "Materials/README.md").read_bytes())
         path = materials / "Lettering/title-v1/title.svg"
         path.parent.mkdir(parents=True)
         path.write_text('<svg xmlns="http://www.w3.org/2000/svg"><text>Title</text></svg>', encoding="utf-8")
-        row = dict(id="title-v1", kind="original", path=path.relative_to(p).as_posix(),
+        row = dict(id="title-v1", version="1", kind="original", path=path.relative_to(p).as_posix(),
                    bytes=path.stat().st_size, sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
                    depends_on=[], source={"status": "reviewed", "note": "Original test text"},
                    rights={"status": "reviewed", "note": "Local fixture"})
+        for key in ("kind", "bytes"):
+            with self.subTest(missing=key):
+                put(p / "Studio/assets.json", [{k: v for k, v in row.items() if k != key}])
+                self.assertIn("Inventory incomplete", run(p, CHECK, ok=False))
         put(p / "Studio/assets.json", [row])
-        pin = {"title-v1": {key: row[key] for key in ("path", "sha256")}}
-        put(p / SEGMENT / "Shots/first/Processing/v001/assets.json", pin)
-        self.assertIn("title-v1 -> first.Processing.v001", run(p, CHECK))
+        pin = {"title-v1": {key: row[key] for key in ("version", "path", "depends_on", "sha256")}}
+        put(p / FIRST / "Processing/v001/assets.json", pin)
+        self.assertIn("title-v1 -> S01_EP001_SQ010_SH0010.Processing.v001", run(p, CHECK))
         self.assertEqual([x for x in materials.iterdir() if x.is_dir()], [materials / "Lettering"])
 
     def test_clean_start_refuses_overwrite(self):
         p = self.root / "新工程 Video"
         run(self.root, HERE / "new_project.py", p)
-        self.assertEqual((p / "AGENTS.md").read_bytes(), (SAMPLE / "AGENTS.md").read_bytes())
+        self.assertEqual((p / "AGENTS.md").read_bytes(), (TEMPLATE / "AGENTS.md").read_bytes())
         self.assertEqual(load(p / "Studio/assets.json"), [])
         self.assertEqual(load(p / "Archive/holds.json"), [])
         self.assertFalse((p / DRAW).exists())
         self.assertTrue((p / STAGE).is_file())
-        for draft in (p / SEGMENT / "Processing/v001", p / SEGMENT / "Shots/first/Processing/v001"):
-            for path in ("Research", "Plans", "Experiments", "Cache/Simulation", "Cache/Renders",
-                         "Cache/Proxies", "Previews", "Reports", "Logs", "Build", "Output"):
-                self.assertTrue((draft / path).is_dir(), path)
-            self.assertFalse((draft / "Reports/release.json").exists())
+        project = load(p / "Studio/project.json")
+        self.assertIs(project["example"], False)
+        self.assertEqual([row["kind"] for row in project["units"]], ["season", "episode", "sequence", "shot"])
+        self.assertEqual(load(p / "Studio/tools.json"), {})
+        self.assertFalse((p / SEGMENT).exists())
+        draft = p / FIRST / "Processing/v001"
+        for path in ("Research", "Plans", "Experiments", "Cache/Simulation", "Cache/Renders",
+                     "Cache/Proxies", "Previews", "Reports", "Logs", "Build", "Output"):
+            self.assertTrue((draft / path).is_dir(), path)
+        self.assertFalse((draft / "Reports/release.json").exists())
+        self.assertEqual(load(draft / "Build/recipe.json")["state"], "planning")
         self.assertFalse(list(p.rglob("report.json")))
-        self.assertEqual(len(list(p.rglob("manifest.json"))), 2)
+        self.assertEqual(len(list(p.rglob("manifest.json"))), 1)
         self.assertIn("Inventory OK", run(p, CHECK))
-        self.assertIn("register inputs", run(p, CHECK, "--ledger", ok=False))
+        self.assertIn("register materials", run(p, CHECK, "--ledger", ok=False))
         (p / "README.md").write_text("keep", encoding="utf-8")
         self.assertIn("already exists", run(self.root, HERE / "new_project.py", p, ok=False))
         self.assertEqual((p / "README.md").read_text(encoding="utf-8"), "keep")

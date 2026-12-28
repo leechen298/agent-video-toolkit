@@ -1,16 +1,1 @@
-{
-  "kite-v1": {
-    "id": "kite-v1",
-    "path": "Tools/kite_v1.py",
-    "sha256": "6b1b7a7aabcf45253c10d998948625cd8493afffc5c8711e77dfaa818a7f9363",
-    "helpers": {
-      "Tools/check.py": "8af5516c64b2eddbd4c3db2a359a0eaaaed4be114401b2714636b98232be8dc3"
-    },
-    "environment": {
-      "python": "3.11+",
-      "tested": "CPython 3.14.7",
-      "optional_mp4": "FFmpeg 9.1 with libx264"
-    },
-    "command": "python3 -B Tools/kite_v1.py <version-folder> --write"
-  }
-}
+{}

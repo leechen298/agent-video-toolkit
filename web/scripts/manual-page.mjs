@@ -12,7 +12,7 @@ const labels = {
     docs: '手册', back: '工具库', skip: '跳到正文', language: '语言',
     topics: '全部手册', outline: '本篇目录', previous: '上一篇', next: '下一篇',
     copy: '复制', copied: '已复制', select: '已选中文本，请手动复制。', table: '参考表格',
-    starter: '下载多集模板', unpack: '解压后，打开文件夹中的 <code>README.zh-CN.md</code>。',
+    starter: '下载工程模板', unpack: '解压后，打开文件夹中的 <code>README.zh-CN.md</code>。',
   },
   ja: {
     docs: 'ガイド', back: 'ライブラリ', skip: '本文へ移動', language: '言語',
@@ -70,7 +70,7 @@ export function manualPage(lang, pages, groups) {
   }
   const starter = `
     <div class="series-download">
-      <a href="../downloads/series-project.zip" download="series-project.zip" aria-describedby="series-unpack">
+      <a href="../downloads/video-project.zip" download="video-project.zip" aria-describedby="series-unpack">
         ${download}<span>${text(t.starter)}</span> <small>ZIP</small>
       </a>
       <p id="series-unpack">${t.unpack}</p>

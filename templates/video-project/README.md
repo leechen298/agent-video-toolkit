@@ -1,96 +1,31 @@
-# Learn release and recovery with a paper kite
+# Organizing your project files
 
-[简体中文](README.zh-CN.md) · [Production rules](AGENTS.md) · [Manifest fields](FORMAT.md)
+English · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md)
 
-A red kite lifts off in the first shot and glides past the sunset in the second. A red cut is ready. Try blue paper in the second shot while keeping the original cut reproducible.
+Describe what you want to see and the mood you like. The agent handles production, checks and file organization. Watch the preview, suggest changes and confirm the version you want to keep.
 
-## See who uses each asset
+Keep your existing workflow. The folders below are one option. Start with one shot in one episode. A short film can stay in that episode. Add shots or episodes as the story grows.
 
-Copy this example directory and run the following from the copy. The checks and raw frame exercise require only Python 3.11+.
+When useful, the agent can look for `agent-video-toolkit` locally. If missing, it can ask where it is or suggest cloning the [public library](https://github.com/leechen298/agent-video-toolkit) with permission. Other sources are welcome. No download or link is required.
 
-```sh
-python3 -B Tools/check.py
-python3 -B Tools/check.py --cache-report
-python3 -B Tools/kite_v1.py Make/SEQ01/open/Finished/v001
-```
+## Find a shot and resume work
 
-These read-only commands list direct consumers, measure draft caches in files and logical bytes, then recompute and check all 96 raw RGB frames from the two released recipes.
+Keep shot IDs stable even when the cut order changes. Find the full ID in [the project register](Studio/project.json) and follow its `path`. The first shot is here.
 
-| Material | Declared use |
-| --- | --- |
-| `sky-v1` | Both releases and the second shot's revision share the same sky. |
-| `red-v1` | Both released shots still need red paper. |
-| `blue-v1` | Only the revision uses blue paper. Review its use if that draft is retired. |
-| `gold-v1` | No shot uses it. An [archive hold](Archive/holds.json) protects it. |
+`Make/S01/EP001/Sequences/SQ010/Shots/SH0010/`
 
-## Watch the result
+Use `feedback` in the shot’s `Studio/status.json` for a short handoff. Only set `selected` for an approved version. The highest number may still be a test.
 
-With FFmpeg, libx264 and a local volume supporting hard links, make two silent MP4 files. The script refuses to replace an existing output.
+> SH0010 · The cut uses v001. Review `Processing/v002/Previews/first-look.html` next. Hold the last pose a little longer, then compare the two versions.
 
-```sh
-python3 -B Tools/kite_v1.py Make/SEQ01/open/Finished/v001 --write
-python3 -B Tools/kite_v1.py Make/SEQ01/open/Shots/drift/Processing/v002 --write
-```
+## Keep versions separate
 
-Open `Make/SEQ01/open/Finished/v001/Output/movie.mp4` for four seconds at 320×180 and 24 fps. The draft's `Output/movie.mp4` shows only the last two seconds. Compare the [released](Make/SEQ01/open/Shots/drift/Finished/v001/Build/recipe.json) and [draft](Make/SEQ01/open/Shots/drift/Processing/v002/Build/recipe.json) recipes. They share a path and use different paper. The [assembly](Make/SEQ01/open/Finished/v001/manifest.json) still pins the red v001 pair.
+- Keep shared originals in [Materials](Materials/README.md). Save changes under a new ID and path so earlier cuts can still find their inputs.
+- Keep editable work in `Processing/v001/Build/` and previews in `Processing/v001/Previews/`. For a [revision](Rules/Revision.md), use `Processing/v002/` and keep the earlier version.
+- If you approve `v001`, keep the result, method, input versions and approval record in `Finished/v001/`. Record the actual shot versions in the episode’s `Editing/`. Export each cut separately to `Delivery/`.
 
-Every report is marked as an exercise. The repository ships text only. MP4 bytes may vary across encoders. Verification covers uncompressed RGB frames.
+## Protect the files you need
 
-## Find each record
+Back up deliveries. Keep originals, unfinished work and all approved versions, even after a shot is cut. Only consider unused, reproducible caches such as proxies in `Cache/Proxies/`. Check [other uses and holds](Rules/Storage.md), test recovery and get permission before deleting anything.
 
-```text
-Materials/                           One original per material version
-Studio/                              Project, asset and tool registries
-Tools/                               Read-only inspector and example renderer
-Archive/                             Holds, receipts and recovery notes
-Make/SEQ01/open/                     Segment with an ordered cut
-├── Studio/status.json               Current intent, selection and feedback
-├── Finished/v001/                   Released assembly and delivery location
-├── Processing/                      No new segment cut under review
-└── Shots/
-    ├── lift/                        First shot
-    └── drift/                       Second shot
-        ├── Studio/status.json
-        ├── Finished/v001/            Recipe, three manifests, report and output
-        └── Processing/v002/
-            ├── manifest.json        Format, frames, version and destination
-            ├── assets.json          Pinned material versions and digests
-            ├── tools.json           Build entry point, version and digests
-            ├── Build/               Effective settings, project and steps
-            ├── Research/            Working references
-            ├── Plans/               Current production plan
-            ├── Experiments/         Trials and comparison notes
-            ├── Cache/
-            │   ├── Simulation/      Reproducible simulations
-            │   ├── Renders/         Intermediate frames
-            │   └── Proxies/         Low-resolution proxies
-            ├── Previews/            Rough cuts
-            ├── Logs/                Run logs
-            ├── Reports/             Tests and release record
-            └── Output/              Candidate deliverables
-```
-
-## Rehearse a release
-
-Run these in your copy. The first command lists the selection. The second prepares a fresh tree for the blue shot. Both the red release and the draft stay intact.
-
-```sh
-python3 -B Tools/stage_release.py Make/SEQ01/open/Shots/drift/Processing/v002
-python3 -B Tools/stage_release.py Make/SEQ01/open/Shots/drift/Processing/v002 --to ../review-drift
-```
-
-In `../review-drift/Make/SEQ01/open/Shots/drift/Finished/v002/` you should find five files. They contain the recipe, three manifests and a review record. The [example record](Make/SEQ01/open/Shots/drift/Processing/v002/Reports/release.json) omits the video for a missing-output exercise. Copy the example's `Materials/` and `Tools/` into the review root. Run this command from that root.
-
-```sh
-python3 -B Tools/kite_v1.py Make/SEQ01/open/Shots/drift/Finished/v002
-```
-
-Expect 48 verified frames. Real productions must list the approved primary output and any required viewing copy. See the [release steps](FORMAT.md).
-
-## Move to your own production
-
-Run the toolkit's `templates/new_project.py` for a clean project with one planned segment, a first shot, rules and the inspector. The fictional history, sample renderer, palettes and releases stay behind.
-
-Obtain sign-off and rehearse a clean rebuild before recording a release. Recovery needs the recipe, pinned child versions, source materials, tools and environment. Back up all of them. Once verified and authorized, retire only the corresponding draft. Keep parallel work intact.
-
-The checker reads declared references. It cannot discover all embedded links, running jobs or backup state. Deleting Processing can discard unique work. Start with `--cache-report`, verify idle jobs and prove reproducibility. The report deletes nothing. Logical bytes may differ from space actually reclaimed.
+The optional [scripts](Tools/README.md) for checking files, adding shots and rehearsing recovery expect the standard folders and [manifest format](FORMAT.md). A check cannot approve a version or authorize deletion.

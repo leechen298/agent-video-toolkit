@@ -103,7 +103,7 @@ class CheckManuals(unittest.TestCase):
         lock = json.dumps({"documents": {
             "production-guide/README.md": "test", "production-guide/README.zh-CN.md": "test",
             "production-guide/README.ja.md": "test", "README.md": "test",
-            "templates/series-project/Rules/Workflow.md": "shared",
+            "templates/video-project/Rules/Workflow.md": "shared",
         }}).encode()
         (self.root / "schemas/languages.lock.json").write_bytes(lock)
         self.digest = hashlib.sha256(lock).hexdigest()
@@ -137,18 +137,18 @@ class CheckManuals(unittest.TestCase):
 
     def test_local_starter_requires_one_reviewed_link_per_language(self):
         # The archive builder tests check its bytes. Here the test starts with a reviewed digest.
-        path = self.out / "downloads/series-project.zip"
+        path = self.out / "downloads/video-project.zip"
         path.parent.mkdir()
         path.write_bytes(b"synthetic source archive")
         lock = self.root / "schemas/languages.lock.json"
         data = json.loads(lock.read_bytes())
         for base in ("README", "FORMAT", "START-HERE"):
             for ext in (".md", ".zh-CN.md", ".ja.md"):
-                data["documents"]["templates/series-project/" + base + ext] = "test"
-        data["documents"]["docs/downloads/series-project.zip"] = hashlib.sha256(path.read_bytes()).hexdigest()
+                data["documents"]["templates/video-project/" + base + ext] = "test"
+        data["documents"]["docs/downloads/video-project.zip"] = hashlib.sha256(path.read_bytes()).hexdigest()
         lock.write_text(json.dumps(data), encoding="utf-8")
         updated = hashlib.sha256(lock.read_bytes()).hexdigest()
-        link = '<a href="../downloads/series-project.zip" download="series-project.zip">ZIP</a>'
+        link = '<a href="../downloads/video-project.zip" download="video-project.zip">ZIP</a>'
         for lang in ("zh", "en", "ja"):
             page = self.folder / (lang + ".html")
             content = page.read_text(encoding="utf-8").replace(self.digest, updated)
@@ -156,9 +156,9 @@ class CheckManuals(unittest.TestCase):
                                       '<article id="first-animation"></article>'
                                       '<article id="series-format"></article></body>')
             page.write_text(content, encoding="utf-8")
-        self.assertIn("downloads/series-project.zip", self.verify())
+        self.assertIn("downloads/video-project.zip", self.verify())
         page.write_text(content.replace('id="first-animation"', 'id="wrong-starter"'), encoding="utf-8")
-        with self.assertRaisesRegex(ValueError, "Missing series template"):
+        with self.assertRaisesRegex(ValueError, "Missing project template"):
             self.verify()
         for invalid in ("", link * 2, link.replace("../", "/"), link.replace("download=", "title="),
                         link.replace(".zip\"", ".zip?redirect=https://example.org\"")):
@@ -167,7 +167,7 @@ class CheckManuals(unittest.TestCase):
                 self.verify()
         page.write_text(content, encoding="utf-8")
         path.write_bytes(b"stale file")
-        with self.assertRaisesRegex(ValueError, "Stale series starter"):
+        with self.assertRaisesRegex(ValueError, "Stale project download"):
             self.verify()
 
     def test_offline_source_links_need_matching_repository_files(self):

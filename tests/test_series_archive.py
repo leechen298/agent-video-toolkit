@@ -1,4 +1,4 @@
-"""Verify the offline series download without ever writing to the real starter."""
+"""Verify the offline project download without ever writing to the real starter."""
 from __future__ import annotations
 
 import io
@@ -17,13 +17,13 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from series_archive import build_archive
 
-PROJECT = "series-project"
+PROJECT = "video-project"
 TEMPLATE = Path("templates") / PROJECT
 SHOT = "Make/S01/EP001/Sequences/SQ010/Shots/SH0010"
 DRAFT = SHOT + "/Processing/v001"
 
 
-class SeriesDownload(unittest.TestCase):
+class ProjectDownload(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory(prefix="a-")
         self.addCleanup(temp.cleanup)
@@ -46,13 +46,13 @@ class SeriesDownload(unittest.TestCase):
         with zipfile.ZipFile(io.BytesIO(self.original)) as archive:
             self.assertIsNone(archive.testzip())
             self.assertEqual(archive.comment, b"")
-            self.assertEqual(len(archive.namelist()), 103)
-            self.assertEqual(json.loads(archive.read("series-project/Make/S01/EP001/Editing/inventory.json")),
+            self.assertEqual(len(archive.namelist()), 92)
+            self.assertEqual(json.loads(archive.read(PROJECT + "/Make/S01/EP001/Editing/inventory.json")),
                              {"state": "unstarted"})
             for name in ("Tools/toolkit.py", "START-HERE.html", "START-HERE.md",
                          "START-HERE.zh-CN.md", "START-HERE.ja.md"):
-                self.assertIn("series-project/" + name, archive.namelist())
-            self.assertNotIn("series-project/Studio/toolkit.local.json", archive.namelist())
+                self.assertIn(PROJECT + "/" + name, archive.namelist())
+            self.assertNotIn(PROJECT + "/Studio/toolkit.local.json", archive.namelist())
             self.assertEqual(archive.namelist(), sorted(set(archive.namelist())))
             for item in archive.infolist():
                 self.assertEqual(item.date_time, (1980, 1, 1, 0, 0, 0))
@@ -67,7 +67,15 @@ class SeriesDownload(unittest.TestCase):
             for suffix in (".md", ".ja.md", ".zh-CN.md"):
                 self.assertIn(PROJECT + "/README" + suffix, archive.namelist())
                 self.assertIn(PROJECT + "/FORMAT" + suffix, archive.namelist())
-            self.assertEqual(json.loads(archive.read(PROJECT + "/Studio/project.json"))["title"], "")
+            self.assertIn(PROJECT + "/README.zh-TW.md", archive.namelist())
+            instructions = [path for path in archive.namelist()
+                            if PurePosixPath(path).match("AGENTS*.md")]
+            self.assertEqual(instructions, [PROJECT + "/AGENTS.md"])
+            project = json.loads(archive.read(PROJECT + "/Studio/project.json"))
+            self.assertEqual(project["title"], "")
+            self.assertIs(project["example"], False)
+            self.assertEqual(archive.read(PROJECT + "/Studio/assets.json").strip(), b"[]")
+            self.assertFalse(any("kite" in path or "/SEQ01/" in path for path in archive.namelist()))
             self.assertEqual(archive.read(PROJECT + "/" + SHOT + "/Finished/.gitkeep"), b"")
 
     @unittest.skipUnless(sys.version_info >= (3, 11), "The standalone shot tools require Python 3.11+")
@@ -82,6 +90,10 @@ class SeriesDownload(unittest.TestCase):
         self.assertEqual(result["units"], {"season": 1, "episode": 1, "sequence": 1, "shot": 1})
         self.assertEqual(result["versions"]["Finished"], [])
         self.assertEqual(result["review_candidates"], [])
+        subprocess.check_output([sys.executable, "-I", "-B", "Tools/add_shot.py",
+                                 "S01_EP002_SQ010_SH0010"], cwd=project, timeout=20)
+        self.assertEqual(list(project.rglob("AGENTS*.md")), [project / "AGENTS.md"])
+        self.assertFalse((project / "Studio/toolkit.local.json").exists())
         self.assertFalse(list(project.rglob("*.pyc")))
 
     def test_reproducible_bytes_ignore_file_times_modes_and_environment(self):

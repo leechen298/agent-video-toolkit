@@ -108,8 +108,6 @@ def check_manuals(root, out, tools):
     lock = safe_path(root, LOCK).read_bytes()
     revision = hashlib.sha256(lock).hexdigest()
     inputs = json.loads(lock)["documents"]
-    # A handbook article has three sibling sources. Shared production checklists
-    # keep all languages in one file and ship only in the copied project.
     count = sum(name.endswith(".md") and name != "README.md"
                 and all(name[:-3] + tag in inputs for tag in (".ja.md", ".zh-CN.md"))
                 for name in inputs)
@@ -117,7 +115,7 @@ def check_manuals(root, out, tools):
     if "docs/" + ARCHIVE in inputs:
         starter = safe_path(out, ARCHIVE, limit=256 * 1024).read_bytes()
         require(hashlib.sha256(starter).hexdigest() == inputs["docs/" + ARCHIVE],
-                "Stale series starter")
+                "Stale project download")
         files.add(ARCHIVE)
     for asset in ("manuals/reader.css", "manuals/reader.js"):
         content = safe_path(out, asset).read_bytes()
@@ -140,7 +138,7 @@ def check_manuals(root, out, tools):
                 f"Missing manual articles in {file}")
         if ARCHIVE in files:
             require({"series-project", "series-format", "first-animation"} <= set(page.articles) and
-                    page.downloads == ["../" + ARCHIVE], f"Missing series template in {file}")
+                    page.downloads == ["../" + ARCHIVE], f"Missing project template in {file}")
         for source, folder in page.sources:
             safe_path(root, source, folder=folder)
         if pages:

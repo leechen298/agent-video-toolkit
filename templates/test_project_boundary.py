@@ -1,4 +1,4 @@
-"""Exercise both layouts and the optional link in disposable, offline copies."""
+"""Exercise legacy flags and the optional link in disposable, offline copies."""
 from __future__ import annotations
 
 import hashlib
@@ -47,14 +47,14 @@ def snapshot(root):
 
 def kit_copy(kit):
     for name in ("avt", "scripts/avt_cli.py", "scripts/avt_catalog.py", "schemas/categories.json",
-                 "templates/START.md", START):
+                 START):
         (kit / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / name, kit / name)
     for folder in COLLECTIONS:
         (kit / folder).mkdir()
         for path in (ROOT / folder).glob("*.json"):
             shutil.copyfile(path, kit / folder / path.name)
-    for name in ("templates/series-project", "templates/video-project"):
+    for name in ("templates/video-project", "examples/paper-kite"):
         shutil.copytree(ROOT / name, kit / name, symlinks=True,
                         ignore=shutil.ignore_patterns("__pycache__", ".DS_Store", "toolkit.local.json"))
 
@@ -78,7 +78,7 @@ class ProjectBoundaryTests(unittest.TestCase):
         for layout in LAYOUTS:
             for name in (".", "bad", "templates/bad", "scripts/bad", "catalog/bad",
                          "catalog/../bad", "../Public 示例/bad", "outside/missing",
-                         "../new/nonexistent", "templates/series-project/Make/bad"):
+                         "../new/nonexistent", "templates/video-project/Make/bad"):
                 with self.subTest(layout=layout, name=name):
                     run(self.kit, START, "--layout", layout, name, ok=False)
             run(self.kit / "scripts", self.kit / START, "--layout", layout, "../bad", ok=False)
@@ -117,7 +117,7 @@ class ProjectBoundaryTests(unittest.TestCase):
             self.assertEqual(Path(data["root"]), self.kit)
             self.assertRegex(data["sha256"], "^[a-f0-9]{64}$")
             self.assertEqual((project / TOOL).read_bytes(),
-                             (self.kit / "templates/series-project" / TOOL).read_bytes())
+                             (self.kit / "templates/video-project" / TOOL).read_bytes())
             ignored = (project / ".gitignore").read_text(encoding="utf-8").splitlines()
             self.assertTrue({"/" + LOCAL, "/" + PENDING} <= set(ignored))
             if os.name == "posix":
@@ -182,14 +182,14 @@ class ProjectBoundaryTests(unittest.TestCase):
             self.assertEqual(json.loads(run(project, TOOL, "status"))["status"], "unlinked")
             run(project, "Tools/check.py")
             run(self.root, START, "--layout", layout, self.kit / "bad", ok=False)
-        blank = shutil.copytree(detached / "series-project", self.project)
+        blank = shutil.copytree(detached / "video-project", self.project)
         self.assertFalse((blank / LOCAL).exists())
         run(blank, "Tools/check.py")
         run(blank, TOOL, "link", self.kit)
         self.assertEqual(json.loads(run(blank, TOOL, "status"))["status"], "linked")
-        (detached / "series-project").rename(self.root / "removed")
-        run(self.root, START, "PlainCompact")
-        run(self.root / "PlainCompact", "Tools/check.py")
+        (detached / "video-project").rename(self.root / "removed")
+        run(self.root, START, "NoTemplate", ok=False)
+        self.assertFalse((self.root / "NoTemplate").exists())
 
     def test_data_only_does_not_execute_recorded_code_or_shadow_modules(self):
         marker = self.root / "executed"
@@ -210,19 +210,65 @@ class ProjectBoundaryTests(unittest.TestCase):
         self.assertFalse(marker.exists())
         self.assertEqual(snapshot(self.kit), baseline)
 
-    def test_invalid_catalog_rolls_back_new_project_and_protects_existing_link(self):
+    def assert_unlinked_creation(self, kit, name, *args):
+        project = self.root / name
+        before = snapshot(kit)
+        message = run(kit, START, *args, project)
+        self.assertIn("continue without", message)
+        self.assertFalse((project / LOCAL).exists())
+        self.assertFalse((project / PENDING).exists())
+        self.assertEqual(json.loads(run(project, TOOL, "status"))["status"], "unlinked")
+        run(project, "Tools/check.py")
+        self.assertEqual(snapshot(kit), before)
+
+    def test_lone_marker_does_not_require_a_full_library(self):
+        kit = self.root / "partial"
+        shutil.copytree(self.kit / "templates", kit / "templates")
+        (kit / "scripts").mkdir()
+        (kit / "scripts/avt_cli.py").touch()
+        self.assert_unlinked_creation(kit, "Independent")
+        run(kit, START, "inside", ok=False)
+
+    def test_missing_or_empty_catalog_does_not_block_creation(self):
+        (self.kit / "catalog").rename(self.root / "moved")
+        self.assert_unlinked_creation(self.kit, "Missing")
+        (self.kit / "catalog").mkdir()
+        self.assert_unlinked_creation(self.kit, "Empty")
+
+    def test_invalid_catalog_skips_auto_link_and_protects_existing_link(self):
         project = self.create().rename(self.root / "independent")
         path = self.kit / "catalog/applications.json"
-        path.write_bytes(b'[{"id":"first","id":"second"}]')
-        before = snapshot(self.root)
+        for index, raw in enumerate((b'[{"id":"first","id":"second"}]', b'bad JSON', b'[{}]', b'[null]')):
+            with self.subTest(raw=raw):
+                path.write_bytes(raw)
+                self.assert_unlinked_creation(self.kit, f"Blank-{index}")
+                before = snapshot(self.root)
+                run(project, TOOL, "link", self.kit, ok=False)
+                self.assertEqual(snapshot(self.root), before)
         for layout in LAYOUTS:
-            self.create(layout, ok=False)
-        run(project, TOOL, "link", self.kit, ok=False)
+            self.assert_unlinked_creation(self.kit, layout, "--layout", layout)
+
+    def test_auto_link_write_failure_is_fatal(self):
+        code = """
+from pathlib import Path
+import runpy, sys
+from unittest.mock import patch
+create = runpy.run_path(sys.argv[1])['create']
+with patch.object(Path, 'replace', side_effect=OSError('failed write')):
+    try:
+        create(Path(sys.argv[2]))
+    except OSError as exc:
+        assert str(exc) == 'failed write'
+    else:
+        raise AssertionError('should have failed')
+"""
+        before = snapshot(self.root)
+        run(self.root, "-c", code, self.kit / START, self.project)
         self.assertEqual(snapshot(self.root), before)
 
     def test_relink_preserves_existing_release_and_locked_inputs(self):
-        project = shutil.copytree(self.kit / "templates/video-project", self.project)
-        shutil.copyfile(self.kit / "templates/series-project" / TOOL, project / TOOL)
+        project = shutil.copytree(self.kit / "examples/paper-kite", self.project)
+        shutil.copyfile(self.kit / "templates/video-project" / TOOL, project / TOOL)
         before = snapshot(project)
         self.assertTrue(any("Finished/v001/report.json" in name for name in before))
         first = json.loads(run(project, TOOL, "link", self.kit))
@@ -275,7 +321,7 @@ with patch.object(Path, 'replace', side_effect=OSError('failed write')):
 
     def test_public_blank_refuses_private_write(self):
         before = snapshot(self.kit)
-        run(self.kit / "templates/series-project", TOOL, "link", self.kit, ok=False)
+        run(self.kit / "templates/video-project", TOOL, "link", self.kit, ok=False)
         self.assertEqual(snapshot(self.kit), before)
 
     @unittest.skipUnless(os.name == "posix", "link privileges vary on Windows")
@@ -299,7 +345,7 @@ with patch.object(Path, 'replace', side_effect=OSError('failed write')):
 
     @unittest.skipUnless(os.name == "posix", "link privileges vary on Windows")
     def test_linked_loader_and_catalog_are_refused(self):
-        for name in ("templates/series-project/Tools/toolkit.py", "catalog/applications.json", "catalog"):
+        for name in ("templates/video-project/Tools/toolkit.py", "catalog/applications.json", "catalog"):
             path = self.kit / name
             moved = path.rename(self.root / "moved")
             path.symlink_to(moved)
@@ -309,7 +355,7 @@ with patch.object(Path, 'replace', side_effect=OSError('failed write')):
             self.assertEqual(snapshot(self.root), before)
             path.unlink()
             moved.rename(path)
-        (self.root / "external").hardlink_to(self.kit / "templates/series-project/Tools/toolkit.py")
+        (self.root / "external").hardlink_to(self.kit / "templates/video-project/Tools/toolkit.py")
         before = snapshot(self.root)
         for layout in LAYOUTS:
             self.create(layout, ok=False)
