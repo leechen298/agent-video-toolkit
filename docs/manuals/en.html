@@ -9,7 +9,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./reader.css">
   <script defer src="./reader.js"></script>
-<meta name="avt-review" content="28406c3b792a7e1e8164c37ebf34569499e54c75721a5670f868b21bf2c2390a">
+<meta name="avt-review" content="c107b91dd2ccc764339a181e1d61e062e9dba98d68c67666bd3f2a9052d2341e">
 </head>
 <body>
 <a class="skip" href="#reading">Skip to the manual</a>
@@ -36,26 +36,28 @@
 <a href="#render-queue"><span aria-hidden="true">10</span>Render queue</a>
 <a href="#model-audition"><span aria-hidden="true">11</span>Model audition</a>
 <a href="#frame-compare"><span aria-hidden="true">12</span>Frame comparison</a>
-<a href="#contact-check"><span aria-hidden="true">13</span>Occlusion and contact</a>
-<a href="#motion-trace"><span aria-hidden="true">14</span>Screen motion</a>
-<a href="#cloud-continuity"><span aria-hidden="true">15</span>Cloud continuity</a>
-<a href="#pilot-plan"><span aria-hidden="true">16</span>Render from approved frames</a>
-<a href="#packet-guard"><span aria-hidden="true">17</span>Protected packets</a>
-<a href="#exr-check"><span aria-hidden="true">18</span>EXR check</a>
-<a href="#media-packager"><span aria-hidden="true">19</span>Media packager</a>
-<a href="#video-qc"><span aria-hidden="true">20</span>Video QC</a>
-<a href="#video-review"><span aria-hidden="true">21</span>Frame review</a>
-<a href="#test-report"><span aria-hidden="true">22</span>Reproduction reports</a></section>
-<section><h2>For contributors</h2><a href="#contribute"><span aria-hidden="true">23</span>Contribute</a>
-<a href="#architecture"><span aria-hidden="true">24</span>Catalog format</a>
-<a href="#adapters"><span aria-hidden="true">25</span>Portable tools</a>
-<a href="#languages"><span aria-hidden="true">26</span>Language review</a>
-<a href="#implementation"><span aria-hidden="true">27</span>Acceptance checks</a>
-<a href="#web"><span aria-hidden="true">28</span>Website</a></section></nav>
+<a href="#motion-compare"><span aria-hidden="true">13</span>Motion comparison</a>
+<a href="#cut-trace"><span aria-hidden="true">14</span>Trace review notes</a>
+<a href="#contact-check"><span aria-hidden="true">15</span>Occlusion and contact</a>
+<a href="#motion-trace"><span aria-hidden="true">16</span>Screen motion</a>
+<a href="#cloud-continuity"><span aria-hidden="true">17</span>Cloud continuity</a>
+<a href="#pilot-plan"><span aria-hidden="true">18</span>Render from approved frames</a>
+<a href="#packet-guard"><span aria-hidden="true">19</span>Protected packets</a>
+<a href="#exr-check"><span aria-hidden="true">20</span>EXR check</a>
+<a href="#media-packager"><span aria-hidden="true">21</span>Media packager</a>
+<a href="#video-qc"><span aria-hidden="true">22</span>Video QC</a>
+<a href="#video-review"><span aria-hidden="true">23</span>Frame review</a>
+<a href="#test-report"><span aria-hidden="true">24</span>Reproduction reports</a></section>
+<section><h2>For contributors</h2><a href="#contribute"><span aria-hidden="true">25</span>Contribute</a>
+<a href="#architecture"><span aria-hidden="true">26</span>Catalog format</a>
+<a href="#adapters"><span aria-hidden="true">27</span>Portable tools</a>
+<a href="#languages"><span aria-hidden="true">28</span>Language review</a>
+<a href="#implementation"><span aria-hidden="true">29</span>Acceptance checks</a>
+<a href="#web"><span aria-hidden="true">30</span>Website</a></section></nav>
   </details>
   <main id="reading" data-table="Reference table"><article id="production">
     <nav class="languages fallback" aria-label="Language"><span aria-current="page">English</span><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#production">简体中文</a><a hreflang="ja" lang="ja" href="./ja.html#production">日本語</a></nav>
-    <div class="eyebrow">Getting started<span>01 / 28</span></div>
+    <div class="eyebrow">Getting started<span>01 / 30</span></div>
     <h1>Plan a short sequence</h1>
     <div class="prose"><p>Use the same <a href="#project-starter">blank project</a> for a short film or a series. A short film takes one episode. The sailboat and kite examples demonstrate recovery. This card exercise focuses on timing.</p>
 <p><strong>With the sound off, can a viewer see the receiver grip the card before the giver lets go?</strong> Use this six-second exercise to practice planning, handoff and review. It includes a cut sheet and work order. There is no footage to download. Adapt the timing and roles to your project.</p>
@@ -215,7 +217,7 @@ python3 avt show production-qc --json
   </article>
 <article id="first-animation">
     <nav class="languages fallback" aria-label="Language"><span aria-current="page">English</span><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#first-animation">简体中文</a><a hreflang="ja" lang="ja" href="./ja.html#first-animation">日本語</a></nav>
-    <div class="eyebrow">Getting started<span>02 / 28</span></div>
+    <div class="eyebrow">Getting started<span>02 / 30</span></div>
     <h1>Your first animation</h1>
     <div class="prose"><p><strong>Already opened your project in Codex?</strong> Describe the first shot. One project works for a short film or a series. You can add shots and episodes later.</p>
 <blockquote>
@@ -307,7 +309,7 @@ python3 avt show production-qc --json
   </article>
 <article id="project-starter">
     <nav class="languages fallback" aria-label="Language"><span aria-current="page">English</span><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#project-starter">简体中文</a><a hreflang="ja" lang="ja" href="./ja.html#project-starter">日本語</a></nav>
-    <div class="eyebrow">Getting started<span>03 / 28</span></div>
+    <div class="eyebrow">Getting started<span>03 / 30</span></div>
     <h1>Create a project</h1>
     <div class="prose"><p>Extract <code>video-project.zip</code> outside the toolkit. Rename and open the folder containing <code>AGENTS.md</code>, <code>Make/</code> and <code>Studio/</code>. Follow <code>START-HERE.html</code> to make the first preview without Python.</p>
 <h2>From the full toolkit</h2>
@@ -367,7 +369,7 @@ python3 -B examples/paper-kite/Tools/kite_v1.py Make/SEQ01/open/Finished/v001
   </article>
 <article id="series-project">
     <nav class="languages fallback" aria-label="Language"><span aria-current="page">English</span><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#series-project">简体中文</a><a hreflang="ja" lang="ja" href="./ja.html#series-project">日本語</a></nav>
-    <div class="eyebrow">Getting started<span>04 / 28</span></div>
+    <div class="eyebrow">Getting started<span>04 / 30</span></div>
     <h1>Organizing your project files</h1>
     <div class="series-download">
       <a href="../downloads/video-project.zip" download="video-project.zip" aria-describedby="series-unpack">
@@ -402,7 +404,7 @@ python3 -B examples/paper-kite/Tools/kite_v1.py Make/SEQ01/open/Finished/v001
   </article>
 <article id="series-format">
     <nav class="languages fallback" aria-label="Language"><span aria-current="page">English</span><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#series-format">简体中文</a><a hreflang="ja" lang="ja" href="./ja.html#series-format">日本語</a></nav>
-    <div class="eyebrow">Getting started<span>05 / 28</span></div>
+    <div class="eyebrow">Getting started<span>05 / 30</span></div>
     <h1>Shot and release files</h1>
     <div class="prose"><p><a href="#series-project">Start here</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/video-project/Rules/Production.md" data-checkout="templates/video-project/Rules/Production.md" target="_blank" rel="noopener noreferrer">Production rules</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/video-project/Materials/README.md" data-checkout="templates/video-project/Materials/README.md" target="_blank" rel="noopener noreferrer">Asset intake</a></p>
 <h2>Pin the inputs</h2>
@@ -466,7 +468,7 @@ python3 -B Tools/stage_release.py &quot;$release&quot; --inputs-only --to ../Res
   </article>
 <article id="agents">
     <nav class="languages fallback" aria-label="Language"><span aria-current="page">English</span><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#agents">简体中文</a><a hreflang="ja" lang="ja" href="./ja.html#agents">日本語</a></nav>
-    <div class="eyebrow">Getting started<span>06 / 28</span></div>
+    <div class="eyebrow">Getting started<span>06 / 30</span></div>
     <h1>Agent usage guide</h1>
     <div class="prose"><p>The creator steers the story, look and final choice. Choose tools, make and check the work, organize the files and show the first shot for feedback. For questions such as whether a model will hold up in a close-up, consult this library or other sources that fit the task. Keep private assets, paths and production records under the creator’s control.</p>
 <p>Choose the access method that fits the task. Browse the website for a single reference. For a programmatic search, read the JSON export or query a trusted checkout containing <code>avt</code> and <code>schemas/categories.json</code>. Use <code>python3 -B avt categories --json</code> to find a stage ID.</p>
@@ -499,7 +501,7 @@ python3 -B avt related material-lookdev --kind recipe --lang en
   </article>
 <article id="cli">
     <nav class="languages fallback" aria-label="Language"><span aria-current="page">English</span><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#cli">简体中文</a><a hreflang="ja" lang="ja" href="./ja.html#cli">日本語</a></nav>
-    <div class="eyebrow">Getting started<span>07 / 28</span></div>
+    <div class="eyebrow">Getting started<span>07 / 30</span></div>
     <h1>Search from the CLI</h1>
     <div class="prose"><p>From the checkout root, use Python 3.10+ with its standard library. On Unix you can also run <code>./avt</code>. The reader locates the six public collections relative to the launcher and reads them on each query. It needs no database, package installation, download, account or network connection.</p>
 <h2>Start with a production question</h2>
@@ -633,7 +635,7 @@ def read_entry(checkout: Path, record_id: str):
   </article>
 <article id="asset-ledger">
     <nav class="languages fallback" aria-label="Language"><span aria-current="page">English</span><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#asset-ledger">简体中文</a><a hreflang="ja" lang="ja" href="./ja.html#asset-ledger">日本語</a></nav>
-    <div class="eyebrow">Tool manuals<span>08 / 28</span></div>
+    <div class="eyebrow">Tool manuals<span>08 / 30</span></div>
     <h1>Asset ledger</h1>
     <div class="prose"><p><strong>1.0.0</strong> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/tools/asset-ledger/manifest.schema.json" data-checkout="tools/asset-ledger/manifest.schema.json" target="_blank" rel="noopener noreferrer">Schema</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/asset-ledger/demo.py" data-checkout="examples/asset-ledger/demo.py" target="_blank" rel="noopener noreferrer">Demo</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/asset-ledger/test_ledger.py" data-checkout="examples/asset-ledger/test_ledger.py" target="_blank" rel="noopener noreferrer">Tests</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/benchmarks/asset-ledger.json" data-checkout="benchmarks/asset-ledger.json" target="_blank" rel="noopener noreferrer">Measured results</a></p>
 <p>Trace the impact of replacing a file, from its immediate derivatives to every declared shot and delivery that uses it. Keep one local manifest per project. This reader does not scan directories, follow links, change files or make deletion decisions.</p>
@@ -728,7 +730,7 @@ python3 -B avt export | python3 -B tools/asset-ledger/asset_ledger.py project/le
   </article>
 <article id="gltf-inspector">
     <nav class="languages fallback" aria-label="Language"><span aria-current="page">English</span><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#gltf-inspector">简体中文</a><a hreflang="ja" lang="ja" href="./ja.html#gltf-inspector">日本語</a></nav>
-    <div class="eyebrow">Tool manuals<span>09 / 28</span></div>
+    <div class="eyebrow">Tool manuals<span>09 / 30</span></div>
     <h1>glTF inspector</h1>
     <div class="prose"><p><a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/gltf-inspector/triangle.py" data-checkout="examples/gltf-inspector/triangle.py" target="_blank" rel="noopener noreferrer">Offline example</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/benchmarks/gltf-inspector.json" data-checkout="benchmarks/gltf-inspector.json" target="_blank" rel="noopener noreferrer">Measured results</a></p>
 <p>Check local glTF 2.0 assets before importing them. If the importer cannot read Meshopt geometry, quantized vertices or BasisU textures, prepare a separate unpacked GLB. Keep the original for future imports.</p>
@@ -815,7 +817,7 @@ print(copy, validate(root, copy)[&quot;ok&quot;])
   </article>
 <article id="render-queue">
     <nav class="languages fallback" aria-label="Language"><span aria-current="page">English</span><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#render-queue">简体中文</a><a hreflang="ja" lang="ja" href="./ja.html#render-queue">日本語</a></nav>
-    <div class="eyebrow">Tool manuals<span>10 / 28</span></div>
+    <div class="eyebrow">Tool manuals<span>10 / 30</span></div>
     <h1>Render queue</h1>
     <div class="prose"><p><strong>1.0.0</strong> · Python 3.9+ standard library · POSIX directory descriptors, no-follow opens and local advisory locks. Tested on macOS with Python 3.14.7.</p>
 <p>Use one queue to share a fixed number of foreground jobs across working directories. Run the example from the repository root first. It creates a temporary queue and short Python processes, reports the order of admission, then removes its own fixtures.</p>
@@ -889,7 +891,7 @@ with slot(directory, 2, timeout=10) as number:
   </article>
 <article id="model-audition">
     <nav class="languages fallback" aria-label="Language"><span aria-current="page">English</span><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#model-audition">简体中文</a><a hreflang="ja" lang="ja" href="./ja.html#model-audition">日本語</a></nav>
-    <div class="eyebrow">Tool manuals<span>11 / 28</span></div>
+    <div class="eyebrow">Tool manuals<span>11 / 30</span></div>
     <h1>Model audition</h1>
     <div class="prose"><p><strong>1.0.0</strong> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/tools/model-audition/audition.py" data-checkout="tools/model-audition/audition.py" target="_blank" rel="noopener noreferrer">Blender script</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/tests/test_model_audition.py" data-checkout="tests/test_model_audition.py" target="_blank" rel="noopener noreferrer">Tests</a></p>
 <p>Which details survive at the size your audience will see? Render the same model at three distances, then isolate the effects of materials and lighting. Use Blender 5.2.2 LTS with Cycles, its bundled NumPy and the glTF importer. The script runs in a fresh background process and renders on the CPU.</p>
@@ -983,7 +985,7 @@ with slot(directory, 2, timeout=10) as number:
   </article>
 <article id="frame-compare">
     <nav class="languages fallback" aria-label="Language"><span aria-current="page">English</span><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#frame-compare">简体中文</a><a hreflang="ja" lang="ja" href="./ja.html#frame-compare">日本語</a></nav>
-    <div class="eyebrow">Tool manuals<span>12 / 28</span></div>
+    <div class="eyebrow">Tool manuals<span>12 / 30</span></div>
     <h1>Frame comparison</h1>
     <div class="prose"><p><strong>1.0.0</strong> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/tests/test_frame_compare.py" data-checkout="tests/test_frame_compare.py" target="_blank" rel="noopener noreferrer">Tests</a></p>
 <p>Compare matched PNGs before and after an edit. Flag untouched targets and changes to protected areas for visual review.</p>
@@ -1017,12 +1019,168 @@ with slot(directory, 2, timeout=10) as number:
 </div>
     <nav class="neighbors">
       <a rel="prev" href="#model-audition"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>Previous</span>Model audition</a>
+      <a rel="next" href="#motion-compare"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>Next</span>Motion comparison</a>
+    </nav>
+  </article>
+<article id="motion-compare">
+    <nav class="languages fallback" aria-label="Language"><span aria-current="page">English</span><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#motion-compare">简体中文</a><a hreflang="ja" lang="ja" href="./ja.html#motion-compare">日本語</a></nav>
+    <div class="eyebrow">Tool manuals<span>13 / 30</span></div>
+    <h1>Motion comparison</h1>
+    <div class="prose"><p><a href="https://github.com/leechen298/agent-video-toolkit/blob/main/tools/motion-compare/compare.py" data-checkout="tools/motion-compare/compare.py" target="_blank" rel="noopener noreferrer">1.0.0</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/tests/test_motion_compare.py" data-checkout="tests/test_motion_compare.py" target="_blank" rel="noopener noreferrer">test_motion_compare.py</a></p>
+<p>Stack matching clips with the reference above the candidate. Check luma and warm highlights in both sources and in the encoded result.</p>
+<h2>Match the two sources</h2>
+<p>Use Python 3 and FFmpeg with ffprobe and libx264. Prepare local MP4 or MOV clips of the same length, frame rate and size with one progressive video track, square pixels and limited-range BT.709 yuv420p tags. Each frame must occupy a fixed integer number of ticks starting at zero. Align the action and camera first.</p>
+<p>Use trusted, finished clips with rotation baked in. Inputs can have audio. Output excludes audio, subtitle tracks and chapters. With no bounds the full clip is used. --end is exclusive. Keep the parent directory present. Use short clips for review because every frame is probed and the clips are decoded several times. An exact clock can still contain repeated pictures or mismatched action. The lossy stack doubles the height, so check delivery devices separately.</p>
+<h2>Try a synthetic change</h2>
+<p>From the repository root, run the example below. It creates two temporary 60 fps clips and prints the path to a silent 64 × 96 H.264 file. The lower patch turns orange on frame 12. First watch at normal speed, then step through frames 11 and 12.</p>
+<pre><code class="language-sh">(
+  set -e
+  work=$(mktemp -d)
+  tags=&quot;setparams=range=limited:color_primaries=bt709:color_trc=bt709:colorspace=bt709&quot;
+  for version in before after; do
+    vf=null
+    if [ &quot;$version&quot; = after ]; then
+      vf=&quot;drawbox=x=8:y=8:w=32:h=24:color=orange:t=fill:enable='gte(n,12)'&quot;
+    fi
+    ffmpeg -nostdin -n -v error -f lavfi -i color=black:s=64x48:r=60 -vf &quot;$vf,$tags&quot; -frames:v 24 -c:v libx264 -threads 1 -pix_fmt yuv420p &quot;$work/$version.mp4&quot;
+  done
+  python3 -B tools/motion-compare/compare.py &quot;$work/before.mp4&quot; &quot;$work/after.mp4&quot; --start 0 --end 24 --roi 8,8,32,24 --out &quot;$work/review&quot;
+)
+</code></pre>
+<h2>Export a silent comparison</h2>
+<p>Use a new directory. This example includes frames 0 through 23. Specify even x, y, width and height in one panel, starting at the top left. The tool checks decoded frame counts and timestamps for both inputs and comparison.mp4.</p>
+<pre><code class="language-sh">python3 -B tools/motion-compare/compare.py before.mp4 after.mp4 --start 0 --end 24 --roi 8,8,32,24 --out review
+</code></pre>
+<h2>Read the report</h2>
+<p>The fixed patch stays in screen space. In report.json, frames maps zero-based source indices to output indices. Compare before with top and after with bottom. Those pairs measure each source against its decoded panel. A stable median can still hide a flash. For this example the bottom patch changes from 0 to 1 in warm_fraction and the median over time is 0.5. No frame needs to have half coverage.</p>
+<p>lower_median_y uses the lower middle 8-bit limited-range Y code. warm_fraction counts pixels meeting both cutoffs, divided by patch area. min_unclipped_r_prime_minus_b_prime sets the threshold for R′ − B′, which uses the unclipped BT.709 difference in full-range code units with shared chroma per 2 × 2 block. medians takes the temporal median of each statistic, averaging the two middle values for even lengths. Adjust --min-y and --min-rb in 0–255.</p>
+<h2>Isolate a loss of visible highlights</h2>
+<p>In report.json compare before with after to see source changes. Compare after with bottom to check encoding. The sample mask for the synthetic chart requires Y ≥ 128 and R′ − B′ ≥ 64. Tune both thresholds on a reference. Check 1× playback for flicker, exposure changes and occlusion. Coverage alone cannot identify temperature or surface material.</p>
+<pre><code class="language-sh">python3 -B tests/test_motion_compare.py -v
+</code></pre>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#frame-compare"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>Previous</span>Frame comparison</a>
+      <a rel="next" href="#cut-trace"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>Next</span>Trace review notes</a>
+    </nav>
+  </article>
+<article id="cut-trace">
+    <nav class="languages fallback" aria-label="Language"><span aria-current="page">English</span><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#cut-trace">简体中文</a><a hreflang="ja" lang="ja" href="./ja.html#cut-trace">日本語</a></nav>
+    <div class="eyebrow">Tool manuals<span>14 / 30</span></div>
+    <h1>Trace review notes</h1>
+    <div class="prose"><p>Use Python 3.10+ from the repository root. Keep the sibling video-review folder with this tool. It reads only the review JSON and the CSV you name.</p>
+<h2>Try the example</h2>
+<pre><code class="language-sh">python3 -B tools/cut-trace/trace.py examples/video-review/review.json examples/cut-trace/ranges.csv
+python3 -B tools/cut-trace/trace.py examples/video-review/review.json examples/cut-trace/ranges.csv --expect-look glaze
+</code></pre>
+<p>The first command prints JSON. The second intentionally returns 1. Frame 24 uses insert frame 6 with glaze. Frame 71 uses plate frame 79 with base. The look reverts at 44 before the source changes at 48.</p>
+<h2>Prepare a cut list</h2>
+<p>Export avt-review/1 from <a href="#video-review">Frame review</a>. Confirm the same edit and rate independently. Use UTF-8 CSV up to 4 MiB. Copy this header exactly.</p>
+<pre><code class="language-csv">start,end,source,first,look,fps_num,fps_den
+0,24,plate,8,base,24000,1001
+24,44,insert,6,glaze,24000,1001
+44,48,insert,26,base,24000,1001
+48,72,plate,56,base,24000,1001
+</code></pre>
+<p>Use contiguous zero-based [start,end) ranges for the entire edit. first is the source frame at start, including handles. Split at every source or look change. Labels start with an ASCII letter or digit and allow letters, digits, _ and - up to 64 characters. Use neutral aliases. Numeric fields take 1–10 unsigned digits. The final two fields give the frame rate as a fraction.</p>
+<h2>Interpret the report</h2>
+<p>notes uses the requested frame and zero-based note index. check lists the two frames across each boundary. For the same source, source_step of 1 means continuous, 0 repeats, larger values skip ahead and negative values go back. A source change yields null. Check the actual cut before judging a hold or a jump.</p>
+<p>Exit 0 means processed, 1 means a note missed --expect-look and 2 means invalid input. Without a requested look or with no notes, 0 gives no evidence of coverage. Only unit-speed single-source spans are supported. Check dissolves, retiming, clip hashes and actual image changes separately.</p>
+<pre><code class="language-sh">python3 -B -m unittest discover -s tests -p test_cut_trace.py -v
+</code></pre>
+<h2>Find the next check</h2>
+<p>Use these IDs in the library or run the example below. The recipes describe trials. Open the related benchmarks for the conditions actually tested.</p>
+<pre><code class="language-sh">python3 -B avt search &quot;shot revision&quot; --kind recipe --lang en
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Recipe IDs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stills and motion disagree</td>
+<td><code>motion-review-loop</code> · <code>motion-false-alarms</code></td>
+</tr>
+<tr>
+<td>Melt looks solid, fragments repeat</td>
+<td><code>crater-uplift</code> · <code>melt-visibility</code> · <code>fragment-silhouettes</code></td>
+</tr>
+<tr>
+<td>Clouds pop in or a ridge shows a seam</td>
+<td><code>cloud-entry</code> · <code>ridge-haze</code> · <code>plume-overturn</code></td>
+</tr>
+<tr>
+<td>Repeated crowns and facades</td>
+<td><code>forest-fire-occlusion</code> · <code>settlement-repetition</code></td>
+</tr>
+<tr>
+<td>A second impact leaves no spray</td>
+<td><code>water-recontact</code> · <code>visibility-accounting</code></td>
+</tr>
+<tr>
+<td>Batches differ or spend too long waiting</td>
+<td><code>repeat-render-isolation</code> · <code>render-admission-order</code></td>
+</tr>
+<tr>
+<td>Another editor needs to resume or rebuild</td>
+<td><code>revision-handoff</code> · <code>archive-rebuild-map</code></td>
+</tr>
+</tbody>
+</table>
+<h2>Material and lighting failures</h2>
+<p>Follow the IDs in the full library or the offline guide. Look for the rejected variant, the controlled comparison and the remaining uncertainty.</p>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Entries</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hot cracks merge into a gold sheet</td>
+<td><code>melt-root</code> · <code>glint-zones</code> · <code>emission-bridges</code> · <code>basalt-reference</code></td>
+</tr>
+<tr>
+<td>Glossy paint, dark glass or a black opening</td>
+<td><code>canopy-reflection</code> · <code>imported-dark-glass</code> · <code>intake-contrast</code> · <code>emitter-overwrite</code></td>
+</tr>
+<tr>
+<td>The wrong part of a building changed</td>
+<td><code>roof-target</code> · <code>window-span</code> · <code>wood-reveal</code></td>
+</tr>
+<tr>
+<td>Highlights run across the sea or jump on restart</td>
+<td><code>sunglint-breakup</code> · <code>glow-on-water</code> · <code>reflection-restart</code> · <code>crest-rejection</code></td>
+</tr>
+<tr>
+<td>Cloud shadows, trees and haze</td>
+<td><code>cloud-shadow-receiver</code> · <code>foliage-light-trial</code> · <code>snow-leaf</code> · <code>ridge-path</code></td>
+</tr>
+<tr>
+<td>Shimmer and misleading measurements</td>
+<td><code>glint-footprint</code> · <code>compression-pulse</code> · <code>sample-interval</code> · <code>finish-controls</code></td>
+</tr>
+</tbody>
+</table>
+<p>Run the synthetic exercises from either root. A failed verdict applies to the proposed shortcut.</p>
+<pre><code class="language-sh">python3 -B examples/finish-controls/demo.py
+</code></pre>
+<p>Only in the full repository, use a new output directory to rebuild the offline guide and ZIP.</p>
+<pre><code class="language-sh">python3 -B scripts/shot_revision_pack.py --out output/shot-review-new
+</code></pre>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#motion-compare"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>Previous</span>Motion comparison</a>
       <a rel="next" href="#contact-check"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>Next</span>Occlusion and contact</a>
     </nav>
   </article>
 <article id="contact-check">
     <nav class="languages fallback" aria-label="Language"><span aria-current="page">English</span><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#contact-check">简体中文</a><a hreflang="ja" lang="ja" href="./ja.html#contact-check">日本語</a></nav>
-    <div class="eyebrow">Tool manuals<span>13 / 28</span></div>
+    <div class="eyebrow">Tool manuals<span>15 / 30</span></div>
     <h1>Occlusion and contact</h1>
     <div class="prose"><p>Use Python 3.10+ from the toolkit root. Inspect an opaque overlap, a planned reveal or a support that should stay in contact. The script reads local samples and prints JSON. It never estimates depth from color.</p>
 <h2>Try the sample</h2>
@@ -1045,13 +1203,13 @@ with slot(directory, 2, timeout=10) as number:
 <p>Exit 0 means processed. Read counts and findings even then. Several flags may share a row. Exit 2 indicates bad input. Check frames and gap_samples for missing coverage. This cannot certify unsampled geometry, motion between samples or transparent occlusion. For water and smoke, compare transmittance and isolated passes at playback speed as well.</p>
 </div>
     <nav class="neighbors">
-      <a rel="prev" href="#frame-compare"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>Previous</span>Frame comparison</a>
+      <a rel="prev" href="#cut-trace"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>Previous</span>Trace review notes</a>
       <a rel="next" href="#motion-trace"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>Next</span>Screen motion</a>
     </nav>
   </article>
 <article id="motion-trace">
     <nav class="languages fallback" aria-label="Language"><span aria-current="page">English</span><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#motion-trace">简体中文</a><a hreflang="ja" lang="ja" href="./ja.html#motion-trace">日本語</a></nav>
-    <div class="eyebrow">Tool manuals<span>14 / 28</span></div>
+    <div class="eyebrow">Tool manuals<span>16 / 30</span></div>
     <h1>Screen motion</h1>
     <div class="prose"><p>A distant object seems to swing back. Does a nearby landmark reverse with it? Compare the path on screen with the offset from a second point, then inspect how fast the object fills the frame.</p>
 <h2>Try the synthetic example</h2>
@@ -1092,7 +1250,7 @@ python3 -B tools/motion-trace/trace.py tools/motion-trace/example.csv --fps 24 -
   </article>
 <article id="cloud-continuity">
     <nav class="languages fallback" aria-label="Language"><span aria-current="page">English</span><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#cloud-continuity">简体中文</a><a hreflang="ja" lang="ja" href="./ja.html#cloud-continuity">日本語</a></nav>
-    <div class="eyebrow">Tool manuals<span>15 / 28</span></div>
+    <div class="eyebrow">Tool manuals<span>17 / 30</span></div>
     <h1>Cloud continuity</h1>
     <div class="prose"><p>A cloud bank becomes obvious only when the camera gets close. Did it brighten in a single frame, fade in over several frames, or merely gain detail? Check a tracked region before and after the edit. The command reads paired measurements and lists frames for visual review.</p>
 <h2>Try the offline sample</h2>
@@ -1135,7 +1293,7 @@ python3 -B tools/cloud-continuity/check.py tools/cloud-continuity/demo.csv --win
   </article>
 <article id="pilot-plan">
     <nav class="languages fallback" aria-label="Language"><span aria-current="page">English</span><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#pilot-plan">简体中文</a><a hreflang="ja" lang="ja" href="./ja.html#pilot-plan">日本語</a></nav>
-    <div class="eyebrow">Tool manuals<span>16 / 28</span></div>
+    <div class="eyebrow">Tool manuals<span>18 / 30</span></div>
     <h1>Render from approved frames</h1>
     <div class="prose"><p><strong>1.0.0</strong> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/tools/pilot-plan/pilot_plan.py" data-checkout="tools/pilot-plan/pilot_plan.py" target="_blank" rel="noopener noreferrer">CLI</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/tools/pilot-plan/example.json" data-checkout="tools/pilot-plan/example.json" target="_blank" rel="noopener noreferrer">Example</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/benchmarks/pilot-plan.json" data-checkout="benchmarks/pilot-plan.json" target="_blank" rel="noopener noreferrer">Measured results</a></p>
 <p>An editor can keep a handful of approved test frames and render only the gaps. Adjacent frames in a test reel may be far apart in the cut. This planner tells you which frames can play together on the cut timeline, which are isolated and which still need work.</p>
@@ -1173,7 +1331,7 @@ missing [8,11) samples [12813,17618)
   </article>
 <article id="packet-guard">
     <nav class="languages fallback" aria-label="Language"><span aria-current="page">English</span><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#packet-guard">简体中文</a><a hreflang="ja" lang="ja" href="./ja.html#packet-guard">日本語</a></nav>
-    <div class="eyebrow">Tool manuals<span>17 / 28</span></div>
+    <div class="eyebrow">Tool manuals<span>19 / 30</span></div>
     <h1>Protected packets</h1>
     <div class="prose"><p><strong>1.0.0</strong> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/tools/packet-guard/packet_guard.py" data-checkout="tools/packet-guard/packet_guard.py" target="_blank" rel="noopener noreferrer">CLI</a> · <a href="#video-qc">Video QC</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/tools/packet-guard/demo.py" data-checkout="tools/packet-guard/demo.py" target="_blank" rel="noopener noreferrer">Offline example</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/benchmarks/packet-guard.json" data-checkout="benchmarks/packet-guard.json" target="_blank" rel="noopener noreferrer">Measured results</a></p>
 <p>After replacing one part of a shot, check whether the untouched video packets and the complete audio survived. Run from the toolkit root with Python 3.10+ and ffprobe on PATH. No pip packages. The demo also needs ffmpeg with libx264, AAC, lavfi and drawbox.</p>
@@ -1205,7 +1363,7 @@ python3 -B tools/packet-guard/packet_guard.py before.mp4 after.mp4 --patch 12:24
   </article>
 <article id="exr-check">
     <nav class="languages fallback" aria-label="Language"><span aria-current="page">English</span><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#exr-check">简体中文</a><a hreflang="ja" lang="ja" href="./ja.html#exr-check">日本語</a></nav>
-    <div class="eyebrow">Tool manuals<span>18 / 28</span></div>
+    <div class="eyebrow">Tool manuals<span>20 / 30</span></div>
     <h1>EXR check</h1>
     <div class="prose"><p><strong>1.0.0</strong> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/exr-check/demo.py" data-checkout="examples/exr-check/demo.py" target="_blank" rel="noopener noreferrer">Example</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/benchmarks/exr-check.json" data-checkout="benchmarks/exr-check.json" target="_blank" rel="noopener noreferrer">Test report</a></p>
 <p>Inspect flat EXR channels before compositing. Read-only. Use an isolated Python environment with OpenEXR and NumPy. Tested on macOS arm64 with Python 3.12.13, OpenEXR 3.5.5 and NumPy 2.5.5. The reader uses the OpenEXR Python stream API.</p>
@@ -1295,7 +1453,7 @@ print(report[&quot;ok&quot;], report[&quot;issues&quot;])
   </article>
 <article id="media-packager">
     <nav class="languages fallback" aria-label="Language"><span aria-current="page">English</span><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#media-packager">简体中文</a><a hreflang="ja" lang="ja" href="./ja.html#media-packager">日本語</a></nav>
-    <div class="eyebrow">Tool manuals<span>19 / 28</span></div>
+    <div class="eyebrow">Tool manuals<span>21 / 30</span></div>
     <h1>Media packager</h1>
     <div class="prose"><p><strong>1.0.0</strong> · <a href="#video-qc">Video QC</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/media/demo.py" data-checkout="examples/media/demo.py" target="_blank" rel="noopener noreferrer">Example</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/benchmarks/media.json" data-checkout="benchmarks/media.json" target="_blank" rel="noopener noreferrer">Measured results</a></p>
 <p>Copy a single MOV/MP4 picture stream, encode selected mixes as AAC and embed optional switchable subtitles. The original audio, subtitles and chapters are omitted. Keep the masters. Use a clean picture when translations must be switchable.</p>
@@ -1377,7 +1535,7 @@ print(report[&quot;mode&quot;], report[&quot;written&quot;], report[&quot;qc&quo
   </article>
 <article id="video-qc">
     <nav class="languages fallback" aria-label="Language"><span aria-current="page">English</span><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#video-qc">简体中文</a><a hreflang="ja" lang="ja" href="./ja.html#video-qc">日本語</a></nav>
-    <div class="eyebrow">Tool manuals<span>20 / 28</span></div>
+    <div class="eyebrow">Tool manuals<span>22 / 30</span></div>
     <h1>Video QC</h1>
     <div class="prose"><p><strong>1.0.0</strong> · <a href="#media-packager">Media Packager</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/media/demo.py" data-checkout="examples/media/demo.py" target="_blank" rel="noopener noreferrer">Offline example</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/benchmarks/media.json" data-checkout="benchmarks/media.json" target="_blank" rel="noopener noreferrer">Measured results</a></p>
 <p>Check a local video's tracks, timestamps and decoded frame count. Supply a reference to compare compressed video packets after remuxing.</p>
@@ -1454,7 +1612,7 @@ print(report[&quot;ok&quot;], report[&quot;comparison&quot;])
   </article>
 <article id="video-review">
     <nav class="languages fallback" aria-label="Language"><span aria-current="page">English</span><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#video-review">简体中文</a><a hreflang="ja" lang="ja" href="./ja.html#video-review">日本語</a></nav>
-    <div class="eyebrow">Tool manuals<span>21 / 28</span></div>
+    <div class="eyebrow">Tool manuals<span>23 / 30</span></div>
     <h1>Frame review</h1>
     <div class="prose"><p>Open <a href="../tools/video-review/index.html?lang=en">index.html</a> in a browser or copy that single file to another machine. Choose a local video. The clip starts paused. No server, account or install is required. English is the default. Use the language menu or append <code>?lang=zh</code> or <code>?lang=ja</code>.</p>
 <h2>Try a review</h2>
@@ -1467,6 +1625,13 @@ ffmpeg -nostdin -n -v error -f lavfi -i testsrc2=size=640x360:rate=24000/1001 -f
 <li>Step back to 23. Use the next shot twice to visit 24 and 48. Enter 71 and press Go to check the last frame.</li>
 <li>Add a note, save it and export JSON. Reopen the same edit and import your file. You should see three notes and three shots. Export replaces no media. Import replaces the current review, so save prior work first.</li>
 </ol>
+<h2>Send a time or point</h2>
+<p>Click the moving clock or focus it and press Enter to copy the displayed frame start. For a location, pause, choose Copy point and click the picture. Paste the time, frame, pixel and dimensions into a note. The origin is the top left at (0,0). The player excludes its own black bars. Encoded bars count as picture. If clipboard access fails, copy the text from the dialog.</p>
+<p>At frame 24 of the test clip expect <code>00:00:01.001</code>. The clock follows the target frame, even if a seek displays a different frame. Wait for a stable picture and check Presented time. Choosing a point leaves playback paused and your draft untouched. Press Esc to cancel. When sharing, include the edit version separately.</p>
+<p>For feedback on a screenshot, first measure the displayed picture rectangle <code>(left, top, width, height)</code> excluding player controls and padding. Use screenshot pixels for both the rectangle and the click <code>(u,v)</code>. Reject clicks outside the rectangle. Apply the formula below only to a fully visible, centered picture with no crop. W and H are the display dimensions reported by the browser. Source samples can differ for rotated or non-square-pixel video.</p>
+<pre><code class="language-text">x = floor((u - left) * W / width)
+y = floor((v - top) * H / height)
+</code></pre>
 <h2>Reviewing your own cut</h2>
 <p>Apply the constant frame rate before adding records. The default is 24 fps. Give the review a short cut identifier. Select an existing note or shot to jump to it. To change a saved entry, remove and re-add it. The page keeps changes in memory until you export. The export omits video, file name and path. Check your own text before sharing.</p>
 <table>
@@ -1514,7 +1679,7 @@ python3 -B examples/video-review/test_review.py -v
   </article>
 <article id="test-report">
     <nav class="languages fallback" aria-label="Language"><span aria-current="page">English</span><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#test-report">简体中文</a><a hreflang="ja" lang="ja" href="./ja.html#test-report">日本語</a></nav>
-    <div class="eyebrow">Tool manuals<span>22 / 28</span></div>
+    <div class="eyebrow">Tool manuals<span>24 / 30</span></div>
     <h1>Reproduction reports</h1>
     <div class="prose"><p>Run from the root of a trusted checkout with Python 3.10 or newer. The two default checks use the standard library. The ledger check also requires a POSIX host with directory file descriptors and <code>O_NOFOLLOW</code>. No media, account or network connection is needed. Each example runs in its own temporary directory. The runner prints the report to standard output.</p>
 <pre><code class="language-sh">python3 -B scripts/test_report.py
@@ -1596,7 +1761,7 @@ print(complete)
   </article>
 <article id="contribute">
     <nav class="languages fallback" aria-label="Language"><span aria-current="page">English</span><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#contribute">简体中文</a><a hreflang="ja" lang="ja" href="./ja.html#contribute">日本語</a></nav>
-    <div class="eyebrow">For contributors<span>23 / 28</span></div>
+    <div class="eyebrow">For contributors<span>25 / 30</span></div>
     <h1>Contribute</h1>
     <div class="prose"><h2>What to add</h2>
 <p>Choose one useful production question. Search existing IDs and original URLs before adding a record. Add an official link and a concrete next step even if you have never run the tool. Describe the exact task, input, environment and limits for a test. A failure or unresolved result can prevent repeated work.</p>
@@ -1630,7 +1795,7 @@ python3 -B scripts/check_site.py --json
   </article>
 <article id="architecture">
     <nav class="languages fallback" aria-label="Language"><span aria-current="page">English</span><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#architecture">简体中文</a><a hreflang="ja" lang="ja" href="./ja.html#architecture">日本語</a></nav>
-    <div class="eyebrow">For contributors<span>24 / 28</span></div>
+    <div class="eyebrow">For contributors<span>26 / 30</span></div>
     <h1>Catalog format</h1>
     <div class="prose"><p>Creators, agents and the offline website share one public record per ID. The library reads its own data only. Consumers keep project files, aliases, selections and execution permissions in their own workspaces.</p>
 <h2>1. Canonical inputs</h2>
@@ -1756,7 +1921,7 @@ python3 -B scripts/check_languages.py --json
   </article>
 <article id="adapters">
     <nav class="languages fallback" aria-label="Language"><span aria-current="page">English</span><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#adapters">简体中文</a><a hreflang="ja" lang="ja" href="./ja.html#adapters">日本語</a></nav>
-    <div class="eyebrow">For contributors<span>25 / 28</span></div>
+    <div class="eyebrow">For contributors<span>27 / 30</span></div>
     <h1>Portable tools</h1>
     <div class="prose"><p>A public adapter solves an independently reproducible problem. The consumer chooses its own files, roots, frame clock and release rules. Use <a href="#architecture">the public data contract</a> to connect each adapter to its evidence.</p>
 <h2>What crosses a project boundary</h2>
@@ -1806,7 +1971,7 @@ python3 -B scripts/check_languages.py --json
   </article>
 <article id="languages">
     <nav class="languages fallback" aria-label="Language"><span aria-current="page">English</span><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#languages">简体中文</a><a hreflang="ja" lang="ja" href="./ja.html#languages">日本語</a></nav>
-    <div class="eyebrow">For contributors<span>26 / 28</span></div>
+    <div class="eyebrow">For contributors<span>28 / 30</span></div>
     <h1>Language review</h1>
     <div class="prose"><p>English is the primary language for code, public names, documentation, the CLI and the initial website view. Website links with an explicit language override a saved preference. Consumer projects keep their own interface language.</p>
 <ul>
@@ -1837,7 +2002,7 @@ python3 -B scripts/check_languages.py --json
   </article>
 <article id="implementation">
     <nav class="languages fallback" aria-label="Language"><span aria-current="page">English</span><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#implementation">简体中文</a><a hreflang="ja" lang="ja" href="./ja.html#implementation">日本語</a></nav>
-    <div class="eyebrow">For contributors<span>27 / 28</span></div>
+    <div class="eyebrow">For contributors<span>29 / 30</span></div>
     <h1>Acceptance checks</h1>
     <div class="prose"><p>Use these checks with the <a href="#architecture">public data contract</a> and <a href="#contribute">contribution checklist</a>.</p>
 <h2>Canonical data and privacy</h2>
@@ -1893,7 +2058,7 @@ python3 -B scripts/check_languages.py --json
   </article>
 <article id="web">
     <nav class="languages fallback" aria-label="Language"><span aria-current="page">English</span><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#web">简体中文</a><a hreflang="ja" lang="ja" href="./ja.html#web">日本語</a></nav>
-    <div class="eyebrow">For contributors<span>28 / 28</span></div>
+    <div class="eyebrow">For contributors<span>30 / 30</span></div>
     <h1>Website</h1>
     <div class="prose"><p>Open <a href="../index.html?lang=en">the prebuilt library</a> in a browser with JavaScript enabled. Keep the entire <code>docs/</code> directory together. To follow source links offline, keep the rest of the checkout in place too. On a web server the same buttons open the sources on the repository's <code>main</code> branch.</p>
 <p>The interface starts in English. Use the language menu in the header or entry details to choose English, 简体中文 or 日本語. The entry link (e.g. <code>#/item/video-review?lang=ja</code>) takes precedence over the page query (e.g. <code>?lang=zh</code>). Both take precedence over the saved language. Changing language keeps the search, filters and selection. Explicit links alone do not overwrite browser preferences.</p>

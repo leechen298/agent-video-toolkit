@@ -1,0 +1,242 @@
+[
+  {
+    "id": "motion-review-loop",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "A still looks good but the shot reads differently",
+      "zh": "静帧合适，原速看却变了",
+      "ja": "静止画と再生時の印象が違うとき"
+    },
+    "summary": {
+      "en": "Separate a change of take from a loss in encoding, scaling or playback. Show exactly which version a viewer is judging.",
+      "zh": "把换版、编码、缩小和播放造成的差异分开查。让看片的人知道正在看哪一版。",
+      "ja": "テイクの変更、圧縮、縮小、再生を切り分け、比較中の版を明示します。"
+    },
+    "categories": [
+      "quality-control",
+      "post-production",
+      "cinematography",
+      "materials"
+    ],
+    "tags": [
+      "原速",
+      "塑料感",
+      "同帧对照",
+      "暖亮面积",
+      "遮挡",
+      "亮度",
+      "A/B",
+      "playback",
+      "実時間",
+      "shot revision",
+      "镜头返修",
+      "カット修正"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "motion-compare",
+      "cut-trace",
+      "video-review",
+      "frame-compare",
+      "material-lookdev",
+      "production-review"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Two comparisons",
+          "zh": "做两组对照",
+          "ja": "比較を二つに分ける"
+        },
+        "body": {
+          "en": "First compare the previous cut and candidate at the same action and camera pose. Then follow the candidate alone from render through edit, decode and playback. Match frame order, crop, exposure, transfer function and range. A different take invalidates an encoding diagnosis.",
+          "zh": "先用同一动作和机位比较上次工作剪与候选。再单独追候选，从渲染、剪辑、解码到播放，核帧序、裁切、曝光、传递函数和范围。两次拍摄不同，就不能把差异归给编码。",
+          "ja": "まず同じ動きとカメラ位置で旧版と候補を比べます。次に候補だけをレンダー、編集、デコード、再生の順に追い、フレーム順、切り抜き、露出、伝達関数、レンジを照合します。テイクが違うと圧縮の影響を切り分けられません。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Follow a highlight",
+          "zh": "跟住一处亮纹",
+          "ja": "一本のハイライトを追う"
+        },
+        "body": {
+          "en": "Measure a fixed screen patch for what viewers see and track a surface point separately for why it changed. Save the threshold, visible area, median luma, upper percentile and longest uninterrupted run. A ridge can hide a bright opening at a grazing angle. A stable mean can hide a line lost at phone size.",
+          "zh": "固定画面窗口看观众能看到多少，另跟踪表面点查原因。记录阈值、可见面积、亮度中位数、高分位和最长连续可见帧数。低机位的前沿会挡住亮口。均值稳定时，细亮缝也可能在手机上消失。",
+          "ja": "画面上の固定領域で見え方を測り、別に表面上の点を追って原因を探ります。閾値、可視面積、輝度中央値、上位分位点、連続して見える最長フレーム数を記録します。低い視点では手前の稜線が光を遮ります。平均が安定していても小画面で細い光が消える場合があります。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Deliver the decision with the clip",
+          "zh": "把选版结论和视频放在一起",
+          "ja": "映像に採用判断を添える"
+        },
+        "body": {
+          "en": "Play the old cut above the new one at native speed with sound off. Include lead-in, release and the return to retained footage. Check each at original size and on a small display. Name the recommended take, the take actually cut in, the unresolved issue and the time to watch. Warn about flashes before playback.",
+          "zh": "上旧下新，静音原速播放，留足动作前后和接回旧片的过程。原幅和小屏分别看。写明建议采用哪版、实际剪入哪版、遗留问题和回看时间。强光在播放前提示。",
+          "ja": "旧版を上、候補を下に置き、無音で等速再生します。動きの前後と既存素材に戻る部分を含め、原寸と小画面で確認します。推奨テイク、実際に採用したテイク、残る問題、見る時刻を明記し、強い閃光は再生前に知らせます。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "motion-false-alarms",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Investigate a suspected repeated or reversed frame",
+      "zh": "排查疑似重复帧和倒跳",
+      "ja": "コマの反復や逆戻りを調べる"
+    },
+    "summary": {
+      "en": "A dark interval, a moving band of foam or a dissolve can trip the same motion alarm. Collect different evidence for each.",
+      "zh": "暗场、掠过镜头的白沫和叠化都可能触发同一种运动告警。按场景换证据。",
+      "ja": "暗転、画面を横切る泡、ディゾルブは同じ警告を招くことがあります。場面ごとに確認方法を変えます。"
+    },
+    "categories": [
+      "quality-control",
+      "compositing",
+      "post-production"
+    ],
+    "tags": [
+      "重复帧",
+      "倒跳",
+      "叠化",
+      "水线",
+      "闪烁",
+      "编码",
+      "cadence",
+      "dissolve",
+      "コマ落ち",
+      "shot revision",
+      "镜头返修",
+      "カット修正"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "video-qc",
+      "motion-review-loop",
+      "denoise-motion-check",
+      "production-clock"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Start with decoded frames",
+          "zh": "先看解码后的帧",
+          "ja": "デコードしたコマから調べる"
+        },
+        "body": {
+          "en": "Find low differences to the previous frame and to the one two steps back at two preview sizes. Check timestamps and full-resolution decoded samples around each flag. Equal hashes show identical samples under the same decode settings. Unequal hashes can still mask a repeated pose with moving grain.",
+          "zh": "在两种预览尺寸下分别与前一帧、前两帧比较，找差异过小的位置。回到原幅核时间戳和邻帧解码值。相同解码条件下摘要相同说明样本相同。颗粒在动时，摘要不同也可能是重复姿态。",
+          "ja": "プレビューを二つのサイズで見て、1 コマ前、2 コマ前との差が小さい箇所を探します。原寸で周辺の時刻と復号値を確認します。同一条件でハッシュが一致すればサンプルは一致します。粒状感の変化で、同じポーズでもハッシュが異なることがあります。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Choose a witness",
+          "zh": "按画面选参照",
+          "ja": "手掛かりを選ぶ"
+        },
+        "body": {
+          "en": "For a dark fade, inspect upper luma percentiles and the intended hold. For spray, divide a narrow strip into rows and track one bright crest against a fixed landmark. Confirm visually that the peak never swaps to a different crest. For a dissolve, recover both source clocks, interpolation and blend weights, then rebuild the overlap before encoding.",
+          "zh": "暗场查高分位亮度和计划停顿。浪花按窄条分行，跟踪同一亮峰相对固定地标的位置，目视排除峰值换到另一朵浪。叠化则找回两侧源时钟、插值和混合权重，在编码前重算重叠段。",
+          "ja": "暗転では輝度の上位分位点と予定した静止区間を確認します。飛沫では細い帯を行に分け、明るい波頭を固定物に対して追い、別の波頭への移り変わりを目視で除外します。ディゾルブは両素材の時刻、補間、混合比を復元し、圧縮前に重なりを再計算します。"
+        }
+      },
+      {
+        "heading": {
+          "en": "If detail pulses",
+          "zh": "纹理周期性忽清忽糊",
+          "ja": "細部の鮮明さが周期的に変わる場合"
+        },
+        "body": {
+          "en": "Compare edge contrast over time in moving water and a nearby rigid surface. Repeat on the same clean frames before and after encoding. Check keyframe positions, shutter samples and simulation cadence separately. Record unexplained intervals even if the global score improves.",
+          "zh": "在水面与邻近静物上分别查边缘反差随时间的变化。用同一批原色在编码前后复测。分查关键帧位置、快门采样和模拟更新周期。即使整体分数改善，也要留下没解释清的区间。",
+          "ja": "動く水面と近くの静物でエッジのコントラストを追います。同じ原画を使い、圧縮の前後で再測定します。キーフレーム位置、シャッターのサンプル、シミュレーションの更新周期を個別に調べます。全体の評価が上がっても原因不明の区間を記録します。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "visibility-accounting",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Count what the foreground hides",
+      "zh": "分清实体可见和前景遮挡",
+      "ja": "手前の遮蔽と見える面積を分ける"
+    },
+    "summary": {
+      "en": "Use an isolated projection as the denominator. Keep unresolved edge samples visible in the report.",
+      "zh": "用单独投影作分母，单列边缘等未判定样点。",
+      "ja": "単独投影を分母にして、輪郭など判定できないサンプルも報告します。"
+    },
+    "categories": [
+      "quality-control",
+      "simulation",
+      "compositing"
+    ],
+    "tags": [
+      "遮挡率",
+      "可见率",
+      "水线",
+      "分母",
+      "深度",
+      "visibility",
+      "遮蔽率",
+      "shot revision",
+      "镜头返修",
+      "カット修正"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "contact-check",
+      "water-contact",
+      "production-qc"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Make the pass comparable",
+          "zh": "统一采样条件",
+          "ja": "サンプル条件をそろえる"
+        },
+        "body": {
+          "en": "Capture an object ID alone, foreground depth alone and combined visibility at the same pose, shutter sample and pixel grid. Work inside the isolated mask. Decide how to treat foam, transparency, antialiasing and third objects before counting. Keep blurred or mixed pixels unresolved unless using documented fractional weights.",
+          "zh": "保持姿态、快门时刻和像素网格一致，分别取物体编号、前景深度和合成后的可见编号。在物体单独投影内统计。先约定白沫、透射、抗锯齿与第三物体的处理。模糊或混合样点保留为未判定，除非有明确的分数权重。",
+          "ja": "姿勢、シャッター時刻、画素格子を固定し、物体単独の ID、前景深度、合成後の可視 ID を取得します。単独投影内で数えます。泡、透過、アンチエイリアス、第三の物体の扱いを先に決めます。明示した重みがなければ混在やぼけは未判定とします。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Check conservation",
+          "zh": "核对三项之和",
+          "ja": "合計を確かめる"
+        },
+        "body": {
+          "en": "For 200 samples with 46 visible and 142 hidden by the wave, 12 remain unresolved. Report 23%, 71% and 6%. Using 100% minus visible would overstate wave occlusion. Name the fields in exported data and test once with the foreground removed and once with full cover.",
+          "zh": "假设 200 个样点中 46 个实体可见、142 个被浪遮挡，余下 12 个未判定。三项分别为 23%、71%、6%。用 100% 减可见率会高估浪的遮挡率。导出时写字段名，用移除前景和完全遮住两种情况验算。",
+          "ja": "200 点のうち物体が見えるのが 46 点、波に隠れるのが 142 点なら、未判定は 12 点です。順に 23%、71%、6% です。100% から可視率を引くと波の遮蔽率を過大評価します。列名を付け、前景なしと全面遮蔽で検算します。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Interpret motion",
+          "zh": "回到动作",
+          "ja": "動きに戻る"
+        },
+        "body": {
+          "en": "Plot all three shares alongside waterline position. A depth change measures visibility. Test contact and displacement separately with geometry and relative velocity.",
+          "zh": "把三项比例和水线位置一起看。深度顺序说明谁挡住谁。接触和排水仍要另查几何与相对速度。",
+          "ja": "三つの割合を水際の位置と並べます。深度順から前後関係を読み、接触と排水は形状と相対速度で別に調べます。"
+        }
+      }
+    ]
+  }
+]

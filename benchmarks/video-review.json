@@ -81,5 +81,75 @@
     "date": "2026-12-25",
     "entry": "examples/video-review/test_review.py",
     "command": "python3 -B examples/video-review/test_review.py -v"
+  },
+  {
+    "id": "video-review-copy-test",
+    "kind": "benchmark",
+    "type": "interface-test",
+    "title": {
+      "en": "Copy a review time or picture location",
+      "zh": "审片时间与画面坐标复制测试",
+      "ja": "レビュー時刻と画面座標のコピーテスト"
+    },
+    "summary": {
+      "en": "An offline browser test checked frame times, keyboard activation, permission denial and black bars.",
+      "zh": "离线浏览器测试覆盖时间、键盘操作、权限拒绝及画面补边。",
+      "ja": "オフラインのブラウザーで時刻、キーボード操作、権限の拒否、黒帯を確認しました。"
+    },
+    "categories": [
+      "quality-control",
+      "post-production"
+    ],
+    "tags": [
+      "clipboard",
+      "pixel coordinates",
+      "审片",
+      "复制坐标",
+      "座標",
+      "shot revision",
+      "镜头返修",
+      "カット修正"
+    ],
+    "evidence": "local",
+    "verdict": "pass",
+    "links": [],
+    "related": [
+      "video-review",
+      "ffmpeg"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Reproduce offline",
+          "zh": "离线复现",
+          "ja": "オフラインで再現"
+        },
+        "body": {
+          "en": "Run with Python 3.10+, FFmpeg with libvpx-vp9, Node, the Playwright Node package and Chromium already available. Set AVT_CHROMIUM to select a local executable if needed. Check that the test runs. It skips when a dependency is missing. It generates a silent 72-frame VP9 clip at 24000/1001 fps and imports the sample review. No project files are needed.",
+          "zh": "需已有 Python 3.10 以上、带 libvpx-vp9 的 FFmpeg、Node、Playwright 的 Node 包和 Chromium。可设置 AVT_CHROMIUM 指向本地可执行文件。缺少依赖会跳过，请确认测试确实执行。测试生成 24000/1001 帧率的 72 帧静音 VP9 视频，导入示例意见，无需项目文件。",
+          "ja": "Python 3.10 以上、libvpx-vp9 対応の FFmpeg、Node、Playwright の Node パッケージ、Chromium が必要です。必要に応じて AVT_CHROMIUM で端末内の実行ファイルを指定します。依存関係が足りない場合はスキップされるので実行結果を確認してください。24000/1001 fps の 72 フレームの無音 VP9 動画を生成し、サンプルのメモを読み込みます。制作中のファイルは不要です。"
+        },
+        "code": "python3 -B tests/test_video_review.py -v"
+      },
+      {
+        "heading": {
+          "en": "Scope and limits",
+          "zh": "结果与边界",
+          "ja": "結果と制約"
+        },
+        "body": {
+          "en": "Headless Chromium 153 on macOS tested all three languages. Clicking frame 24 returned 00:00:01.001 and Enter at 25 returned 00:00:01.043. Copying during playback kept the video running. At frame 48, the center mapped to within 3 pixels of (320,180) on a 640×360 clip at viewport widths of 320 and 1400. Clicks on player bars left the copied value unchanged. Clipboard writes and the manual prompt were simulated. Actual OS clipboard permissions, other browsers and variable frame rates remain untested.",
+          "zh": "在 macOS 无界面 Chromium 153 测试三种语言。第 24 帧点击得到 00:00:01.001，第 25 帧按 Enter 得到 00:00:01.043。播放中复制不打断播放。第 48 帧在 320 和 1400 宽的视口下，画面中心映射至 640×360 视频的 (320,180) 附近，每轴误差不超过 3 像素。点击播放器补边未改变复制值。剪贴板写入和手动复制弹窗均为模拟，未验证系统实际权限、其他浏览器或可变帧率。",
+          "ja": "macOS のヘッドレス Chromium 153 で 3 言語を確認しました。フレーム 24 のクリックで 00:00:01.001、25 の Enter で 00:00:01.043 を取得でき、再生中のコピーでも再生は続きました。フレーム 48 で表示幅 320 と 1400 の両方で、映像の中心は 640×360 の (320,180) から各軸 3 ピクセル以内でした。プレーヤーの余白ではコピー値が変わりませんでした。クリップボードへの書き込みと手動コピーのダイアログには模擬処理を使いました。OS の実際の権限、他のブラウザ、可変フレームレートは未確認です。"
+        }
+      }
+    ],
+    "version": "1.1.0",
+    "platforms": [
+      "macOS"
+    ],
+    "date": "2026-12-30",
+    "entry": "tests/test_video_review.py",
+    "command": "python3 -B tests/test_video_review.py -v"
   }
 ]

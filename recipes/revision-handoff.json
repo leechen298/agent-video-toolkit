@@ -1,0 +1,83 @@
+[
+  {
+    "id": "revision-handoff",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Hand off a revision another editor can resume",
+      "zh": "让下一位制作者能接着修",
+      "ja": "次の担当者が再開できる修正記録"
+    },
+    "summary": {
+      "en": "Keep the viewing copy, planned trial and approved release distinct. Make late feedback visible even after a task was opened.",
+      "zh": "区分当前审片、计划试验和正式放映。把建单后追加的反馈也放进交接。",
+      "ja": "確認用映像、試す予定の案、承認済みの公開版を区別し、着手後の追加指摘も引き継ぎます。"
+    },
+    "categories": [
+      "pipeline",
+      "quality-control",
+      "post-production"
+    ],
+    "tags": [
+      "交接",
+      "选版",
+      "审片",
+      "反馈",
+      "返修",
+      "revision",
+      "handoff",
+      "採用版",
+      "shot revision",
+      "镜头返修",
+      "カット修正"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "cut-trace",
+      "video-review",
+      "motion-review-loop",
+      "production-report",
+      "archive-rebuild-map"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Begin with a decision",
+          "zh": "首页先写选版结论",
+          "ja": "冒頭に判断を書く"
+        },
+        "body": {
+          "en": "State which take is in the cut and which is a recommendation. Pair the edit ID and frame rate with a time link, a frame number and a short description of the visible issue. Note whether the pixel belongs to the subject, an occluder or an unresolved edge. Keep marked references separate from clean frames.",
+          "zh": "列出实际剪入和推荐的版本。把剪辑编号、帧率、时间链接、帧号与可见问题写在一起。说明标点落在主体、遮挡物还是待判边缘。标注图和无标注原帧分开存。",
+          "ja": "編集に使用した版と推奨版を明示します。編集 ID、レート、時刻リンク、フレーム番号、見える問題を併記します。指した画素が対象物か遮蔽物か未判定の境界かを記します。注釈付き画像と元のコマは分けます。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Close the feedback gap",
+          "zh": "逐条对齐反馈与任务",
+          "ja": "指摘と作業を照合する"
+        },
+        "body": {
+          "en": "Give each revision a target, protected region, time span, owning layer and next test. Mark new requests missing from the original brief. Preserve the old decision and add a linked revision. A prepared checklist, a queued job, a completed render and a reviewed cut are four different states.",
+          "zh": "逐项标目标、保护区、时段、负责图层与下一步试验。标出旧单没覆盖的新要求。保留原决定，用关联修订补齐。调研表已建、正在排队、渲染完成和已看过成片，四个状态要分开。",
+          "ja": "対象、保護範囲、時間範囲、担当レイヤー、次のテストを指摘ごとに記します。元の依頼にない追加事項を明示し、前の判断を残して改訂を関連付けます。準備済み、待機中、出力済み、映像確認済みを区別します。"
+        },
+        "code": "edit / fps / frame / picture x,y / layer\nobserved / wanted / preserve / affected range [start,end)\nin cut / recommended / status / late additions\nevidence / next test / unresolved / rollback"
+      },
+      {
+        "heading": {
+          "en": "Test a cold start",
+          "zh": "从头试一次接手",
+          "ja": "初見で試す"
+        },
+        "body": {
+          "en": "Open the report offline. Follow the first, middle and last links to the named version, compare the displayed frame, and try the copy fallback. Include what is embedded, what needs the local workspace and what remains unverified. Share a blank form or a synthetic case outside the production team.",
+          "zh": "离线打开报告，从头、中、尾各点一个链接，核对目标版本和实际帧，试一次复制失败时的替代操作。写明内嵌内容、依赖本机的内容和未验项。向制作组之外分享时用空表或合成示例。",
+          "ja": "オフラインで開き、先頭、中間、末尾のリンクで対象版と表示フレームを照合し、コピーできない場合の操作も試します。埋め込み内容、ローカル環境への依存、未確認項目を明記します。制作チーム外には空欄のひな型か合成例を共有します。"
+        }
+      }
+    ]
+  }
+]

@@ -9,7 +9,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./reader.css">
   <script defer src="./reader.js"></script>
-<meta name="avt-review" content="28406c3b792a7e1e8164c37ebf34569499e54c75721a5670f868b21bf2c2390a">
+<meta name="avt-review" content="c107b91dd2ccc764339a181e1d61e062e9dba98d68c67666bd3f2a9052d2341e">
 </head>
 <body>
 <a class="skip" href="#reading">本文へ移動</a>
@@ -36,26 +36,28 @@
 <a href="#render-queue"><span aria-hidden="true">10</span>レンダーキュー</a>
 <a href="#model-audition"><span aria-hidden="true">11</span>モデルのテスト撮影</a>
 <a href="#frame-compare"><span aria-hidden="true">12</span>同一フレームの比較</a>
-<a href="#contact-check"><span aria-hidden="true">13</span>遮蔽と接触の検査</a>
-<a href="#motion-trace"><span aria-hidden="true">14</span>画面上の軌跡と反転</a>
-<a href="#cloud-continuity"><span aria-hidden="true">15</span>雲の連続性</a>
-<a href="#pilot-plan"><span aria-hidden="true">16</span>試写の再利用と追加レンダー</a>
-<a href="#packet-guard"><span aria-hidden="true">17</span>差し替え範囲外のパケット</a>
-<a href="#exr-check"><span aria-hidden="true">18</span>EXR チャンネル検査</a>
-<a href="#media-packager"><span aria-hidden="true">19</span>多言語パッケージ化</a>
-<a href="#video-qc"><span aria-hidden="true">20</span>映像の品質検査</a>
-<a href="#video-review"><span aria-hidden="true">21</span>映像レビュー</a>
-<a href="#test-report"><span aria-hidden="true">22</span>テスト報告の生成</a></section>
-<section><h2>開発と参加</h2><a href="#contribute"><span aria-hidden="true">23</span>参加方法</a>
-<a href="#architecture"><span aria-hidden="true">24</span>カタログの仕様</a>
-<a href="#adapters"><span aria-hidden="true">25</span>ツールの接続</a>
-<a href="#languages"><span aria-hidden="true">26</span>翻訳の確認</a>
-<a href="#implementation"><span aria-hidden="true">27</span>検証項目</a>
-<a href="#web"><span aria-hidden="true">28</span>ウェブ開発</a></section></nav>
+<a href="#motion-compare"><span aria-hidden="true">13</span>等速の映像比較</a>
+<a href="#cut-trace"><span aria-hidden="true">14</span>指摘の追跡と修正索引</a>
+<a href="#contact-check"><span aria-hidden="true">15</span>遮蔽と接触の検査</a>
+<a href="#motion-trace"><span aria-hidden="true">16</span>画面上の軌跡と反転</a>
+<a href="#cloud-continuity"><span aria-hidden="true">17</span>雲の連続性</a>
+<a href="#pilot-plan"><span aria-hidden="true">18</span>試写の再利用と追加レンダー</a>
+<a href="#packet-guard"><span aria-hidden="true">19</span>差し替え範囲外のパケット</a>
+<a href="#exr-check"><span aria-hidden="true">20</span>EXR チャンネル検査</a>
+<a href="#media-packager"><span aria-hidden="true">21</span>多言語パッケージ化</a>
+<a href="#video-qc"><span aria-hidden="true">22</span>映像の品質検査</a>
+<a href="#video-review"><span aria-hidden="true">23</span>映像レビュー</a>
+<a href="#test-report"><span aria-hidden="true">24</span>テスト報告の生成</a></section>
+<section><h2>開発と参加</h2><a href="#contribute"><span aria-hidden="true">25</span>参加方法</a>
+<a href="#architecture"><span aria-hidden="true">26</span>カタログの仕様</a>
+<a href="#adapters"><span aria-hidden="true">27</span>ツールの接続</a>
+<a href="#languages"><span aria-hidden="true">28</span>翻訳の確認</a>
+<a href="#implementation"><span aria-hidden="true">29</span>検証項目</a>
+<a href="#web"><span aria-hidden="true">30</span>ウェブ開発</a></section></nav>
   </details>
   <main id="reading" data-table="参照表"><article id="production">
     <nav class="languages fallback" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#production">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#production">简体中文</a><span aria-current="page">日本語</span></nav>
-    <div class="eyebrow">はじめに<span>01 / 28</span></div>
+    <div class="eyebrow">はじめに<span>01 / 30</span></div>
     <h1>2 ショットで学ぶ映像制作</h1>
     <div class="prose"><p>短編もシリーズも同じ<a href="#project-starter">空のプロジェクト</a>から始めます。短編は 1 話で完結します。帆船と凧の例では復元を試せます。以下のカードを渡す練習では動作のタイミングを扱います。</p>
 <p><strong>音を消しても、受け手がカードをしっかりつかんでから渡し手が指を離すと分かりますか。</strong> 6 秒間の動作を題材に、制作計画、引き継ぎ、レビューを練習します。編集表と作業指示書を用意してあるので、映像をダウンロードする必要はありません。尺や役割分担は制作に合わせて変更できます。</p>
@@ -215,7 +217,7 @@ python3 avt show production-qc --json
   </article>
 <article id="first-animation">
     <nav class="languages fallback" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#first-animation">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#first-animation">简体中文</a><span aria-current="page">日本語</span></nav>
-    <div class="eyebrow">はじめに<span>02 / 28</span></div>
+    <div class="eyebrow">はじめに<span>02 / 30</span></div>
     <h1>初めてのアニメ制作</h1>
     <div class="prose"><p><strong>すでに Codex で作品フォルダーを開いていますか？</strong> 撮りたい場面をそのまま伝えましょう。短編にもシリーズにも同じプロジェクトを使い、カットや話は後から追加できます。</p>
 <blockquote>
@@ -307,7 +309,7 @@ python3 avt show production-qc --json
   </article>
 <article id="project-starter">
     <nav class="languages fallback" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#project-starter">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#project-starter">简体中文</a><span aria-current="page">日本語</span></nav>
-    <div class="eyebrow">はじめに<span>03 / 28</span></div>
+    <div class="eyebrow">はじめに<span>03 / 30</span></div>
     <h1>プロジェクトを作る</h1>
     <div class="prose"><p><code>video-project.zip</code> をツールキットの外に展開します。<code>AGENTS.md</code>、<code>Make/</code>、<code>Studio/</code> が並ぶフォルダーの名前を変えて開きます。<code>START-HERE.html</code> の案内に沿って Python なしで最初の試写を作れます。</p>
 <h2>ツールキット一式から作る</h2>
@@ -367,7 +369,7 @@ python3 -B examples/paper-kite/Tools/kite_v1.py Make/SEQ01/open/Finished/v001
   </article>
 <article id="series-project">
     <nav class="languages fallback" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#series-project">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#series-project">简体中文</a><span aria-current="page">日本語</span></nav>
-    <div class="eyebrow">はじめに<span>04 / 28</span></div>
+    <div class="eyebrow">はじめに<span>04 / 30</span></div>
     <h1>プロジェクトファイルの整理のヒント</h1>
     <div class="series-download">
       <a href="../downloads/video-project.zip" download="video-project.zip" aria-describedby="series-unpack">
@@ -402,7 +404,7 @@ python3 -B examples/paper-kite/Tools/kite_v1.py Make/SEQ01/open/Finished/v001
   </article>
 <article id="series-format">
     <nav class="languages fallback" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#series-format">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#series-format">简体中文</a><span aria-current="page">日本語</span></nav>
-    <div class="eyebrow">はじめに<span>05 / 28</span></div>
+    <div class="eyebrow">はじめに<span>05 / 30</span></div>
     <h1>カットの管理と復元</h1>
     <div class="prose"><p><a href="#series-project">はじめに</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/video-project/Rules/Production.md" data-checkout="templates/video-project/Rules/Production.md" target="_blank" rel="noopener noreferrer">制作規則</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/templates/video-project/Materials/README.md" data-checkout="templates/video-project/Materials/README.md" target="_blank" rel="noopener noreferrer">素材登録</a></p>
 <h2>入力を固定する</h2>
@@ -466,7 +468,7 @@ python3 -B Tools/stage_release.py &quot;$release&quot; --inputs-only --to ../Res
   </article>
 <article id="agents">
     <nav class="languages fallback" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#agents">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#agents">简体中文</a><span aria-current="page">日本語</span></nav>
-    <div class="eyebrow">はじめに<span>06 / 28</span></div>
+    <div class="eyebrow">はじめに<span>06 / 30</span></div>
     <h1>エージェント向け利用ガイド</h1>
     <div class="prose"><p>物語、映像の方向性、最終版を決めるのは制作者です。エージェントはツールの選定、制作、確認、ファイルの整理を引き受け、まず最初のカットを見せて意見を聞きます。モデルがアップに耐えられるかなど、具体的な疑問が出たときはこの公開ライブラリや適切な他の資料を参照できます。非公開の素材、パス、制作記録は制作者の管理下に置きます。</p>
 <p>資料を一点だけ探すならウェブサイトを閲覧します。プログラムから検索する場合は、サイトから出力した JSON を読むか、<code>avt</code> と <code>schemas/categories.json</code> を含む信頼できるローカルコピーを使います。<code>python3 -B avt categories --json</code> で制作工程の ID を確認できます。</p>
@@ -499,7 +501,7 @@ python3 -B avt related material-lookdev --kind recipe --lang ja
   </article>
 <article id="cli">
     <nav class="languages fallback" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#cli">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#cli">简体中文</a><span aria-current="page">日本語</span></nav>
-    <div class="eyebrow">はじめに<span>07 / 28</span></div>
+    <div class="eyebrow">はじめに<span>07 / 30</span></div>
     <h1>コマンドライン検索</h1>
     <div class="prose"><p>リポジトリのルートで Python 3.10 以降を使います。Unix では <code>./avt</code> でも実行できます。起動スクリプトの場所を基準に、問い合わせのたびに 6 種類の公開データを読み込みます。Python 標準ライブラリだけで動作し、データベース、追加パッケージ、素材のダウンロード、アカウント、ネットワーク接続は不要です。</p>
 <h2>制作上の疑問から調べる</h2>
@@ -633,7 +635,7 @@ def read_entry(checkout: Path, record_id: str):
   </article>
 <article id="asset-ledger">
     <nav class="languages fallback" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#asset-ledger">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#asset-ledger">简体中文</a><span aria-current="page">日本語</span></nav>
-    <div class="eyebrow">ツールの手引き<span>08 / 28</span></div>
+    <div class="eyebrow">ツールの手引き<span>08 / 30</span></div>
     <h1>素材台帳</h1>
     <div class="prose"><p><strong>1.0.0</strong> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/tools/asset-ledger/manifest.schema.json" data-checkout="tools/asset-ledger/manifest.schema.json" target="_blank" rel="noopener noreferrer">スキーマ</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/asset-ledger/demo.py" data-checkout="examples/asset-ledger/demo.py" target="_blank" rel="noopener noreferrer">サンプル</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/asset-ledger/test_ledger.py" data-checkout="examples/asset-ledger/test_ledger.py" target="_blank" rel="noopener noreferrer">テスト</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/benchmarks/asset-ledger.json" data-checkout="benchmarks/asset-ledger.json" target="_blank" rel="noopener noreferrer">検証結果</a></p>
 <p>ファイルを差し替える前に、直接の派生ファイルから、その先にあるショットや納品物まで、登録済みの影響範囲を確認できます。プロジェクトごとに台帳をローカルに保管します。登録したファイルだけを読み、ディレクトリの一括走査、シンボリックリンクの追跡、ファイルの変更、削除の判断は行いません。</p>
@@ -728,7 +730,7 @@ python3 -B avt export | python3 -B tools/asset-ledger/asset_ledger.py project/le
   </article>
 <article id="gltf-inspector">
     <nav class="languages fallback" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#gltf-inspector">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#gltf-inspector">简体中文</a><span aria-current="page">日本語</span></nav>
-    <div class="eyebrow">ツールの手引き<span>09 / 28</span></div>
+    <div class="eyebrow">ツールの手引き<span>09 / 30</span></div>
     <h1>glTF 検査</h1>
     <div class="prose"><p><a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/gltf-inspector/triangle.py" data-checkout="examples/gltf-inspector/triangle.py" target="_blank" rel="noopener noreferrer">オフラインのサンプル</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/benchmarks/gltf-inspector.json" data-checkout="benchmarks/gltf-inspector.json" target="_blank" rel="noopener noreferrer">検証結果</a></p>
 <p>ローカルの glTF 2.0 アセットを読み込む前に検査します。読み込み先が Meshopt 圧縮のジオメトリ、量子化した頂点、BasisU テクスチャに対応していない場合は、展開済みの GLB を別に作成できます。将来の読み込みに備えて元ファイルは保管してください。</p>
@@ -815,7 +817,7 @@ print(copy, validate(root, copy)[&quot;ok&quot;])
   </article>
 <article id="render-queue">
     <nav class="languages fallback" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#render-queue">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#render-queue">简体中文</a><span aria-current="page">日本語</span></nav>
-    <div class="eyebrow">ツールの手引き<span>10 / 28</span></div>
+    <div class="eyebrow">ツールの手引き<span>10 / 30</span></div>
     <h1>レンダーキュー</h1>
     <div class="prose"><p><strong>1.0.0</strong> · Python 3.9 以降の標準ライブラリを使います。ディレクトリのファイル記述子、シンボリックリンクをたどらないファイル操作、ローカルのアドバイザリロックに対応した POSIX 環境が必要です。macOS と Python 3.14.7 で動作を確認しました。</p>
 <p>異なる作業ディレクトリから起動するフォアグラウンドジョブに、共通の同時実行数を設定できます。まずリポジトリのルートでサンプルを実行してください。一時ディレクトリにキューを作り、短い Python プロセスを起動します。実行を許可した順番を表示してからテスト用ファイルを片付けます。</p>
@@ -889,7 +891,7 @@ with slot(directory, 2, timeout=10) as number:
   </article>
 <article id="model-audition">
     <nav class="languages fallback" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#model-audition">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#model-audition">简体中文</a><span aria-current="page">日本語</span></nav>
-    <div class="eyebrow">ツールの手引き<span>11 / 28</span></div>
+    <div class="eyebrow">ツールの手引き<span>11 / 30</span></div>
     <h1>モデルのテスト撮影</h1>
     <div class="prose"><p><strong>1.0.0</strong> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/tools/model-audition/audition.py" data-checkout="tools/model-audition/audition.py" target="_blank" rel="noopener noreferrer">Blender スクリプト</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/tests/test_model_audition.py" data-checkout="tests/test_model_audition.py" target="_blank" rel="noopener noreferrer">テスト</a></p>
 <p>観客が見る大きさで、どこまで細部を見分けられるでしょうか。同じモデルを 3 段階の距離で撮影し、質感と照明の影響を切り分けます。Blender 5.2.2 LTS の Cycles、同梱の NumPy、glTF インポーターを使用します。スクリプトは新しいバックグラウンドプロセスで実行し、CPU でレンダリングします。</p>
@@ -983,7 +985,7 @@ with slot(directory, 2, timeout=10) as number:
   </article>
 <article id="frame-compare">
     <nav class="languages fallback" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#frame-compare">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#frame-compare">简体中文</a><span aria-current="page">日本語</span></nav>
-    <div class="eyebrow">ツールの手引き<span>12 / 28</span></div>
+    <div class="eyebrow">ツールの手引き<span>12 / 30</span></div>
     <h1>同一フレームの比較</h1>
     <div class="prose"><p><strong>1.0.0</strong> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/tests/test_frame_compare.py" data-checkout="tests/test_frame_compare.py" target="_blank" rel="noopener noreferrer">テスト</a></p>
 <p>修正前後の同一フレームの PNG を比較し、変化のない修正対象と、変化した保護範囲を目視確認用に示します。</p>
@@ -1017,12 +1019,168 @@ with slot(directory, 2, timeout=10) as number:
 </div>
     <nav class="neighbors">
       <a rel="prev" href="#model-audition"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>前へ</span>モデルのテスト撮影</a>
+      <a rel="next" href="#motion-compare"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>次へ</span>等速の映像比較</a>
+    </nav>
+  </article>
+<article id="motion-compare">
+    <nav class="languages fallback" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#motion-compare">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#motion-compare">简体中文</a><span aria-current="page">日本語</span></nav>
+    <div class="eyebrow">ツールの手引き<span>13 / 30</span></div>
+    <h1>等速の映像比較</h1>
+    <div class="prose"><p><a href="https://github.com/leechen298/agent-video-toolkit/blob/main/tools/motion-compare/compare.py" data-checkout="tools/motion-compare/compare.py" target="_blank" rel="noopener noreferrer">1.0.0</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/tests/test_motion_compare.py" data-checkout="tests/test_motion_compare.py" target="_blank" rel="noopener noreferrer">test_motion_compare.py</a></p>
+<p>基準映像を上、候補を下に並べて等速で再生します。両方の素材と書き出し後の映像で、指定範囲の輝度と暖色の明部を確認します。</p>
+<h2>素材をそろえる</h2>
+<p>Python 3 と ffprobe、libx264 を備えた FFmpeg を使います。ローカルの MP4 または MOV のフレーム数、レート、サイズをそろえます。映像はプログレッシブの 1 トラック、正方画素、BT.709 リミテッドレンジの yuv420p タグが必要です。先頭時刻は 0、各フレームの長さは一定の整数ティックにします。動きとカメラを先に合わせます。</p>
+<p>回転を適用済みの信頼できる完成素材を使います。入力に音声があっても、音声、字幕トラック、チャプターは出力から除外します。既定では全区間を使い、--end のフレームは含みません。出力の親フォルダーは事前に用意します。全フレームを調べて複数回デコードするため、短いクリップを推奨します。時刻が正確でも重複画像や動きのずれはあり得ます。比較映像は非可逆圧縮で高さが 2 倍になるため、再生端末の互換性も確認してください。</p>
+<h2>合成素材で試す</h2>
+<p>リポジトリのルートで実行します。例では一時フォルダーに 60 fps の短い映像を 2 本作り、無音の 64 × 96 H.264 ファイルのパスを表示します。下段の矩形がフレーム 12 でオレンジ色になります。まず等速で見てからフレーム 11、12 をコマ送りで確認します。</p>
+<pre><code class="language-sh">(
+  set -e
+  work=$(mktemp -d)
+  tags=&quot;setparams=range=limited:color_primaries=bt709:color_trc=bt709:colorspace=bt709&quot;
+  for version in before after; do
+    vf=null
+    if [ &quot;$version&quot; = after ]; then
+      vf=&quot;drawbox=x=8:y=8:w=32:h=24:color=orange:t=fill:enable='gte(n,12)'&quot;
+    fi
+    ffmpeg -nostdin -n -v error -f lavfi -i color=black:s=64x48:r=60 -vf &quot;$vf,$tags&quot; -frames:v 24 -c:v libx264 -threads 1 -pix_fmt yuv420p &quot;$work/$version.mp4&quot;
+  done
+  python3 -B tools/motion-compare/compare.py &quot;$work/before.mp4&quot; &quot;$work/after.mp4&quot; --start 0 --end 24 --roi 8,8,32,24 --out &quot;$work/review&quot;
+)
+</code></pre>
+<h2>無音の比較映像を書き出す</h2>
+<p>新しいフォルダーを指定します。例では 0 から 23 フレームまでを使います。片側の映像の左上を原点として x、y、幅、高さをすべて偶数で指定します。両入力と comparison.mp4 のデコード結果からフレーム数と各表示時刻を検査します。</p>
+<pre><code class="language-sh">python3 -B tools/motion-compare/compare.py before.mp4 after.mp4 --start 0 --end 24 --roi 8,8,32,24 --out review
+</code></pre>
+<h2>結果の読み方</h2>
+<p>測定枠は画面上で固定されます。report.json の frames は素材と出力の 0 始まりのフレーム番号の対応を示します。before と top、after と bottom を比較し、それぞれの素材と書き出し後にデコードした映像の差を確認します。中央値が安定しても一瞬のちらつきを見落とすことがあります。この例で下段の warm_fraction は 0 から 1 に変化します。半分を覆うフレームがなくても時間方向の中央値は 0.5 です。</p>
+<p>lower_median_y は 8 ビットのリミテッドレンジ Y 値の中央値で、偶数個の場合は中央の小さい方を採用します。warm_fraction は両しきい値を満たす画素数を枠内の全画素数で割った値です。min_unclipped_r_prime_minus_b_prime は R′ − B′ のしきい値です。BT.709 でクリップ前のフルレンジ値の差を求めます。2 × 2 画素で色差を共有します。medians は各指標の時間方向の中央値で、偶数フレームの場合は中央 2 値の平均を取ります。--min-y と --min-rb は 0–255 で指定できます。</p>
+<h2>暖色の明部が減る段階を調べる</h2>
+<p>report.json の before と after で素材の変化を、after と bottom で圧縮の影響を確認します。合成チャート用の既定の暖色マスクは Y ≥ 128 かつ R′ − B′ ≥ 64 です。両しきい値を基準映像に合わせて調整します。等速でちらつき、露出変化、遮蔽を確認します。面積比だけでは温度や材質は判断できません。</p>
+<pre><code class="language-sh">python3 -B tests/test_motion_compare.py -v
+</code></pre>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#frame-compare"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>前へ</span>同一フレームの比較</a>
+      <a rel="next" href="#cut-trace"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>次へ</span>指摘の追跡と修正索引</a>
+    </nav>
+  </article>
+<article id="cut-trace">
+    <nav class="languages fallback" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#cut-trace">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#cut-trace">简体中文</a><span aria-current="page">日本語</span></nav>
+    <div class="eyebrow">ツールの手引き<span>14 / 30</span></div>
+    <h1>指摘の追跡と修正索引</h1>
+    <div class="prose"><p>リポジトリ直下で Python 3.10 以上を使います。隣の video-review フォルダーも必要です。指定したメモの JSON と CSV のみを読みます。</p>
+<h2>実行例</h2>
+<pre><code class="language-sh">python3 -B tools/cut-trace/trace.py examples/video-review/review.json examples/cut-trace/ranges.csv
+python3 -B tools/cut-trace/trace.py examples/video-review/review.json examples/cut-trace/ranges.csv --expect-look glaze
+</code></pre>
+<p>最初のコマンドは JSON を出力します。次は意図的に 1 を返します。フレーム 24 は insert の 6 と glaze、71 は plate の 79 と base です。44 でルックが戻り、48 で素材が変わります。</p>
+<h2>編集表の作成</h2>
+<p><a href="#video-review">映像レビュー</a> から avt-review/1 を書き出し、別途編集版とレートを確認します。4 MiB 以下の UTF-8 CSV で次のヘッダーを使います。</p>
+<pre><code class="language-csv">start,end,source,first,look,fps_num,fps_den
+0,24,plate,8,base,24000,1001
+24,44,insert,6,glaze,24000,1001
+44,48,insert,26,base,24000,1001
+48,72,plate,56,base,24000,1001
+</code></pre>
+<p>0 起点の [start,end) で全編を隙間なく指定します。first は start に対応するハンドル込みの素材フレームです。素材かルックが変わるたびに行を分けます。別名は半角英数字で始め、以降は _ と - も使えます。最大 64 文字です。数値は符号なしの 1〜10 桁、末尾 2 列はレートの分子と分母です。</p>
+<h2>結果の読み方</h2>
+<p>notes は指定フレームと 0 起点のメモ番号を示し、check は境界の前後を示します。同一素材の source_step は 1 が連続、0 が反復、1 より大きい値が飛び、負の値が逆戻りです。素材変更時は null です。静止や飛びの判断には実際の編集を確認します。</p>
+<p>終了コード 0 は処理完了、1 は --expect-look との不一致、2 は入力エラーです。指定がない場合やメモが空の場合、0 でも修正範囲は確認できません。単一素材の等速区間のみが対象です。ディゾルブ、速度変更、素材のハッシュ、絵の変化は別途確認します。</p>
+<pre><code class="language-sh">python3 -B -m unittest discover -s tests -p test_cut_trace.py -v
+</code></pre>
+<h2>症状から次の確認へ</h2>
+<p>表の ID をライブラリで検索するか、次のコマンドを使います。レシピは試験の進め方です。実際に検証済みの条件は関連するテスト記録で確認します。</p>
+<pre><code class="language-sh">python3 -B avt search &quot;カット修正&quot; --kind recipe --lang ja
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>症状</th>
+<th>レシピ ID</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>静止画と再生時で違う</td>
+<td><code>motion-review-loop</code> · <code>motion-false-alarms</code></td>
+</tr>
+<tr>
+<td>溶融物が固く見え、破片が似ている</td>
+<td><code>crater-uplift</code> · <code>melt-visibility</code> · <code>fragment-silhouettes</code></td>
+</tr>
+<tr>
+<td>雲が急に現れ、稜線に継ぎ目がある</td>
+<td><code>cloud-entry</code> · <code>ridge-haze</code> · <code>plume-overturn</code></td>
+</tr>
+<tr>
+<td>樹冠や建物が繰り返す</td>
+<td><code>forest-fire-occlusion</code> · <code>settlement-repetition</code></td>
+</tr>
+<tr>
+<td>再入水でしぶきが出ない</td>
+<td><code>water-recontact</code> · <code>visibility-accounting</code></td>
+</tr>
+<tr>
+<td>再レンダーの差や長い待ち時間</td>
+<td><code>repeat-render-isolation</code> · <code>render-admission-order</code></td>
+</tr>
+<tr>
+<td>作業の引き継ぎと復元</td>
+<td><code>revision-handoff</code> · <code>archive-rebuild-map</code></td>
+</tr>
+</tbody>
+</table>
+<h2>質感・照明・反射の失敗例</h2>
+<p>完全版またはオフラインガイドで以下の ID を検索し、不採用案、比較条件、未確認の範囲を確認します。</p>
+<table>
+<thead>
+<tr>
+<th>症状</th>
+<th>項目 ID</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>熱い亀裂が金色の面につながる</td>
+<td><code>melt-root</code> · <code>glint-zones</code> · <code>emission-bridges</code> · <code>basalt-reference</code></td>
+</tr>
+<tr>
+<td>塗装の艶が不自然、窓や開口が暗い</td>
+<td><code>canopy-reflection</code> · <code>imported-dark-glass</code> · <code>intake-contrast</code> · <code>emitter-overwrite</code></td>
+</tr>
+<tr>
+<td>建物の別の部分が変わる、明るくても平板</td>
+<td><code>roof-target</code> · <code>window-span</code> · <code>wood-reveal</code></td>
+</tr>
+<tr>
+<td>海の光が帯になる、再開後に反射が変わる</td>
+<td><code>sunglint-breakup</code> · <code>glow-on-water</code> · <code>reflection-restart</code> · <code>crest-rejection</code></td>
+</tr>
+<tr>
+<td>雲の影が欠ける、人工的な森、霞の境界</td>
+<td><code>cloud-shadow-receiver</code> · <code>foliage-light-trial</code> · <code>snow-leaf</code> · <code>ridge-path</code></td>
+</tr>
+<tr>
+<td>反射のちらつきと測定ミス</td>
+<td><code>glint-footprint</code> · <code>compression-pulse</code> · <code>sample-interval</code> · <code>finish-controls</code></td>
+</tr>
+</tbody>
+</table>
+<p>完全版または配布版のルートで合成例を実行します。「失敗」は単一指標による判定が成立しないことを示します。</p>
+<pre><code class="language-sh">python3 -B examples/finish-controls/demo.py
+</code></pre>
+<p>以下は完全版のルート専用です。新しいディレクトリを指定して三言語のガイドと ZIP を作ります。</p>
+<pre><code class="language-sh">python3 -B scripts/shot_revision_pack.py --out output/shot-review-new
+</code></pre>
+</div>
+    <nav class="neighbors">
+      <a rel="prev" href="#motion-compare"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>前へ</span>等速の映像比較</a>
       <a rel="next" href="#contact-check"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>次へ</span>遮蔽と接触の検査</a>
     </nav>
   </article>
 <article id="contact-check">
     <nav class="languages fallback" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#contact-check">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#contact-check">简体中文</a><span aria-current="page">日本語</span></nav>
-    <div class="eyebrow">ツールの手引き<span>13 / 28</span></div>
+    <div class="eyebrow">ツールの手引き<span>15 / 30</span></div>
     <h1>遮蔽と接触の検査</h1>
     <div class="prose"><p>ツールキットのルートで Python 3.10 以上を使います。不透明な物体の重なり、開口部が見える時点、支持面との接触を調べます。手元の計測表を読み、JSON を出力します。色から深度を推測する機能はありません。</p>
 <h2>サンプルを試す</h2>
@@ -1045,13 +1203,13 @@ with slot(directory, 2, timeout=10) as number:
 <p>終了コード 0 は処理完了です。counts と findings を確認します。1 行に複数の指摘が付く場合があります。入力不正は 2 です。frames と gap_samples で計測範囲を確認します。未計測の形状、計測間の動き、透明な遮蔽は保証できません。水や煙は透過率と各パスも通常速度で確認してください。</p>
 </div>
     <nav class="neighbors">
-      <a rel="prev" href="#frame-compare"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>前へ</span>同一フレームの比較</a>
+      <a rel="prev" href="#cut-trace"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>前へ</span>指摘の追跡と修正索引</a>
       <a rel="next" href="#motion-trace"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>次へ</span>画面上の軌跡と反転</a>
     </nav>
   </article>
 <article id="motion-trace">
     <nav class="languages fallback" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#motion-trace">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#motion-trace">简体中文</a><span aria-current="page">日本語</span></nav>
-    <div class="eyebrow">ツールの手引き<span>14 / 28</span></div>
+    <div class="eyebrow">ツールの手引き<span>16 / 30</span></div>
     <h1>画面上の軌跡と反転</h1>
     <div class="prose"><p>遠景の被写体が急に逆方向へ振れたら、そばの目印も同時に戻ったか確かめます。画面上の軌跡と基準点からの相対軌跡を比べ、次に被写体の見かけの幅が変わる速さを調べます。</p>
 <h2>合成データで試す</h2>
@@ -1092,7 +1250,7 @@ python3 -B tools/motion-trace/trace.py tools/motion-trace/example.csv --fps 24 -
   </article>
 <article id="cloud-continuity">
     <nav class="languages fallback" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#cloud-continuity">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#cloud-continuity">简体中文</a><span aria-current="page">日本語</span></nav>
-    <div class="eyebrow">ツールの手引き<span>15 / 28</span></div>
+    <div class="eyebrow">ツールの手引き<span>17 / 30</span></div>
     <h1>雲の連続性</h1>
     <div class="prose"><p>カメラが近づくと急に雲が目につく。1 フレームで明るくなったのか、数フレームかけてフェードインしたのか、それとも細部が見えてきたのか。修正前後で同じ領域を追跡し、対になる測定値から見直すべきフレームを探します。</p>
 <h2>オフラインで試す</h2>
@@ -1135,7 +1293,7 @@ python3 -B tools/cloud-continuity/check.py tools/cloud-continuity/demo.csv --win
   </article>
 <article id="pilot-plan">
     <nav class="languages fallback" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#pilot-plan">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#pilot-plan">简体中文</a><span aria-current="page">日本語</span></nav>
-    <div class="eyebrow">ツールの手引き<span>16 / 28</span></div>
+    <div class="eyebrow">ツールの手引き<span>18 / 30</span></div>
     <h1>試写の再利用と追加レンダー</h1>
     <div class="prose"><p><strong>1.0.0</strong> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/tools/pilot-plan/pilot_plan.py" data-checkout="tools/pilot-plan/pilot_plan.py" target="_blank" rel="noopener noreferrer">CLI</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/tools/pilot-plan/example.json" data-checkout="tools/pilot-plan/example.json" target="_blank" rel="noopener noreferrer">入力例</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/benchmarks/pilot-plan.json" data-checkout="benchmarks/pilot-plan.json" target="_blank" rel="noopener noreferrer">検証結果</a></p>
 <p>テストレンダーで承認済みの画像を再利用し、抜けた部分だけを補います。テスト素材の中で隣り合う画像が編集上も連続するとは限りません。編集の時間軸で連続再生できる区間、単独フレーム、不足区間を分けて示します。</p>
@@ -1173,7 +1331,7 @@ missing [8,11) samples [12813,17618)
   </article>
 <article id="packet-guard">
     <nav class="languages fallback" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#packet-guard">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#packet-guard">简体中文</a><span aria-current="page">日本語</span></nav>
-    <div class="eyebrow">ツールの手引き<span>17 / 28</span></div>
+    <div class="eyebrow">ツールの手引き<span>19 / 30</span></div>
     <h1>差し替え範囲外のパケット</h1>
     <div class="prose"><p><strong>1.0.0</strong> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/tools/packet-guard/packet_guard.py" data-checkout="tools/packet-guard/packet_guard.py" target="_blank" rel="noopener noreferrer">CLI</a> · <a href="#video-qc">Video QC</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/tools/packet-guard/demo.py" data-checkout="tools/packet-guard/demo.py" target="_blank" rel="noopener noreferrer">オフライン例</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/benchmarks/packet-guard.json" data-checkout="benchmarks/packet-guard.json" target="_blank" rel="noopener noreferrer">検証結果</a></p>
 <p>カットの一部を差し替えた後、保護した映像パケットと全音声が維持されたかを確認します。ツールキットのルートから実行します。Python 3.10 以上と PATH にある ffprobe が必要です。pip パッケージは不要です。デモには libx264、AAC、lavfi、drawbox を利用できる ffmpeg も必要です。</p>
@@ -1205,7 +1363,7 @@ python3 -B tools/packet-guard/packet_guard.py before.mp4 after.mp4 --patch 12:24
   </article>
 <article id="exr-check">
     <nav class="languages fallback" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#exr-check">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#exr-check">简体中文</a><span aria-current="page">日本語</span></nav>
-    <div class="eyebrow">ツールの手引き<span>18 / 28</span></div>
+    <div class="eyebrow">ツールの手引き<span>20 / 30</span></div>
     <h1>EXR チャンネル検査</h1>
     <div class="prose"><p><strong>1.0.0</strong> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/exr-check/demo.py" data-checkout="examples/exr-check/demo.py" target="_blank" rel="noopener noreferrer">サンプル</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/benchmarks/exr-check.json" data-checkout="benchmarks/exr-check.json" target="_blank" rel="noopener noreferrer">検証結果</a></p>
 <p>合成前にフラットな EXR のチャンネルを読み取り専用で検査します。独立した Python 環境で OpenEXR と NumPy を使用してください。macOS arm64、Python 3.12.13、OpenEXR 3.5.5、NumPy 2.5.5 で検証しました。OpenEXR の Python ストリーム API を使用します。</p>
@@ -1295,7 +1453,7 @@ print(report[&quot;ok&quot;], report[&quot;issues&quot;])
   </article>
 <article id="media-packager">
     <nav class="languages fallback" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#media-packager">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#media-packager">简体中文</a><span aria-current="page">日本語</span></nav>
-    <div class="eyebrow">ツールの手引き<span>19 / 28</span></div>
+    <div class="eyebrow">ツールの手引き<span>21 / 30</span></div>
     <h1>多言語パッケージ化</h1>
     <div class="prose"><p><strong>1.0.0</strong> · <a href="#video-qc">映像の品質検査</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/media/demo.py" data-checkout="examples/media/demo.py" target="_blank" rel="noopener noreferrer">サンプル</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/benchmarks/media.json" data-checkout="benchmarks/media.json" target="_blank" rel="noopener noreferrer">検証結果</a></p>
 <p>MOV または MP4 から一本の映像ストリームを再エンコードせずにコピーし、指定したミックス音声を AAC にエンコードします。切り替え可能なテキスト字幕も追加できます。元ファイルの音声、字幕、チャプターは引き継ぎません。マスターを保管し、翻訳を切り替える場合は字幕を焼き込んでいない映像を用意します。</p>
@@ -1377,7 +1535,7 @@ print(report[&quot;mode&quot;], report[&quot;written&quot;], report[&quot;qc&quo
   </article>
 <article id="video-qc">
     <nav class="languages fallback" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#video-qc">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#video-qc">简体中文</a><span aria-current="page">日本語</span></nav>
-    <div class="eyebrow">ツールの手引き<span>20 / 28</span></div>
+    <div class="eyebrow">ツールの手引き<span>22 / 30</span></div>
     <h1>映像の品質検査</h1>
     <div class="prose"><p><strong>1.0.0</strong> · <a href="#media-packager">多言語 MP4 パッケージャー</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/examples/media/demo.py" data-checkout="examples/media/demo.py" target="_blank" rel="noopener noreferrer">オフラインのサンプル</a> · <a href="https://github.com/leechen298/agent-video-toolkit/blob/main/benchmarks/media.json" data-checkout="benchmarks/media.json" target="_blank" rel="noopener noreferrer">検証結果</a></p>
 <p>ローカル動画のトラック、タイムスタンプ、デコードしたフレーム数を確認します。再多重化した後は、元ファイルを指定して圧縮映像パケットを比較できます。</p>
@@ -1454,7 +1612,7 @@ print(report[&quot;ok&quot;], report[&quot;comparison&quot;])
   </article>
 <article id="video-review">
     <nav class="languages fallback" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#video-review">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#video-review">简体中文</a><span aria-current="page">日本語</span></nav>
-    <div class="eyebrow">ツールの手引き<span>21 / 28</span></div>
+    <div class="eyebrow">ツールの手引き<span>23 / 30</span></div>
     <h1>映像レビュー</h1>
     <div class="prose"><p>ブラウザで <a href="../tools/video-review/index.html?lang=ja">index.html</a> を開き、端末の動画を選びます。この HTML ファイルだけを別の端末へコピーしても使えます。動画は一時停止した状態で開きます。サーバー、アカウント、インストールは不要です。初期言語は英語です。メニューで切り替えるか、アドレスの末尾に <code>?lang=ja</code> または <code>?lang=zh</code> を付けます。</p>
 <h2>サンプルで試す</h2>
@@ -1467,6 +1625,13 @@ ffmpeg -nostdin -n -v error -f lavfi -i testsrc2=size=640x360:rate=24000/1001 -f
 <li>1 コマ戻って 23 に移動します。「次のカット」を 2 回押し、24 と 48 を順に確認します。71 と入力して「移動」を押すと、最後のフレームが表示されます。</li>
 <li>メモを 1 件追加して保存し、JSON を出力します。同じ編集版を開き直し、出力したファイルを読み込みます。メモ 3 件と 3 カットが表示されます。出力時に動画は変更されません。読み込むと現在の記録が置き換わるため、先に作業内容を出力してください。</li>
 </ol>
+<h2>時刻や位置を伝える</h2>
+<p>再生時刻をクリックするか、フォーカスして Enter を押すと、表示中のフレームの開始時刻をコピーできます。位置を伝えるには、一時停止して「座標をコピー」を選び、映像内をクリックします。時刻、フレーム番号、座標、寸法をメモに貼り付けられます。原点は左上の (0,0) です。プレーヤーが追加した黒帯は除き、映像内の黒帯は含みます。権限がない場合はダイアログから手動でコピーできます。</p>
+<p>サンプルのフレーム 24 では <code>00:00:01.001</code> をコピーできます。時刻は指定したフレームの先頭です。シーク時に表示がずれることがあるため、映像が安定してから表示時刻も確認してください。位置を指定しても一時停止のままで、下書きは変わりません。Esc で解除できます。共有時には編集版も別途伝えてください。</p>
+<p>画面キャプチャ上の指摘を受け取った場合は、操作部とプレーヤーの余白を除いた映像の矩形 <code>(left, top, width, height)</code> を測ります。矩形と指定位置 <code>(u,v)</code> はどちらもキャプチャ画像のピクセル単位です。矩形外の点は除外します。次の式は中央に映像全体が表示され、切り抜きがない場合に使えます。W と H はブラウザが報告する表示寸法です。回転映像や非正方画素の映像では符号化時の画素位置と異なることがあります。</p>
+<pre><code class="language-text">x = floor((u - left) * W / width)
+y = floor((v - top) * H / height)
+</code></pre>
 <h2>自分の編集版を確認する</h2>
 <p>記録の追加前に動画の固定フレームレートを適用します。初期値は 24 fps です。確認条件に編集版の識別名を添えます。メモやカットを選ぶとその位置に移動します。修正するには一度削除してから再登録します。変更はメモリ上にしか残らないため、閉じる前に出力してください。動画本体、動画のファイル名、パスは出力されません。共有前に入力した文章を確認してください。</p>
 <table>
@@ -1514,7 +1679,7 @@ python3 -B examples/video-review/test_review.py -v
   </article>
 <article id="test-report">
     <nav class="languages fallback" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#test-report">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#test-report">简体中文</a><span aria-current="page">日本語</span></nav>
-    <div class="eyebrow">ツールの手引き<span>22 / 28</span></div>
+    <div class="eyebrow">ツールの手引き<span>24 / 30</span></div>
     <h1>テスト報告の生成</h1>
     <div class="prose"><p>信頼できるリポジトリのルートで Python 3.10 以降を使います。既定の 2 件は標準ライブラリだけで実行できます。素材台帳のテストには、ディレクトリのファイル記述子と <code>O_NOFOLLOW</code> をサポートする POSIX 環境も必要です。手持ちの映像、アカウント、ネットワーク接続は不要です。各サンプルは個別の一時ディレクトリで実行され、レポートは標準出力に表示されます。</p>
 <pre><code class="language-sh">python3 -B scripts/test_report.py
@@ -1596,7 +1761,7 @@ print(complete)
   </article>
 <article id="contribute">
     <nav class="languages fallback" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#contribute">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#contribute">简体中文</a><span aria-current="page">日本語</span></nav>
-    <div class="eyebrow">開発と参加<span>23 / 28</span></div>
+    <div class="eyebrow">開発と参加<span>25 / 30</span></div>
     <h1>参加方法</h1>
     <div class="prose"><h2>どんな内容を加えるか</h2>
 <p>制作中に解決できる具体的な問いを一つ選び、既存の ID と配布元の URL で重複を確認します。ツールを手元で使っていない場合も公式資料と次に試す手順を示せます。テストには正確な課題、入力、環境、限界を書きます。失敗した結果や判断を保留した経緯も、同じ作業の繰り返しを減らすのに役立ちます。</p>
@@ -1630,7 +1795,7 @@ python3 -B scripts/check_site.py --json
   </article>
 <article id="architecture">
     <nav class="languages fallback" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#architecture">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#architecture">简体中文</a><span aria-current="page">日本語</span></nav>
-    <div class="eyebrow">開発と参加<span>24 / 28</span></div>
+    <div class="eyebrow">開発と参加<span>26 / 30</span></div>
     <h1>カタログの仕様</h1>
     <div class="prose"><p>制作者、AI エージェント、オフラインサイトは、同じ ID で同じ公開レコードを参照します。ライブラリが読み込むのは自身のデータだけです。プロジェクトのファイル、別名、選定結果、実行権限は利用側のワークスペースで管理します。</p>
 <h2>1. データの読み込み順</h2>
@@ -1756,7 +1921,7 @@ python3 -B scripts/check_languages.py --json
   </article>
 <article id="adapters">
     <nav class="languages fallback" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#adapters">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#adapters">简体中文</a><span aria-current="page">日本語</span></nav>
-    <div class="eyebrow">開発と参加<span>25 / 28</span></div>
+    <div class="eyebrow">開発と参加<span>27 / 30</span></div>
     <h1>ツールの接続</h1>
     <div class="prose"><p>公開するアダプターでは、元のプロジェクトから切り離しても再現できる課題を扱います。使用するファイル、ルートディレクトリ、フレームの時間基準、公開の条件は導入側が決めます。<a href="#architecture">公開データ仕様</a>に従って、各アダプターと検証記録を関連付けてください。</p>
 <h2>プロジェクト間で共有する範囲</h2>
@@ -1806,7 +1971,7 @@ python3 -B scripts/check_languages.py --json
   </article>
 <article id="languages">
     <nav class="languages fallback" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#languages">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#languages">简体中文</a><span aria-current="page">日本語</span></nav>
-    <div class="eyebrow">開発と参加<span>26 / 28</span></div>
+    <div class="eyebrow">開発と参加<span>28 / 30</span></div>
     <h1>翻訳の確認</h1>
     <div class="prose"><p>コード、公開名、文書、コマンドライン、ウェブサイトの初期表示は英語を基本とします。サイトへのリンクに言語の指定がある場合は、保存済みの設定より優先します。ツール集を利用するプロジェクトの表示言語はそのままです。</p>
 <ul>
@@ -1837,7 +2002,7 @@ python3 -B scripts/check_languages.py --json
   </article>
 <article id="implementation">
     <nav class="languages fallback" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#implementation">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#implementation">简体中文</a><span aria-current="page">日本語</span></nav>
-    <div class="eyebrow">開発と参加<span>27 / 28</span></div>
+    <div class="eyebrow">開発と参加<span>29 / 30</span></div>
     <h1>検証項目</h1>
     <div class="prose"><p>検査には<a href="#architecture">公開データ仕様</a>と<a href="#contribute">コントリビューションのチェックリスト</a>を併せて使います。</p>
 <h2>データの管理とプライバシー</h2>
@@ -1893,7 +2058,7 @@ python3 -B scripts/check_languages.py --json
   </article>
 <article id="web">
     <nav class="languages fallback" aria-label="言語"><a hreflang="en" lang="en" href="./en.html#web">English</a><a hreflang="zh-CN" lang="zh-CN" href="./zh.html#web">简体中文</a><span aria-current="page">日本語</span></nav>
-    <div class="eyebrow">開発と参加<span>28 / 28</span></div>
+    <div class="eyebrow">開発と参加<span>30 / 30</span></div>
     <h1>ウェブ開発</h1>
     <div class="prose"><p>JavaScript を有効にして <a href="../index.html?lang=ja">ビルド済みライブラリ</a> を開きます。オフラインで使うときは <code>docs/</code> 一式を保管してください。ローカルのソースを開くにはリポジトリの残りのファイルも必要です。サイトとして開くと、ソースのリンク先は GitHub の <code>main</code> ブランチになります。</p>
 <p>初期言語は英語です。ヘッダーまたは詳細画面から English、简体中文、日本語を選べます。優先順位は個別リンクの指定（<code>#/item/video-review?lang=ja</code>）、ページの指定（<code>?lang=zh</code>）、ブラウザに保存した言語の順です。切り替えても検索語、絞り込み、比較対象は残ります。リンクを開くだけでは保存した言語は変わりません。</p>

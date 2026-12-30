@@ -1,0 +1,323 @@
+[
+  {
+    "id": "crater-uplift",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Stage the rise and collapse of a crater floor",
+      "zh": "撞击坑里的内滑、隆起与外塌",
+      "ja": "クレーターの壁の滑落と底の隆起、崩壊を描く"
+    },
+    "summary": {
+      "en": "Trace wall, floor and ejecta separately when the center seems to rise like a piston.",
+      "zh": "坑心像活塞一样整块升起时，分别追踪坑壁、坑底和抛射物。",
+      "ja": "中央がピストンのように一塊でせり上がるとき、壁、底、放出物を別々に追います。"
+    },
+    "categories": [
+      "animation",
+      "simulation",
+      "vfx"
+    ],
+    "tags": [
+      "impact",
+      "crater",
+      "collapse",
+      "撞击坑",
+      "中央峰",
+      "回涌",
+      "内滑",
+      "クレーター",
+      "中央丘",
+      "shot revision",
+      "镜头返修",
+      "カット修正"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "IODP Expedition 364 summary",
+        "url": "https://publications.iodp.org/proceedings/364/101/364_101.html"
+      }
+    ],
+    "related": [
+      "terrain-relief",
+      "lava-crust",
+      "melt-visibility",
+      "wave-model-handoff",
+      "production-motion",
+      "motion-review-loop"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Block out a cross section",
+          "zh": "先做剖面动作",
+          "ja": "断面で動きを組み立てる"
+        },
+        "body": {
+          "en": "For a shot of a collapsing complex crater, mark the initial surface and color bands of target rock by their original depth. Give incoming fragments separate IDs. Sketch excavation, inward wall motion, floor uplift and outward slump on one timeline. Let these actions overlap. Keep a few airborne markers moving outward while the wall slides in.",
+          "zh": "要表现复杂撞击坑的塌落，先标出原地面，按初始深度给原岩分层着色。来袭碎块单独编号。在同一时间轴画出挖掘、坑壁内滑、坑底隆起和向外塌落，允许几种动作重叠。坑壁内滑时，让部分空中标记继续向外运动。",
+          "ja": "複雑クレーターの崩壊を描く場合は、元の地表を示し、地盤を元の深さごとに色分けします。飛来した破片には別の ID を付けます。掘削、壁の内向きの滑落、底の隆起、外向きの崩壊を同じ時間軸に描き、動きを重ねます。壁が内側へ滑る間も、空中の目印の一部は外へ進ませます。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Find the apparent seam",
+          "zh": "找出硬块的分界线",
+          "ja": "塊に見える境目を調べる"
+        },
+        "body": {
+          "en": "Render a low view and a top view without smoke. If the near rim has a closed base in both, hold its height and stagger the overlapping ledges along a fracture. If the gap appears only at a grazing angle, inspect foreground occlusion before changing the mesh. Follow one band through the peak and across its foot during collapse.",
+          "zh": "关掉烟，拍低机位和俯视图。若两个视角都看到近处岩沿底部封成一圈，保持边缘高度，让相邻岩台沿断口错叠。若仅在掠射视角看到缺口，先查前景遮挡再改网格。沿同一条色带看它在峰顶和塌落时的峰脚如何移动。",
+          "ja": "煙を外し、低い視点と真上から撮ります。両方で手前の縁の根元が閉じた輪に見えたら、高さは保って隣の岩棚を割れ目に沿ってずらし、重ねます。浅い角度だけで隙間が見える場合は、形を変える前に手前の遮蔽を調べます。色帯を一つ選び、頂点から崩壊時の裾まで追います。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Check the change of model",
+          "zh": "检查两套模型的交接",
+          "ja": "モデルの切り替えを確認する"
+        },
+        "body": {
+          "en": "Mark any change of solver, time scale or material definition. At the join compare the same landmarks, heights and travel directions on both sides in the final camera. A water splash can suggest timing. It cannot set rock strength, peak height or melt fraction. Treat a hand-animated section as a staging study.",
+          "zh": "注明求解器、时间尺度和材料定义的变化。用最终机位对照接头前后同一地标的高度与运动方向。水花回弹可启发动作节奏，不能确定岩石强度、峰高或熔融比例。手调剖面只用于设计动作。",
+          "ja": "ソルバー、時間尺度、物質の定義が変わる箇所を記します。本番カメラで接続前後の同じ目印の高さと進行方向を比べます。水しぶきの跳ね返りはタイミングの参考になりますが、岩石の強度、峰の高さ、溶融率は決められません。手付けの断面は演出の検討に使います。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "melt-visibility",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Keep molten rock bright while breaking up glossy reflections",
+      "zh": "保住熔体热光，打散塑料般的反光",
+      "ja": "溶融岩の明るさを保ちながら均一な照りを崩す"
+    },
+    "summary": {
+      "en": "Check whether a hot channel vanishes behind rock, loses emission or disappears when the movie is scaled down.",
+      "zh": "热槽看不见时，逐项排查岩壳遮挡、自发光减弱和缩放损失。",
+      "ja": "高温の流路が見えなくなる原因を、岩の遮蔽、発光の低下、縮小時の消失に分けて調べます。"
+    },
+    "categories": [
+      "materials",
+      "rendering",
+      "cinematography",
+      "quality-control"
+    ],
+    "tags": [
+      "melt",
+      "emission",
+      "specular",
+      "plastic",
+      "熔体",
+      "高温",
+      "反光",
+      "塑料感",
+      "溶融",
+      "自己発光",
+      "shot revision",
+      "镜头返修",
+      "カット修正"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "lava-crust",
+      "material-lookdev",
+      "frame-compare",
+      "model-shot-fit",
+      "motion-compare",
+      "motion-review-loop"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Follow the opening",
+          "zh": "跟踪开口",
+          "ja": "開口部を追う"
+        },
+        "body": {
+          "en": "Use object IDs and depth to mark solid plates, exposed melt and vapor. Track one opening as a plate rotates. If a row of equal teeth moves as a rigid fence, vary the width and overlap of the shoulders. Let the flow divide around a solid edge and rejoin downhill. Keep some sharp edges on broken crust.",
+          "zh": "用物体编号和深度标出固态岩板、露出的熔体和蒸气。跟着一块岩板的转动追踪开口。若等距尖齿像一排栅栏一起移动，调整两侧隆起的宽度与重叠，让熔体绕过硬边，在低处合流。破碎壳片仍可保留一些锐角。",
+          "ja": "物体 ID と深度で岩板、露出した溶融部、蒸気を分けます。岩板が回る間、一つの開口部を追います。等間隔の突起が柵のように一緒に動く場合は、両側の盛り上がりの幅と重なりを変えます。流れは硬い縁を回り込んで低い所で合流させ、割れた表皮には鋭い角を残します。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Separate two sources of brightness",
+          "zh": "拆开两种亮度来源",
+          "ja": "明るさの要因を分ける"
+        },
+        "body": {
+          "en": "Lock camera, exposure, display transform and geometry. Compare the full render with one test reducing specular reflection and another reducing emission. Sample the same visible surface points in each. If a broad sheen follows reflection, test roughness and normal variation on crust alone. If the melt is hidden in the depth pass, try changing the opening first. Indirect light and tone mapping can couple the differences.",
+          "zh": "锁定机位、曝光、显示变换和几何。以完整渲染为基准，分别只减镜面反射、只减自发光，比较同一批可见表面点。若连片油亮随反射减弱，单独测试岩壳的粗糙度和法线变化。若深度图显示熔体被挡，先试调整开口。间接光和色调映射会让两种差值互相影响。",
+          "ja": "カメラ、露出、表示変換、形状を固定します。通常の画像に対し、鏡面反射だけを弱めた画像と自己発光だけを弱めた画像で、同じ可視点を比べます。広い照りが反射とともに弱まるなら表皮の粗さと法線を試します。深度で溶融部が隠れていれば、まず開口部を調整します。間接光やトーンマッピングによって二つの差が影響し合うことがあります。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Return to full lighting",
+          "zh": "还原完整光照再验",
+          "ja": "本番の照明に戻す"
+        },
+        "body": {
+          "en": "Play through the pullback at delivery size. Log the width and visible duration of bright gaps in the render and decoded movie. Try changing the overlap if all gaps collapse into thin lines at distance. Reject fixes that darken the whole view or let hot seams shine through intact plates. Pixel brightness alone cannot measure temperature.",
+          "zh": "按交付尺寸原速看完整拉远动作，记录渲染和解码视频中亮缝的宽度与可见时长。若远景中所有开口都缩成细线，试着调整岩板重叠。整幅压暗或热缝穿透完整岩板的方案应退回。仅靠像素亮度无法测温。",
+          "ja": "納品サイズでカメラが引く動きを実時間で見ます。レンダーとデコード後の動画で、明るい隙間の幅と見える時間を記録します。遠景で全て細い線になるなら、岩板の重なりを調整します。画面全体が暗くなる案や無傷の岩板を光が貫く案は見送ります。画素の明るさだけでは測温できません。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "fragment-silhouettes",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Distinguish tumbling fragments during reentry",
+      "zh": "让再入时翻滚的碎岩各有形状",
+      "ja": "大気圏再突入で回転する破片を描き分ける"
+    },
+    "summary": {
+      "en": "Test repeated outlines, rounded normals and uniform rim lights separately when debris looks like a handful of beads.",
+      "zh": "碎块像一串珠子时，分开检查重复轮廓、偏圆的法线与均匀的轮廓光。",
+      "ja": "破片が数珠のように見えたら、輪郭の繰り返し、丸みを帯びた法線、均一なリムライトを個別に確認します。"
+    },
+    "categories": [
+      "3d-modeling",
+      "animation",
+      "materials"
+    ],
+    "tags": [
+      "reentry",
+      "fracture",
+      "meteor",
+      "碎岩",
+      "再入",
+      "断面",
+      "大気圏再突入",
+      "破片",
+      "shot revision",
+      "镜头返修",
+      "カット修正"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "entry-plasma-reference",
+      "cell-fracture",
+      "hard-surface-lookdev",
+      "model-shot-fit",
+      "motion-review-loop"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Compare silhouettes as the pieces turn",
+          "zh": "转动中比较剪影",
+          "ja": "回転中のシルエットを比べる"
+        },
+        "body": {
+          "en": "Hide trails for a test and render flat masks for the largest and several smaller pieces. Compare them at the same apparent size and again at their actual size. If rotations reveal the same oval, cut distinct facets and thin flakes at object scale. Keep pivots, trajectories and the timing of separation fixed for this test.",
+          "zh": "暂时隐藏尾迹，给最大块和几枚小块输出纯色遮罩。先按相同投影尺寸比较，再按原尺寸看。若转动中始终呈相似椭圆，在物体空间切出不同断面和薄片。测试时固定转轴、轨迹和分离时刻。",
+          "ja": "テストでは尾を隠し、最大の塊と小片数個の単色マスクを出します。投影サイズをそろえて比較し、実際の大きさでも見ます。回しても同じ楕円が並ぶなら、物体座標で異なる破断面や薄片を作ります。回転軸、軌道、分離の瞬間は固定します。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Trace a fresh break",
+          "zh": "跟踪新断面",
+          "ja": "新しい破断面を追う"
+        },
+        "body": {
+          "en": "If the masks differ but the lit faces match, compare flat and smoothed normals under side light. Restore each of the fracture glow, hot gas and wake separately. Follow a notch across separation and the next turn. A bright line stuck to the screen edge of every piece can hide all that shape variation. Check the combined pass at speed before adding fine pits.",
+          "zh": "若剪影不同而受光后雷同，在侧光下对比平面法线与平滑法线。依次恢复断口热光、高温气体和尾迹。从分离到下一次转向追踪同一缺口。每块碎岩在画面上都镶着同样的亮边，会盖掉形态差异。先原速检查合成结果，再考虑加细坑。",
+          "ja": "シルエットが違っても照明下で似ていれば、側光で面法線と平滑化した法線を比べます。破断面の発光、高温の気体、航跡を順に戻します。分離から次の回転まで一つの欠けを追います。全ての輪郭に同じ明るい縁が付くと形の違いが埋もれます。細かな穴を足す前に合成を等速で見ます。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "water-recontact",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Make a moving object meet a second wave",
+      "zh": "物体再次碰浪时的局部排水和飞滴",
+      "ja": "動く物体が次の波に触れる瞬間を作る"
+    },
+    "summary": {
+      "en": "Track each corner of a tumbling object when the initial splash has died away and a crest catches it again.",
+      "zh": "首轮水花散去后，浪峰再次追上翻滚物体，逐角检查水面反应。",
+      "ja": "最初の水しぶきが消え、次の波頭が回転する物体に追いつくとき、角ごとの水面の反応を確認します。"
+    },
+    "categories": [
+      "simulation",
+      "animation",
+      "vfx",
+      "quality-control"
+    ],
+    "tags": [
+      "splash",
+      "recontact",
+      "spray",
+      "rigid body",
+      "二次接水",
+      "排水",
+      "飞滴",
+      "再入水",
+      "飛沫",
+      "shot revision",
+      "镜头返修",
+      "カット修正"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "water-contact",
+      "contact-check",
+      "flip-obstacle-test",
+      "blender-rigidbody",
+      "visibility-accounting"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Locate the next contact",
+          "zh": "定位下一次接触",
+          "ja": "次の接触を探す"
+        },
+        "body": {
+          "en": "Keep the rigid motion and wave cache fixed. Transform the corners and sample points along edges and faces into world space at each step. Intersect the moving surface with the wave mesh or query a signed distance field. For an overturning crest a single water height can miss the lower sheet. Substep fast crossings and distinguish separation from continued immersion.",
+          "zh": "固定刚体运动和波浪缓存。逐步把顶点、棱边与面上的采样点变换到世界空间。求运动表面与波浪网格的交线，或查询有符号距离场。卷浪下方的水片可能被单一水位漏掉。快速交叉时增加子步，区分离水后再入与持续浸没。",
+          "ja": "剛体の動きと波のキャッシュを固定します。各ステップで角や辺、面のサンプル点をワールド座標に変換し、波のメッシュとの交線を求めるか符号付き距離場を調べます。巻き波の下側の水膜は単一の水位では見落としかねません。高速の交差はサブステップを増やし、水から出た後の再突入と浸水の継続を区別します。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Emit only where supported",
+          "zh": "只在有接触依据的地方起浪",
+          "ja": "接触のある場所にしぶきを出す"
+        },
+        "body": {
+          "en": "At each patch compare incoming water velocity with local rigid velocity including rotation. Test a short sheet on the closing side, flow splitting around the corner and detached spray on exit. Check in profile with particles off and then on. A white ring triggered by the object center can fire on dry corners. This local treatment cannot validate forces on the body.",
+          "zh": "在各接触区比较来水速度与包含旋转的刚体局部速度。试做相向一侧的短水片、绕角分流和出水后脱离的飞滴。用侧视图关闭和开启粒子各看一次。按物体中心触发一整圈白沫会让干角也冒水花。这种局部处理不能验证刚体受力。",
+          "ja": "接触箇所ごとに水の流速と回転を含む剛体の局所速度を比べます。近づく側の短い水膜、角で分かれる流れ、離水後の飛沫を試します。粒子の有無を横から見比べます。物体の中心を基準に白い輪を出すと、乾いた角にまでしぶきが生じます。この局所演出では剛体への力は検証できません。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Audit the occlusion counts",
+          "zh": "复核遮挡比例",
+          "ja": "遮蔽の集計を確認する"
+        },
+        "body": {
+          "en": "Use the isolated opaque object projection as the denominator. Count visible object samples, foreground water samples and unresolved samples separately over that same mask. Verify with a dry frame and a fully covered frame before interpreting the columns. Follow each corner through approach, impact and recovery at playback speed.",
+          "zh": "以单独渲染的不透明物体投影为分母，在同一遮罩内分别统计物体可见、前景水遮挡和无法归类的样点。先用无水和完全遮挡的画面核对列含义，再读比例。原速看各角接近、碰撞和恢复的全过程。",
+          "ja": "不透明な物体を単独で投影した範囲を分母とします。同じマスク内で物体が見える点、手前の水に隠れた点、判定できない点を分けて数えます。水がない画像と完全に覆われた画像で各列の意味を確認し、比率を読みます。各角の接近、衝突、回復を等速で追います。"
+        }
+      }
+    ]
+  }
+]

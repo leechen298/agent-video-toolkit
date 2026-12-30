@@ -1,0 +1,109 @@
+[
+  {
+    "id": "finish-controls",
+    "kind": "benchmark",
+    "type": "render-test",
+    "title": {
+      "en": "Three checks that missed a change in shading",
+      "zh": "三种会漏掉画面变化的明暗检查",
+      "ja": "陰影の変化を見逃した三つの判定方法"
+    },
+    "summary": {
+      "en": "Mean brightness, a change somewhere in the frame and a temporal median all miss different defects. Three synthetic controls reproduce these failures. The script passes its self-check.",
+      "zh": "只看平均亮度、全图是否有变化或时间中位数，都会漏掉特定缺陷。合成反例推翻了这三种单指标放行标准，脚本自检通过。",
+      "ja": "平均の明るさ、画面内のどこかに差があること、時間方向の中央値だけでは別々の不具合を見落とす。三つの合成例で各基準の問題を再現し、スクリプトの自己検査は合格した。"
+    },
+    "categories": [
+      "quality-control",
+      "materials",
+      "rendering"
+    ],
+    "tags": [
+      "质感复盘",
+      "lookdev",
+      "contrast",
+      "ROI",
+      "flicker",
+      "反光",
+      "高光闪烁",
+      "分位数",
+      "遮罩",
+      "ちらつき",
+      "ハイライト"
+    ],
+    "evidence": "local",
+    "links": [],
+    "related": [
+      "material-lookdev",
+      "motion-review-loop",
+      "motion-compare"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Reproduce the controls",
+          "zh": "复现三个对照",
+          "ja": "対照実験の再現"
+        },
+        "body": {
+          "en": "Tested on macOS arm64 with Python 3.14.7. Run at the library root with Python 3.10+ and its standard library. All grey levels are synthetic. For percentile p, sort n samples and linearly interpolate at 0-based index (n − 1) × p / 100. Fractions are exact. The reported halves need no rounding.",
+          "zh": "在 macOS arm64 上以 Python 3.14.7 实测。在库根目录用 Python 3.10 以上版本运行，只需标准库。所有灰度值均为合成数据。把 n 个样本排序，在从 0 起算的序号 (n − 1) × p / 100 处线性插值，求第 p 百分位。用分数精确计算，输出中的半级无需舍入。",
+          "ja": "macOS arm64、Python 3.14.7 で検証しました。ライブラリのルートで Python 3.10 以降の標準ライブラリだけで実行できます。階調値はすべて合成です。n 個を昇順に並べ、0 始まりの位置 (n − 1) × p / 100 で線形補間して第 p 百分位を求めます。計算には分数を使い、出力の半階調は丸め不要です。"
+        },
+        "code": "python3 -B examples/finish-controls/demo.py"
+      },
+      {
+        "heading": {
+          "en": "Equal means hid lost contrast",
+          "zh": "同均值掩盖了反差收窄",
+          "ja": "平均値が同じでも明暗差が縮む"
+        },
+        "body": {
+          "en": "Two sets of 8 values both averaged 50. P10 and P90 moved from 20.5 and 79.5 to 33.5 and 66.5. The spread fell from 59 to 33. Measure the spread in the same patch before accepting a change in roughness.",
+          "zh": "两组各 8 个值，均值都是 50。P10 和 P90 从 20.5 和 79.5 变为 33.5 和 66.5，跨度从 59 缩到 33。验收粗糙度改动前，在同一区域核对跨度。",
+          "ja": "各 8 個の値の平均はどちらも 50 でした。P10 と P90 は 20.5 と 79.5 から 33.5 と 66.5 へ移り、幅は 59 から 33 に縮みました。粗さの変更を採用する前に同じ領域で幅を確認します。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Only the center changed",
+          "zh": "只改到了中楼",
+          "ja": "中央の建物だけが変化した"
+        },
+        "body": {
+          "en": "Split 7 samples between the left roof, center building and right roof. The maximum absolute differences were 0, 18 and 0. Only indices 2 and 4 changed, both outside the roof masks. If both roofs were requested, a nonzero difference across the frame would accept the wrong change.",
+          "zh": "把 7 个样本分给左侧屋顶、中间楼体和右侧屋顶，最大绝对差分别为 0、18、0。变动只在两处屋顶遮罩外的第 2、4 号样本。若要求改两侧屋顶，只查整幅是否有差就会误收。",
+          "ja": "7 個の標本を左の屋根、中央の建物、右の屋根に分けると、最大絶対差は 0、18、0。変化したのは屋根マスクの外の位置 2 と 4 だけ。両端の屋根を修正する依頼なら、画面のどこかに差があれば合格という基準では誤って通してしまう。"
+        }
+      },
+      {
+        "heading": {
+          "en": "A highlight flashed between samples",
+          "zh": "抽帧间隙里闪了一下",
+          "ja": "抜き出したフレームの間で反射が光る"
+        },
+        "body": {
+          "en": "In a static 9-frame control, the highlight stayed at 80. Counting from 0, only frame 5 of the variant rose to 225. Frames 0, 4 and 8 matched. Both medians were 80. Consecutive absolute changes peaked at 145 on entry and exit. Inspect each transition. These numbers test arithmetic only. Motion, visibility and perceptual limits need separate checks.",
+          "zh": "静止对照共 9 帧，高光恒为 80。变体只在从 0 起算的第 5 帧升至 225。抽查第 0、4、8 帧全部吻合，两段中位数都是 80。逐帧看，高光升高和回落的绝对差都达到峰值 145。应检查每次过渡。数字只检验计算，运动、可见性与感知阈值须另查。",
+          "ja": "静止した対照の 9 フレームではハイライトが 80 で一定でした。変更案は 0 始まりのフレーム 5 だけ 225 になりました。フレーム 0、4、8 は一致し、中央値も両方 80 でした。隣接フレームの絶対差は上昇時と下降時に最大 145 に達しました。変化を一つずつ確認します。数値は計算だけを検証します。動き、可視性、知覚のしきい値は別途確認が必要です。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Scope and limitations",
+          "zh": "适用范围与限制",
+          "ja": "検証範囲と限界"
+        },
+        "body": {
+          "en": "The failed verdict concerns the three shortcuts. These small arrays do not test a renderer, a codec or a real shot. Use separate target masks, valid visibility intervals and playback at delivery size.",
+          "zh": "失败判定只针对三种简化验收方法。这些小数组没有测试渲染器、编码器或实际镜头。实际复查需分别标出目标区域和有效可见区间，并按放映尺寸连播。",
+          "ja": "不合格の対象は三つの簡略な判定方法。小さな配列ではレンダラー、コーデック、実際の映像は検証できない。実写や制作素材では対象ごとにマスクと可視区間を指定し、納品サイズで再生する。"
+        }
+      }
+    ],
+    "entry": "examples/finish-controls/demo.py",
+    "date": "2026-12-30",
+    "verdict": "fail",
+    "version": "1.0.0"
+  }
+]

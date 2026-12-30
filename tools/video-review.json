@@ -31,14 +31,26 @@
       "批注",
       "离线",
       "映像レビュー",
-      "コマ送り"
+      "コマ送り",
+      "timestamp",
+      "pixel coordinates",
+      "复制时间",
+      "画面坐标",
+      "時刻のコピー",
+      "座標",
+      "shot revision",
+      "镜头返修",
+      "カット修正"
     ],
     "evidence": "research",
     "links": [],
     "related": [
       "production-review",
       "openrv",
-      "video-qc"
+      "video-qc",
+      "frame-compare",
+      "cut-trace",
+      "motion-compare"
     ],
     "sections": [
       {
@@ -68,6 +80,18 @@
       },
       {
         "heading": {
+          "en": "Send a time or point",
+          "zh": "反馈时间或画面位置",
+          "ja": "時刻や位置を伝える"
+        },
+        "body": {
+          "en": "Click the moving clock or focus it and press Enter to copy the displayed frame start. For a location, pause, choose Copy point and click the picture. Paste the time, frame, pixel and dimensions into a note. The origin is the top left at (0,0). The player excludes its own black bars. Encoded bars count as picture. If clipboard access fails, copy the text from the dialog.",
+          "zh": "点击当前时间或聚焦后按 Enter，复制所显示帧的起始时间。要反馈具体位置，暂停后选「复制坐标」，再点画面。可将时间、帧号、像素位置和尺寸粘贴到意见里。原点为左上角 (0,0)。播放器补的黑边不计入画面，视频自带的黑边仍计入。若浏览器拒绝复制，可从弹窗手动复制。",
+          "ja": "再生時刻をクリックするか、フォーカスして Enter を押すと、表示中のフレームの開始時刻をコピーできます。位置を伝えるには、一時停止して「座標をコピー」を選び、映像内をクリックします。時刻、フレーム番号、座標、寸法をメモに貼り付けられます。原点は左上の (0,0) です。プレーヤーが追加した黒帯は除き、映像内の黒帯は含みます。権限がない場合はダイアログから手動でコピーできます。"
+        }
+      },
+      {
+        "heading": {
           "en": "Keep an edit-specific review",
           "zh": "把意见留在对应的剪辑版本",
           "ja": "編集版ごとにレビューを残す"
@@ -92,7 +116,7 @@
         }
       }
     ],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "license": "Apache-2.0",
     "cost": "free",
     "platforms": [

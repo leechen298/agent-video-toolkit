@@ -145,6 +145,8 @@ python3 -B templates/new_project.py ../MyFilm
 | [资源清单](tools/asset-ledger/README.zh-CN.md) | 查替换影响、相同内容与缺失文件，保留原件 | Python 和支持相应操作的 POSIX 系统 |
 | [glTF 模型检查](tools/gltf-inspector/README.zh-CN.md) | 检查模型和贴图，另存解压后的 GLB | Python、Node.js 和锁定的 npm 依赖 |
 | [同帧画面对照](tools/frame-compare/README.zh-CN.md) | 对比两版 PNG，检查目标区和保护区 | Python 和 FFmpeg |
+| [原速视频对照](tools/motion-compare/README.zh-CN.md) | 上下同步播放，核对编码前后的局部亮度与暖亮面积 | Python、FFmpeg 和 FFprobe |
+| [审片意见追溯与返修索引](tools/cut-trace/README.zh-CN.md) | 查意见落在哪个源帧和着色区间，按症状选排查方案 | Python |
 | [三维模型试镜](tools/model-audition/README.zh-CN.md) | 远中近景对照原材质、灰模与侧光，可加环绕镜头 | Blender 和 Cycles |
 | [遮挡与接触检查](tools/contact-check/README.zh-CN.md) | 用 CSV 采样表核对深度、可见编号和接触间距 | Python |
 | [画面轨迹与折返](tools/motion-trace/README.zh-CN.md) | 比较目标与参照点的运动，检查折返与大小变化 | Python |

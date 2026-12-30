@@ -1,0 +1,236 @@
+[
+  {
+    "id": "repeat-render-isolation",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "When a repeat render disagrees",
+      "zh": "同帧复拍不一致时怎么查",
+      "ja": "同じフレームの再レンダーが一致しないとき"
+    },
+    "summary": {
+      "en": "Preserve a failed batch and locate the first stage that changes before spending another render budget.",
+      "zh": "保留失败批次，找到最先变化的环节，再决定重拍范围。",
+      "ja": "失敗したバッチを残し、再計算の前に差が生じた最初の工程を特定します。"
+    },
+    "categories": [
+      "rendering",
+      "quality-control",
+      "pipeline"
+    ],
+    "tags": [
+      "重复性",
+      "分卷",
+      "复拍",
+      "检查点",
+      "差异",
+      "repeatability",
+      "再現性",
+      "shot revision",
+      "镜头返修",
+      "カット修正"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "frame-compare",
+      "exr-check",
+      "production-render",
+      "motion-review-loop"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Compare like with like",
+          "zh": "统一比较对象",
+          "ja": "比較条件をそろえる"
+        },
+        "body": {
+          "en": "Record scene and asset digests, renderer and driver, cache state, seeds, sample sequence, shutter times, camera and frame map. Compare raw samples with the same channel order, precision and transform before checking packed files. Keep a fresh reference independent of both disputed outputs.",
+          "zh": "记下场景和素材摘要、渲染器及驱动、缓存状态、随机种子、采样序列、快门时刻、相机与帧表。先按同通道顺序、精度和变换比原始样本，再看封装文件。另取独立于两份争议结果的新参照。",
+          "ja": "シーンと素材のハッシュ、レンダラーとドライバー、キャッシュ状態、シード、サンプル順、シャッター時刻、カメラ、フレーム対応を記録します。チャンネル順、精度、変換をそろえて生の値を比較し、次に出力ファイルを調べます。両方と独立した参照も用意します。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Pinpoint before retrying",
+          "zh": "重试前先定位",
+          "ja": "再試行前に絞り込む"
+        },
+        "body": {
+          "en": "Keep the rejected output, log, difference bounds, peak error and affected pass. Reproduce once at the same batch position. Then change only the batch boundary. If the issue follows startup, test warm-up and state restore. If it follows the frame, inspect dependencies, visibility and precision there. Stop identical retries when no new evidence appears.",
+          "zh": "保留拒收输出、日志、差异包围框、最大误差及受影响的通道。同批内位置复现一次，再只改分批边界。若问题跟着启动位置走，查预热和状态恢复。若跟着帧走，查该帧依赖、遮挡和精度。没有新证据时停掉相同重试。",
+          "ja": "却下した出力、ログ、差分範囲、最大誤差、該当パスを残します。同じバッチ内位置で一度再現し、次は区切りだけを変えます。起動位置に伴う差なら予熱と状態復元、特定フレームなら依存関係、遮蔽、精度を調べます。新しい情報がなければ同じ再試行を止めます。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Resume with overlap",
+          "zh": "带重叠帧接续",
+          "ja": "重複区間を設けて再開"
+        },
+        "body": {
+          "en": "Start a new take from the last verified checkpoint. Verify overlapping frames on both sides, then the joined clip and decoded cut. Keep strict matches and tolerance checks separate. A small visible difference still fails a predeclared exact match. Never patch an individual pixel to force agreement.",
+          "zh": "从最近的已验断点另起一版。核两侧重叠帧，再核拼接片和成片解码。严格一致与容差检查分开记。预先要求精确一致时，即使差异很小也要记失败。禁止补单个像素凑一致。",
+          "ja": "検証済みの直近の状態から別テイクを作ります。両側の重複フレーム、連結後、編集後の復号結果を順に確認します。完全一致と許容差は分けて記録します。完全一致が条件なら微差でも不合格です。画素の差し替えで一致させてはいけません。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "render-admission-order",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Diagnose a busy queue with an idle GPU",
+      "zh": "排队很久，显卡却空闲",
+      "ja": "待ち行列が長くても GPU が空くとき"
+    },
+    "summary": {
+      "en": "Separate admission, setup, device work, readback, validation and retries before changing batch size.",
+      "zh": "先拆开入场、准备、设备工作、读回、验片与重试，再调批次大小。",
+      "ja": "入場待ち、準備、デバイス処理、読み戻し、検証、再試行を分けてからバッチ量を調整します。"
+    },
+    "categories": [
+      "rendering",
+      "pipeline"
+    ],
+    "tags": [
+      "GPU",
+      "排队",
+      "锁",
+      "等待",
+      "开销",
+      "并发",
+      "queue",
+      "timing",
+      "レンダー待ち",
+      "shot revision",
+      "镜头返修",
+      "カット修正"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "render-queue",
+      "production-render",
+      "repeat-render-isolation"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Trace both reservations",
+          "zh": "查两个名额的取得顺序",
+          "ja": "二つの利用枠を追う"
+        },
+        "body": {
+          "en": "List all clients and the order in which each requests an application slot and exclusive GPU use. A renderer holding the GPU while waiting for a process slot can stall a different renderer. Reversing just one client can create a cycle. Agree on one order before changing anything. Test with short dummy jobs in a separate queue.",
+          "zh": "列出每个程序获取应用名额和显卡独占权的顺序。先占显卡再排应用名额会挡住另一种渲染器。只把一边反过来可能形成循环等待。先统一顺序，在独立队列用短模拟任务验证。",
+          "ja": "各クライアントがアプリの枠と GPU の占有権を取る順序を列挙します。GPU を取ったままプロセス枠を待つと他の処理を止めます。片方だけ逆にすると循環待ちになり得ます。全体で順序を合わせ、別のキューで短い模擬ジョブを試します。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Shorten the exclusive interval",
+          "zh": "缩短独占时间",
+          "ja": "占有時間を短くする"
+        },
+        "body": {
+          "en": "Prepare immutable inputs before admission where possible. Reserve the device through completion and readback of device-owned buffers. Validate private copies after release. Compare small batches against shared setup in larger batches. Watch time to first frame, tail wait and memory peak as well as throughput. Keep one outstanding request per competing sequence as a trial.",
+          "zh": "尽量在入场前准备不再变动的输入。设备持有的缓冲区完成计算并读回后再释放，随后在独立副本验片。小批与复用初始化的大批对照，同时看首帧耗时、最长等待、内存峰值与吞吐。可试每条制作线只保留一次排队申请。",
+          "ja": "変更のない入力を先に準備します。デバイス上のバッファの計算と読み戻しを終えてから解放し、専用コピーを検証します。小分けと初期化を共有する大きなバッチを比べ、初回出力時間、最長待ち時間、メモリピーク、処理量を見ます。各系列の待ち要求を一つに絞る試験も有効です。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Use a common clock",
+          "zh": "分清时间口径",
+          "ja": "時間の基準を合わせる"
+        },
+        "body": {
+          "en": "Join logs by batch ID, attempt and monotonic times on one host. Count accepted frames once, log failed work separately and give measured coverage. Host elapsed time may include GPU work. Summing both double counts. Parallel waits also overlap. An exit code alone cannot tell a rejected image from a startup failure.",
+          "zh": "同机用批次号、尝试序号和单调时钟关联日志。通过的帧只计一次，另列失败成本与计时覆盖范围。主机耗时可能包含显卡工作，两列相加会重复计时。并行等待也会重叠。仅凭退出码无法区分画面拒收与启动失败。",
+          "ja": "同じホスト上でバッチ ID、試行番号、単調時計を基にログを照合します。採用フレームは一度だけ数え、失敗分と計測範囲を併記します。ホストの経過時間に GPU 処理が含まれると合計は二重計上です。並列の待ちも重なります。終了コードだけでは画の却下と起動失敗を区別できません。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "archive-rebuild-map",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Rebuild an alternate cut without duplicating every source",
+      "zh": "复剪时只存差异，仍能独立复建",
+      "ja": "素材を二重に持たずに別編集を復元する"
+    },
+    "summary": {
+      "en": "Separate retained inputs, new takes and deliberately offline files. Rehearse a rebuild before retiring any working copy.",
+      "zh": "分开在用原件、新拍增量和已离线文件。工作副本退出前先做复建演练。",
+      "ja": "保持する入力、新テイク、オフラインにしたファイルを分けます。作業コピーを外す前に復元を試します。"
+    },
+    "categories": [
+      "pipeline",
+      "post-production"
+    ],
+    "tags": [
+      "离线",
+      "恢复",
+      "清理",
+      "复剪",
+      "去重",
+      "archive",
+      "relink",
+      "復元",
+      "shot revision",
+      "镜头返修",
+      "カット修正"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "asset-ledger",
+      "production-archive",
+      "series-recovery",
+      "production-dependencies"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Map each input",
+          "zh": "逐件登记",
+          "ja": "入力別の記録"
+        },
+        "body": {
+          "en": "Record the role, stable ID, revision, relative path, size, digest, rights and storage status. Resolve each cut to retained inputs plus explicitly named replacements. Check offline exclusions before opening files or running a legacy scanner. Flag case and Unicode collisions and unexpected aliases for review. Never redirect a missing input by basename alone.",
+          "zh": "记录用途、稳定编号、版本、相对路径、大小、摘要、许可与存储状态。复剪明确引用保留输入和指定替换项。先读离线排除表，再打开文件或运行旧扫描器。大小写、字符规范化冲突及异常别名转人工核查。不能仅凭同名替换缺件。",
+          "ja": "用途、固定 ID、版、相対パス、容量、ハッシュ、権利、保管状態を記録します。再編集には保持素材と明示した差し替えを使います。ファイルを開く前や旧スキャナーの実行前に除外表を確認します。大文字小文字や Unicode 正規化の衝突、予期しない別名は人が確認します。同名だけで欠落を補いません。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Prove the cut can be restored",
+          "zh": "先证明可以恢复",
+          "ja": "復元を確かめる"
+        },
+        "body": {
+          "en": "Build into a fresh empty directory with implicit search paths disabled. Reject missing, changed or actively written inputs. Compare edit order, handles, transition weights, frame and sample counts and decoded witnesses at the joins. When byte identity is promised, verify the full digest as well. Exercise a missing replacement and confirm the build stops.",
+          "zh": "在全新空目录禁用隐式搜索后复建。输入缺失、已变动或仍在写入时停止。核剪辑顺序、余量、转场权重、帧数、采样数和接头解码样本。承诺字节一致时还要比完整摘要。故意缺一份替换项验证能否停下。",
+          "ja": "暗黙の検索を止めて新しい空のディレクトリに復元します。入力が欠落、変更、書き込み中なら停止します。編集順、ハンドル、混合比、フレーム数、サンプル数、つなぎ目の復号結果を照合します。バイト一致が条件なら全体のハッシュも比較します。差し替えを一つ欠いた場合に止まるか試します。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Budget peak storage",
+          "zh": "按峰值留空间",
+          "ja": "ピーク容量を見積もる"
+        },
+        "body": {
+          "en": "Include concurrent writes, temporary renders, encoded output and the prior version during verification. Shared blocks make apparent file sizes unreliable for predicting freed space. Record actual free space before and after authorized retirement. Protect recovery manifests, originals and other users’ open work.",
+          "zh": "估算时包括并行写入、临时原色、编码结果以及验收前仍需保留的上一版。共享数据块会让文件大小之和高于可释放量。经授权退档前后记录实际可用空间。保留恢复清单、原件及其他人打开的工作。",
+          "ja": "同時書き込み、中間レンダー、圧縮出力、検証中に残す前版を含めます。ブロック共有では見かけの合計ほど空きが増えない場合があります。許可を得た移管の前後で実際の空きを記録します。復元表、原本、他の人が開いている作業を保護します。"
+        }
+      }
+    ]
+  }
+]

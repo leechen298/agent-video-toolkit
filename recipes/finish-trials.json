@@ -1,0 +1,461 @@
+[
+  {
+    "id": "canopy-reflection",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Separate glass from paint under a colored sky",
+      "zh": "有色天光下，怎样分清玻璃、胶边和漆面",
+      "ja": "色のついた空の下で風防とゴム枠と塗装を描き分ける"
+    },
+    "summary": {
+      "en": "When one bright stripe runs along the body, test where the reflected sky stops.",
+      "zh": "一道亮带贯穿机身时，先看天空的倒影在哪里收住。",
+      "ja": "機体を光の帯が横切るとき、空の映り込みがどこで途切れるかを調べます。"
+    },
+    "categories": [
+      "materials",
+      "cinematography",
+      "rendering"
+    ],
+    "tags": [
+      "质感复盘",
+      "lookdev",
+      "質感検証",
+      "glass",
+      "paint",
+      "reflections",
+      "玻璃",
+      "漆面",
+      "反光",
+      "塑料感",
+      "舱盖",
+      "塗装",
+      "映り込み",
+      "lookdev review",
+      "質感の検証"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "DVIDS · Canopy and paint · Mariano Lopez",
+        "url": "https://www.dvidshub.net/image/9517145/vfa-213-flight-deck-operations"
+      },
+      {
+        "label": "Filament · Materials",
+        "url": "https://google.github.io/filament/main/materials.html"
+      }
+    ],
+    "related": [
+      "hard-surface-lookdev",
+      "material-lookdev",
+      "motion-compare",
+      "panel-breakthrough",
+      "glint-footprint"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "What the trial showed",
+          "zh": "对照中看到了什么",
+          "ja": "比較で見えたこと"
+        },
+        "body": {
+          "en": "Dulling the paint barely changed a smooth nose. A lighting variant brought out the canopy and the wing shadow but made the curved band on the nose more obvious. Under a warm sky, some of the tonal separation seen in daylight disappeared.",
+          "zh": "单独把漆调哑，光滑的机鼻几乎没变。一版光影试验让舱盖和翼根阴影更清晰，机鼻的弧形亮带反而更显眼。换回暖色天空，日光下原有的部分明暗差又消失了。",
+          "ja": "塗装のつやだけを抑えても、滑らかな機首の印象はほぼ同じでした。照明を変えると風防と翼の付け根の影が見え、機首の弧状の光も目立ちました。暖色の空に戻すと昼光で見えた明暗差の一部が失われました。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Isolate the cause",
+          "zh": "分项排查",
+          "ja": "原因の切り分け"
+        },
+        "body": {
+          "en": "Lock the seat, canopy, background, exposure and camera. Compare sky reflection alone, direct light alone and their sum on the same pose. Read the glass, rubber seal and paint across one strip. A daylight test that also adds a seat or changes the deck cannot isolate the effect of lighting.",
+          "zh": "锁定座椅、舱盖、背景、曝光和相机。同一姿态分别看天空反射、直接光和两者叠加。沿同一条窄带看玻璃、胶边和漆层。日光版如果还补了座椅或换了甲板，就无法单独判断布光的作用。",
+          "ja": "座席、風防、背景、露出、カメラを固定します。同じ姿勢で空の反射、直接光、両方を合わせた絵を比較し、細い帯の中でガラス、ゴム枠、塗装を見ます。昼光版で座席や甲板も変えると、照明だけの効果は分かりません。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Check the result in motion",
+          "zh": "回到运动镜头复核",
+          "ja": "動きの中で確かめる"
+        },
+        "body": {
+          "en": "Turn through a highlight under the intended sky. Watch for a brief view of the interior through the moving reflection and a broader sheen on the paint. If the stripe sticks to a painted mark, inspect the reflection vector and the coordinate space of the normals.",
+          "zh": "用正式天光拍一段转向。看倒影掠过时能否短暂透见舱内，漆面的亮部是否更宽。亮带若一直黏住涂装标记，检查反射方向和法线的坐标空间。",
+          "ja": "本番の空で旋回させます。反射が流れる間に室内が一瞬見えるか、塗装の光がより広がるかを確かめます。帯が塗装の印に張り付く場合は反射方向と法線の座標系を調べます。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "intake-contrast",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Find the missing gradient inside a dark opening",
+      "zh": "进气口有内壁，为什么仍像黑贴片",
+      "ja": "奥行きのある吸気口が黒い板に見えるとき"
+    },
+    "summary": {
+      "en": "Compare the same opening on two shapes, each in clay and in the final finish.",
+      "zh": "新旧两套形体各拍灰模和带材质版，检查开口内的明暗过渡。",
+      "ja": "新旧の形状をそれぞれクレイと本番材質で撮り、内壁の明暗を比べます。"
+    },
+    "categories": [
+      "materials",
+      "3d-modeling",
+      "rendering",
+      "quality-control"
+    ],
+    "tags": [
+      "质感复盘",
+      "lookdev",
+      "質感検証",
+      "intake",
+      "occlusion",
+      "bounce",
+      "进气口",
+      "灰模",
+      "遮蔽",
+      "反照",
+      "吸気口",
+      "反射光",
+      "塑料感",
+      "lookdev review",
+      "質感の検証"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "DVIDS · Intake · Ryan Carter",
+        "url": "https://www.dvidshub.net/image/4076049/uss-gerald-r-ford-flight-ops"
+      },
+      {
+        "label": "PBRT · Microfacet theory",
+        "url": "https://www.pbr-book.org/4ed/Reflection_Models/Roughness_Using_Microfacet_Theory"
+      }
+    ],
+    "related": [
+      "hard-surface-lookdev",
+      "frame-compare",
+      "underwater-fill"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "What the trial showed",
+          "zh": "对照中看到了什么",
+          "ja": "比較で見えたこと"
+        },
+        "body": {
+          "en": "Reshaping the nose changed its outline. In both clay views the lower wall looked lighter than the upper wall. In both shaded views those tones nearly merged. The clay override changed both shading and the way lighting appeared, so the comparison alone could not identify a faulty shader.",
+          "zh": "重做机鼻改变了外轮廓。两版灰模都看得出内壁下方比上方亮，两版带材质的画面里这两处却接近同一暗度。灰模同时改变了材质响应和受光表现，仅凭四张图还定位不到具体着色错误。",
+          "ja": "機首を作り直すと輪郭は変わりました。新旧ともクレイでは内壁の下側が明るく、本番材質では上下の暗さがほぼ同じでした。クレイでは光の見え方も変わるため、これだけでシェーダーの不具合は特定できません。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Isolate the cause",
+          "zh": "分项排查",
+          "ja": "原因の切り分け"
+        },
+        "body": {
+          "en": "Check depth and surface IDs. Pick two narrow bands inside the wall and reselect them after a geometry change. Compare base color, direct light, sky occlusion and ground bounce. Test whether the sky mask also attenuates the other contributions.",
+          "zh": "先查深度和表面编号。在内壁上、下部各选一条窄带，换过形体就重新选区。对照底色、直接光、天光遮蔽、地面反照，检查天光遮罩是否连其他光照也一并压低。",
+          "ja": "深度と面の識別値を確認し、内壁の上下に細い帯を取ります。形状を変えたら選び直します。地色、直接光、天空光の遮蔽、地面からの反射光を比べ、天空光のマスクが他の光まで弱めていないかを調べます。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Check the result in motion",
+          "zh": "回到运动镜头复核",
+          "ja": "動きの中で確かめる"
+        },
+        "body": {
+          "en": "Move sideways until the near lip covers part of the wall. Look for a thin rim, a short reflection just inside and a falloff into depth. Use the clay image to locate surfaces. Keep the intended exposure for the final check.",
+          "zh": "横移到近侧唇边挡住一部分内壁。看薄边、口内短反光和往深处变暗的过渡。灰模只帮助找面，最后按正式曝光复核。",
+          "ja": "手前の縁が内壁を一部隠すまで横に移動します。薄い縁、すぐ内側の短い反射、奥へ暗くなる変化を追います。クレイで面を特定し、本番の露出で判定します。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "emitter-overwrite",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Trace a bright disc that survives a surface edit",
+      "zh": "外壳变了，喷口为何仍像灯泡",
+      "ja": "外装を変えても噴出口が光の円盤に見えるとき"
+    },
+    "summary": {
+      "en": "Follow the visible material through later emission and compositing stages.",
+      "zh": "沿着画面实际使用的材质，往后追到发光和合成。",
+      "ja": "画面に出た材質を発光処理と合成まで追います。"
+    },
+    "categories": [
+      "materials",
+      "rendering",
+      "compositing"
+    ],
+    "tags": [
+      "质感复盘",
+      "lookdev",
+      "質感検証",
+      "emission",
+      "bloom",
+      "nozzle",
+      "自发光",
+      "喷口",
+      "高光",
+      "反光",
+      "発光",
+      "噴出口",
+      "lookdev review",
+      "質感の検証"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "DVIDS · Nozzle detail · Elliot Schaudt",
+        "url": "https://www.dvidshub.net/image/6510959/super-hornet-exhaust-view"
+      },
+      {
+        "label": "DVIDS · Launch · Nathan Laird",
+        "url": "https://www.dvidshub.net/image/9214636/afterburners-navy-f-18-hornet-glow-aircraft-launches"
+      }
+    ],
+    "related": [
+      "hard-surface-lookdev",
+      "frame-compare",
+      "motion-compare"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "What the trial showed",
+          "zh": "对照中看到了什么",
+          "ja": "比較で見えたこと"
+        },
+        "body": {
+          "en": "Successive changes to the outer metal altered its color. The bright center kept almost the same area and mean display level. In another trial, removing a cap also removed the glow, so the darker result could not be attributed to the new rim alone.",
+          "zh": "连续调整外圈金属，外壳变色，中心亮区的面积和平均显示灰阶几乎不动。另一次改形体时拆掉了端盖，也一并去掉了亮芯，不能把变暗全归功于新口沿。",
+          "ja": "外側の金属を調整すると外装の色は変わりましたが、中心の明部の面積と平均表示階調はほぼ変わりませんでした。別の試作ではふたと一緒に光源も外れたため、暗くなった理由を縁の形状だけに帰せません。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Isolate the cause",
+          "zh": "分项排查",
+          "ja": "原因の切り分け"
+        },
+        "body": {
+          "en": "At a matched angle and scale, count bright pixels inside each opening with one threshold chosen for this comparison. Also compare the mean on the original bright mask. Read the material ID and depth there. Check for a later color assignment or separate emissive mesh before testing bloom.",
+          "zh": "同角度、同尺度下，用这组画面选定的同一阈值分别统计每个开口内的亮像素数。再沿用原版亮区遮罩比较平均灰阶。读取该处的材质编号和深度，查后续是否重写颜色或另有发光网格，再查辉光。",
+          "ja": "角度と大きさをそろえ、この比較用に決めた共通のしきい値で各開口の明るい画素を数えます。元の明部マスクで平均階調も比べます。材質番号と深度から、後段の色の上書きや別の発光メッシュを確認し、次にブルームを調べます。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Check the result in motion",
+          "zh": "回到运动镜头复核",
+          "ja": "動きの中で確かめる"
+        },
+        "body": {
+          "en": "Restore the source and turn past the rim. Look for the near edge occluding the lining while the core stays bright farther in. Compare idle and acceleration separately. Display values cannot establish temperature or define a target across distances.",
+          "zh": "恢复光源，转过口沿。看近侧边缘能否遮住内衬，深处亮芯仍有强光。怠速与加速分开看。显示灰阶无法推断温度，跨距离也不能套用同一亮区面积目标。",
+          "ja": "光源を戻し、縁を斜めに見る角度まで回します。手前の縁が内張りを隠し、奥の光が強く残るかを見ます。アイドリングと加速は別々に確認します。表示階調から温度は決められず、距離が違えば明部の目標面積も共有できません。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "overhang-scale",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Recover scale under an overhanging deck",
+      "zh": "甲板下的空间为何像一块封板",
+      "ja": "張り出した甲板の下に奥行きと尺度を出す"
+    },
+    "summary": {
+      "en": "Separate weathering and water reflections from the shadows cast by supports.",
+      "zh": "分开看做旧、水面反光和支撑投影。",
+      "ja": "汚し、水面の反射、支柱の落とす影を分けて見ます。"
+    },
+    "categories": [
+      "3d-modeling",
+      "materials",
+      "environments",
+      "cinematography"
+    ],
+    "tags": [
+      "质感复盘",
+      "lookdev",
+      "質感検証",
+      "hull",
+      "scale",
+      "reflections",
+      "舰船",
+      "甲板",
+      "做旧",
+      "反光",
+      "投影",
+      "船体",
+      "反射",
+      "塑料感",
+      "lookdev review",
+      "質感の検証"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "DVIDS · Stern · Christopher Stoltz",
+        "url": "https://www.dvidshub.net/image/415897/uss-dwight-d-eisenhower-conducts-rudder-turns-during-sea-trials"
+      },
+      {
+        "label": "Sébastien Lagarde · Physically based wet surfaces",
+        "url": "https://seblagarde.wordpress.com/2013/04/14/water-drop-3b-physically-based-wet-surfaces/"
+      }
+    ],
+    "related": [
+      "hard-surface-lookdev",
+      "model-shot-fit",
+      "water-contact",
+      "underwater-fill",
+      "crane-footprint"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "What the trial showed",
+          "zh": "对照中看到了什么",
+          "ja": "比較で見えたこと"
+        },
+        "body": {
+          "en": "Dulling the stern left a flat slab. Streaks helped distinguish steel panels. Changing the deck shadow and water reflections together connected the hull to the sea but left a distant vessel flat. Recessing a bay and adding a walkway and braces made a lit edge and shadowed wall visible together.",
+          "zh": "把舰尾调哑，封板依旧平。竖向水痕让钢板分区更清楚。甲板阴影和水面反光一起改，船底与海面更贴合，远船仍显单薄。挖出凹舱，补上走道和斜撑后，才同时看到明亮外沿和暗处舱壁。",
+          "ja": "船尾のつやを落としても平らなままでした。水垢で鋼板の区切りは見えました。甲板の影と水面の反射を一緒に変えると船体は海になじみましたが、遠くの船は平面的でした。奥まった区画に通路と斜材を加えると明るい縁と暗い奥壁が同時に見えました。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Isolate the cause",
+          "zh": "分项排查",
+          "ja": "原因の切り分け"
+        },
+        "body": {
+          "en": "Keep the sea and exposure fixed. Render a plain recess first, then add supports casting onto the back wall. Restore water reflection separately. Across a second pair, change only deck markings to check whether apparent scale improves while surface gloss stays fixed.",
+          "zh": "固定海面和曝光。先拍空凹舱，再补能在后壁投影的支撑，最后单独恢复水面反射。另做一组只改甲板标记的对照，看表面光泽不变时，尺度感能否改善。",
+          "ja": "海面と露出を固定し、まず奥まった空間だけを撮ります。奥壁に影を落とす支柱を足し、水面の反射は別に戻します。別の比較で甲板の印だけを変え、つやを保ったまま尺度が伝わるかを調べます。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Check the result in motion",
+          "zh": "回到运动镜头复核",
+          "ja": "動きの中で確かめる"
+        },
+        "body": {
+          "en": "Track the rail crossing the rear wall at delivery size. Recheck under the intended sky. If distant copies still look identical, compare their profiles and spacing before adding finer streaks. A still does not establish rail stability.",
+          "zh": "在放映尺寸下跟看栏杆从后壁前滑过，再用正式天光复核。远船仍像复制品时，先比较轮廓和间距，再决定要不要细化水痕。单帧无法判断栏杆是否闪烁。",
+          "ja": "上映サイズで手すりが奥壁の前を横切る様子を追い、本番の空でも確認します。遠くの船が同じに見えたら、水垢を細かくする前に輪郭と間隔を比べます。静止画だけでは手すりのちらつきは分かりません。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "imported-dark-glass",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Check dark windows after a glTF conversion",
+      "zh": "glTF 转换后车窗偏暗怎么查",
+      "ja": "glTF 変換後に車窓が暗いとき"
+    },
+    "summary": {
+      "en": "Trace transmission from the file to the visible pane. Preserve residual warnings separately.",
+      "zh": "从文件里的透射声明追到画面上那块玻璃，另记残留警告。",
+      "ja": "透過の記述をファイルから画面のガラスまで追い、残った警告も別に記録します。"
+    },
+    "categories": [
+      "asset-libraries",
+      "materials",
+      "rendering",
+      "quality-control"
+    ],
+    "tags": [
+      "质感复盘",
+      "lookdev",
+      "質感検証",
+      "glTF",
+      "transmission",
+      "windows",
+      "车窗",
+      "玻璃",
+      "材质",
+      "导入",
+      "切线",
+      "透過",
+      "ガラス",
+      "lookdev review",
+      "質感の検証"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Khronos · KHR_materials_transmission",
+        "url": "https://raw.githubusercontent.com/KhronosGroup/glTF/main/extensions/2.0/Khronos/KHR_materials_transmission/README.md"
+      }
+    ],
+    "related": [
+      "gltf-intake",
+      "import-hatchback",
+      "gltf-inspector",
+      "raw-street-lamp"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "What the trial showed",
+          "zh": "对照中看到了什么",
+          "ja": "比較で見えたこと"
+        },
+        "body": {
+          "en": "A converted vehicle retained clearcoat, emission strength and transmission declarations. After unpacking, the validator could read the previously unsupported data. Generated tangent warnings remained and the windows still looked dark in the preview. The checks did not link those warnings to the glass.",
+          "zh": "一辆车的转换副本保留了清漆层、发光强度和透射声明。解包后校验器能读原先受压缩限制的内容，仍提示需要生成切线，小样里车窗偏暗。现有检查没有把切线警告定位到玻璃。",
+          "ja": "車両の変換後もクリアコート、発光強度、透過の記述が残りました。展開後は検証ツールが圧縮されていた内容を読めましたが、接線生成の警告が残り、プレビューの窓は暗く見えました。警告と窓の関係は未確認です。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Isolate the cause",
+          "zh": "分项排查",
+          "ja": "原因の切り分け"
+        },
+        "body": {
+          "en": "Map each warning to its mesh primitive and material. Check the visible pane separately from mirrors and bodywork. Compare the source transmission factor and map with the imported shader inputs. Place a light and dark card behind the window and compare with the pane hidden at fixed exposure.",
+          "zh": "把每条警告追到网格图元及材质。分清实际可见的车窗、后视镜和车漆。逐项核对源文件透射系数、贴图与导入后的着色输入。窗后放明暗色卡，固定曝光，分别拍有玻璃和隐藏玻璃两版。",
+          "ja": "各警告をメッシュのプリミティブと材質に対応させます。画面の窓、ミラー、車体を区別し、元の透過係数とマップを読み込み後のシェーダー入力と照合します。窓の奥に明暗のあるカードを置き、露出を固定してガラスの表示と非表示を比べます。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Check the result in motion",
+          "zh": "回到运动镜头复核",
+          "ja": "動きの中で確かめる"
+        },
+        "body": {
+          "en": "If the card stays dark with the glass hidden, check interior lighting and occlusion first. Otherwise move from front to oblique view and compare the card with the reflected sky. Record which angle loses the card. A file check cannot certify appearance in a second renderer.",
+          "zh": "隐藏玻璃后色卡仍暗，先查车内照明和遮挡。否则从正面移到斜侧，同时看色卡和天空倒影，记录哪个角度开始看不见色卡。文件校验无法保证换渲染器后观感相同。",
+          "ja": "ガラスを隠してもカードが暗ければ、まず室内光と遮蔽を調べます。それ以外は正面から斜めに移動し、カードと空の映り込みを見比べ、カードが消える角度を記録します。ファイル検証だけでは別のレンダラーでの見え方は保証できません。"
+        }
+      }
+    ]
+  }
+]

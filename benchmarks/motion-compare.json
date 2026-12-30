@@ -1,0 +1,68 @@
+[
+  {
+    "id": "motion-compare-test",
+    "kind": "benchmark",
+    "type": "video-test",
+    "title": {
+      "en": "Timing and warm patch after encoding",
+      "zh": "编码后时钟与暖色块复验",
+      "ja": "書き出し後のフレーム時刻と暖色領域の検証"
+    },
+    "summary": {
+      "en": "A synthetic patch appeared on the same three frames in the candidate and the lower panel at 24000/1001 fps. Nine checks passed.",
+      "zh": "以 24000/1001 fps 输出，候选源片与下栏的合成色块在相同三帧出现。九项测试通过。",
+      "ja": "24000/1001 fps で、候補の素材と下段の映像に同じ 3 フレームで色面が現れました。9 項目が合格しました。"
+    },
+    "categories": [
+      "quality-control",
+      "post-production"
+    ],
+    "tags": [
+      "FFmpeg",
+      "CFR",
+      "ROI",
+      "时间戳",
+      "原速对照",
+      "映像比較",
+      "shot revision",
+      "镜头返修",
+      "カット修正"
+    ],
+    "evidence": "local",
+    "links": [],
+    "related": [
+      "motion-compare"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Reproduce the test",
+          "zh": "复现实测",
+          "ja": "テストの再現"
+        },
+        "body": {
+          "en": "macOS arm64, Python 3.14.7, FFmpeg 9.1 with libx264. Compare two 64 × 48 clips over [1, 6). In the candidate, a 32 × 24 orange box appears at frame 3. Both the candidate and its decoded panel gave warm fractions of 0, 0, 1, 1, 1. The reference and its panel kept a median Y of 16.",
+          "zh": "macOS arm64、Python 3.14.7、含 libx264 的 FFmpeg 9.1。对照两支 64 × 48 素材的 [1, 6) 区间。候选从第 3 帧出现 32 × 24 的橙色块。候选与输出下栏解码后的暖亮占比均为 0、0、1、1、1。基准与上栏的 Y 中位数均为 16。",
+          "ja": "macOS arm64、Python 3.14.7、libx264 対応の FFmpeg 9.1 を使用。64 × 48 の 2 本の素材を区間 [1, 6) で比較しました。候補ではフレーム 3 から 32 × 24 のオレンジ色の矩形が現れます。候補とデコードした下段の暖色明部の比率はいずれも 0、0、1、1、1 でした。基準と上段の Y の中央値はともに 16 でした。"
+        },
+        "code": "python3 -B tests/test_motion_compare.py -v"
+      },
+      {
+        "heading": {
+          "en": "Negative cases and limits",
+          "zh": "反例与边界",
+          "ja": "異常系と制約"
+        },
+        "body": {
+          "en": "The tool rejected unequal lengths, different rates, variable cadence, missing tags and invalid selections. It preserved prior output, excluded audio, subtitles and chapters and handled the final frame alone. Synthetic checks cover timing and sample values. Production alignment, visual quality and device compatibility still need review.",
+          "zh": "工具拒绝帧数或帧率不符、帧间隔变化、缺少色彩标记和选区无效的输入。已有输出得到保留，音轨、字幕轨和章节均被排除，单独截取末帧成功。合成测试只检查时钟与取样值。实际镜头的动作对齐、观感与设备兼容性仍须复核。",
+          "ja": "長さやレートの不一致、可変間隔、色タグの欠落、無効な範囲を拒否しました。既存の出力を保護し、音声、字幕トラック、チャプターを除外し、最終フレームだけの抽出にも成功しました。合成素材で検証したのは時刻と標本値です。実際の動きの同期、見え方、端末の互換性は別途確認が必要です。"
+        }
+      }
+    ],
+    "entry": "tests/test_motion_compare.py",
+    "date": "2026-12-30",
+    "verdict": "pass",
+    "version": "1.0.0"
+  }
+]

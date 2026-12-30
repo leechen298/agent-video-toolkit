@@ -65,6 +65,13 @@ video{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:
 .legend{gap:9px;color:var(--quiet);font-size:12px;white-space:nowrap}
 .legend span:nth-child(2){color:var(--cool);font-weight:580;overflow:hidden;text-overflow:ellipsis;min-width:0;margin:auto}
 .legend time{font-size:12px}
+#copy-clock{color:var(--hot);padding:0 3px;min-height:26px;margin:-4px 0 -4px -4px}
+#copy-clock:hover time{text-decoration:underline;text-underline-offset:3px}
+#point-tools{display:flex;align-items:center;gap:10px;padding:8px 14px 0;font-size:12px;color:var(--quiet)}
+#point-tools button{font-size:12px;min-height:32px;flex:none}
+#point-tools button[aria-pressed=true]{color:var(--hot);border-color:currentColor}
+#point-feedback{overflow-wrap:anywhere;color:var(--cool)}
+#stage.picking video{cursor:crosshair}
 .track{position:relative;padding:0;margin:4px 0;height:35px;display:flex;align-items:center}
 .track::before{content:"";position:absolute;inset:2px 6px auto;height:6px;background:repeating-linear-gradient(to right,#434c59 0 1px,transparent 1px 2.5%)}
 #markers{position:absolute;inset:0 6px;pointer-events:none}
@@ -239,8 +246,13 @@ kbd{font:12px/1.5 var(--mono);color:#d9e0e9;padding:1px 5px;border:1px solid var
             <button id="choose" class="primary" data-t="choose"></button>
           </div>
         </div>
+        <div id="point-tools" hidden>
+          <button type="button" id="pick" class="outline" aria-pressed="false" data-t="pick"></button>
+          <span id="point-hint" data-t="copyHint"></span>
+          <output id="point-feedback" role="status"></output>
+        </div>
         <div class="ruler">
-          <div class="legend"><time id="now">00:00:00.000</time><span id="cue"></span><time id="duration">00:00:00.000</time></div>
+          <div class="legend"><button id="copy-clock" type="button" data-tip="copyTime" disabled><time id="now">00:00:00.000</time> ⧉</button><span id="cue"></span><time id="duration">00:00:00.000</time></div>
           <div class="track"><div id="markers" aria-hidden="true"></div><input type="range" id="timeline" min="0" max="0" value="0" step="1" data-tip="seek" disabled></div>
         </div>
         <div class="transport">
@@ -312,6 +324,13 @@ kbd{font:12px/1.5 var(--mono);color:#d9e0e9;padding:1px 5px;border:1px solid var
 const copy = {
   title: ['Frame review', '离线审片', '映像レビュー'],
   open: ['Open clip', '打开视频', '動画を開く'],
+  copyTime: ['Copy displayed time', '复制当前显示时间', '目標時刻をコピー'],
+  copyHint: ['Click the time to copy it. Pause to pick a pixel.', '点时间可复制，暂停后可选取画面坐标。', '時刻を押すとコピーできます。座標の指定は一時停止中に行います。'],
+  pick: ['Copy point', '复制坐标', '座標をコピー'],
+  picking: ['Choose a point in the picture. Esc cancels.', '点击画面中的位置，按 Esc 取消。', '映像内をクリックしてください。Esc で解除します。'],
+  bars: ['Outside the picture. Try again.', '位置在画面外，请重新选取。', '映像の範囲外です。もう一度指定してください。'],
+  copied: ['Copied', '已复制', 'コピーしました'],
+  manual: ['Copy the selected text manually', '请手动复制选中的文字', '選択されたテキストを手動でコピーしてください'],
   choose: ['Choose a local video', '选择本机视频', '端末の動画を選ぶ'],
   none: ['No clip selected', '尚未打开视频', '動画が選択されていません'],
   welcome: ['Step through a clip and leave notes', '逐帧查看，把意见留在对应画面', '映像をコマ送りしながらメモを残す'],
@@ -542,6 +561,8 @@ function paint() {
   const last = lastFrame()
   const { current, next, previous } = neighboring()
   const isPlaying = playing()
+  $('pick').disabled = !doc || isPlaying
+  if (isPlaying && picking) setPicking(false)
   $('back').disabled = frame <= 0
   $('forward').disabled = frame >= last
   $('previous').disabled = previous < 0
@@ -570,7 +591,8 @@ function paint() {
 }
 function refresh() {
   const ready = !!doc
-  for (const id of ['play', 'mute', 'frame', 'jump', 'timeline', 'context', 'draft', 'save', 'import', 'export']) $(id).disabled = !ready
+  $('point-tools').hidden = !ready
+  for (const id of ['copy-clock', 'play', 'mute', 'frame', 'jump', 'timeline', 'context', 'draft', 'save', 'import', 'export']) $(id).disabled = !ready
   if (!ready) put('clip-name', tr('none'))
   $('spec').hidden = !ready
   if (ready) put('spec', doc.width + ' × ' + doc.height + '  ·  ' + rateText() + ' fps  ·  ≈ ' + doc.frames + ' ' + tr('frames'))
@@ -635,6 +657,7 @@ function dispose(element) {
   element.remove()
 }
 function reset(data) {
+  setPicking(false)
   doc = data
   fps = doc.fps
   $('context').value = data.context
@@ -841,6 +864,50 @@ async function importReview(file) {
   } catch (error) { if (seq === generation) dataError(error) }
 }
 
+let picking = false, copyAttempt = 0, feedbackTimer
+function setPicking(enabled) {
+  picking = enabled
+  copyAttempt++
+  clearTimeout(feedbackTimer)
+  $('stage').classList.toggle('picking', enabled)
+  $('pick').setAttribute('aria-pressed', String(enabled))
+  $('point-hint').hidden = false
+  $('point-hint').dataset.t = enabled ? 'picking' : 'copyHint'
+  put('point-hint', tr($('point-hint').dataset.t))
+  put('point-feedback', '')
+}
+async function copyValue(value) {
+  setPicking(false)
+  const attempt = copyAttempt
+  try {
+    await navigator.clipboard.writeText(value)
+  } catch {
+    if (attempt === copyAttempt) window.prompt(tr('manual'), value)
+    return
+  }
+  if (attempt !== copyAttempt) return
+  $('point-hint').hidden = true
+  put('point-feedback', tr('copied') + ' ' + value)
+  feedbackTimer = setTimeout(() => setPicking(false), 2400)
+}
+$('copy-clock').onclick = () => copyValue($('now').textContent)
+$('pick').onclick = () => setPicking(!picking)
+$('stage').onclick = event => {
+  if (!picking || !doc || playing() || video.seeking || event.target !== video) return
+  // Match centered object-fit:contain in CSS pixels, excluding player-added bars.
+  const rect = video.getBoundingClientRect()
+  const scale = Math.min(rect.width / doc.width, rect.height / doc.height)
+  if (!(scale > 0)) return
+  const x = Math.floor((event.clientX - rect.left - (rect.width - doc.width * scale) / 2) / scale)
+  const y = Math.floor((event.clientY - rect.top - (rect.height - doc.height * scale) / 2) / scale)
+  if (x < 0 || y < 0 || x >= doc.width || y >= doc.height) {
+    $('point-hint').dataset.t = 'bars'
+    put('point-hint', tr('bars'))
+    return
+  }
+  copyValue($('now').textContent + ' #' + frame + '  x=' + x + ' y=' + y + '  ' + doc.width + '×' + doc.height)
+}
+
 $('open').onclick = $('choose').onclick = () => $('video-file').click()
 $('video-file').onchange = e => {
   const file = e.target.files[0]
@@ -912,7 +979,8 @@ window.addEventListener('beforeunload', e => {
 window.addEventListener('keydown', event => {
   if (!doc || event.ctrlKey || event.metaKey || event.altKey || event.isComposing ||
       event.target.closest('input, textarea, select, [contenteditable]')) return
-  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+  if (event.key === 'Escape' && picking) setPicking(false)
+  else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
     const direction = event.key === 'ArrowLeft' ? -1 : 1
     if (event.shiftKey) changeCue(direction)
     else moveTo(frame + direction)

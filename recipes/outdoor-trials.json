@@ -1,0 +1,456 @@
+[
+  {
+    "id": "sunglint-breakup",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Break up paint-like glare on the sea",
+      "zh": "拆开海面上像亮漆的反光",
+      "ja": "海面の塗料のような照りを分解する"
+    },
+    "summary": {
+      "en": "Use separate low and high views to distinguish wave relief, reflection width and wind shelter.",
+      "zh": "用低机位和高空视角分别检查浪面起伏、反光宽度与岸边遮风。",
+      "ja": "低い視点と上空から波の起伏、反射の幅、岸の風よけを調べます。"
+    },
+    "categories": [
+      "materials",
+      "environments",
+      "cinematography"
+    ],
+    "tags": [
+      "质感复盘",
+      "lookdev",
+      "質感検証",
+      "sunglint",
+      "water",
+      "roughness",
+      "海面",
+      "反射",
+      "反光",
+      "风带",
+      "海面反射",
+      "塑料感",
+      "lookdev review",
+      "質感の検証"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "NASA Earth Observatory · The Science of Sunglint",
+        "url": "https://science.nasa.gov/earth/earth-observatory/the-science-of-sunglint-84333/"
+      },
+      {
+        "label": "GPU Gems · Effective Water Simulation",
+        "url": "https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-1-effective-water-simulation-physical-models"
+      }
+    ],
+    "related": [
+      "water-contact",
+      "material-lookdev",
+      "glow-on-water",
+      "glint-footprint"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Low view",
+          "zh": "贴水看光路",
+          "ja": "水面近くで光の筋を見る"
+        },
+        "body": {
+          "en": "Changing wave height alone left a broad grey highlight offshore. Changing reflection alone kept the old occlusion. Compare each against the same sky and exposure. Use a common slope field. As fine waves fall below a pixel, carry their unresolved slope variance into the highlight width. Track the light path while moving the camera.",
+          "zh": "只换波高，远海依然连着一大片亮灰。只改反光，旧浪面的遮挡依然在。固定天空与曝光分别对照，再让两者共用同一套坡度。细波小到一个像素分不清时，把未解析的坡度方差计入高光宽度。移动相机看光路是否仍呼应天光。",
+          "ja": "波高だけ変えると沖の明るい灰色の帯が残り、反射だけ変えると元の波による遮蔽が残りました。空と露出を固定して各案を比較し、同じ波の傾きを参照させます。画素より細かい波の傾きの分散をハイライトの幅に反映し、カメラ移動中も光の筋を追います。"
+        }
+      },
+      {
+        "heading": {
+          "en": "High view",
+          "zh": "俯看风带",
+          "ja": "上空から風の筋を見る"
+        },
+        "body": {
+          "en": "Reducing cloud-like bright patches revealed parallel diagonal stripes. Vary the wind direction locally, filter each band along both projected axes and account for shelter between banks. Compare open sea, single shore and narrow channels at delivery size. Recheck the filtering after any change of camera height.",
+          "zh": "减弱云状亮斑后，海上又出现一排平行斜纹。让局部风向有变化，沿投影后的两个轴分别过滤风带，考虑两岸夹持处的遮风。按放映尺寸对比外海、单侧靠岸和狭窄水道。换机位高度后重查滤波。",
+          "ja": "雲のような明斑を弱めると、斜めの平行線が目立ちました。風向に局所差を付け、投影後の両軸に沿って風の筋をフィルタリングし、両岸の風よけを考慮します。上映サイズで沖、片岸、狭い水路を比べ、カメラの高さを変えたら再確認します。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "reflection-restart",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Check the first reflected frame after a seek",
+      "zh": "跳转后检查水面倒影的第一帧",
+      "ja": "シーク直後の水面反射を確認する"
+    },
+    "summary": {
+      "en": "A reflection test changed on cold start. Isolate the first exposure before retuning the material.",
+      "zh": "一次反射试验在冷启动时变了样。改材质前先隔离首次曝光。",
+      "ja": "反射の試写で起動直後に絵が変わりました。材質を調整する前に初回の露光を切り分けます。"
+    },
+    "categories": [
+      "rendering",
+      "materials",
+      "quality-control"
+    ],
+    "tags": [
+      "质感复盘",
+      "lookdev",
+      "質感検証",
+      "mirror",
+      "startup",
+      "water",
+      "镜像",
+      "预热",
+      "倒影",
+      "反光",
+      "冷启动",
+      "水面反射",
+      "lookdev review",
+      "質感の検証"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "SideFX · Ocean Evaluate",
+        "url": "https://www.sidefx.com/docs/houdini/nodes/sop/oceanevaluate.html"
+      }
+    ],
+    "related": [
+      "water-contact",
+      "repeat-render-isolation",
+      "repeat-color"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Separate the passes",
+          "zh": "分开两层看",
+          "ja": "パスを分ける"
+        },
+        "body": {
+          "en": "For calm water, record the clipped mirror-camera image and the overhead contact mask separately. Use the same object poses for each corresponding shutter sample. Inspect the reflection below the hull and the occlusion at the waterline. One dark outline hides both errors. A single planar mirror cannot follow a breaking wave.",
+          "zh": "平缓水面上，分开保存裁切后的镜像相机画面和俯视接触遮罩。每个快门采样都用相应时刻的物件姿态。分别看船腹下的倒影和水线处的遮挡。用一道黑边会遮住两类错误。一张平面镜无法追随卷破的浪。",
+          "ja": "穏やかな水面で、クリップ処理後の鏡像カメラの画像と俯瞰の接触マスクを別々に保存します。シャッターの各サンプルで同時刻の物体姿勢を使い、船底の映り込みと喫水線の遮蔽を確認します。黒い縁取りは両方の誤りを隠します。単一の反射平面では砕ける波を追えません。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Repeat without advancing time",
+          "zh": "原时刻重算",
+          "ja": "時刻を進めず再描画する"
+        },
+        "body": {
+          "en": "Compare raw RGB at one instant from a fresh process, a continuous run and a seek. In a harbour trial, rendering and discarding the target shutter samples once before repeating them restored an exact match at the isolated instant. A small difference remained elsewhere in the sequence. Retest every cut and log the extra cost. The driver and cache were possible causes, neither confirmed.",
+          "zh": "在同一时刻比较新进程直出、连续播入与跳转所得的原始 RGB。港池试验中，先把目标时刻的快门采样完整算一遍并丢弃，再原时刻重算，独立复拍的目标帧逐像素吻合。序列中另一处仍有微差。逐切点复验并记录额外成本。驱动和缓存都只是猜测。",
+          "ja": "同じ時刻の生の RGB を新規起動、連続再生、シークで比較します。港の試写では対象時刻の露光を一度描いて捨て、同時刻で再描画すると単独の検証フレームが画素単位で一致しました。別の箇所には微差が残りました。各カットで再確認し追加費用を記録します。ドライバーとキャッシュはいずれも未確認の仮説です。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "spray-highlight",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "When spray turns white or the rim goes dark",
+      "zh": "飞沫结白斑，水冠却发暗",
+      "ja": "飛沫の白い塊と暗い水冠を切り分ける"
+    },
+    "summary": {
+      "en": "Check coverage and directional light separately, with the source motion held fixed.",
+      "zh": "锁定原始运动，分开查颗粒覆盖与环境光方向。",
+      "ja": "元の動きを固定し、粒子の被覆と環境光の方向を分けて調べます。"
+    },
+    "categories": [
+      "materials",
+      "simulation",
+      "vfx"
+    ],
+    "tags": [
+      "质感复盘",
+      "lookdev",
+      "質感検証",
+      "spray",
+      "coverage",
+      "飞沫",
+      "泛白",
+      "水冠",
+      "高光",
+      "飛沫",
+      "lookdev review",
+      "質感の検証"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "SideFX · Whitewater Solver",
+        "url": "https://www.sidefx.com/docs/houdini/nodes/dop/whitewatersolver.html"
+      }
+    ],
+    "related": [
+      "water-recontact",
+      "water-contact",
+      "crest-rejection"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Check overlap",
+          "zh": "查重叠",
+          "ja": "重なりを確認する"
+        },
+        "body": {
+          "en": "Enlarging spray particles beside a hull made two solid white patches where many footprints overlapped. Render a coverage image before shading. Reduce each particle’s contribution, then spread the outer jets in a separate test. Long uniform white ribbons read as waterfalls. Shorten the visible streaks and leave gaps.",
+          "zh": "船旁喷粒放大后，多重覆盖处结成两块白斑。着色前先看覆盖图。先减单粒贡献，再单独试着把边缘喷束散开。等长的白色长带看着像瀑布，可以缩短可见水丝并留出间隙。",
+          "ja": "船体脇の粒を大きくすると、重なった部分が二つの白い塊になりました。着色前の被覆を見て一粒ごとの寄与を下げ、別の試行で外側の噴流を広げます。長く均一な白い帯は滝に見えるため、見える水筋を短くして隙間を残します。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Check a thin rim",
+          "zh": "查薄缘",
+          "ja": "薄い縁を確認する"
+        },
+        "body": {
+          "en": "In a separate splash test, smaller droplets darkened the crown. A revision adjusted size and sampled the environment by direction to recover a bright lip. Since both changed, repeat with each alone. Keep emission times and trajectories fixed. Inspect the rim against light and dark backgrounds at final size before changing exposure.",
+          "zh": "另一场溅水试验里，缩小水珠让水冠发暗。后续同时调整粒径和环境光的方向采样，找回薄缘亮度。两项一起动过，要拆开重试。固定发射时刻与轨迹，在亮暗背景下按成片尺寸看薄缘，再决定是否动曝光。",
+          "ja": "別の着水試験では水滴を小さくすると水冠が暗くなりました。粒径と環境光の方向別サンプリングを調整し、薄い縁の明るさを戻しました。両方を変えたため個別にも再試験します。発生時刻と軌道を固定し、明暗両方の背景で上映サイズの縁を見てから露出を判断します。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "cloud-cover-trial",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Keep a coast visible through bright clouds",
+      "zh": "亮云盖住岸线时怎么查",
+      "ja": "明るい雲に隠れる海岸線を調べる"
+    },
+    "summary": {
+      "en": "An early trial overexposed the cloud. A later one lost the entire coastline to a single bank.",
+      "zh": "初次试拍云层过曝，下一版又让整条岸线藏进同一团云里。",
+      "ja": "初回の試写で雲が白飛びし、次の案では一つの雲が海岸線全体を覆いました。"
+    },
+    "categories": [
+      "environments",
+      "rendering",
+      "compositing"
+    ],
+    "tags": [
+      "质感复盘",
+      "lookdev",
+      "質感検証",
+      "cloud",
+      "coverage",
+      "coast",
+      "云雾",
+      "过曝",
+      "遮挡",
+      "逆光",
+      "雲量",
+      "光照",
+      "lookdev review",
+      "質感の検証"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "PBRT · Transmittance",
+        "url": "https://www.pbr-book.org/4ed/Volume_Scattering/Transmittance"
+      }
+    ],
+    "related": [
+      "cloud-depth",
+      "cloud-entry",
+      "cloud-shadow-receiver"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Lock the view",
+          "zh": "锁定视角",
+          "ja": "視点を固定する"
+        },
+        "body": {
+          "en": "Mark a headland and a dark patch of sea. Hold exposure fixed. Check cloud radiance for clipping and transmittance for lost openings. Test lighting alone, then constrain cluster growth with broad humidity and shadow patterns. Keep a full-resolution reference with visible gaps.",
+          "zh": "标出一处岬角和一片暗海。锁定曝光，检查云层辐亮度有无截断，再看透射率里的云隙还在不在。先单测光照，再用大尺度湿度和阴影分布限制云团生长。保留一版能透出岸线的全分辨率参照。",
+          "ja": "岬と海の暗部に印を付けます。露出を固定し、雲の放射輝度のクリップと透過率に表れる雲の隙間を確認します。照明だけを試し、次に広域の湿度と影で雲の成長範囲を絞ります。海岸線が見える等倍の参照を残します。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Test cost separately",
+          "zh": "另测降采样",
+          "ja": "負荷軽減は別に検証する"
+        },
+        "body": {
+          "en": "Reducing only cloud radiance and transmittance resolution shortened the high-altitude render but softened small white edges. Keep terrain at full resolution. Check motion across the shoreline and restore the full cloud pass for close or backlit edges until validated.",
+          "zh": "只降低云层辐亮度与透射率的分辨率，高空段变快了，细白边也略软了。地形保留原分辨率。检查越过岸线的连续画面。近处和逆光边缘在验证前先用全分辨率云层。",
+          "ja": "雲の放射輝度と透過率だけ解像度を落とすと上空の描画は速くなりましたが、細い白い縁は少しぼけました。地形は元の解像度で保ち、海岸線を横切る動きを確認します。近景や逆光の縁は検証が済むまで雲も元の解像度に戻します。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "foliage-light-trial",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Separate leaf shape from canopy lighting",
+      "zh": "从叶片形状到林冠受光逐项查",
+      "ja": "葉の形と樹冠の照明を切り分ける"
+    },
+    "summary": {
+      "en": "Stronger light exposed regular planting. Extra geometry and light together drew attention away from the fire.",
+      "zh": "增强光照反而暴露了整齐株距。结构与光照叠加后，树顶又抢了火场的视线。",
+      "ja": "光を強めると等間隔の植栽が目立ち、形状と照明を合わせると炎より樹冠が目を引きました。"
+    },
+    "categories": [
+      "materials",
+      "environments",
+      "rendering"
+    ],
+    "tags": [
+      "质感复盘",
+      "lookdev",
+      "質感検証",
+      "foliage",
+      "canopy",
+      "leaves",
+      "树冠",
+      "反光",
+      "透光",
+      "叶背",
+      "遮光",
+      "草穗",
+      "葉",
+      "塑料感",
+      "森林",
+      "lookdev review",
+      "質感の検証"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "PBRT · Texture sampling and antialiasing",
+        "url": "https://www.pbr-book.org/4ed/Textures_and_Materials/Texture_Sampling_and_Antialiasing"
+      }
+    ],
+    "related": [
+      "vegetation-motion",
+      "forest-fire-occlusion",
+      "snow-leaf",
+      "glint-footprint",
+      "fir-tree-uv"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Compare the canopy",
+          "zh": "看树冠",
+          "ja": "樹冠を比べる"
+        },
+        "body": {
+          "en": "Keep weather and camera fixed. Compare stand structure only, lighting only and both. Separate direct sun, skylight and leaf transmission. The combined trial produced strong yellow-green highlights. Sampling neighbouring crowns toward the sun softened them. Check dark gaps and the brightest subject at viewing size.",
+          "zh": "固定天气与机位，对照只换林分结构、只换受光和两者叠加。分开直射阳光、天空散射和叶片透光。组合稿的黄绿高光很抢眼，沿日照方向检查相邻树冠遮光后有所缓和。回到播放尺寸看林隙暗部和最亮主体。",
+          "ja": "天候とカメラを固定し、林分構造だけ、照明だけ、両方を比較します。直射光、天空光、葉の透過光を分けます。組み合わせると黄緑のハイライトが目立ち、太陽方向の隣の樹冠による遮光を調べると和らぎました。上映サイズで樹間の暗部と最も明るい被写体を見ます。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Examine silhouettes",
+          "zh": "看叶缘与草穗",
+          "ja": "葉の縁と草の穂を見る"
+        },
+        "body": {
+          "en": "Wet highlights left repeated triangular vine leaves. Rebuild curvature and canopy occlusion before increasing sampling. A grass variant also changed stem width, colour and wind with sampling. Keep those fixed to isolate sampling next time. The comparisons used stills. Check flicker in motion separately.",
+          "zh": "湿润反光没能掩盖藤叶重复的三角轮廓。先重做叶面曲率与林下遮光，再加采样。草穗试验增加采样时还改了茎宽、草色与风偏，下次应固定这些因素再单测采样。这组只看了静帧，闪烁还要连播检查。",
+          "ja": "濡れた反射を加えても、つるの葉の三角形が繰り返し見えました。サンプルを増やす前に葉の曲面と林内の遮光を作り直します。草の穂ではサンプルと同時に茎の太さ、色、風による傾きも変えました。次はこれらを固定します。静止画の比較なので、ちらつきは動画で別途確認します。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "cliff-detail-trial",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Trace a ring on a cliff across a camera push",
+      "zh": "推近海崖时查一圈材质边界",
+      "ja": "崖への寄りで輪状の境目を追う"
+    },
+    "summary": {
+      "en": "The far shore stretched, the middle distance showed a ring, and the shallows repeated a grid. Each came from a different step.",
+      "zh": "远岸拉伸、中段现圈、浅滩刻槽重复，三处问题分别出在不同环节。",
+      "ja": "遠岸の引き伸ばし、中距離の輪、浅瀬の格子状の溝はそれぞれ異なる工程で生じました。"
+    },
+    "categories": [
+      "materials",
+      "environments",
+      "cinematography"
+    ],
+    "tags": [
+      "质感复盘",
+      "lookdev",
+      "質感検証",
+      "cliff",
+      "terrain",
+      "texture",
+      "seams",
+      "海崖",
+      "纹理",
+      "重复",
+      "岩石",
+      "材质",
+      "崖",
+      "lookdev review",
+      "質感の検証"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Sébastien Lagarde · Physically based wet surfaces",
+        "url": "https://seblagarde.wordpress.com/2013/04/14/water-drop-3b-physically-based-wet-surfaces/"
+      }
+    ],
+    "related": [
+      "terrain-relief",
+      "ridge-haze",
+      "wet-layer",
+      "slope-mapping"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Check the data extent",
+          "zh": "先查局部数据边界",
+          "ja": "局所データの範囲を見る"
+        },
+        "body": {
+          "en": "Past the local map, clamped edge values extended across the distant slope. Display the valid extent and fade slope and gully data back to the broad terrain inside it. Check the wet reflection, terrain shadow and water depth against the same displaced surface.",
+          "zh": "局部图越界后，边缘值被一路拉到远坡。显示有效范围，在边界以内就让坡脚与沟槽逐渐回到大地形。用同一套位移表面核对湿面反射、地形投影和水深。",
+          "ja": "局所マップの外で端の値が遠い斜面に引き伸ばされました。有効範囲を表示し、境界の内側から裾と谷の情報を広域地形に戻します。同じ変位後の面で濡れた岩の反射、地形の影、水深を照合します。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Check two kinds of repetition",
+          "zh": "再分辨圆环和刻槽",
+          "ja": "輪と溝を見分ける"
+        },
+        "body": {
+          "en": "A fixed detail radius left a ring. Weight detail by both pixel footprint and surface position. For the shallows, replace the repeated groove pattern with relief sampled at varying scales and angles. Remove the old cuts. Return through the transition at normal speed to check dense grains for shimmer.",
+          "zh": "固定半径的细节区留下圆环。让细节权重同时取决于像素覆盖范围和表面位置。浅滩改用不同方向与尺度采出的起伏，撤掉旧的规则刻槽。按原速往返穿过过渡带，复查密集颗粒是否闪动。",
+          "ja": "細部を加える半径を固定すると輪が残りました。画素が覆う範囲と表面位置の両方で細部の重みを決めます。浅瀬では規則的な溝を外し、方向と縮尺を変えて採取した起伏に置き換えます。等速で境界を往復し、細かな粒のちらつきを確認します。"
+        }
+      }
+    ]
+  }
+]

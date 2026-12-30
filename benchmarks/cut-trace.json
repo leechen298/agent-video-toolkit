@@ -1,0 +1,67 @@
+[
+  {
+    "id": "cut-trace-test",
+    "kind": "benchmark",
+    "type": "mapping-test",
+    "title": {
+      "en": "A look changes before the source cut",
+      "zh": "着色先切换，片源后切换",
+      "ja": "素材の切り替えに先行するルックの変更"
+    },
+    "summary": {
+      "en": "Two notes matched source frames 6 and 79. Only the first used the requested look.",
+      "zh": "两条意见对应源帧 6 和 79，只有第一条落在指定着色区间。",
+      "ja": "2 件のメモは素材の 6 と 79 フレーム目に対応し、指定ルックが使われていたのは最初の 1 件でした。"
+    },
+    "categories": [
+      "post-production",
+      "quality-control"
+    ],
+    "tags": [
+      "CSV",
+      "剪辑",
+      "边界",
+      "編集",
+      "shot revision",
+      "镜头返修",
+      "カット修正"
+    ],
+    "evidence": "local",
+    "links": [],
+    "related": [
+      "cut-trace"
+    ],
+    "entry": "tests/test_cut_trace.py",
+    "date": "2026-12-30",
+    "version": "1.0.0",
+    "verdict": "pass",
+    "sections": [
+      {
+        "heading": {
+          "en": "Reproduce",
+          "zh": "复验",
+          "ja": "再現"
+        },
+        "body": {
+          "en": "Python 3.14.7 on macOS. At 24000/1001 fps the example returns to base at frame 44 and changes source at 48. With --expect-look glaze the mismatch at frame 71 returned 1 as expected.",
+          "zh": "macOS 上使用 Python 3.14.7。样例帧率 24000/1001，第 44 帧恢复 base，第 48 帧换源。指定 --expect-look glaze 后，第 71 帧不符，按预期返回 1。",
+          "ja": "macOS と Python 3.14.7 で確認しました。24000/1001 fps でフレーム 44 から base に戻り、48 で素材が切り替わります。--expect-look glaze 指定時は 71 が一致せず、想定どおり 1 を返しました。"
+        },
+        "code": "python3 -B tools/cut-trace/trace.py examples/video-review/review.json examples/cut-trace/ranges.csv --expect-look glaze"
+      },
+      {
+        "heading": {
+          "en": "Scope",
+          "zh": "范围",
+          "ja": "範囲"
+        },
+        "body": {
+          "en": "Four tests passed, including a repeated source frame at a boundary and rejection of gaps, overlaps and rate mismatches. Synthetic tables only. No video was decoded.",
+          "zh": "4 项测试通过，涵盖边界源帧重复及缺段、重叠和帧率错误的拒绝。仅测合成表格，未解码视频。",
+          "ja": "境界での同一素材フレームの検出、欠落、重複区間、フレームレート不一致の拒否を含む 4 テストが通りました。合成した表のみを使い、映像はデコードしていません。"
+        },
+        "code": "python3 -B -m unittest discover -s tests -p test_cut_trace.py -v"
+      }
+    ]
+  }
+]

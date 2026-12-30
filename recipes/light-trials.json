@@ -1,0 +1,1508 @@
+[
+  {
+    "id": "roof-target",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Find which layer owns the roof",
+      "zh": "先查屋顶设备究竟画在哪一层",
+      "ja": "屋上設備を描いているレイヤーを探す"
+    },
+    "summary": {
+      "en": "A visible improvement to the center building left both foreground targets untouched.",
+      "zh": "中楼看起来精细了，前景两侧的设备却没改到。",
+      "ja": "中央の建物が精細になっても、手前両端の設備には変更が届かなかった。"
+    },
+    "categories": [
+      "materials",
+      "cinematography",
+      "quality-control"
+    ],
+    "tags": [
+      "质感复盘",
+      "lookdev",
+      "質感検証",
+      "屋顶",
+      "建筑",
+      "通风口",
+      "接触阴影",
+      "plate",
+      "屋上",
+      "塑料感",
+      "lookdev review",
+      "質感の検証"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "GPU Gems · Shadow map antialiasing",
+        "url": "https://developer.nvidia.com/gpugems/gpugems/part-ii-lighting-and-shadows/chapter-11-shadow-map-antialiasing"
+      }
+    ],
+    "related": [
+      "facade-depth",
+      "frame-compare",
+      "finish-controls"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "What went wrong",
+          "zh": "试验暴露的问题",
+          "ja": "試作で分かった問題"
+        },
+        "body": {
+          "en": "In a matched facade trial, two samples showed a change on the middle building and zero grayscale difference on both roof crops. The foreground came from a separate plate. In a later pass, the vent feet, elbow and louver recess caught different light. That pass combined structure and shading.",
+          "zh": "一次同机位试拍里，两个时刻的中楼都变了，两侧屋顶的灰阶差却都是零。近处设备来自另一张底图。后续补拍里，风帽底脚、管道弯头和百叶内侧终于各自受光。那次同时动了结构和着色，无法单独归功于哪一项。",
+          "ja": "同じカメラで比較した二つの時点で、中央の建物には差が出たのに両端の屋上の階調差はゼロだった。手前の設備は別のプレートにあった。後の試作では換気口の脚、配管の曲がり、ルーバー奥で光が分かれたが、形状とシェーディングを同時に変えていた。"
+        }
+      },
+      {
+        "heading": {
+          "en": "How to retest",
+          "zh": "怎样复验",
+          "ja": "再検証の手順"
+        },
+        "body": {
+          "en": "Toggle each layer at the marked time. Track both targets and one protected area. Match a plain proxy to the plate, remove duplicate edges and apply only the change in shadow to the receiver. If the thin bars shimmer, compare a fixed light with and without shadow filtering before changing the metal.",
+          "zh": "在标注时刻逐层开关，跟踪两处目标和一个保护区。先把灰模对到底图，消除双边，只给受影面补阴影变化量。细百叶闪烁时，先固定光源，比较阴影过滤开关，再判断是否需要改金属。",
+          "ja": "指摘された時刻に各層を切り替え、対象二か所と保護する領域を追う。無彩色の仮モデルをプレートに合わせ、二重の輪郭を消し、受け面には影の変化分だけを加える。細い羽根がちらつくなら光源を固定し、影のフィルターを切り替えてから金属の調整を判断する。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "window-span",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "A brighter street can have flatter windows",
+      "zh": "街道亮了，为什么左墙反而更平",
+      "ja": "街が明るくなっても片側の窓が平板に見える"
+    },
+    "summary": {
+      "en": "Measure the two sides separately throughout the camera move.",
+      "zh": "把两边的窗墙分开看完一段横移。",
+      "ja": "カメラが移動する間、左右の壁を別々に調べる。"
+    },
+    "categories": [
+      "materials",
+      "cinematography",
+      "quality-control"
+    ],
+    "tags": [
+      "质感复盘",
+      "lookdev",
+      "質感検証",
+      "窗墙",
+      "亮度",
+      "玻璃",
+      "百分位",
+      "P90",
+      "窓",
+      "塑料感",
+      "光照",
+      "反射",
+      "lookdev review",
+      "質感の検証"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Filament · Materials",
+        "url": "https://google.github.io/filament/main/materials.html"
+      }
+    ],
+    "related": [
+      "roof-target",
+      "finish-controls",
+      "material-lookdev"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "What went wrong",
+          "zh": "试验暴露的问题",
+          "ja": "試作で分かった問題"
+        },
+        "body": {
+          "en": "Across a short move, the left wall kept nearly the same mean but its P90 − P10 span narrowed on every sample. The opposite wall gained contrast overall. The fixed crops stayed on each building but covered different windows as the camera moved.",
+          "zh": "横移短片里，左墙均值变化很小，逐帧的 P90 − P10 明暗跨度却每次都收窄。对面墙的跨度总体增加。固定框一直在各自楼面上，经过的却是不同窗户，不能推断某块玻璃的反射率变了。",
+          "ja": "短い移動撮影で左壁の平均値はほぼ同じでも、P90 − P10 の階調幅は全サンプルで縮んだ。向かいの壁では全体として広がった。固定枠には別の窓が次々に入るため、特定のガラスの反射率までは判定できない。"
+        }
+      },
+      {
+        "heading": {
+          "en": "How to retest",
+          "zh": "怎样复验",
+          "ja": "再検証の手順"
+        },
+        "body": {
+          "en": "Measure each crop per frame in the same decode and scale, then take the median over valid frames. Also follow one window. Try recess and slab shadows alone, then glass alone. Preserve glints across the street. Reject black holes even if the span recovers.",
+          "zh": "统一解码和缩放，分框逐帧算均值与跨度，再对有效帧取中位数，另跟一扇窗。分别试窗洞和板底遮挡、单改玻璃。保留对面楼的反光。即使跨度回升，窗洞发黑也要退回。",
+          "ja": "復号と縮小条件をそろえ、各枠でフレームごとに平均と階調幅を求め、有効フレーム間の中央値を取る。別途一つの窓を追う。窓の奥行きと床板の影、ガラスを別々に試す。向かいの壁の反射を残し、幅が戻っても窓が真っ黒なら採用しない。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "panel-breakthrough",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "A black triangle under a moving wing",
+      "zh": "翼下黑三角从哪里来",
+      "ja": "翼の下の黒い三角形を追う"
+    },
+    "summary": {
+      "en": "Check a moving seam from below before lifting the shadows.",
+      "zh": "提亮阴影前，先从下方跟着接缝看。",
+      "ja": "暗部を持ち上げる前に、継ぎ目を下から追う。"
+    },
+    "categories": [
+      "3d-modeling",
+      "materials",
+      "animation"
+    ],
+    "tags": [
+      "质感复盘",
+      "lookdev",
+      "質感検証",
+      "黑三角",
+      "穿插",
+      "背面",
+      "机翼",
+      "法线",
+      "裏面",
+      "intersection",
+      "塑料感",
+      "lookdev review",
+      "質感の検証"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Microsoft Flight Simulator · Surface detail",
+        "url": "https://docs.flightsimulator.com/html/mergedProjects/How_To_Make_An_Aircraft/Contents/Modelling/Airframe/Texturing/Surface_Detail.htm"
+      }
+    ],
+    "related": [
+      "intake-contrast",
+      "canopy-reflection",
+      "model-shot-fit"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "What went wrong",
+          "zh": "试验暴露的问题",
+          "ja": "試作で分かった問題"
+        },
+        "body": {
+          "en": "Two moving variants showed the same dark wedge at a particular angle. The back of a joining plate protruded through the deformed wing. Fitting its attachment to the moving surface removed the wedge. Improvements to nearby gear had left this fault intact.",
+          "zh": "两版运动样片都在特定角度出现黑楔。过渡片的背面穿出了变形后的翼面。按运动中的翼面重算连接位置，黑楔才消失。相邻轮组做得更细时，这个问题仍在。",
+          "ja": "二つの動画で特定の角度に同じ黒いくさびが出た。接合板の裏面が変形後の翼を突き抜けていた。動く翼面に合わせて取り付け位置を計算し直すと消えた。隣の車輪を精細にしてもこの問題は残っていた。"
+        }
+      },
+      {
+        "heading": {
+          "en": "How to retest",
+          "zh": "怎样复验",
+          "ja": "再検証の手順"
+        },
+        "body": {
+          "en": "Compare unlit face IDs, front and back orientation and depth before, during and after the turn. Measure clearance in deformed space and inspect the far silhouette. If IDs and depth stay stable, return to normals, paint and lighting. A static clearance check covers only one pose.",
+          "zh": "转向前、中、后分别看无光照面编号、正反面和深度。在变形后检查连接余量，再看远端轮廓。若面编号和深度一直稳定，才回查法线、涂层和灯光。静态间隙只代表一个姿态。",
+          "ja": "旋回の前後と途中で、照明なしの面 ID、表裏、深度を比べる。変形後の余裕を測り、遠景の輪郭も見る。面 ID と深度が安定していれば法線、塗装、照明へ戻る。静止姿勢で測った隙間はその姿勢でしか保証できない。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "underwater-fill",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Recover a dark fin without lighting its underside",
+      "zh": "暗处的舵看不清，补光又亮错了面",
+      "ja": "暗い舵を見せようとして下面まで光る"
+    },
+    "summary": {
+      "en": "Separate a change in viewing angle from a change in fill.",
+      "zh": "把视角变化与补光变化拆开。",
+      "ja": "見る角度の変化と補助光の変化を分ける。"
+    },
+    "categories": [
+      "materials",
+      "rendering",
+      "cinematography"
+    ],
+    "tags": [
+      "质感复盘",
+      "lookdev",
+      "質感検証",
+      "暗部",
+      "反光",
+      "舵",
+      "水下",
+      "补光",
+      "暗部照明",
+      "underwater",
+      "光照",
+      "反射",
+      "lookdev review",
+      "質感の検証"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "PBRT · Microfacet theory",
+        "url": "https://www.pbr-book.org/4ed/Reflection_Models/Roughness_Using_Microfacet_Theory"
+      },
+      {
+        "label": "PBRT · Area lights",
+        "url": "https://www.pbr-book.org/4ed/Light_Sources/Area_Lights"
+      }
+    ],
+    "related": [
+      "overhang-scale",
+      "reflection-restart",
+      "glint-zones"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "What went wrong",
+          "zh": "试验暴露的问题",
+          "ja": "試作で分かった問題"
+        },
+        "body": {
+          "en": "The silhouette held but the fin root disappeared. Dividing the coating and increasing reflection lit a downward face while a distant shoulder still vanished. A later angular response kept the joint legible through the turn. The water and object shapes limit the comparison.",
+          "zh": "第一版剪影还在，舵根却读不清。分割包覆层并加强反射后，朝下的面发亮，远处肩线仍然很弱。后来让肩面和围壳的反光随角度变化，转向时舵根也能辨认。此观察限于那种水体和外形。",
+          "ja": "初回は輪郭が残っても舵の根元が読めなかった。被覆を分け反射を強めると下面が光り、遠くの肩はまだ弱かった。その後、肩と外殻の反射が角度で変化する試作では旋回中も根元を追えた。水と形状が異なる場合は再検証する。"
+        }
+      },
+      {
+        "heading": {
+          "en": "How to retest",
+          "zh": "怎样复验",
+          "ja": "再検証の手順"
+        },
+        "body": {
+          "en": "Freeze the pose. Sample the root, shoulder and underside separately under direct light, environment and bounced light. Check which source each face can see. Vary source size at matched gray-card exposure, then restore underwater attenuation and play through the waterline.",
+          "zh": "定住姿态，在直射光、环境光、反弹光下分别看舵根、肩部和底面。核实各面究竟看得见哪盏灯。灰卡曝光对齐后再试光源面积，恢复水下衰减，连播到越过水线。",
+          "ja": "姿勢を止め、直射光、環境光、間接光で根元、肩、下面を個別に見る。各面から見える光源を確認する。グレーカードの露出を合わせて発光面積を変え、水中の減衰を戻し、水面を抜けるまで再生する。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "glint-footprint",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "When a highlight breaks up in the distance",
+      "zh": "远景高光闪烁，先分清哪一层在跳",
+      "ja": "遠景のハイライトのちらつきを切り分ける"
+    },
+    "summary": {
+      "en": "A diagnostic adapted from geometric specular antialiasing research.",
+      "zh": "按几何镜面抗锯齿研究设计的复验方案。",
+      "ja": "幾何形状に起因する鏡面エイリアシングの研究を応用した検証案。"
+    },
+    "categories": [
+      "materials",
+      "rendering",
+      "quality-control"
+    ],
+    "tags": [
+      "质感复盘",
+      "lookdev",
+      "質感検証",
+      "反光",
+      "镜面",
+      "抗锯齿",
+      "粗糙度",
+      "高光闪烁",
+      "specular",
+      "AA",
+      "ハイライト",
+      "塑料感",
+      "光照",
+      "反射",
+      "lookdev review",
+      "質感の検証"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Tokuyoshi and Kaplanyan · Improved Geometric Specular Antialiasing",
+        "url": "https://yusuketokuyoshi.com/papers/2019/ImprovedGeometricSpecularAA.pdf"
+      },
+      {
+        "label": "Filament · Materials",
+        "url": "https://google.github.io/filament/main/materials.html"
+      },
+      {
+        "label": "PBRT · Texture sampling and antialiasing",
+        "url": "https://www.pbr-book.org/4ed/Textures_and_Materials/Texture_Sampling_and_Antialiasing"
+      }
+    ],
+    "related": [
+      "canopy-reflection",
+      "window-span",
+      "sunglint-breakup"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Locate the first unstable pass",
+          "zh": "定位最先闪烁的通道",
+          "ja": "最初に乱れるパスを探す"
+        },
+        "body": {
+          "en": "Keep the light and motion fixed. Render a retreat with flat shading, then the smooth untextured material, then with detail normals. Inspect coverage, geometric normal, shading normal and specular light separately. A jumping silhouette needs coverage or geometry work. A highlight that starts jumping only with bump detail needs a texture filtering test.",
+          "zh": "固定光线与动作，退镜依次拍无纹理平涂、无贴图的光滑材质、恢复细节法线。分看覆盖、几何法线、着色法线和镜面光。轮廓本身在跳就查几何与覆盖。只在恢复凹凸后闪，优先试贴图过滤。",
+          "ja": "照明と動きを固定し、引きのカットを単色、マップなしの滑らかな材質、細部法線ありで撮る。被覆、幾何法線、シェーディング法線、鏡面光を見る。輪郭が跳ねれば形状と被覆を、凹凸を戻した時だけ点滅すればテクスチャのフィルターを調べる。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Compare at delivery size",
+          "zh": "以放映大小复查",
+          "ja": "納品サイズで比較する"
+        },
+        "body": {
+          "en": "Compare a densely sampled reference with one filtering method at a time. For unresolved variation of surface orientation, test widening the specular lobe locally. Watch the width, path and lifetime of the reflection on approach and retreat. Reject a dull close-up or a visible switch. Filter parameters depend on the renderer.",
+          "zh": "先做高采样参照，每次只试一种过滤。若一个像素内的朝向变化已分辨不出，试着只在那里放宽高光分布。拉远再推近，跟看反光宽度、路径和持续时间。近景失去光泽或切换处跳变就退回。不同渲染器需单独定参数。",
+          "ja": "高サンプルの基準と一つずつ比較する。画素内で面の向きの違いを解像できない所だけ鏡面反射の分布を広げてみる。寄りと引きで反射の幅、軌跡、持続時間を追う。近景の艶が失われたり切替が見えたりしたら戻す。設定はレンダラーごとに決める。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "glow-on-water",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Break a solid reflection without losing the light source",
+      "zh": "打断通向岸边的亮带，保留光源方向",
+      "ja": "岸まで続く光の帯を分け、光源の方向を残す"
+    },
+    "summary": {
+      "en": "Follow reflected light through the rise and decay of a flash.",
+      "zh": "从强光出现前跟到消退后。",
+      "ja": "閃光の前から減衰後まで水面を見る。"
+    },
+    "categories": [
+      "materials",
+      "environments",
+      "compositing"
+    ],
+    "tags": [
+      "质感复盘",
+      "lookdev",
+      "質感検証",
+      "强光",
+      "反光",
+      "波纹",
+      "火光",
+      "水面倒影",
+      "glint",
+      "水面反射",
+      "光照",
+      "反射",
+      "lookdev review",
+      "質感の検証"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "NASA Earth Observatory · The Science of Sunglint",
+        "url": "https://science.nasa.gov/earth/earth-observatory/the-science-of-sunglint-84333/"
+      },
+      {
+        "label": "GPU Gems · Effective Water Simulation",
+        "url": "https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-1-effective-water-simulation-physical-models"
+      },
+      {
+        "label": "SideFX · Ocean Evaluate",
+        "url": "https://www.sidefx.com/docs/houdini/nodes/sop/oceanevaluate.html"
+      }
+    ],
+    "related": [
+      "sunglint-breakup",
+      "spray-highlight",
+      "glint-zones"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "What went wrong",
+          "zh": "试验暴露的问题",
+          "ja": "試作で分かった問題"
+        },
+        "body": {
+          "en": "A near-shore reflection ran all the way to shore. Wave interruptions preserved its bright center under the source. In a second view, changes near the hull barely registered at peak flash. A still at maximum brightness would have hidden the improvement.",
+          "zh": "近岸试拍里，亮带一直铺到岸边。让波纹切断亮带后，亮心仍朝着光源下方。另一个机位的舷下倒影在闪光最强时几乎看不出改动。只拿最亮那一帧选版，会漏掉变化。",
+          "ja": "沿岸の試作では光の帯が岸まで続いた。波で帯を分けると光源の下に明るい中心が残った。別の構図では閃光のピークで船側の反射の違いがほぼ見えなかった。最も明るい静止画だけでは差を見落とす。"
+        }
+      },
+      {
+        "heading": {
+          "en": "How to retest",
+          "zh": "怎样复验",
+          "ja": "再検証の手順"
+        },
+        "body": {
+          "en": "Compare water alone, then add reflected sky and the local source separately. Track the center against the projected source while the camera crosses the bay. Check wave occlusion, the hull and the horizon before bloom. NASA sunglint imagery helps with wind patterns. A nearby extended source needs its own geometry.",
+          "zh": "保留水体，分别接回天空和近处光源的反射。镜头横移时，对照光源投影跟踪亮心。加辉光前检查波峰遮挡、船腹和海天线。NASA 的海面耀斑影像可参考风纹，近处面光源仍需按自身位置和尺寸计算。",
+          "ja": "水面に空の反射と近くの光源の反射を別々に戻す。横移動中に光源の投影と光の中心を追う。ブルーム前に波による遮蔽、船底、水平線を見る。NASA の太陽反射の画像は風紋の参考になる。近くの面光源には固有の位置と大きさを使う。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "cloud-shadow-receiver",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "The cloud casts a shadow on land but misses water",
+      "zh": "陆地有云影，水面却漏光",
+      "ja": "雲の影が陸に落ちても海に映らない"
+    },
+    "summary": {
+      "en": "Trace both the cloud and the surface reading its shadow.",
+      "zh": "同时查云的遮光和接收阴影的表面。",
+      "ja": "雲の遮光と影を受ける面の両方を追う。"
+    },
+    "categories": [
+      "environments",
+      "rendering",
+      "simulation"
+    ],
+    "tags": [
+      "质感复盘",
+      "lookdev",
+      "質感検証",
+      "云影",
+      "阴影",
+      "受光",
+      "水面",
+      "材质编号",
+      "shadow",
+      "雲影",
+      "lookdev review",
+      "質感の検証"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "PBRT · Transmittance",
+        "url": "https://www.pbr-book.org/4ed/Volume_Scattering/Transmittance"
+      },
+      {
+        "label": "GPU Gems · Shadow map antialiasing",
+        "url": "https://developer.nvidia.com/gpugems/gpugems/part-ii-lighting-and-shadows/chapter-11-shadow-map-antialiasing"
+      }
+    ],
+    "related": [
+      "cloud-cover-trial",
+      "ridge-path",
+      "material-lookdev"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "What went wrong",
+          "zh": "试验暴露的问题",
+          "ja": "試作で分かった問題"
+        },
+        "body": {
+          "en": "A cloud pass updated one solid material ID. The water never read the shadow. Increasing cloud density would have darkened the sky without fixing the missing receiver.",
+          "zh": "一版云影只处理了一个实体材质编号，海面没有接到云影。继续加密云层只会改变云的外观，漏掉的接收面仍在。",
+          "ja": "ある試作では一つの固体の材質 ID だけが処理され、海面が雲の影を受けなかった。雲を濃くしても対象漏れは直らない。"
+        }
+      },
+      {
+        "heading": {
+          "en": "How to retest",
+          "zh": "怎样复验",
+          "ja": "再検証の手順"
+        },
+        "body": {
+          "en": "Visualize material IDs across the coast. Move a single cloud over land and water. Compare light-path transmittance, direct sunlight and reflected sky separately. Fix the receiver list, then move the camera with weather frozen to detect shadows stuck to the screen.",
+          "zh": "在岸线两边显示材质编号，让一片云经过陆地和水面。分看从光源到表面的透射率、直射光和天空反射。补齐接收面后冻结天气，单独移动相机，排查贴屏的阴影。",
+          "ja": "岸の両側で材質 ID を表示し、雲を一つだけ陸から水面へ動かす。光源から面までの透過率、直射光、空の反射を分ける。受け面を補い、天候を止めてカメラだけ動かし、影が画面に張り付かないか見る。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ridge-path",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Two different causes of a bright line below haze",
+      "zh": "雾下亮边有两种来历",
+      "ja": "霞の下に明るい帯が残る二つの原因"
+    },
+    "summary": {
+      "en": "Check the terrain extent and the division of the viewing ray.",
+      "zh": "沿地形覆盖边界和相机视线分别查。",
+      "ja": "地形データの端と視線の分割を別々に調べる。"
+    },
+    "categories": [
+      "environments",
+      "rendering",
+      "compositing"
+    ],
+    "tags": [
+      "质感复盘",
+      "lookdev",
+      "質感検証",
+      "山脊",
+      "灰雾",
+      "光程",
+      "透射率",
+      "mist",
+      "霞",
+      "lookdev review",
+      "質感の検証"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "PBRT · Transmittance",
+        "url": "https://www.pbr-book.org/4ed/Volume_Scattering/Transmittance"
+      }
+    ],
+    "related": [
+      "ridge-haze",
+      "cloud-depth",
+      "cloud-shadow-receiver"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "What went wrong",
+          "zh": "试验暴露的问题",
+          "ja": "試作で分かった問題"
+        },
+        "body": {
+          "en": "One trial extrapolated terrain above the valley floor and left light under a dust bank. Another used the first intersection as an abrupt switch between two haze treatments. It added a seam. Accumulating scattering along the visible path softened that edge, though some warm shafts remained.",
+          "zh": "一次试验在高程图外把谷底估得太高，尘带下漏光。另一次用首个交点硬切两套雾，又添了拼缝。改成按可见光程累计散射后，山沿色阶减弱，近谷仍有少量暖雾束。",
+          "ja": "標高データ外で谷底を高く見積もり、土煙の下から光が漏れた例がある。別の試作では最初の交点で二種類の霞を切り替え、継ぎ目が増えた。見える経路に沿って散乱を積算すると稜線の段差は弱まり、谷には暖色の光筋が少し残った。"
+        }
+      },
+      {
+        "heading": {
+          "en": "How to retest",
+          "zh": "怎样复验",
+          "ja": "再検証の手順"
+        },
+        "body": {
+          "en": "Plot terrain validity and depth. Stop at the first opaque surface, but integrate up to it. Freeze exposure. Mark samples on both sides of the original ridge and reuse those positions for the matched take. Check a nearby roof, distant cloud and sky for unintended changes.",
+          "zh": "先画高程有效区和深度。首个不透明表面仍是积分终点，抵达前逐段累计。固定曝光，在原版山脊两侧选点，同机位候选沿用原坐标。复查近屋顶、远尘墙和天空，防止全画面一起被洗淡。",
+          "ja": "標高の有効域と深度を表示する。最初の不透明面を積分の終点とし、そこまで区間ごとに積算する。露出を固定し、元画像の稜線の両側で選んだ点を同じカメラの候補にも使う。手前の屋根、遠くの土煙、空が一様に薄れていないか見る。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "wet-layer",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Separate wet rock, draining film and detached drops",
+      "zh": "分开湿岩、退水薄膜和脱离的水滴",
+      "ja": "濡れた岩、引いていく水膜、離れた滴を分ける"
+    },
+    "summary": {
+      "en": "Each surface has a different clock and highlight.",
+      "zh": "同一处湿边里，三种亮点跟着不同的东西动。",
+      "ja": "水際の光点はそれぞれ違うものに追従する。"
+    },
+    "categories": [
+      "materials",
+      "simulation",
+      "animation"
+    ],
+    "tags": [
+      "质感复盘",
+      "lookdev",
+      "質感検証",
+      "湿膜",
+      "湿润",
+      "反光",
+      "退水",
+      "水滴",
+      "wetness",
+      "濡れ",
+      "lookdev review",
+      "質感の検証"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Sébastien Lagarde · Physically based wet surfaces",
+        "url": "https://seblagarde.wordpress.com/2013/04/14/water-drop-3b-physically-based-wet-surfaces/"
+      },
+      {
+        "label": "SideFX · Whitewater Solver",
+        "url": "https://www.sidefx.com/docs/houdini/nodes/dop/whitewatersolver.html"
+      }
+    ],
+    "related": [
+      "water-recontact",
+      "glow-on-water",
+      "cliff-detail-trial"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "What went wrong",
+          "zh": "试验暴露的问题",
+          "ja": "試作で分かった問題"
+        },
+        "body": {
+          "en": "A long bright edge once survived across several ripples. A later pass broke it with the moving water and kept a narrow glint on stretching film. The drip contacts stayed on their original beats. This checks timing only at the sampled contacts.",
+          "zh": "早期一条长亮边横跨多道细浪。后续水面断光随波起伏，拉长的薄膜保留窄反射，落滴仍按原时刻碰水。接触复查仅覆盖抽到的落点。",
+          "ja": "初期の長い光の縁は細波をいくつもまたいでいた。後の試作では波に合わせて反射が途切れ、伸びる膜に細い光が残り、滴の着水時刻も維持できた。接触確認は調べた落下点に限る。"
+        }
+      },
+      {
+        "heading": {
+          "en": "How to retest",
+          "zh": "怎样复验",
+          "ja": "再検証の手順"
+        },
+        "body": {
+          "en": "Compare dry, damp, covered and draining states under one sky. Keep absorbed moisture on the substrate, move free water with the flow and release drops into world space. Check the glint when an edge turns away. Test porous stone and painted steel separately.",
+          "zh": "同一天光下对照干、潮、积水、退水四态。吸湿痕跟着基底，自由水沿表面流动，脱离的滴珠在世界空间运动。翻到背面看高光会不会仍贴边。多孔岩面和涂漆钢板分开试。",
+          "ja": "同じ空の下で乾燥、湿り、湛水、水が引く状態を比べる。染みは下地に残し、自由水は流れに乗せ、離れた滴はワールド空間で動かす。裏に回っても縁が光り続けないか見る。多孔質の石と塗装鋼板は別に試す。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "wood-reveal",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Give broken timber an end grain and a load path",
+      "zh": "木料像悬空积木，先看受力和断面",
+      "ja": "宙に浮く木材の支えと木口を調べる"
+    },
+    "summary": {
+      "en": "Use a break to test surface orientation and attachment.",
+      "zh": "用一次断裂检查纹理方向和附着关系。",
+      "ja": "破断の瞬間に木目の向きと取り付けを調べる。"
+    },
+    "categories": [
+      "materials",
+      "3d-modeling",
+      "animation"
+    ],
+    "tags": [
+      "质感复盘",
+      "lookdev",
+      "質感検証",
+      "木材",
+      "断面",
+      "接地",
+      "纤维",
+      "木口",
+      "wood",
+      "塑料感",
+      "lookdev review",
+      "質感の検証"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "PBRT · Texture sampling and antialiasing",
+        "url": "https://www.pbr-book.org/4ed/Textures_and_Materials/Texture_Sampling_and_Antialiasing"
+      }
+    ],
+    "related": [
+      "facade-depth",
+      "material-lookdev",
+      "roof-target"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "What went wrong",
+          "zh": "试验暴露的问题",
+          "ja": "試作で分かった問題"
+        },
+        "body": {
+          "en": "Planks appeared to float on a slope. Adding supports that followed the ground fixed contact. Distinct cut faces exposed a lighter core during impact and fittings left with their beam. Only the added assemblies were checked for clearance.",
+          "zh": "坡上木料显得悬空。沿坡补托架后才有落脚处。铺板与端面分开映射，断裂时露出浅木芯，紧固件随各自梁段脱离。间隙检查只覆盖新增组件。",
+          "ja": "斜面の板が宙に浮いて見えた。傾斜に沿う受け材で接地し、板面と木口のマッピングを分けると破断時に淡い芯が見え、金具も梁と一緒に外れた。隙間を調べたのは追加部品だけ。"
+        }
+      },
+      {
+        "heading": {
+          "en": "How to retest",
+          "zh": "怎样复验",
+          "ja": "再検証の手順"
+        },
+        "body": {
+          "en": "View the supports in plain gray from downhill. Mark a fiber along the beam and check the cut across it. Step through the split with grain, shadow and fasteners isolated. Reject a moving knot on a stationary beam or a shadow left on empty ground.",
+          "zh": "从下坡看灰模支承。沿梁标一条纤维，检查横断纹路。断裂前后逐项看木纹、阴影和五金。梁不动而节疤滑走，或梁走了影子留在空地上，都应退回。",
+          "ja": "坂の下から灰色のモデルで支えを見る。梁に沿う繊維を一本決め、横断面の木目を確かめる。破断の前後で木目、影、金具を分けて見る。梁が止まっているのに節が滑ったり、梁が去った地面に影が残ったりしたら戻す。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "rock-color-source",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Is the rock red, lit red or glowing?",
+      "zh": "岩面本来就红、受了红光，还是自己在发光？",
+      "ja": "岩の赤は地色か、照明か、自発光か"
+    },
+    "summary": {
+      "en": "Separate a color boundary on the rock from airborne light and wet reflections.",
+      "zh": "分开检查岩石色界、空气中的光和湿面的倒影。",
+      "ja": "岩の色の境界、大気中の光、濡れた面の反射を分ける。"
+    },
+    "categories": [
+      "materials",
+      "compositing",
+      "cinematography"
+    ],
+    "tags": [
+      "质感复盘",
+      "lookdev",
+      "質感検証",
+      "固有色",
+      "发光",
+      "反射",
+      "红岩",
+      "色温",
+      "色偏",
+      "albedo",
+      "固有色試験",
+      "lookdev review",
+      "質感の検証"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "National Park Service · Navajo Sandstone",
+        "url": "https://www.nps.gov/zion/learn/nature/navajo-colors.htm"
+      },
+      {
+        "label": "USGS · Lava rocks come in many colors",
+        "url": "https://www.usgs.gov/news/volcano-watch-lava-rocks-come-many-colors"
+      },
+      {
+        "label": "Filament · Materials",
+        "url": "https://google.github.io/filament/main/materials.html"
+      }
+    ],
+    "related": [
+      "glint-zones",
+      "wet-layer",
+      "ridge-path"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Keep a neutral witness",
+          "zh": "保留中性参照物",
+          "ja": "中立色の基準を置く"
+        },
+        "body": {
+          "en": "Keep strata and shadows continuous across a material boundary. Render the base color alone, then neutral light and the intended sky. Track a dry fracture, a damp ledge and a neutral object. A global tint affects all three. Geological references inform surface colors, with no implication of incandescence.",
+          "zh": "让岩层和投影连续穿过材质交界。先看纯底色，再换中性光、正式天光，跟踪干断面、湿台阶和中性参照物。全局染色会同时影响三者。地质照片可参考岩色，红岩本身不足以证明炽热。",
+          "ja": "材質の境界でも地層と影を連続させる。地色だけ、無彩色の光、本番の空の順に乾いた断面、濡れた段、中立色の物体を追う。全体に色を掛けると全てが変わる。地質の写真は岩の色の参考になり、赤い岩だけから高温とは断定できない。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Test the light paths",
+          "zh": "分开验证光路",
+          "ja": "光路を分けて検証する"
+        },
+        "body": {
+          "en": "Disable direct emission, then reflected light, then airborne scattering in separate copies. Warm bounced light may survive the first switch. Compare scene-linear contributions before the viewing transform and inspect the same view after the grade. A red display pixel has no unique temperature.",
+          "zh": "复制三份，分别关直达自发光、反射、空气散射。第一份仍可能留有暖色反弹光。先在显示变换前看场景线性分量，再回到同一调色画面。红色像素无法唯一确定温度。",
+          "ja": "複製ごとに直接見える自発光、反射、大気散乱を一つずつ切る。最初の条件でも暖色の間接光は残り得る。表示変換前のシーンリニア成分とグレーディング後の同じ構図を照合する。赤い画素の温度は一意に決まらない。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "melt-root",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "A separate block on one side, repeated teeth on the other",
+      "zh": "一侧像独立推出的块，另一侧反复冒尖",
+      "ja": "片側が塊でせり出し、反対側は鋸歯状に見える"
+    },
+    "summary": {
+      "en": "Check the silhouette of solid fragments separately from the continuity of visible melt.",
+      "zh": "把固体碎块的外轮廓和可见熔体的连贯性分开验。",
+      "ja": "固体片の輪郭と、見えている溶融物の連続性を別々に調べる。"
+    },
+    "categories": [
+      "materials",
+      "animation",
+      "simulation"
+    ],
+    "tags": [
+      "质感复盘",
+      "lookdev",
+      "質感検証",
+      "中央峰",
+      "锯齿",
+      "独立块",
+      "熔岩",
+      "半液体",
+      "冷壳",
+      "melt",
+      "溶融物",
+      "塑料感",
+      "lookdev review",
+      "質感の検証"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "USGS · How do lava flows cool?",
+        "url": "https://www.usgs.gov/observatories/hvo/news/volcano-watch-how-do-lava-flows-cool-and-how-long-does-it-take"
+      },
+      {
+        "label": "SideFX · Pyro shading and rendering",
+        "url": "https://www.sidefx.com/docs/houdini/pyro/shading"
+      }
+    ],
+    "related": [
+      "heat-window-test",
+      "aperture-edge",
+      "slope-mapping",
+      "crater-uplift"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "What went wrong",
+          "zh": "试验暴露的问题",
+          "ja": "試作で分かった問題"
+        },
+        "body": {
+          "en": "In a low view the skirt formed a closed outline and neighboring crests repeated at similar spacing. Mark solid, crust, liquid and foreground separately. Watch the base before the rise, at peak and during collapse. Hide reflection and glow for diagnosis. If the outline persists, changing roughness cannot open it.",
+          "zh": "低机位下，一侧根部围成完整闭环，另一侧尖角又近乎等距。把岩块、壳、流体和遮挡前景分色，看抬升前、最高点和回落时的根部。临时关掉反射和辉光，若轮廓还在，调整粗糙度也打不开这个闭环。",
+          "ja": "低い視点で片側の根元が閉じ、隣にはほぼ等間隔の突起が並んだ。岩塊、表皮、流体、前景を色分けし、上昇前、頂点、崩れる時の根元を見る。反射とグローを切っても輪郭が残るなら、粗さを変えても閉じた形は解消しない。"
+        }
+      },
+      {
+        "heading": {
+          "en": "How to retest",
+          "zh": "怎样复验",
+          "ja": "再検証の手順"
+        },
+        "body": {
+          "en": "Try a shared deforming base with a few stiff fragments. Stagger crest width and timing. Follow a streak of melt into a trough and check occlusion from the side. Restore the original lighting and check that gaps keep changing at speed. Preserve sharp fractures where solids persist. Volcanic cooling references cannot specify the phase fraction or timing of an impact.",
+          "zh": "试让下部共用连续变形的基底，保留少数硬块。错开波峰宽度和翻起时刻，跟一缕熔体进槽，从侧面查遮挡。恢复原光，原速看缝隙是否随挤压改变。固体断裂可以保留锐角。火山冷却资料不能决定撞击时的液相比例和时序。",
+          "ja": "下部を連続して変形させ、硬い破片を一部残して試す。峰の幅と立ち上がりをずらし、溝へ流れる一筋を追い、横から遮蔽を見る。照明を戻して圧縮に伴う隙間の変化を等速で見る。固体の鋭い破断面は残せる。火山の冷却資料から衝突時の液相率や時間は決められない。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "snow-leaf",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Green light leaking through snow-covered leaves",
+      "zh": "积雪后叶面还泛绿",
+      "ja": "積雪後にも葉の緑が透ける"
+    },
+    "summary": {
+      "en": "Track the same leaf through the change of weather.",
+      "zh": "换天气时始终跟着同一片叶。",
+      "ja": "天候が変わる間も同じ葉を追う。"
+    },
+    "categories": [
+      "materials",
+      "environments",
+      "animation"
+    ],
+    "tags": [
+      "质感复盘",
+      "lookdev",
+      "質感検証",
+      "积雪",
+      "叶背",
+      "透光",
+      "绿色",
+      "覆盖",
+      "snow",
+      "雪",
+      "lookdev review",
+      "質感の検証"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "PBRT · Texture sampling and antialiasing",
+        "url": "https://www.pbr-book.org/4ed/Textures_and_Materials/Texture_Sampling_and_Antialiasing"
+      }
+    ],
+    "related": [
+      "foliage-light-trial",
+      "vegetation-motion"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "What went wrong",
+          "zh": "试验暴露的问题",
+          "ja": "試作で分かった問題"
+        },
+        "body": {
+          "en": "A later snow pass reduced a green cast while keeping shaded areas and the central rib readable. The attachment of the stalk was checked in motion. No leaf-by-leaf collision test accompanied it. A final still cannot identify which change helped.",
+          "zh": "后续覆雪稿减轻了末段的绿偏，还能沿叶轴辨认积雪和暗部。运动中核过叶柄与主干的连接，没逐片检查碰撞。只看末帧也无法确定是哪项调整起效。",
+          "ja": "後の積雪版では終盤の緑かぶりが弱まり、葉軸に沿って雪と暗部を追えた。葉柄の接続は動画で確認したが、葉同士の衝突は未検証。最後の静止画だけで改善要因は特定できない。"
+        }
+      },
+      {
+        "heading": {
+          "en": "How to retest",
+          "zh": "怎样复验",
+          "ja": "再検証の手順"
+        },
+        "body": {
+          "en": "Pause the wind. Inspect snow coverage, underlying leaf transmission and sky reflection separately. Keep one exposed underside. Restore wind and check whether the mask follows the leaf as it bends. Reject a white halo or green wash that moves with the screen.",
+          "zh": "暂停风场，分看积雪覆盖、下层叶片透光和天空反射，留一片外露叶背作参照。恢复风场，检查覆盖是否跟着叶片弯曲。白边或绿雾贴着屏幕移动就退回。",
+          "ja": "風を止め、雪の被覆、下の葉の透過光、空の反射を分ける。露出した葉裏を一つ残す。風を戻して葉のしなりに被覆が追従するかを見る。白い縁や緑の霞が画面に貼り付けば戻す。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "color-tag-failure",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Mist has a hard edge and the clip has incomplete color tags",
+      "zh": "白汽有硬边，视频色彩标记也没写全",
+      "ja": "水蒸気の硬い縁と映像の色指定漏れ"
+    },
+    "summary": {
+      "en": "Keep visual failure and delivery failure on separate lines.",
+      "zh": "画面问题与交付问题分两项验。",
+      "ja": "画面の不具合と納品上の不具合を分けて確認する。"
+    },
+    "categories": [
+      "compositing",
+      "quality-control",
+      "post-production"
+    ],
+    "tags": [
+      "质感复盘",
+      "lookdev",
+      "質感検証",
+      "色标",
+      "色彩",
+      "编码",
+      "原色",
+      "传递函数",
+      "白汽",
+      "ffprobe",
+      "色管理",
+      "lookdev review",
+      "質感の検証"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "FFmpeg · setparams",
+        "url": "https://ffmpeg.org/ffmpeg-filters.html#setparams"
+      }
+    ],
+    "related": [
+      "motion-compare",
+      "motion-review-loop",
+      "spray-highlight"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "What went wrong",
+          "zh": "试验暴露的问题",
+          "ja": "試作で分かった問題"
+        },
+        "body": {
+          "en": "One attempt broke mist into oval white spots. In the next, the matrix and range were present but primaries and transfer were unspecified. A short tagging retest passed while the middle bright band still needed motion work. This sequence does not establish that metadata caused the spots.",
+          "zh": "第一轮白汽散成椭圆亮斑，气层有硬边。第二轮范围和矩阵都在，原色和传递函数却未指定。补标短测通过时，中层亮带仍缺生长过程。没有证据表明早先的亮斑由缺标导致。",
+          "ja": "初回の蒸気は楕円の白斑に分かれ、縁が硬かった。次はレンジと行列があっても原色と伝達特性が未指定だった。短い再試験で色指定は通ったが、中層の明るい帯には成長の動きが足りなかった。白斑の原因をタグとは断定できない。"
+        }
+      },
+      {
+        "heading": {
+          "en": "How to retest",
+          "zh": "怎样复验",
+          "ja": "再検証の手順"
+        },
+        "body": {
+          "en": "Compare the original frame, encoded stream and decoded frame in a matched viewing pipeline. Check all four fields against the actual source. Setting metadata alone leaves sample values unchanged. Convert mismatched color data deliberately. Replay the mist with exposure fixed.",
+          "zh": "在相同观看条件下核原画、编码流和解码帧。对照真实输入核四项。仅设置元数据不会转换像素值，色彩数据本身不一致时要另做正确转换。固定曝光再连播白汽。",
+          "ja": "同じ表示条件で原画、符号化ストリーム、復号画像を照合し、実際の入力と四項目を比べる。メタデータの設定だけでは画素値は変わらない。色データ自体が異なる場合は変換する。露出を固定して蒸気を再生する。"
+        },
+        "code": "ffprobe -v error -select_streams v:0 -show_entries stream=color_range,color_space,color_transfer,color_primaries -of json clip.mp4"
+      }
+    ]
+  },
+  {
+    "id": "basalt-reference",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "What a hot-rock reference can actually tell you",
+      "zh": "钻芯、热玄武岩和玻璃反光，分别能参考什么",
+      "ja": "コア試料、高温の玄武岩、ガラスの反射をどう使い分けるか"
+    },
+    "summary": {
+      "en": "Match the material, spectrum and time scale to the question before choosing a color.",
+      "zh": "定颜色前，先标清样品状态、观测波段和时间尺度。",
+      "ja": "色を決める前に試料の状態、観測波長帯、時間尺度を確かめる。"
+    },
+    "categories": [
+      "materials",
+      "pre-production",
+      "rendering"
+    ],
+    "tags": [
+      "质感复盘",
+      "lookdev",
+      "質感検証",
+      "温度",
+      "红外",
+      "发射率",
+      "玄武岩",
+      "撞击熔融岩",
+      "光谱",
+      "emissivity",
+      "lookdev review",
+      "質感の検証"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "IODP Expedition 364 · Upper peak ring",
+        "url": "https://publications.iodp.org/proceedings/364/106/364_106.html"
+      },
+      {
+        "label": "Biren et al. · High temperature spectral emissivity of glass and crystal-bearing basalts",
+        "url": "https://ris.utwente.nl/ws/portalfiles/portal/283379689/1_s2.0_S0377027322001548_main.pdf"
+      },
+      {
+        "label": "Low Albedo Surfaces of Lava Worlds",
+        "url": "https://arxiv.org/abs/2008.02789"
+      },
+      {
+        "label": "LPI · Impact cratering",
+        "url": "https://www.lpi.usra.edu/exploration/education/hsResearch/moon_101/ImpactCratering.pdf"
+      }
+    ],
+    "related": [
+      "melt-root",
+      "rock-color-source",
+      "glint-zones",
+      "emission-bridges"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Core samples and reflectance",
+          "zh": "钻芯与反射试样",
+          "ja": "コアと反射試料"
+        },
+        "body": {
+          "en": "Use impact-core descriptions to plan rock fragments mixed with melt and the stages of crater formation to plan motion. A cooled drill core cannot set the visible glowing fraction at impact. Glass samples help compare directional reflection within the measured conditions. They cannot supply a ready-made shader for incandescent rubble.",
+          "zh": "用撞击钻芯中的碎块与熔融岩组合安排材料层次，用成坑阶段研究安排动作。冷却后的钻芯无法给出撞击瞬间发亮的面积比例。玻璃试样可比较测量条件下的方向反射，不能整套套到炽热碎岩上。",
+          "ja": "衝突地点のコアに見られる破片と溶融岩の組合せを材質構成に、クレーター形成の段階を動きの参考にする。冷えたコアから衝突時の発光面積率は分からない。ガラス試料は測定条件内の方向反射を比べる参考にとどめ、高温の岩屑へそのまま移さない。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Temperature and color",
+          "zh": "温度和颜色",
+          "ja": "温度と色"
+        },
+        "body": {
+          "en": "Biren and colleagues measured temperature-dependent spectral emissivity in the infrared. Do not copy those values into visible RGB. Keep a visible-light reference for fracture appearance. Test visible emission and reflected sky separately at the final exposure and log the view transform. Treat any temperature inferred from a screenshot as unknown.",
+          "zh": "Biren 等人的高温试验测的是红外波段的光谱发射率，且会随温度等条件变化。不要把读数直接填进可见光 RGB。断口外观另找可见光参照。按成片曝光分测热光与天空反射，记录显示变换。单凭截图无法定温。",
+          "ja": "Biren らが測った赤外域の分光放射率は温度などで変わる。測定値を可視光の RGB に直接入れない。断面の見え方には可視光の資料を別に用意する。本番露出で発光と空の反射を分け、表示変換を記録する。画面だけから温度は決めない。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "plume-fill",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "A moving rim around a flat smoke column",
+      "zh": "亮边在动，烟柱的暗面却像一张贴片",
+      "ja": "煙の縁だけが動き、暗部が平らに見える"
+    },
+    "summary": {
+      "en": "Follow the shaded folds as well as the lit edge.",
+      "zh": "除了迎光边，还要跟住暗部的翻卷。",
+      "ja": "明るい縁とともに陰のひだも追う。"
+    },
+    "categories": [
+      "simulation",
+      "rendering",
+      "compositing"
+    ],
+    "tags": [
+      "质感复盘",
+      "lookdev",
+      "質感検証",
+      "体积光",
+      "烟雾",
+      "散射",
+      "逆光",
+      "卷动",
+      "volume",
+      "煙",
+      "lookdev review",
+      "質感の検証"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "PBRT · Transmittance",
+        "url": "https://www.pbr-book.org/4ed/Volume_Scattering/Transmittance"
+      },
+      {
+        "label": "SideFX · Pyro shading and rendering",
+        "url": "https://www.sidefx.com/docs/houdini/pyro/shading"
+      }
+    ],
+    "related": [
+      "plume-overturn",
+      "cloud-shadow-receiver",
+      "ridge-path"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "What went wrong",
+          "zh": "试验暴露的问题",
+          "ja": "試作で分かった問題"
+        },
+        "body": {
+          "en": "At one angle a pink patch sat next to an almost solid dark underside. Both shoulders seemed to drop together. A combined trial staggered their descent and reduced repeated rings at the base. Some improvements were apparent at a medium size but the smallest preview already hid those defects.",
+          "zh": "一个角度下，粉亮斑紧挨几乎全黑的烟腹，两肩还同时往下垂。组合试拍错开了卷落，柱脚重复小圈也减轻了。部分变化在中等画幅可见，最小预览原本就看不出那处缺陷。",
+          "ja": "ある角度ではピンクの斑点が黒くつぶれた下面に隣接し、左右の肩が同時に下がった。複合版では巻き下がる時差がつき、根元の反復する輪も減った。中間サイズで見える差の一部は、最小表示では元から判別できなかった。"
+        }
+      },
+      {
+        "heading": {
+          "en": "How to retest",
+          "zh": "怎样复验",
+          "ja": "再検証の手順"
+        },
+        "body": {
+          "en": "Compare shape alone, lighting on that same shape, and low mist alone. Trace one fold through direct light, self-shadow and foreground cover. Verify the light grid and camera use the same density at the same time. Avoid a uniform lift that erases the hollow. A combined change cannot isolate the contribution of fill.",
+          "zh": "分开拍只改形体、在新形体上改受光、只改低雾三版。跟同一团烟从直射光翻进自阴影，再被前景挡住。核对光照网格和相机是否取了同一时刻的密度。整体提亮会填平凹面，组合版也无法量出补光单项的贡献。",
+          "ja": "形状だけ、新形状で照明を変更、低い霧だけの三案を比べる。同じ煙が直射光から自己遮蔽へ回り、前景に隠れるまで追う。光の格子とカメラが同時刻の密度を見るか確認する。全体を明るくすると凹みが失われる。複合版だけでは補助光の寄与を特定できない。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "compression-pulse",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Water detail pulses on a fixed cadence",
+      "zh": "水纹按固定节拍忽清忽糊",
+      "ja": "水面の細部が周期的にぼける"
+    },
+    "summary": {
+      "en": "Compare the original signal and the decoded error before changing normals.",
+      "zh": "改法线之前，先看原画和解码误差各自的节律。",
+      "ja": "法線を変える前に、原画と復号誤差の周期を比べる。"
+    },
+    "categories": [
+      "post-production",
+      "quality-control",
+      "materials"
+    ],
+    "tags": [
+      "质感复盘",
+      "lookdev",
+      "質感検証",
+      "水纹",
+      "压缩",
+      "闪烁",
+      "QP",
+      "编码",
+      "波面",
+      "pumping",
+      "量子化",
+      "lookdev review",
+      "質感の検証"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "motion-compare",
+      "color-tag-failure",
+      "glint-footprint"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "What went wrong",
+          "zh": "试验暴露的问题",
+          "ja": "試作で分かった問題"
+        },
+        "body": {
+          "en": "Two cuts shared the same oscillation in fine water detail. They reused that interval, so their agreement supplied only one observation. A synthetic encode made the cycle less visible by limiting quantization choices but could also make average and worst quality worse.",
+          "zh": "两版工作剪的水纹有相同节律。查源才发现问题区间复用了同一段，不能当两次独立验证。合成信号试压里，限制量化参数能收窄品质波动，最差和平均画质却都可能下降。",
+          "ja": "二つの編集版で水面の細部が同じ周期で揺れた。該当区間は流用されており、独立した観測は一つだった。合成信号で量子化の選択を制限すると変動が減っても最低品質と平均品質がともに下がる場合があった。"
+        }
+      },
+      {
+        "heading": {
+          "en": "How to retest",
+          "zh": "怎样复验",
+          "ja": "再検証の手順"
+        },
+        "body": {
+          "en": "Stay within one continuous encode. Align by presentation time. Split by picture type and compare packet size, quantizer and neighboring luma differences. A slice starting QP is not a frame average. Encode the same raw sequence twice with one change. Compare decoded error to that source and watch at speed before choosing a setting.",
+          "zh": "在同一连续编码段内按显示时间对齐，分帧型查包长、量化参数和相邻像素亮度差。切片起始 QP 不能代表整帧平均。用同一组原画只改一个编码选项，比较各自相对原画的解码误差，再看原速。",
+          "ja": "連続した符号化区間で表示時刻をそろえ、ピクチャ種別ごとにパケット長、量子化値、隣接画素の輝度差を見る。スライス開始時の QP はフレーム平均ではない。同じ原画で設定を一つだけ変え、原画に対する復号誤差と等速再生を比べる。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "repeat-color",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Two matching retakes can both miss the reference",
+      "zh": "两次复拍一致，为什么仍然不能接片",
+      "ja": "再撮影が二回一致しても元の基準と合わない"
+    },
+    "summary": {
+      "en": "Keep new-to-new and new-to-reference results separate.",
+      "zh": "新稿彼此相同，与新旧稿相同要分开记。",
+      "ja": "撮り直し同士と元の基準との一致を別々に記録する。"
+    },
+    "categories": [
+      "quality-control",
+      "rendering",
+      "pipeline"
+    ],
+    "tags": [
+      "质感复盘",
+      "lookdev",
+      "質感検証",
+      "原色",
+      "复拍",
+      "失败",
+      "误判",
+      "精度",
+      "一致性",
+      "repeatability",
+      "再現性",
+      "lookdev review",
+      "質感の検証"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "reflection-restart",
+      "repeat-render-isolation",
+      "cut-trace"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "What went wrong",
+          "zh": "试验暴露的问题",
+          "ja": "試作で分かった問題"
+        },
+        "body": {
+          "en": "Two independent runs agreed, yet some raw frames missed the original digests. In a separate test a single darker pixel repeatedly missed the reference, even when a reduced view hid most of the difference. Where only a digest survives, the original pixel values cannot be recovered from it.",
+          "zh": "两次独立复拍彼此一致，有几张原画却都不符旧摘要。另一次局部暗点反复超差，缩小画面后差异几乎看不出。旧样只剩摘要的地方，不能从摘要还原原始像素。",
+          "ja": "独立した二回の再撮影が一致しても、一部の原画は旧ダイジェストと異なった。別の試験では縮小すると目立たない暗点が繰り返し許容差を超えた。ダイジェストだけから元の画素値は復元できない。"
+        }
+      },
+      {
+        "heading": {
+          "en": "How to retest",
+          "zh": "怎样复验",
+          "ja": "再検証の手順"
+        },
+        "body": {
+          "en": "Validate the comparison first. An array versus tuple mismatch once invalidated a report after rendering. Normalize representation without dropping order or type checks. Compare depth, linear color, display RGB and decoded frames separately. Count incomplete attempts separately. Stop identical retries and retain the failed comparison even when a new baseline is approved.",
+          "zh": "先验比较器。一回出画后直接拿数组与元组比较，归类报告失效。统一容器表示，仍检查顺序和元素类型。分查深度、线性颜色、显示 RGB 和解码帧。未取齐的样本单计。停止无变化的重试，新基线获准后也保留旧比对失败的记录。",
+          "ja": "まず比較器を調べる。描画後に配列とタプルを直接比較して報告が無効になった例がある。順序と要素の型を確認しながら容器表現をそろえる。深度、線形色、表示 RGB、復号画像を分け、欠測は別に数える。条件が同じ再試行を止め、新基準の採用後も旧比較の失敗を残す。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "crest-rejection",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "A bright stripe cannot lift a wave",
+      "zh": "浪边只亮不翻，抬高又冒尖",
+      "ja": "波の縁だけ光り、持ち上げると尖る"
+    },
+    "summary": {
+      "en": "Test the heavy lip, foam and spray at different times.",
+      "zh": "分开看水唇、浮沫和离水飞滴的时序。",
+      "ja": "波の厚い先端、泡、飛沫の動きを分ける。"
+    },
+    "categories": [
+      "simulation",
+      "materials",
+      "animation"
+    ],
+    "tags": [
+      "质感复盘",
+      "lookdev",
+      "質感検証",
+      "浪肩",
+      "入水",
+      "边缘",
+      "翻卷",
+      "海啸",
+      "白沫",
+      "雪堆",
+      "crest",
+      "波しぶき",
+      "lookdev review",
+      "質感の検証"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "GPU Gems · Effective Water Simulation",
+        "url": "https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-1-effective-water-simulation-physical-models"
+      },
+      {
+        "label": "SideFX · Whitewater Solver",
+        "url": "https://www.sidefx.com/docs/houdini/nodes/dop/whitewatersolver.html"
+      }
+    ],
+    "related": [
+      "water-recontact",
+      "spray-highlight",
+      "sunglint-breakup"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "What went wrong",
+          "zh": "试验暴露的问题",
+          "ja": "試作で分かった問題"
+        },
+        "body": {
+          "en": "One pass made a white line. Widening the raised shoulder made a spike beside the hull. Foam locked to the crest looked like snow. A cut through the hull later proved to be a missing wall that let water show through. Lowering the waves would have hidden the gap.",
+          "zh": "有的试拍只多了一条亮线。把浪肩整体加宽抬高，又在船旁造出尖峰。白沫锁在波峰上，看起来像积雪。另一次船身被水截断，补上缺的舱壁才挡住水，压低浪只会掩盖缺口。",
+          "ja": "試作で明るい線が一本増えただけの例があった。波の肩を広く持ち上げると船の脇に突起が生じ、峰に貼り付く泡は積雪に見えた。別の例で船体を水が横切ったのは隔壁の欠落で、波を下げると欠損を隠してしまう。"
+        }
+      },
+      {
+        "heading": {
+          "en": "How to retest",
+          "zh": "怎样复验",
+          "ja": "再検証の手順"
+        },
+        "body": {
+          "en": "Disable spray and view a side section through contact. Check the wave lip moving forward, falling and hiding water behind it. Modify slope only near displaced water. Then advect foam downstream, let independent drops detach and compare depth again after restoring mist. Test both a grazing view and an overhead view.",
+          "zh": "关掉喷溅，在接触区切侧剖面。看水唇能否前伸、落下并遮住后浪。只在排水影响区调坡度，再让浮沫顺流拉开，水滴独立脱离。恢复雾后重查深度，低角度和俯拍都要看。",
+          "ja": "飛沫を切り、接触部を横断面で見る。先端が前へ張り出し、落ち、後ろの波を隠すか確認する。水が押された範囲だけ勾配を調整し、泡を流れに乗せ、滴は離す。霧を戻し、低い視点と俯瞰で深度を再確認する。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sample-interval",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Did the highlight slide, or did the sample interval change?",
+      "zh": "反光滑动了，还是取样间隔变了？",
+      "ja": "反射が滑ったのか、標本間隔が変わったのか"
+    },
+    "summary": {
+      "en": "Compare displacement over equal presentation time and equal visibility.",
+      "zh": "先对齐显示时长和可见范围，再比位移。",
+      "ja": "表示時間と見える範囲をそろえてから変位を比較する。"
+    },
+    "categories": [
+      "cinematography",
+      "quality-control",
+      "animation"
+    ],
+    "tags": [
+      "质感复盘",
+      "lookdev",
+      "質感検証",
+      "位移",
+      "采样间隔",
+      "跳帧",
+      "错位",
+      "反射",
+      "漂移",
+      "motion",
+      "サンプリング",
+      "lookdev review",
+      "質感の検証"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "motion-false-alarms",
+      "slope-mapping",
+      "cut-trace"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "What went wrong",
+          "zh": "试验暴露的问题",
+          "ja": "試作で分かった問題"
+        },
+        "body": {
+          "en": "A surface-motion estimate labeled as one second actually spanned more than two. Correcting the interval changed the apparent displacement. The projected model also included hidden points absent from the decoded image. Neither discrepancy demonstrates texture drift.",
+          "zh": "一次被当作一秒的表面运动测量实际跨了两秒多。更正间隔后，观察到的位移也变了。模型投影还包含解码画面里看不见的点。两种差异都不足以证明贴图漂移。",
+          "ja": "一秒分とした表面の動きが実際には二秒以上に及び、間隔を直すと変位の見積もりも変わった。モデルの投影には復号画像で見えない点も含まれていた。どちらもテクスチャの滑りの証明にはならない。"
+        }
+      },
+      {
+        "heading": {
+          "en": "How to retest",
+          "zh": "怎样复验",
+          "ja": "再検証の手順"
+        },
+        "body": {
+          "en": "Use presentation timestamps at both endpoints. At 60 fps, frame 0 to frame 60 spans one second and includes 61 samples if both endpoints are saved. Follow a surface landmark and a reflection separately, retain only jointly visible points, and record when tracking is lost. Restore skipped frames at a cut.",
+          "zh": "用两端显示时间戳相减。60 fps 下从第 0 帧到第 60 帧相隔一秒，含首尾共 61 个样本。分开跟踪表面标记和反光，只比较共同可见的点，记录跟丢的位置。切点处补齐抽样跳过的帧。",
+          "ja": "両端の表示時刻の差を使う。60 fps でフレーム 0 から 60 までは一秒で、両端を含めると 61 サンプルになる。表面の目印と反射を別々に追い、両方の時点で見える点だけを比較し、追跡を失った場所を記録する。カット付近は間引いたフレームも戻す。"
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,361 @@
+[
+  {
+    "id": "cloud-entry",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Diagnose a cloud bank that appears all at once",
+      "zh": "逐层定位穿云时的突然显现",
+      "ja": "雲が一斉に現れる原因を層ごとに調べる"
+    },
+    "summary": {
+      "en": "Follow rays from a distant view through the first wisps into the cloud. Isolate sample spacing, clipping and opacity controls.",
+      "zh": "从远景到初遇薄云再到入云，沿视线分开排查采样间距、截断和不透明度控制。",
+      "ja": "遠景から薄雲を経て雲中に入るまで視線を追い、サンプル間隔、打ち切り、不透明度の制御を切り分けます。"
+    },
+    "categories": [
+      "environments",
+      "rendering",
+      "vfx",
+      "quality-control"
+    ],
+    "tags": [
+      "clouds",
+      "ray marching",
+      "threshold",
+      "云层",
+      "突现",
+      "截断",
+      "穿云",
+      "雲海",
+      "レイマーチング",
+      "shot revision",
+      "镜头返修",
+      "カット修正"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "cloud-depth",
+      "atmospheric-scattering",
+      "denoise-motion-check",
+      "motion-false-alarms"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Log the ray intervals",
+          "zh": "记录视线穿过的区间",
+          "ja": "視線が雲を通る区間を記録する"
+        },
+        "body": {
+          "en": "Freeze weather and move only the camera. Sample rays near the horizon, center and lower edge. For each cloud layer save entry and exit distances, the part left after clipping, step count and transmittance. Use one distance unit. At a curved horizon keep disjoint spans separate. When starting inside a layer, include the interval from the camera to the first exit.",
+          "zh": "固定天气场，只移动相机。在地平线附近、画面中央和下缘选取视线。逐层记录入点和出点距离、裁剪后区间、步数与透射率，统一距离单位。弧形地平线附近分开记录不相连的区间。相机在云层内部起步时，保留从机位到第一次离开云层的区间。",
+          "ja": "雲の分布を固定し、カメラだけ動かします。地平線付近、画面中央、下端の視線を選び、各層の入射距離と退出距離、クリップ後の区間、ステップ数、透過率を記録します。距離の単位は統一します。曲面に沿って離れた区間は別々に扱います。雲の中から始まる場合はカメラから最初の出口までを含めます。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Change one control per pass",
+          "zh": "每次只改一个控制项",
+          "ja": "一度に一項目だけ変える"
+        },
+        "body": {
+          "en": "Replay the same move with fixed sampling noise. Extend the far limit, then reset it and reduce step length. Separately bypass the density cutoff and the global layer fade. If the entire bank arrives as one, inspect whether a shared fade turns on too late. If only the horizon breaks up, compare step length with the thickness of the features along those rays.",
+          "zh": "固定采样噪声并重放同一运镜。先增加远端截断距离，恢复后再缩小步长。分别绕过密度阈值和全层淡入。若整片云同时出现，检查共用淡入是否启动过晚。若仅地平线附近破碎，比较沿这些视线的步长与云团细节厚度。",
+          "ja": "サンプリングの乱数を固定して同じカメラ移動を繰り返します。遠方の打ち切り距離を延ばし、元に戻してから刻み幅を縮めます。密度のしきい値と層全体のフェードも個別に外します。雲全体が一斉に現れる場合はフェードの開始時点を確認します。地平線付近だけが崩れる場合は視線に沿った雲の細部の厚さと刻み幅を比べます。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Check the depth order",
+          "zh": "核对遮挡顺序",
+          "ja": "前後関係を確かめる"
+        },
+        "body": {
+          "en": "Place markers before, between and behind the banks. Watch their contrast change as the camera descends. Restore wind, shadows and temporal filtering in stages. A global dissolve can soften a jump while cloud gaps still slide with the camera. Check the approach, crossing and exit at normal speed.",
+          "zh": "在云前、层间和云后摆放标记，观察俯冲时各处对比度的变化。逐步恢复风、阴影和时域滤波。整层淡入可减轻突变，但云隙仍可能贴着镜头滑动。原速检查接近、穿越和离开三个阶段。",
+          "ja": "雲の手前、層の間、奥に目印を置き、降下中のコントラストを追います。風、影、時間方向のフィルターを順に戻します。全体をフェードして急変を弱めても、雲間が画面に貼り付くことがあります。接近から通過、離脱まで等速で確認します。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "plume-overturn",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Track a rolling plume down to the water",
+      "zh": "从烟冠翻卷追到贴海雾脚",
+      "ja": "噴煙の巻き込みから海面の霧まで追う"
+    },
+    "summary": {
+      "en": "Separate a moving volume from a scrolling surface pattern and check where the mist hides the base.",
+      "zh": "分辨体积翻卷与表面纹理滑动，检查海雾如何遮住柱根。",
+      "ja": "体積の巻き込みと表面模様の移動を見分け、海霧が柱の根元を隠す位置を確認します。"
+    },
+    "categories": [
+      "simulation",
+      "vfx",
+      "compositing"
+    ],
+    "tags": [
+      "plume",
+      "entrainment",
+      "sea mist",
+      "烟柱",
+      "翻卷",
+      "吸卷",
+      "海雾",
+      "噴煙",
+      "海霧",
+      "shot revision",
+      "镜头返修",
+      "カット修正"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "cloud-depth",
+      "vdb-contact-test",
+      "water-contact",
+      "usgs-ash-plume",
+      "motion-false-alarms"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Follow a lobe across the lip",
+          "zh": "跟踪一团烟越过外缘",
+          "ja": "煙のひと塊が縁を越える動きを追う"
+        },
+        "body": {
+          "en": "Hold the main outline and light direction. Color a small parcel in the velocity field and track it rising, crossing the lip, turning into shadow and passing behind a nearer fold. Compare density, light transmittance and the full view. If the tracer crosses the lip but the shadow stays painted in place, check shadow sampling and field transforms.",
+          "zh": "固定主轮廓和光向。在速度场里给一小团烟染色，跟着它上升、越过外缘、转入阴影、被近处褶皱遮住。对照密度、光源方向的透射率和完整画面。若标记已越过外缘，阴影却贴着原位，检查阴影采样与场的坐标变换。",
+          "ja": "主な輪郭と光の方向を保ちます。速度場に沿って運ばれる煙の一部に色を付け、上昇して縁を越え、影に入り、手前のひだに隠れる様子を追います。密度、光源方向の透過率、合成像を比べます。目印が縁を越えても影が動かなければ、影のサンプリングと場の座標変換を調べます。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Break the symmetry at the base",
+          "zh": "检查柱脚左右对称的亮弧",
+          "ja": "根元の左右対称な光の弧を調べる"
+        },
+        "body": {
+          "en": "Compare water alone, plume alone, mist with water and all layers together. If paired bright arcs persist without mist, inspect the wave normals and light footprint. If they follow the mist, test its advection and depth against the moving water. Run the sequence through the outgoing transition. A new noise texture can disguise a repeated ring in one still while leaving the timing identical on both sides.",
+          "zh": "比对单独海面、单独烟柱、海面加雾和完整合成。去雾后两道亮弧还在，查浪面法线和照亮范围。若亮弧随雾走，查雾的输运及它与动态水面的深度关系。一直看到转场结束。换一张噪声纹理能掩盖单帧里的重复环纹，左右两边的节奏仍可能完全同步。",
+          "ja": "海面のみ、噴煙のみ、海面と霧、全体の合成を比べます。霧を外しても光の弧が対で残る場合は波の法線と照射範囲を調べます。霧と動くなら霧の移流と波面との前後関係を確認します。次のカットへの移行が終わるまで再生します。ノイズを変えて静止画の輪を隠しても、左右が同時に動く問題は残ることがあります。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ridge-haze",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Trace pale ridge edges and a hazy foreground",
+      "zh": "查清远山浅边与近景灰雾的来源",
+      "ja": "稜線の白い縁と手前のかすみを調べる"
+    },
+    "summary": {
+      "en": "Use the moving skyline and a nearby dark feature to distinguish an edge error from excess foreground haze.",
+      "zh": "用移动的山脊线和近处暗物分开检查边缘接缝与镜前雾。",
+      "ja": "動く稜線と手前の暗い目印を使い、縁の継ぎ目と過剰なかすみを別々に調べます。"
+    },
+    "categories": [
+      "environments",
+      "cinematography",
+      "compositing"
+    ],
+    "tags": [
+      "ridge",
+      "haze",
+      "depth",
+      "山脊",
+      "白边",
+      "距离雾",
+      "雾蒙蒙",
+      "稜線",
+      "霞",
+      "shot revision",
+      "镜头返修",
+      "カット修正"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "cloud-depth",
+      "terrain-relief",
+      "atmospheric-scattering",
+      "frame-compare",
+      "visibility-accounting"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Start with the earliest plate",
+          "zh": "从最早的底片查起",
+          "ja": "最初の素材から追う"
+        },
+        "body": {
+          "en": "Compare the source plate, terrain coverage and depth against light and dark skies. Follow a notch during a lateral move. If the fringe survives with all added fog off, check baked haze, premultiplied edges, mismatched crops and depth filtering across the skyline. A broad blur can soften the ridge while spreading sky color over nearby trees.",
+          "zh": "将底片、地形覆盖和深度分别放在亮暗天空下核对。横移时跟踪一个山口。若关掉所有后加雾层仍有浅边，检查底片已有的雾、预乘边缘、裁切错位和跨山脊的深度滤波。大范围模糊会软化山脊，也会把天色抹到前排树上。",
+          "ja": "最初の素材、地形の被覆率、深度を明暗の空と照らし合わせます。横移動中に尾根の切れ目を追います。追加した霧を全て外しても縁が残るなら、素材に焼き込まれたかすみ、プリマルチプライドアルファの処理、切り抜きのずれ、稜線をまたぐ深度フィルターを確認します。広いぼかしは空の色を手前の木に広げます。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Read local contrast at each depth",
+          "zh": "分距离读取局部对比度",
+          "ja": "距離別に局所コントラストを見る"
+        },
+        "body": {
+          "en": "Restore distance haze, moving dust and lens effects one by one. Compare neighboring light and dark patches on a near roof, the middle slope and the far ridge. A low frame-average opacity can hide a dense patch near the lens. Check the instant the dust actually reaches the camera. Retain distant separation and the intended backlight when clearing the foreground.",
+          "zh": "逐项恢复距离雾、移动尘幕和镜头效果。在近处屋顶、中坡和远山各选一对相邻明暗区。全幅平均不透明度很低，镜头前局部仍可能很浓。核对尘幕真正抵达相机的时刻。清理近景时保留远山层次与原有逆光。",
+          "ja": "距離に応じたかすみ、移動する砂煙、レンズ効果を一つずつ戻します。近くの屋根、中腹、遠い尾根で隣り合う明暗を比べます。画面平均の不透明度が低くても、レンズ近くの一部は濃い場合があります。砂煙が実際にカメラへ届く瞬間を確かめます。手前を澄ませても、遠景の奥行きと狙った逆光は保ちます。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "forest-fire-occlusion",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Read a fireline through a forest canopy",
+      "zh": "让火线穿过有层次的林冠",
+      "ja": "樹冠の奥行きと炎の前線を描き分ける"
+    },
+    "summary": {
+      "en": "Diagnose repetitive distant slopes separately from foreground crowns that glow as solid balls.",
+      "zh": "分开排查远坡的重复纹理和近处像发光圆球的树冠。",
+      "ja": "遠い斜面の模様の繰り返しと、手前で光る球に見える樹冠を個別に調べます。"
+    },
+    "categories": [
+      "environments",
+      "materials",
+      "animation",
+      "vfx"
+    ],
+    "tags": [
+      "canopy",
+      "forest",
+      "fireline",
+      "LOD",
+      "森林",
+      "树冠",
+      "火线",
+      "塑料感",
+      "樹冠",
+      "山火事",
+      "shot revision",
+      "镜头返修",
+      "カット修正"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "vegetation-motion",
+      "denoise-motion-check",
+      "cloud-depth",
+      "motion-false-alarms"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Reveal the population pattern",
+          "zh": "先看树群分布",
+          "ja": "樹木の分布を見えるようにする"
+        },
+        "body": {
+          "en": "Keep the camera path. Hide flame and smoke, color each tree by source mesh and mark the distance where it switches to a card. Watch for regular rows on the slope or a band of detail moving with the lens. Vary stand density, crown width and clearings with the terrain. Match the apparent coverage of the card and mesh during the switch.",
+          "zh": "保留运镜，隐藏火焰与烟。按原始网格给树木分色，标出转为面片的距离。观察坡上是否有规则行列，或一条细节带跟着镜头走。按地形调整林分密度、冠幅和林隙。切换时对齐面片与网格在画面里的覆盖率。",
+          "ja": "カメラの軌道を保って炎と煙を隠し、元のメッシュごとに木を色分けし、板ポリゴンに切り替わる距離を示します。斜面に規則的な列がないか、細部の帯がカメラと一緒に動かないかを確認します。地形に合わせて林分密度、樹冠幅、林冠の隙間を調整します。切り替え時に板とメッシュの見かけの被覆率を合わせます。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Move a light behind the branches",
+          "zh": "让测试光从枝叶后通过",
+          "ja": "枝葉の背後に光を通す"
+        },
+        "body": {
+          "en": "Test a moving light behind a near crown before restoring fire. Check gaps, the lit leaf backs and branches that remain dark. Restore the flame volume, then smoke. Follow the same branch as it first masks a flame and then disappears in smoke. A uniformly orange silhouette can come from a flat emission mask. Check flicker and hard mask edges in the encoded clip at normal size.",
+          "zh": "先让移动光源从近树冠后通过，观察透隙、受光的叶背和仍暗的枝条。再恢复火焰体积，最后恢复烟。跟踪同一根树枝先挡住火焰、再隐入烟中的过程。整团轮廓一起变橙，可能来自平面的发光遮罩。用压片后的正常尺寸检查闪烁和遮罩硬边。",
+          "ja": "手前の樹冠の背後で光源を動かし、隙間、光を受ける葉裏、暗いままの枝を見ます。炎のボリューム、煙の順で戻します。同じ枝が炎を遮り、その後に煙に隠れる様子を追います。輪郭全体が一様に橙色になる原因には、平面的な発光マスクが考えられます。圧縮後の映像を通常サイズで再生し、ちらつきと硬いマスク境界を確認します。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "settlement-repetition",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Break up repeated roofs and windows in a moving wide shot",
+      "zh": "移动远景中的屋顶与窗墙重复",
+      "ja": "移動するロングショットで屋根と窓の繰り返しを抑える"
+    },
+    "summary": {
+      "en": "Find which houses come from the background plate and which can respond to a new light or material.",
+      "zh": "先辨认哪些房屋已在底片中，哪些能响应新灯光和材质。",
+      "ja": "背景素材に焼き込まれた家屋と、照明や材質の変更が効く家屋を見分けます。"
+    },
+    "categories": [
+      "environments",
+      "3d-modeling",
+      "materials",
+      "cinematography"
+    ],
+    "tags": [
+      "settlement",
+      "rooftops",
+      "instancing",
+      "房屋",
+      "屋顶",
+      "重复",
+      "塑料感",
+      "街並み",
+      "屋根",
+      "shot revision",
+      "镜头返修",
+      "カット修正"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "facade-depth",
+      "city-base",
+      "model-shot-fit",
+      "vegetation-motion",
+      "cut-trace"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Map the houses that change",
+          "zh": "标出实际能改动的房屋",
+          "ja": "変更が効く家屋を特定する"
+        },
+        "body": {
+          "en": "Toggle the editable buildings and compare roof corners near, midrange and far away. Record unchanged roofs that remain in the plate. Test neutral surfaces under the same sky. If repeated footprints, ridges or window rows remain obvious, group variants by street use while preserving parcel boundaries, roads and the intended architectural rhythm.",
+          "zh": "切换可编辑建筑的可见性，对照近、中、远三处屋角。记下底片里不动的屋顶。保持天空不变，试中性材质。若基底、屋脊或窗列的重复仍显眼，按街区用途分组做变体，保留地块边界、道路和设计中的建筑排列节奏。",
+          "ja": "編集できる建物の表示を切り替え、近景、中景、遠景の屋根の角を比べます。背景素材に残る屋根を記録します。同じ空の下で無彩色の材質を試します。建物の平面形、棟、窓列の反復が目立てば、敷地境界、道路、意図した街並みのリズムを保ち、街区の用途ごとに形を作り分けます。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Check scale and support",
+          "zh": "看景别和接地",
+          "ja": "画面上の大きさと接地を確かめる"
+        },
+        "body": {
+          "en": "At distance compare grouped roof tones and tree shadows across the block. Closer in, check eave thickness, recessed windows and contact with the slope. If every roof flashes together, inspect shared normals and specular response before changing color. Restore haze and replay the move through any roof motion. Reject variants that detach a shadow or expose a duplicate roof underneath.",
+          "zh": "远处看成组屋面色调和跨楼群的树影，近处看檐口厚度、窗洞和坡地接触。若屋顶同时闪亮，先查共用法线与镜面响应，再考虑改色。恢复雾，连同屋顶运动一起回放。若阴影脱离或露出底下的重叠屋顶，就退回该变体。",
+          "ja": "遠景では屋根のまとまりごとの色調と街区に落ちる樹影を比べます。近景では軒の厚み、窓の奥行き、斜面への接地を見ます。屋根が一斉に光る場合は、色を変える前に共通の法線と鏡面反射を調べます。かすみを戻し、屋根が動く部分まで再生します。影が離れたり下から別の屋根が見えたりする案は見送ります。"
+        }
+      }
+    ]
+  }
+]

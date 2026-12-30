@@ -1,0 +1,5 @@
+start,end,source,first,look,fps_num,fps_den
+0,24,plate,8,base,24000,1001
+24,44,insert,6,glaze,24000,1001
+44,48,insert,26,base,24000,1001
+48,72,plate,56,base,24000,1001

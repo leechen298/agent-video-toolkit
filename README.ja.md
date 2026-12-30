@@ -145,6 +145,8 @@ python3 -B templates/new_project.py ../MyFilm
 | [素材台帳](tools/asset-ledger/README.ja.md) | ファイルを削除せずに依存先と重複候補を探す | POSIX 環境の Python |
 | [glTF 検査](tools/gltf-inspector/README.ja.md) | モデルを検査して圧縮解除版の GLB を別に作る | Python、Node.js、固定された npm 依存パッケージ |
 | [同一フレームの比較](tools/frame-compare/README.ja.md) | 2 組の PNG で修正対象と保護範囲の変化を検査 | Python、FFmpeg |
+| [等速の映像比較](tools/motion-compare/README.ja.md) | 2 版を上下に並べ、圧縮前後の輝度と暖色の明部を比較 | Python、FFmpeg、FFprobe |
+| [指摘の追跡と修正索引](tools/cut-trace/README.ja.md) | 素材フレームとルックを特定し、症状から確認方法を選ぶ | Python |
 | [モデルのテスト撮影](tools/model-audition/README.ja.md) | 3 距離で元の材質、グレー、側光を比較し、必要なら周回も撮影 | Blender、Cycles |
 | [遮蔽と接触の検査](tools/contact-check/README.ja.md) | CSV で深度、可視 ID、接触面の間隔を照合 | Python |
 | [画面上の軌跡と反転](tools/motion-trace/README.ja.md) | 基準点に対する動き、反転、見かけの大きさの変化を調べる | Python |

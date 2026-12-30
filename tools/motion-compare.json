@@ -1,0 +1,96 @@
+[
+  {
+    "id": "motion-compare",
+    "kind": "tool",
+    "type": "quality-control",
+    "title": {
+      "en": "Native-speed motion comparison",
+      "zh": "原速视频对照",
+      "ja": "等速の映像比較"
+    },
+    "summary": {
+      "en": "Stack matching clips with the reference above the candidate. Check luma and warm highlights in both sources and in the encoded result.",
+      "zh": "原版在上，候选在下，同步原速播放。对照两支源片和编码后的画面，检查局部亮度和暖亮区域。",
+      "ja": "基準映像を上、候補を下に並べて等速で再生します。両方の素材と書き出し後の映像で、指定範囲の輝度と暖色の明部を確認します。"
+    },
+    "categories": [
+      "quality-control",
+      "post-production",
+      "materials"
+    ],
+    "tags": [
+      "FFmpeg",
+      "CFR",
+      "BT.709",
+      "ROI",
+      "frame timing",
+      "emission",
+      "原速",
+      "热光",
+      "亮度",
+      "视频对照",
+      "暖亮面积",
+      "フレーム比較",
+      "輝度",
+      "shot revision",
+      "镜头返修",
+      "カット修正"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "ffmpeg",
+      "ffprobe",
+      "frame-compare",
+      "video-review",
+      "motion-review-loop"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Match the two sources",
+          "zh": "匹配两支源片",
+          "ja": "素材をそろえる"
+        },
+        "body": {
+          "en": "Use Python 3 and FFmpeg with ffprobe and libx264. Prepare local MP4 or MOV clips of the same length, frame rate and size with one progressive video track, square pixels and limited-range BT.709 yuv420p tags. Each frame must occupy a fixed integer number of ticks starting at zero. Align the action and camera first.",
+          "zh": "需要 Python 3 和带 ffprobe、libx264 的 FFmpeg。使用等帧数、同帧率、同尺寸的本地 MP4 或 MOV。仅含一条逐行视频流，方形像素，标记为 BT.709 限幅 yuv420p。时间戳从零开始，每帧占固定整数个时基单位。先对齐动作和机位。",
+          "ja": "Python 3 と ffprobe、libx264 を備えた FFmpeg を使います。ローカルの MP4 または MOV のフレーム数、レート、サイズをそろえます。映像はプログレッシブの 1 トラック、正方画素、BT.709 リミテッドレンジの yuv420p タグが必要です。先頭時刻は 0、各フレームの長さは一定の整数ティックにします。動きとカメラを先に合わせます。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Export a silent comparison",
+          "zh": "导出静音对照",
+          "ja": "無音の比較映像を書き出す"
+        },
+        "body": {
+          "en": "Use a new directory. This example includes frames 0 through 23. Specify even x, y, width and height in one panel, starting at the top left. The tool checks decoded frame counts and timestamps for both inputs and comparison.mp4.",
+          "zh": "使用新目录。示例截取第 0 到 23 帧。按单幅左上角为原点指定 x、y、宽、高，四项均用偶数。工具逐帧检查两支输入与 comparison.mp4 的解码帧数和时间戳。",
+          "ja": "新しいフォルダーを指定します。例では 0 から 23 フレームまでを使います。片側の映像の左上を原点として x、y、幅、高さをすべて偶数で指定します。両入力と comparison.mp4 のデコード結果からフレーム数と各表示時刻を検査します。"
+        },
+        "code": "python3 -B tools/motion-compare/compare.py before.mp4 after.mp4 --start 0 --end 24 --roi 8,8,32,24 --out review"
+      },
+      {
+        "heading": {
+          "en": "Isolate a loss of visible highlights",
+          "zh": "定位暖亮区域减少的环节",
+          "ja": "暖色の明部が減る段階を調べる"
+        },
+        "body": {
+          "en": "In report.json compare before with after to see source changes. Compare after with bottom to check encoding. The sample mask for the synthetic chart requires Y ≥ 128 and R′ − B′ ≥ 64. Tune both thresholds on a reference. Check 1× playback for flicker, exposure changes and occlusion. Coverage alone cannot identify temperature or surface material.",
+          "zh": "在 report.json 里对比 before 和 after 看源片变化，对比 after 和 bottom 查编码影响。合成色卡的默认暖亮区域同时满足 Y ≥ 128 和 R′ − B′ ≥ 64。根据基准画面调整两项阈值。用原速检查闪烁、曝光和遮挡。仅凭占比无法判断温度或表面材质。",
+          "ja": "report.json の before と after で素材の変化を、after と bottom で圧縮の影響を確認します。合成チャート用の既定の暖色マスクは Y ≥ 128 かつ R′ − B′ ≥ 64 です。両しきい値を基準映像に合わせて調整します。等速でちらつき、露出変化、遮蔽を確認します。面積比だけでは温度や材質は判断できません。"
+        }
+      }
+    ],
+    "version": "1.0.0",
+    "license": "Apache-2.0 (tool). Review FFmpeg separately.",
+    "cost": "free",
+    "platforms": [
+      "macOS"
+    ],
+    "entry": "tools/motion-compare/compare.py",
+    "command": "python3 -B tools/motion-compare/compare.py --help"
+  }
+]

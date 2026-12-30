@@ -145,6 +145,8 @@ Only set up the dependencies needed for your task. Each tool includes a programm
 | [Asset ledger](tools/asset-ledger/README.md) | Trace dependents and flag duplicate content without deleting files | Python on POSIX |
 | [glTF inspector](tools/gltf-inspector/README.md) | Check a model and prepare a separate unpacked GLB | Python, Node.js and locked npm dependencies |
 | [Frame comparison](tools/frame-compare/README.md) | Review changes inside target and protected areas in paired PNGs | Python and FFmpeg |
+| [Motion comparison](tools/motion-compare/README.md) | Stack two cuts at native speed and check regional luma and warm highlights | Python, FFmpeg and FFprobe |
+| [Trace review notes](tools/cut-trace/README.md) | Find the source frame, look change and next check for each note | Python |
 | [Model audition](tools/model-audition/README.md) | Render three distances, gray and side lighting, plus an optional orbit | Blender with Cycles |
 | [Occlusion and contact](tools/contact-check/README.md) | Check depth order, visible IDs and measured contact gaps from a CSV | Python |
 | [Screen motion](tools/motion-trace/README.md) | Check reversals, anchor motion and size changes | Python |

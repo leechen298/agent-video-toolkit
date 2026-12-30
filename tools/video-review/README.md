@@ -17,6 +17,19 @@ ffmpeg -nostdin -n -v error -f lavfi -i testsrc2=size=640x360:rate=24000/1001 -f
 2. Step back to 23. Use the next shot twice to visit 24 and 48. Enter 71 and press Go to check the last frame.
 3. Add a note, save it and export JSON. Reopen the same edit and import your file. You should see three notes and three shots. Export replaces no media. Import replaces the current review, so save prior work first.
 
+## Send a time or point
+
+Click the moving clock or focus it and press Enter to copy the displayed frame start. For a location, pause, choose Copy point and click the picture. Paste the time, frame, pixel and dimensions into a note. The origin is the top left at (0,0). The player excludes its own black bars. Encoded bars count as picture. If clipboard access fails, copy the text from the dialog.
+
+At frame 24 of the test clip expect `00:00:01.001`. The clock follows the target frame, even if a seek displays a different frame. Wait for a stable picture and check Presented time. Choosing a point leaves playback paused and your draft untouched. Press Esc to cancel. When sharing, include the edit version separately.
+
+For feedback on a screenshot, first measure the displayed picture rectangle `(left, top, width, height)` excluding player controls and padding. Use screenshot pixels for both the rectangle and the click `(u,v)`. Reject clicks outside the rectangle. Apply the formula below only to a fully visible, centered picture with no crop. W and H are the display dimensions reported by the browser. Source samples can differ for rotated or non-square-pixel video.
+
+```text
+x = floor((u - left) * W / width)
+y = floor((v - top) * H / height)
+```
+
 ## Reviewing your own cut
 
 Apply the constant frame rate before adding records. The default is 24 fps. Give the review a short cut identifier. Select an existing note or shot to jump to it. To change a saved entry, remove and re-add it. The page keeps changes in memory until you export. The export omits video, file name and path. Check your own text before sharing.

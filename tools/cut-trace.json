@@ -1,0 +1,74 @@
+[
+  {
+    "id": "cut-trace",
+    "kind": "tool",
+    "type": "quality-control",
+    "title": {
+      "en": "Trace review notes to source frames",
+      "zh": "审片意见与源帧追溯",
+      "ja": "レビューメモと素材フレームの照合"
+    },
+    "summary": {
+      "en": "Locate feedback on the source timeline and catch notes that still land on an earlier look.",
+      "zh": "把意见定位到源帧，找出改版后仍落在旧着色区间的反馈。",
+      "ja": "指摘箇所を素材フレームに照合し、修正後も旧ルックが残る区間を探します。"
+    },
+    "categories": [
+      "post-production",
+      "quality-control",
+      "pipeline"
+    ],
+    "tags": [
+      "edit",
+      "source mapping",
+      "handles",
+      "接片",
+      "旧版",
+      "时间码",
+      "帧表",
+      "追溯",
+      "編集点",
+      "shot revision",
+      "镜头返修",
+      "カット修正"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "video-review",
+      "production-clock",
+      "protect-keyframes",
+      "motion-review-loop"
+    ],
+    "entry": "tools/cut-trace/trace.py",
+    "command": "python3 -B tools/cut-trace/trace.py examples/video-review/review.json examples/cut-trace/ranges.csv",
+    "version": "1.0.0",
+    "sections": [
+      {
+        "heading": {
+          "en": "Read the cut back",
+          "zh": "从成片反查",
+          "ja": "編集結果をたどる"
+        },
+        "body": {
+          "en": "Export notes in the frame review tool. Split the cut list at every source change and every change of look, even within one continuous take. Keep the source in-point with its handles. Use the displayed edit frame, counted from zero.",
+          "zh": "从逐帧审片工具导出意见。片源或着色方案有一项变化就拆一行，即使拍摄连续也要拆。按含余量的源片填写入点。放映帧从零起算。",
+          "ja": "映像レビューからメモを書き出します。素材やルックが変わるたびに、同じテイク内でも行を分けます。素材のイン点はハンドル込みで記入し、編集後のフレームは 0 から数えます。"
+        },
+        "code": "python3 -B tools/cut-trace/trace.py examples/video-review/review.json examples/cut-trace/ranges.csv"
+      },
+      {
+        "heading": {
+          "en": "Check both sides",
+          "zh": "检查边界两侧",
+          "ja": "境界の前後を確認"
+        },
+        "body": {
+          "en": "Run the example again with --expect-look glaze. Exit 1 flags the last note on the base look. Inspect both sides of each reported boundary in the actual video. The table assumes one source frame per output frame. It does not establish clip identity.",
+          "zh": "追加 --expect-look glaze 再运行，退出码 1 提醒末条意见落在 base。回到实际视频检查每处边界的前后帧。表中假定每个输出帧对应一个连续源帧，无法证明片源身份。",
+          "ja": "--expect-look glaze を付けて再実行します。最後のメモは base にあるため終了コードは 1 です。実際の映像で各境界の前後を確認します。等速で素材と出力が 1 対 1 の区間を対象とし、素材の同一性は判定できません。"
+        }
+      }
+    ]
+  }
+]

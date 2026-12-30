@@ -27,6 +27,8 @@ export const manuals: Manual[] = [
   def('tools', 'render-queue', 'tools/render-queue/README', 'Render queue', '渲染队列', 'レンダーキュー'),
   def('tools', 'model-audition', 'tools/model-audition/README', 'Model audition', '三维模型试镜', 'モデルのテスト撮影'),
   def('tools', 'frame-compare', 'tools/frame-compare/README', 'Frame comparison', '同帧画面对照', '同一フレームの比較'),
+  def('tools', 'motion-compare', 'tools/motion-compare/README', 'Motion comparison', '原速视频对照', '等速の映像比較'),
+  def('tools', 'cut-trace', 'tools/cut-trace/README', 'Trace review notes', '审片意见追溯与返修索引', '指摘の追跡と修正索引'),
   def('tools', 'contact-check', 'tools/contact-check/README', 'Occlusion and contact', '遮挡与接触检查', '遮蔽と接触の検査'),
   def('tools', 'motion-trace', 'tools/motion-trace/README', 'Screen motion', '画面轨迹与折返', '画面上の軌跡と反転'),
   def('tools', 'cloud-continuity', 'tools/cloud-continuity/README', 'Cloud continuity', '云层连续性', '雲の連続性'),

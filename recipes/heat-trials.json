@@ -1,0 +1,441 @@
+[
+  {
+    "id": "heat-window-test",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Why a higher rim can make hot rock look gray",
+      "zh": "岩沿抬高后，热面为什么发灰",
+      "ja": "岩の縁を高くすると熱い面が灰色に見える理由"
+    },
+    "summary": {
+      "en": "Compare four renders before adding light to a partially hidden source.",
+      "zh": "用四组对照查清抬升后的遮挡，再决定是否补光。",
+      "ja": "高くした縁に隠れる光源を4通りのレンダーで調べ、補助光が必要か判断します。"
+    },
+    "categories": [
+      "materials",
+      "cinematography",
+      "rendering"
+    ],
+    "tags": [
+      "occlusion",
+      "low angle",
+      "熔体",
+      "低机位",
+      "发灰",
+      "遮挡",
+      "遮蔽",
+      "ローアングル",
+      "质感复盘",
+      "look development",
+      "質感検証",
+      "中央峰",
+      "lookdev review",
+      "質感の検証"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "LPI · Impact flash experiments",
+        "url": "https://www.lpi.usra.edu/meetings/lpsc2010/pdf/1381.pdf"
+      }
+    ],
+    "related": [
+      "melt-visibility",
+      "crater-uplift",
+      "glint-zones",
+      "visibility-accounting",
+      "melt-root",
+      "basalt-reference"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "When relighting had little effect",
+          "zh": "只调光收效很小的一次试拍",
+          "ja": "照明だけでは効果が小さかった試写"
+        },
+        "body": {
+          "en": "After a foreground ledge rose, the warm area in a low opening shrank. Relighting alone brought little of it back. Changing the ledge profile alone restored more. The best recovery came after refining both the breaks between slabs and the light reaching the recess.",
+          "zh": "近侧岩沿升起后，低口里的暖色面积缩小。单改光照只恢复了少许，单改形状恢复得更多。再细调板间断口和照入凹处的光，才最接近抬升前的暖色覆盖。",
+          "ja": "手前の岩棚を高くすると、低い隙間に見える暖色の面積が減りました。照明だけで戻る範囲は小さく、形状だけの変更のほうが効果的でした。岩板の切れ目と奥に届く光を併せて調整すると、元の面積に最も近づきました。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Cross two independent switches",
+          "zh": "把形状和光照分开开关",
+          "ja": "形状と照明を別々に切り替える"
+        },
+        "body": {
+          "en": "Use the raised ledge as the baseline. Render it unaltered, with only a wider notch, with only revised lighting, and with both. Hold the camera, time, haze and exposure fixed. Save first-hit IDs and depth. Compare warm coverage in a fixed crop, then compare brightness only where the same surface remains visible.",
+          "zh": "以已抬升的岩沿为基线，同一机位、时刻、烟量和曝光拍四组。依次保留原样、只拓宽缺口、只改光照、两项都改。保存首个可见表面的编号和深度。在固定窗口比暖色覆盖，再仅在两版都看得见的同一表面比亮度。",
+          "ja": "高くした岩棚を基準に、変更なし、切れ目の拡幅のみ、照明変更のみ、両方の4通りを同じカメラ、時刻、煙、露出で撮ります。最初に見える面のIDと深度を保存します。固定枠で暖色の面積を比べ、両案で共通して見える面に限って明るさを比べます。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Check the low view and the pullback",
+          "zh": "分开验低角度与拉远",
+          "ja": "低い視点と引きの両方で確認する"
+        },
+        "body": {
+          "en": "Keep the ledge high enough to hide part of the base. Reject light leaking through solid slabs. Recheck from above as separate layers may overlap in projection. Laboratory flash images illustrate the effect of visible source area. Their scale and temperature cannot calibrate this scene.",
+          "zh": "留住前沿挡住部分根部的高度。热光穿过整块实岩就退回。俯看时不同层会在投影中重合，需单独复查。实验室撞击闪光影像可用来理解可见发光面积的影响，不能搬用其尺度和温度给镜头定标。",
+          "ja": "根元の一部を隠す高さは保ち、無傷の岩を光が突き抜ける案は戻します。俯瞰では複数の層が重なるため別に確認します。衝突発光の実験映像は見える発光面積の影響を考える参考です。実験の規模や温度でこの場面を校正することはできません。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "glint-zones",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Separate a slope glint from a glowing channel",
+      "zh": "分清坡面反光和低沟热光",
+      "ja": "斜面の照り返しと溝の発光を分ける"
+    },
+    "summary": {
+      "en": "A pink sheen can merge rock and melt even when their edges have not moved.",
+      "zh": "岩层边缘没动，一片粉亮的反光也会让暗岩和熔体粘在一起。",
+      "ja": "輪郭が動かなくても、ピンクの照りで岩肌と溶融部が一続きに見えます。"
+    },
+    "categories": [
+      "materials",
+      "rendering",
+      "cinematography"
+    ],
+    "tags": [
+      "specular",
+      "emission",
+      "热光",
+      "岩面",
+      "反光",
+      "塑料感",
+      "镜面反射",
+      "自発光",
+      "反射",
+      "质感复盘",
+      "look development",
+      "質感検証",
+      "光照",
+      "lookdev review",
+      "質感の検証"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "PBRT · Roughness using microfacet theory",
+        "url": "https://www.pbr-book.org/4ed/Reflection_Models/Roughness_Using_Microfacet_Theory"
+      }
+    ],
+    "related": [
+      "material-lookdev",
+      "heat-window-test",
+      "emission-bridges",
+      "motion-review-loop",
+      "basalt-reference"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Two patches gave different answers",
+          "zh": "两个窗口给出了不同答案",
+          "ja": "場所によって違った結果"
+        },
+        "body": {
+          "en": "Disabling direct emission left a high shoulder nearly unchanged but took the red out of a shallow channel. A revised surface broke up the broad pink reflection around the opening. The median displayed brightness there fell slightly even as the response to switching emission off grew.",
+          "zh": "关闭指定的直达热光后，高肩几乎不变，浅槽却明显褪红。调整表面后，亮口旁的粉色反光被拆散。槽内显示亮度的中位数略降，关掉热光时的差值反而增大。",
+          "ja": "対象の直接発光を切ると、高い肩はほぼ変わらず、浅い溝の赤みは弱まりました。表面を調整すると、隙間の周囲に広がるピンクの反射が分かれました。溝の表示輝度の中央値は少し下がり、発光を切ったときの差はむしろ大きくなりました。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Use the same visible samples",
+          "zh": "每次都取同一批可见点",
+          "ja": "共通の可視点を使う"
+        },
+        "body": {
+          "en": "Match surface IDs, depth and haze transmittance. For each look render full light, then omit the selected reflection term and the direct emission term in separate passes. Document which bounce and sky terms remain. Within each patch, subtract each diagnostic from full light per pixel before taking the median.",
+          "zh": "核对表面编号、深度和雾的透射率。每版拍全光，再分别单独关指定反光、单独关直达热光。记清保留的间接反照和天光。在每个窗口先逐点用全光亮度减去诊断图亮度，再取差值的中位数。",
+          "ja": "面ID、深度、霧の透過率をそろえます。各案で全点灯、指定反射だけを切った状態、直接発光だけを切った状態を撮ります。残した間接光と天空光を記録します。各枠で全点灯から診断画像の輝度を画素ごとに引き、その差の中央値を取ります。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Keep the opening bright",
+          "zh": "保住亮口",
+          "ja": "隙間の明るさを保つ"
+        },
+        "body": {
+          "en": "Test roughness and normal variation separately on the reflecting face. Restore full light and play through the changing view. Keep a glint that moves over the slope while the glowing channel closes behind passing rock. Display differences can overlap and cannot be added up as shares of energy.",
+          "zh": "只在反光面上分开试粗糙度和法线变化。恢复全光，原速看视角变化。坡上微光应能掠过，低沟热光应能被经过的岩板挡住。两组差值可能落在同一点，显示值不能相加换算为能量占比。",
+          "ja": "反射面の粗さと法線の変化を別々に試します。全点灯に戻し、視点の変化を等速で見ます。斜面の光沢は移動し、溝の発光は通過する岩板に隠れるか確認します。両方の差が同じ点に出るため、表示値を足してエネルギー比に換算することはできません。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "emission-bridges",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Keep hot seams from merging into a gold sheet",
+      "zh": "别让亮缝在运动中连成金色薄片",
+      "ja": "動く光の筋が金色の板に見えるとき"
+    },
+    "summary": {
+      "en": "Judge the gaps between hot areas as carefully as the peaks of brightness.",
+      "zh": "观察高温亮部之间的暗缝能维持多久，同时检查亮度峰值。",
+      "ja": "明るさのピークとともに暗い隙間が持続する時間を調べます。"
+    },
+    "categories": [
+      "materials",
+      "rendering",
+      "quality-control"
+    ],
+    "tags": [
+      "thermal emission",
+      "connectivity",
+      "高温",
+      "暖亮",
+      "连片",
+      "塑料感",
+      "発光",
+      "連結",
+      "质感复盘",
+      "look development",
+      "質感検証",
+      "lookdev review",
+      "質感の検証"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "CIE · 1931 colour-matching functions",
+        "url": "https://cie.co.at/datatable/cie-1931-colour-matching-functions-2-degree-observer"
+      },
+      {
+        "label": "USGS · Crustal foundering",
+        "url": "https://www.usgs.gov/media/videos/crustal-foundering-surface-halemaumau-crater-lava-lake"
+      },
+      {
+        "label": "Biren et al. · High temperature spectral emissivity of glass and crystal-bearing basalts",
+        "url": "https://ris.utwente.nl/ws/portalfiles/portal/283379689/1_s2.0_S0377027322001548_main.pdf"
+      }
+    ],
+    "related": [
+      "melt-visibility",
+      "glint-zones",
+      "motion-compare",
+      "lava-crust",
+      "basalt-reference"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Why the brightest option lost",
+          "zh": "最亮方案落选的原因",
+          "ja": "最も明るい案を見送った理由"
+        },
+        "body": {
+          "en": "Increasing only the recessed source barely showed from the low view. Stronger emission across openings joined several channels later in motion. Targeting only intersections and deep channels preserved early gaps but still failed in a later still. That local variant had no motion test. The intermediate setting kept more dark separators at playback size.",
+          "zh": "只加强深槽光源，低机位几乎看不出。多个开口一起加强，动作后半段几道浅槽连成一片。局部集中加强交叉裂口和深槽能保住前段暗缝，后段静帧仍连片，这一局部方案未验动态。中档在播放尺寸下保住了更多暗隔。",
+          "ja": "奥の光源だけを強めても低い視点では差がわずかでした。複数の隙間を強めると動作後半に浅い溝がつながりました。交差部と深い溝に絞ると前半の隙間は残りましたが、後半の静止画で再びつながりました。この局所案は動画では未検証です。中間案は再生サイズで暗い仕切りをより多く残せました。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Measure bridges and persistence",
+          "zh": "量连片与持续时间",
+          "ja": "つながりと持続時間を測る"
+        },
+        "body": {
+          "en": "Keep exposure fixed. In a crop around adjacent channels, mark pixels above both a brightness and a red-minus-blue threshold. Count the largest region connected by edges or corners as a fraction of the crop. Record the longest run above a chosen area fraction. Repeat with tighter and looser thresholds on the decoded clip at each viewing size.",
+          "zh": "固定曝光，框住相邻浅沟。亮度和红蓝通道差都过线才标记，按共边或共角连通，求最大连片占窗口的比例。记录超过指定比例的最长连续帧数。用解码视频按各播放尺寸重测，门槛各放宽、收紧一次。",
+          "ja": "露出を固定し、隣接する溝を囲みます。輝度と赤から青を引いた値の両方が基準を超えた画素を抽出し、辺か角が接する最大領域の面積を枠の面積で割ります。設定した面積比を超える最長連続フレーム数を記録します。復号動画の各表示サイズで基準を上下させて再確認します。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Preserve heat without erasing thickness",
+          "zh": "保留热感与岩层厚度",
+          "ja": "熱と岩の厚みを両立する"
+        },
+        "body": {
+          "en": "Track dark neighbors of the original openings. If they brighten together into a ribbon, test emission gated by exposed faces and slab thickness while preserving reflected light nearby. A blackbody spectrum integrated with CIE functions offers a hue reference only. Neither display color nor coverage measures temperature or melt volume.",
+          "zh": "跟踪旧亮口旁的暗点。若一起亮成带，就按露出面和岩板厚度限制直达热光，保留邻面的反照。用黑体光谱与 CIE 配色函数积分仅作色相参考。显示颜色和覆盖率不能测温或推算熔体体积。",
+          "ja": "元の隙間に隣接する暗い点を追います。一斉に明るい帯になる場合、周囲の反射を残し、露出面と岩板の厚みで直接発光を制御します。黒体スペクトルと CIE 等色関数の積分は色相の参考に限ります。表示色や面積から温度や溶融体積は求められません。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "aperture-edge",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Trace a square highlight across its edge",
+      "zh": "方形亮口的平边从哪里来",
+      "ja": "四角く見える光の縁をたどる"
+    },
+    "summary": {
+      "en": "Test depth and sampling before rounding a small bright patch.",
+      "zh": "小亮斑显方，先核深度和采样再决定是否改轮廓。",
+      "ja": "小さな光斑の形を変える前に、深度とサンプリングを調べます。"
+    },
+    "categories": [
+      "cinematography",
+      "rendering",
+      "quality-control"
+    ],
+    "tags": [
+      "depth",
+      "aliasing",
+      "深度",
+      "亮口",
+      "平边",
+      "遮挡",
+      "奥行き",
+      "遮蔽",
+      "质感复盘",
+      "look development",
+      "質感検証",
+      "lookdev review",
+      "質感の検証"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "glint-zones",
+      "visibility-accounting",
+      "motion-review-loop",
+      "melt-root"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "The misleading straight edge",
+          "zh": "会误导人的直边",
+          "ja": "紛らわしい直線"
+        },
+        "body": {
+          "en": "A bright pocket briefly looked rectangular. The last bright pixel and the dark pixel below belonged to the same terrain layer. Depth showed that the darker surface was higher and closer. The bright region spanned many triangles. A shared layer ID had hidden a real overlap.",
+          "zh": "小亮口短暂显方。最后一个亮点与下方暗点同属一层地表，但暗点对应的表面更高、更靠近相机。亮区跨过多个三角面。仅看同层编号会漏掉真实遮挡。",
+          "ja": "小さな光の隙間が一時的に四角く見えました。最後の明点と直下の暗点は同じ地層でしたが、暗い面のほうが高くカメラに近く、明部は多数の三角形にまたがっていました。層IDだけでは実際の重なりを見落とします。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Probe across the boundary",
+          "zh": "跨边缘逐列检查",
+          "ja": "境界を列ごとに調べる"
+        },
+        "body": {
+          "en": "At native resolution, sample several columns across the edge. Compare triangle IDs, camera distance and surface height on both sides. Follow the same bright pocket through adjacent frames. Vary the brightness cutoff and display size. Log how long the patch fills its bounding rectangle and when tracking fails.",
+          "zh": "原幅跨边取几列，逐列查两侧三角面编号、眼距和表面高度。相邻帧跟住同一亮口，改变亮度门槛和显示尺寸。记录填满外接矩形的连续时长与跟丢的位置。",
+          "ja": "原寸で縁をまたぐ数列を選び、両側の三角形ID、カメラ距離、表面高度を比べます。前後のフレームで同じ隙間を追い、輝度の基準と表示サイズを変えます。外接矩形を埋める時間と追跡を失った位置を記録します。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Choose the repair layer",
+          "zh": "选择修正位置",
+          "ja": "修正する層を選ぶ"
+        },
+        "body": {
+          "en": "Where projected depth explains the edge, keep the occlusion. If the shape changes only after scaling, test the resize filter. If a straight luminous strip persists along the exposed wall, check direct emission over the cut face. Painting a round mask over the image destroys the depth cue.",
+          "zh": "投影深度能解释断边时保留遮挡。仅缩放后变形就查缩放滤镜。若露出的整面断壁仍有直亮带，查断面上的直达热光。把成片局部涂圆会抹掉前后关系。",
+          "ja": "投影深度で説明できる縁は遮蔽を残します。縮小時のみ形が変わるなら縮小フィルターを試し、断面に光の直線が残るなら直接発光を調べます。画面上で丸く塗ると前後関係を失います。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "slope-mapping",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Rock textures stretch as a slope rises",
+      "zh": "陡坡抬起时，岩纹被拉成竖条",
+      "ja": "斜面が立ち上がると岩肌が縦に伸びる"
+    },
+    "summary": {
+      "en": "Check stretching in both directions and retest texture motion after a pullback.",
+      "zh": "双向量拉伸，拉远后再查岩纹是否跟得上形变。",
+      "ja": "縦横の伸びを調べ、引きの画でも岩肌が変形に追従するか確認します。"
+    },
+    "categories": [
+      "materials",
+      "animation",
+      "rendering"
+    ],
+    "tags": [
+      "mapping",
+      "texture drift",
+      "岩纹",
+      "纹理漂移",
+      "拉伸",
+      "テクスチャ",
+      "伸び",
+      "质感复盘",
+      "look development",
+      "質感検証",
+      "lookdev review",
+      "質感の検証"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "PBRT · Texture sampling and antialiasing",
+        "url": "https://www.pbr-book.org/4ed/Textures_and_Materials/Texture_Sampling_and_Antialiasing"
+      }
+    ],
+    "related": [
+      "material-lookdev",
+      "crater-uplift",
+      "motion-review-loop",
+      "sample-interval"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "A fix reversed the distortion",
+          "zh": "解决竖纹后又出现横向拉宽",
+          "ja": "縦伸びを抑えると横伸びが現れた"
+        },
+        "body": {
+          "en": "Sampling only horizontal coordinates made steep faces streak vertically. Including elevation and a moving reference reduced vertical streaks during uplift. During collapse some patches stretched sideways instead. A better median concealed larger jumps among the worst samples.",
+          "zh": "仅按水平坐标采样，陡壁拉出竖纹。加上高程和随山体移动的参照后，抬升时的竖纹少了，塌落阶段局部反而横向拉宽。中位数改善，变化较大的那批点却跳得更远。",
+          "ja": "水平座標だけでサンプルすると急斜面に縦筋が出ました。高さと地形に追従する基準を加えると隆起時の縦筋は減りましたが、崩壊時に横に伸びる部分が生じました。中央値が改善しても変化の大きい点では飛びが増えました。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Compare equal screen spans",
+          "zh": "按相等的屏幕跨度比较",
+          "ja": "画面上の同じ長さで比べる"
+        },
+        "body": {
+          "en": "Within one visible face, measure the distance in material coordinates across equal horizontal and vertical pixel spans. Skip boundaries, nearly opaque smoke and zero spans. Compare both tails of the horizontal-to-vertical ratio during rise and fall. Perspective alone can skew the ratio. Compare against the same camera and geometry.",
+          "zh": "在连续可见面内，横竖各取相同像素跨度，量各自跨过的材质坐标距离。剔除跨边界、浓烟遮蔽和零距离样点。对比抬升与塌落时横竖比的高低两端。透视本身会改变比值，须同机位、同几何比较。",
+          "ja": "連続して見える面で縦横に同じ画素幅を取り、材質座標上の距離を測ります。境界をまたぐ点、濃煙で隠れた点、距離ゼロの点は除きます。隆起時と崩壊時に横と縦の距離比の両端を比べます。遠近でも比率が変わるので同じカメラと形状で比較します。"
+        }
+      },
+      {
+        "heading": {
+          "en": "When to retain the earlier mapping",
+          "zh": "何时保留原来的取样方式",
+          "ja": "元の座標方式を残す判断"
+        },
+        "body": {
+          "en": "Track a rock landmark and its shading coordinates separately. Retaining more tangential motion on an unsettled shoulder improved alignment for a few matched points but barely changed a troublesome transition at playback size. Keep the earlier mapping when motion gains disappear on playback. Sampling fixed screen positions cannot measure rock travel.",
+          "zh": "分开追踪原岩地标与着色坐标。给尚未落稳的高肩多留一部分切向运动，只改善了少数配对点的贴合，在播放尺寸下几乎没改善问题交接帧，故保留了原取样方式。固定屏幕位置的差值不能当作岩块位移。",
+          "ja": "岩の目印と着色座標を別々に追います。落ち着く前の肩で接線方向の動きを多く残すと少数の対応点では一致度が上がりましたが、再生サイズで問題の切り替えにほぼ改善がなく、元の方式を残しました。画面の固定位置の差から岩の移動量は測れません。"
+        }
+      }
+    ]
+  }
+]
