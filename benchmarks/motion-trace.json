@@ -1,0 +1,64 @@
+[
+  {
+    "id": "motion-trace-test",
+    "kind": "benchmark",
+    "type": "test",
+    "title": {
+      "en": "Two ways a point can reverse",
+      "zh": "两种不同的折返",
+      "ja": "2 種類の反転を見分ける"
+    },
+    "summary": {
+      "en": "At 24 fps, the first synthetic run had two horizontal screen reversals and none relative to the anchor. The second had the opposite result.",
+      "zh": "每秒 24 帧的合成测试中，第一段画面横向折返两次，相对参照点没有折返。第二段正好相反。",
+      "ja": "24 fps の合成テストでは、前半は画面上で水平方向に 2 回反転し、基準点に対しては反転しません。後半はその逆です。"
+    },
+    "categories": [
+      "quality-control",
+      "animation",
+      "cinematography"
+    ],
+    "tags": [
+      "CSV",
+      "pixel tracking",
+      "速度峰值",
+      "相对运动",
+      "反転"
+    ],
+    "evidence": "local",
+    "links": [],
+    "related": [
+      "motion-trace"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Repeat on synthetic data",
+          "zh": "复算合成数据",
+          "ja": "合成データで再現する"
+        },
+        "body": {
+          "en": "Tested on macOS 26.7.3 arm64 with Python 3.14.7. Run the 12 samples at 24 fps with zero tolerance. Missing frames 6 and 7 split the input. In [0, 6), the target and anchor reverse at 3 and 5. Their relative speed stays at 48 px/s while the width change peaks at 192 px/s at 3. In [8, 14), only the relative x track reverses, at 11 and 13.",
+          "zh": "在 macOS 26.7.3 arm64 和 Python 3.14.7 上测试。12 个样本，帧率 24，容差为零。第 6、7 帧缺失，输入分为两段。[0, 6) 内目标与参照点在第 3、5 帧折返，相对速度保持每秒 48 像素，宽度变化速率在第 3 帧达到每秒 192 像素。[8, 14) 内仅相对横向轨迹在第 11、13 帧折返。",
+          "ja": "macOS 26.7.3 arm64 と Python 3.14.7 で実測しました。12 サンプル、24 fps、許容値 0 です。フレーム 6 と 7 が欠けているため区間が分かれます。[0, 6) では対象と基準点が 3 と 5 で反転します。相対速度は 48 px/秒で一定ですが、幅の変化速度は 3 で最大 192 px/秒になります。[8, 14) では相対位置の横方向だけが 11 と 13 で反転します。"
+        },
+        "code": "python3 -B tools/motion-trace/trace.py tools/motion-trace/example.csv --fps 24 --json"
+      },
+      {
+        "heading": {
+          "en": "Negative cases and limits",
+          "zh": "反例和限制",
+          "ja": "異常系と限界"
+        },
+        "body": {
+          "en": "Repeated indices, half an anchor pair, a zero width and isolated frames alone each yielded exit code 2. The test checks numeric behavior on synthetic tracks. It does not establish camera intent, tracking accuracy or perceived smoothness. No media was played.",
+          "zh": "重复帧号、参照点缺一个坐标、宽度为零和全为孤立帧的输入均返回退出码 2。测试只检查合成轨迹的数值行为，无法验证镜头意图、跟踪精度或主观流畅度。未播放媒体。",
+          "ja": "重複フレーム、基準点の片方の座標の欠落、幅 0、孤立したフレームのみの入力は、それぞれ終了コード 2 になりました。合成軌跡の計算だけを確認しました。カメラの意図、追跡精度、見た目の滑らかさは評価していません。映像や音声の再生は行っていません。"
+        },
+        "code": "python3 -B tests/test_motion_trace.py -v"
+      }
+    ],
+    "date": "2026-12-30",
+    "verdict": "pass"
+  }
+]

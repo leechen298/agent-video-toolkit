@@ -1,0 +1,100 @@
+[
+  {
+    "id": "packet-guard",
+    "kind": "tool",
+    "type": "media-inspection",
+    "title": {
+      "en": "Packet guard for picture revisions",
+      "zh": "局部换画的保护区核验",
+      "ja": "映像の部分修正と保護範囲の検証"
+    },
+    "summary": {
+      "en": "Declare which frames may change. Check every other compressed picture and the entire AAC track, including preroll.",
+      "zh": "声明允许换画的区间，核对其余所有压缩画面包和整条 AAC 音轨，包括预滚包。",
+      "ja": "変更できる範囲を指定し、その外側の全映像パケットと、プリロールを含む全 AAC パケットを検証します。"
+    },
+    "categories": [
+      "quality-control",
+      "post-production",
+      "audio"
+    ],
+    "tags": [
+      "MP4",
+      "MOV",
+      "H.264",
+      "HEVC",
+      "AAC",
+      "DTS",
+      "PTS",
+      "B-frame",
+      "preroll",
+      "SHA-256",
+      "局部返修",
+      "保护帧",
+      "压缩包",
+      "预滚",
+      "差し替え",
+      "プリロール"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "FFprobe manual",
+        "url": "https://ffmpeg.org/ffprobe.html"
+      }
+    ],
+    "related": [
+      "ffprobe",
+      "video-qc",
+      "patch-gop"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Start with a local example",
+          "zh": "先试本地样例",
+          "ja": "ローカルで試す"
+        },
+        "body": {
+          "en": "Run from the toolkit root with Python 3.10+ and ffprobe on PATH. The demo also uses ffmpeg with libx264, AAC, lavfi and drawbox. It makes three temporary clips, checks the expected successes and failures, then removes them.",
+          "zh": "在工具库根目录运行，需 Python 3.10 以上和 PATH 中的 ffprobe。示例另需支持 libx264、AAC、lavfi 和 drawbox 的 ffmpeg。它生成三条临时短片，核对预期的通过与拒绝结果后清除样例。",
+          "ja": "ツールキットのルートから Python 3.10 以上と PATH にある ffprobe で実行します。デモには libx264、AAC、lavfi、drawbox を使える ffmpeg も必要です。短い動画を一時的に 3 本作成し、想定した成功と失敗を確認してから削除します。"
+        },
+        "code": "python3 -B tools/packet-guard/demo.py"
+      },
+      {
+        "heading": {
+          "en": "Compare without writing",
+          "zh": "只读对照",
+          "ja": "読み取り専用の比較"
+        },
+        "body": {
+          "en": "Supply two finished local MP4 or MOV files. This example allows display frames 12 through 23 to change. Each zero-based interval must contain a real packet change. Omit --patch to protect every packet. Exit 0 confirms a match. Exit 1 indicates a difference or insufficient evidence.",
+          "zh": "输入两份已完成写入的本地 MP4 或 MOV。示例允许显示帧 12 至 23 改动。帧号从 0 开始，每段须有实际的包内容变化。不传 --patch 即保护所有包。返回 0 表示匹配，1 表示有差异或证据不足。",
+          "ja": "書き出し済みのローカル MP4 または MOV を 2 本指定します。例では表示フレーム 12 から 23 の変更を許可します。0 起点で数え、指定区間ごとにパケットの変更が必要です。--patch を省くと全パケットが保護対象になります。終了コード 0 は一致、1 は差異または検証材料の不足です。"
+        },
+        "code": "python3 -B tools/packet-guard/packet_guard.py before.mp4 after.mp4 --patch 12:24 --json"
+      },
+      {
+        "heading": {
+          "en": "Use a matching stream layout",
+          "zh": "限定相同轨道结构",
+          "ja": "ストリーム構成の条件"
+        },
+        "body": {
+          "en": "One constant-rate H.264 or HEVC track from PTS 0 and one AAC track. Require matching codec configuration, flags and clocks, even inside each patch. A flagged keyframe can still depend on earlier pictures. Decode and review both joins separately.",
+          "zh": "只支持一路从 PTS 0 开始的恒定帧率 H.264 或 HEVC 和一路 AAC。换画区间内也要保留编解码配置、标记和时钟。关键帧标记无法保证彻底切断前向依赖。还要分别解码复看两个接点。",
+          "ja": "PTS 0 から始まる固定フレームレートの H.264 または HEVC が 1 本と AAC が 1 本の構成です。区間内でもコーデック設定、フラグ、時刻を一致させます。キーフレームのフラグだけでは過去の映像への依存を排除できません。両方のつなぎ目を別途デコードして確認します。"
+        }
+      }
+    ],
+    "license": "Apache-2.0 (tool). Check the local FFmpeg build separately.",
+    "cost": "free",
+    "platforms": [
+      "macOS"
+    ],
+    "entry": "tools/packet-guard/packet_guard.py",
+    "command": "python3 -B tools/packet-guard/packet_guard.py --help",
+    "version": "1.0.0"
+  }
+]

@@ -122,7 +122,7 @@ python3 avt export
 
 | 想做什么 | 从这里开始 | 可以查到什么 |
 | --- | --- | --- |
-| 规划一段动画并交给下一个人 | [13 篇制片指南](production-guide/README.zh-CN.md) | 两镜递卡练习，从动作到剪接，再对齐 144 帧和 288,000 个采样 |
+| 规划一段动画并交给下一个人 | [14 篇制片指南](production-guide/README.zh-CN.md) | 两镜递卡练习，从动作到剪接，再对齐 144 帧和 288,000 个采样 |
 | 制作短片或系列动画 | [新建工程](guides/project-starter.zh-CN.md) · [工程指南](templates/video-project/README.zh-CN.md) · [恢复说明](templates/video-project/FORMAT.zh-CN.md) | 添加镜头、共用原件，在独立目录核验定稿 |
 | 找工具、模型或素材 | [第三方资源](catalog/) · [18 个制作分类](schemas/categories.json) | 出处、版本、平台、使用范围和试用方法 |
 | 复现一种效果 | [制作方案](recipes/) | 要准备哪些输入，固定哪些条件，如何做对照 |
@@ -147,6 +147,10 @@ python3 -B templates/new_project.py ../MyFilm
 | [同帧画面对照](tools/frame-compare/README.zh-CN.md) | 对比两版 PNG，检查目标区和保护区 | Python 和 FFmpeg |
 | [三维模型试镜](tools/model-audition/README.zh-CN.md) | 远中近景对照原材质、灰模与侧光，可加环绕镜头 | Blender 和 Cycles |
 | [遮挡与接触检查](tools/contact-check/README.zh-CN.md) | 用 CSV 采样表核对深度、可见编号和接触间距 | Python |
+| [画面轨迹与折返](tools/motion-trace/README.zh-CN.md) | 比较目标与参照点的运动，检查折返与大小变化 | Python |
+| [云层连续性](tools/cloud-continuity/README.zh-CN.md) | 比较同一区域的亮度突变与渐变 | Python |
+| [试拍复用与补拍](tools/pilot-plan/README.zh-CN.md) | 找出多卷试拍的缺帧、连续区间和声音样本边界 | Python |
+| [局部换画的保护区](tools/packet-guard/README.zh-CN.md) | 核对保护区画面包和完整 AAC 音轨 | Python 和 FFprobe |
 | [EXR 检查](tools/exr-check/README.zh-CN.md) | 核对图层、通道和数值 | Python、OpenEXR 和 NumPy |
 | [多语封装](tools/media-packager/README.zh-CN.md) | 一条画面配多种音轨和可切换字幕 | Python、FFmpeg 和 FFprobe |
 | [视频质检](tools/video-qc/README.zh-CN.md) | 比对画面数据包、时间戳和解码情况 | Python、FFmpeg 和 FFprobe |

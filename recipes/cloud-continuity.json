@@ -1,0 +1,265 @@
+[
+  {
+    "id": "cloud-approach",
+    "kind": "recipe",
+    "type": "technique",
+    "title": {
+      "en": "Keep clouds visible throughout an approach",
+      "zh": "靠近时让远处已有的云逐渐显出细节",
+      "ja": "遠景の雲を保ちながら近景の細部を出す"
+    },
+    "summary": {
+      "en": "A distant cloud bank vanishes until the last moments of a flight. Trace local weather, shadows and sea color separately, then reveal finer structure as the projected footprint shrinks.",
+      "zh": "云团直到飞近才突然浮现。分开检查局地云、云影和海色，用每个像素覆盖的地面范围控制细节。",
+      "ja": "飛行中、直前まで見えなかった雲が急に現れる場合は、局地的な雲、雲影、海の色を分けて調べます。画素が覆う範囲に応じて細部を描きます。"
+    },
+    "categories": [
+      "environments",
+      "rendering",
+      "vfx",
+      "quality-control"
+    ],
+    "tags": [
+      "cloud LOD",
+      "transmittance",
+      "shadow",
+      "approach",
+      "weather",
+      "雲",
+      "雲影",
+      "局部云",
+      "云层突现",
+      "海色",
+      "远景",
+      "层次细节"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "cloud-depth",
+      "cloud-continuity",
+      "frame-compare",
+      "denoise-motion-check"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Find the switch",
+          "zh": "找出哪一层在切换",
+          "ja": "切り替わる層を探す"
+        },
+        "body": {
+          "en": "Choose a headland with an offshore cloud and a clear patch beside it. Render a short approach twice with different timing along the same path and with weather motion frozen. If the change stays on the same frame at a different camera position, inspect fades and animated masks. If it follows distance, check level-of-detail thresholds and tile bounds. Isolate global clouds, local clouds, cloud shadows and sea tint in turn.",
+          "zh": "选择一处岬角，海上有一团云，旁边留一片晴空。冻结天气运动，沿同一路径以不同节奏各渲染一次短距离接近过程。若变化仍发生在同一帧，但摄影机位置已不同，先查淡入和动画遮罩。若变化跟着距离走，查细节切换阈值和瓦片边界。依次单独检查全球云、局地云、云影与海面调色。",
+          "ja": "岬の沖に雲と晴れ間が並ぶ場所を選びます。雲の動きを止め、同じ経路を異なるタイミングで 2 回短くレンダリングします。カメラ位置が変わっても同じフレームで変化するなら、フェードとマスクのアニメーションを調べます。距離に連動するなら、詳細度のしきい値とタイル境界を確認します。全球の雲、局地的な雲、雲影、海の色補正を順に分離します。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Use one cloud field at all scales",
+          "zh": "各档细节共用同一片云场",
+          "ja": "同じ雲の分布を全距離で使う"
+        },
+        "body": {
+          "en": "Anchor each layer at its own height in world coordinates. Cast neighboring pixel rays onto that layer and estimate the footprint there. In a distant view, filter fine samples over this footprint. For a simple extinction test, average the subpixel transmittances exp(−τ) in linear light. Averaging optical depth τ first can darken a mix of clear sky and thick cloud. Blend toward resolved samples over a band of footprint sizes. Use matching coordinates and weather time for shadows, and avoid applying the same extinction twice.",
+          "zh": "把每层云固定在各自高度的世界坐标中。用相邻像素的射线与该层的交点估算取样范围。远景在此范围内对细节做过滤。做简单消光测试时，在线性光下平均子像素透射率 exp(−τ)。若先平均光学厚度 τ，晴空与浓云混合的区域可能偏暗。在一段取样范围内平滑过渡到可分辨的细节。云影使用同一坐标系和天气时钟，避免重复计算同一层的消光。",
+          "ja": "各層をそれぞれの高さでワールド座標に固定します。隣接画素の視線とその層の交点から画素の投影範囲を見積もり、遠景ではその範囲で細部をフィルター処理します。単純な減衰の確認では、サブピクセルの透過率 exp(−τ) をリニア光で平均します。光学的厚さ τ を先に平均すると、晴れ間と厚い雲が混在する部分が暗くなることがあります。投影範囲に応じて徐々に細部を解像させます。影にも同じ座標系と時刻を使い、同じ層の減衰を二重に掛けないようにします。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Inspect the whole approach",
+          "zh": "从初见检查到离场",
+          "ja": "見え始めから最後まで確認する"
+        },
+        "body": {
+          "en": "Restore weather motion. Compare the original and revision at identical poses and times. Check the first visible coast, the transition and both sides of the next cut or render boundary. Track clear water separately. Check that shadow and cloud edges move consistently under the same sun. Review moving gaps at speed even when the mean luma is steady. The sample below illustrates the diagnostic only.",
+          "zh": "恢复天气运动。固定机位和时刻对照新旧版本。检查海岸初见、细节过渡以及下一处剪切点或分卷边界的两侧。单独跟踪无云水面。核对云边和投影在同一太阳方向下的运动。即使亮度均值稳定，也要原速看云隙的移动。下方样本仅演示诊断方式。",
+          "ja": "天候の動きを戻し、同じカメラ位置と姿勢、同時刻で修正前後を比較します。海岸が見える瞬間、詳細度の移行中、次のカットやレンダリング境界の前後を確認します。雲のない水面も別に追い、同じ太陽方向で雲の縁と影の動きが整合するかを見ます。平均輝度が安定していても、雲の切れ間を等速で確認します。下のサンプルは診断方法のみを示します。"
+        },
+        "code": "python3 -B tools/cloud-continuity/check.py --demo"
+      }
+    ]
+  },
+  {
+    "id": "particle-crossing",
+    "kind": "recipe",
+    "type": "technique",
+    "title": {
+      "en": "Fly through a particle layer with depth",
+      "zh": "让镜头穿过有纵深的粒子层",
+      "ja": "奥行きのある粒子層を通り抜ける"
+    },
+    "summary": {
+      "en": "Separate the path of the subject from the path of the camera. Stage an opening, a wake and near-camera particles without flattening the crossing into a bright veil.",
+      "zh": "把主体穿过与摄影机穿过分开设计。安排破口、尾流和擦过镜头的颗粒，避免穿越时只剩一层亮雾。",
+      "ja": "被写体とカメラが通過する経路を分けます。開口部、後流、カメラ付近の粒子を組み立て、画面が一様に白くなるのを防ぎます。"
+    },
+    "categories": [
+      "vfx",
+      "simulation",
+      "cinematography",
+      "compositing"
+    ],
+    "tags": [
+      "wake",
+      "particle ring",
+      "dust",
+      "plume",
+      "occlusion",
+      "shutter",
+      "星环",
+      "碎冰",
+      "喷流",
+      "彗尾",
+      "穿越",
+      "破口",
+      "拖带",
+      "噴流",
+      "粒子"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "ice-parallax",
+      "cloud-depth",
+      "contact-check",
+      "production-motion",
+      "video-review"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Measure two paths",
+          "zh": "分别核对两条路径",
+          "ja": "2 本の経路を調べる"
+        },
+        "body": {
+          "en": "In a test scene draw a tube through a sheet of particles. Measure the distance of the subject and camera to the tube axis in local radii at every shutter sample. Clip the test to the tube ends. Mark entry, closest approach and exit for each path. A subject can enter while the camera stays outside. After a route edit, check these times against the existing sound cue before moving it.",
+          "zh": "在试验场景中画一段穿过粒子层的管状区域。按管段两端限定范围，每个快门采样都用当地半径作单位，分别量主体和摄影机到管轴的距离。各自标出进入、最近点和离开时刻。主体进入时，摄影机可能一直在外面。路线修改后，先核对这几个时刻与已有音效的关系，再决定是否移动音效。",
+          "ja": "テストシーンで粒子層を貫く筒状の領域を作ります。両端までの範囲に限り、各シャッターサンプルで被写体とカメラから軸までの距離を、その位置の半径を単位として測ります。それぞれの進入、最接近、離脱を記録します。被写体だけが入る場合もあります。経路を変更したら、効果音を動かす前に各時点と音の関係を確認します。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Give the layer depth before adding blur",
+          "zh": "先做厚度，再加运动模糊",
+          "ja": "ブラーの前に厚みを作る"
+        },
+        "body": {
+          "en": "For a ring, distribute clusters at different heights and keep their IDs stable. Replace the distant opacity sheet gradually as individual pieces resolve. Check a sharp exposure for facets, gaps and overlapping silhouettes. For a fictional jet of gas and ice grains, render a translucent core and separate solid grains. Check the plume against a dark background, then with a backlit subject. Record which parts are artistic assumptions.",
+          "zh": "做星环时，把粒子团分布在不同高度并保持编号稳定。冰块逐渐可辨时，同步降低远处环面的不透明度。用短曝光检查棱面、空隙和轮廓交叠。虚构的气体与冰粒喷流可以分层制作，中心为可透光的介质，另加有实体的冰粒。先在深色背景前看喷流，再加入逆光主体。标明哪些属于美术设定。",
+          "ja": "環では粒子の集まりを異なる高さに配置し、各粒子の ID を維持します。個々の破片が見えてくるにつれて遠景用の板の不透明度を下げます。短い露光で面の向き、隙間、輪郭の重なりを確認します。架空のガスと氷粒の噴流では、光を通す中心部と固体の氷粒を分けて描きます。暗い背景で確認した後、逆光の被写体を加えます。演出上の仮定を明記します。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Keep the opening in the scene",
+          "zh": "把破口留在场景里",
+          "ja": "開口部を空間に残す"
+        },
+        "body": {
+          "en": "Move particles out of the swept volume of the subject. Carry a few along its path, let others scatter, then let the source refill the gap over time. Continue tracking the opening after the subject leaves. A hole fixed to the lens or subject will slide over the layer. Split foreground and background attenuation at the correct subject depth and inspect the leading edge, middle and trailing end in sequence.",
+          "zh": "将主体扫过体积内的粒子向外排开。一部分沿运动路径拖出，另一部分散开，之后让粒子源逐渐补入缺口。主体离开后继续跟踪破口。固定在镜头或主体上的洞会在粒子层上滑动。按主体深度区分前后景的衰减，依次检查前缘、中段和尾端的遮挡。",
+          "ja": "被写体の通過領域から粒子を押し出します。一部を経路に沿って引きずり、残りは散らし、時間とともに供給源から隙間を埋めます。被写体が離れた後も開口部を追います。レンズや被写体に固定した穴は層の上を滑ります。被写体の奥行きに応じて手前と奥の減衰を分け、先端、中央、後端の順に遮蔽を確認します。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Review the camera crossing separately",
+          "zh": "单看摄影机穿越",
+          "ja": "カメラの通過を個別に見る"
+        },
+        "body": {
+          "en": "Replay with near particles disabled, then restore them with the final shutter. Close particles should sweep through faster than distant clusters in a forward move. Check whether the core remains readable and the scene clears gradually. Inspect the frames across a render boundary for a changed seed, duplicate attenuation or a mismatch in shutter time.",
+          "zh": "先关掉近处颗粒回放，再按正式快门恢复。镜头向前穿过时，近粒应比远处粒子团更快地掠过视野。检查主体核心能否看清，视野是否逐渐恢复。分卷边界两侧排查随机种子变化、重复衰减和快门时间错位。",
+          "ja": "近くの粒子を消して再生し、納品時のシャッターで戻します。前進中に近くの粒子が遠くの粒子群より速く視野を横切るか、主役の形を読み取れるか、徐々に視界が開けるかを確認します。レンダリング境界では乱数シードの変更、減衰の重複、シャッター時刻のずれを調べます。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "surface-handoff",
+    "kind": "recipe",
+    "type": "technique",
+    "title": {
+      "en": "Match a global map to close terrain",
+      "zh": "让全球贴图与近景地形接上",
+      "ja": "全球マップと近景の地形をつなぐ"
+    },
+    "summary": {
+      "en": "Carry a landmark from a distant sphere into a detailed patch. Separate registration drift, baked shadows and repeated detail before changing the material.",
+      "zh": "从远处球面一直跟踪同一处地标到近景地块。调整材质前先区分坐标错位、烘焙阴影和重复细节。",
+      "ja": "遠景の球面から近景の地形まで同じ目印を追い、マテリアルの変更前に位置ずれ、焼き込まれた影、模様の繰り返しを切り分けます。"
+    },
+    "categories": [
+      "environments",
+      "3d-modeling",
+      "materials",
+      "rendering"
+    ],
+    "tags": [
+      "terrain",
+      "LOD",
+      "UV",
+      "georeferencing",
+      "albedo",
+      "ice ridges",
+      "crater",
+      "贴图感",
+      "冰面",
+      "双脊",
+      "地形",
+      "撞击坑",
+      "拼接",
+      "地形の継ぎ目"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "ice-parallax",
+      "terrain-relief",
+      "material-lookdev",
+      "model-shot-fit",
+      "frame-compare"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Register the overlap",
+          "zh": "校准重叠区",
+          "ja": "重なる領域の位置合わせ"
+        },
+        "body": {
+          "en": "Place three non-collinear markers across the overlap between the global map and the local mesh. Compare projected positions at the start, middle and end of the approach. A constant offset suggests an origin or pixel-center mismatch. A drift that grows toward one edge calls for a check of longitude direction, scale, projection and reference radius.",
+          "zh": "在全球贴图和局部网格的重叠区内放置三个不共线的标记。在接近过程的起点、中段和终点对照投影位置。固定偏移提示应查原点或像素中心约定。若越靠近一侧偏移越大，检查经度方向、比例、投影和参考半径。",
+          "ja": "全球マップと局所メッシュの重なる範囲に、一直線上にない目印を 3 つ置きます。接近の開始、中間、終了時に投影位置を比べます。一定のずれなら原点や画素中心の定義を調べます。片側でずれが大きくなる場合は、経度の向き、縮尺、投影法、基準半径を確認します。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Separate relief from the photograph",
+          "zh": "把地形起伏与照片分开",
+          "ja": "起伏と写真を分ける"
+        },
+        "body": {
+          "en": "Compare a flat color pass, an untextured mesh and the final surface under two sun directions. Shadows fixed in the color pass may conflict with cast shadows. For a paired ridge, make a cross-section through both crests and the trough. For a crater, check rim, wall and floor separately. Mark invented relief as an artistic choice when no height source supports it.",
+          "zh": "用两个太阳方向对照无光照底色、去贴图网格和最终表面。底色中固定的阴影可能与实际投影冲突。做双脊时检查一条跨过两侧脊顶和中间沟槽的剖面。做撞击坑时分别看坑缘、坑壁与坑底。缺少高程依据的起伏应注明是美术设计。",
+          "ja": "太陽の向きを 2 通りに変え、照明なしのベースカラー、テクスチャを外したメッシュ、最終表面を比べます。色に焼き込まれた影が実際の投影と矛盾する場合があります。二重の尾根は両方の頂部と中央の溝を通る断面で確認し、クレーターは縁、壁、底を分けて見ます。標高の裏付けがない起伏は演出として明記します。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Check both edges in motion",
+          "zh": "动态检查重叠区两端",
+          "ja": "境界の両側を動画で確認する"
+        },
+        "body": {
+          "en": "Extend the detailed patch beyond the visible area and beyond the shadow footprint. Match coarse heights and normals at the boundary, then taper only the extra relief. Fly inward and back across the same seam. Inspect silhouettes, changing highlights, repeated cracks and a second shadow on the return. Avoid blending two complete opaque surfaces on top of one another.",
+          "zh": "将精细地块扩到可见范围和投影范围以外。在边界对齐大尺度高程与法线，仅逐渐减弱额外的起伏。沿同一条接缝飞入再退回。查看轮廓、高光变化、重复的裂纹以及返程时有无双重阴影。避免把两套完整的不透明表面叠在一起混合。",
+          "ja": "精細な地形を画面に映る範囲と影が及ぶ範囲の外まで広げます。境界で大きな起伏と法線を合わせ、追加した細部だけを徐々に弱めます。同じ継ぎ目を行きと帰りで通過し、輪郭、ハイライトの変化、亀裂の繰り返し、復路の二重の影を確認します。完全に不透明な面を 2 枚重ねて混ぜる方法は避けます。"
+        }
+      }
+    ]
+  }
+]

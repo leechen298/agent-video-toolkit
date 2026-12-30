@@ -1,0 +1,171 @@
+[
+  {
+    "id": "flyby-pace",
+    "kind": "recipe",
+    "type": "technique",
+    "title": {
+      "en": "Keep a flyby readable at closest approach",
+      "zh": "让飞掠在最近点也看得清",
+      "ja": "最接近でも被写体を見失わないカメラワーク"
+    },
+    "summary": {
+      "en": "Separate sideways speed, apparent growth and camera rotation. Spread a brief rush over the approach and exit while preserving the path and the timing of the next shot.",
+      "zh": "分开检查横移、画面占比增长与镜头旋转。在保留空间路径和下个接点的前提下，给冲到眼前与飞离的过程留出时间。",
+      "ja": "横移動、見かけの拡大、カメラの回転を分けて調べます。軌道と次のカットへの接続を保ちながら、接近と離脱に時間を配分します。"
+    },
+    "categories": [
+      "cinematography",
+      "animation",
+      "pre-production"
+    ],
+    "tags": [
+      "flyby",
+      "camera path",
+      "retiming",
+      "orbit",
+      "视差",
+      "运镜",
+      "飞掠",
+      "行星",
+      "镜头摆动",
+      "公转",
+      "軌道"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "motion-trace",
+      "production-clock",
+      "model-shot-fit",
+      "protect-keyframes"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Start with the silhouette",
+          "zh": "先看剪影",
+          "ja": "シルエットから始める"
+        },
+        "body": {
+          "en": "Render a low-cost pass at the delivery rate. Mark the first readable silhouette, entry, closest approach, exit and handoff. Track a stable center, apparent diameter and two far landmarks in separate passes. A centered subject can stay still while its diameter triples. After rescaling a rigid subject, scale its camera offset about the same pivot by the same ratio at fixed focal length. Recheck the background and clearances.",
+          "zh": "按交付帧率做简模试拍，标出初次可辨的剪影、进入、最近点、离开与交接。分别跟踪稳定中心、视直径和两个远处参照点。主体即使始终在画面中心，直径也可能变成三倍。刚体模型等比缩放后，保持焦距固定，摄影机相对同一支点的偏移也等比缩放。再查背景和避障距离。",
+          "ja": "納品時のフレームレートで簡易モデルを撮り、輪郭を認識できる瞬間、進入、最接近、離脱、引き継ぎに印を付けます。安定した中心、見かけの直径、遠方の目印 2 点を別々に追います。被写体が中央で静止していても直径は 3 倍になり得ます。剛体の大きさを一様に変えたら焦点距離を固定し、同じ支点からカメラまでのベクトルも同じ倍率で変えます。背景と障害物との間隔を再確認します。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Budget frames by projected travel",
+          "zh": "用画面位移分配帧数",
+          "ja": "投影した移動量でフレームを配分する"
+        },
+        "body": {
+          "en": "For a circular proxy, score each step by center travel plus the absolute radius change, both in pixels. Add a small positive floor to keep time moving. Accumulate the scores, sample equal increments in each interval between locked events, and invert that map to sample the original 3D path. This gives larger changes more screen time. Smooth the timing slope across joins, keep it positive and render again with motion blur. Check that each event and sound still lands on its mark.",
+          "zh": "用圆形代理时，把每步中心位移和半径变化的绝对值相加，均按像素计。加上一个小正数，让静止段的时间也向前走。在各对锁定事件之间累加这些数值，按等间隔反查原三维路径上的时刻。这样画面变化大处会分到更多时间。平滑衔接处的时间曲线斜率，始终保持正向，打开运动模糊重拍。核对事件和音效仍然对点。",
+          "ja": "円形の代替モデルでは、各ステップの中心移動距離と半径変化の絶対値をピクセル単位で足します。静止区間でも時間が進むよう、小さな正の値を加えます。固定したイベント間でこの値を累積し、累積値を等間隔に分けて元の 3D 軌道の時刻を逆引きします。変化の大きい部分に時間を多く割り当てられます。つなぎ目で時間曲線の傾きを正に保ちながら滑らかにし、モーションブラーを入れて再度撮影します。各イベントと効果音の一致を確認します。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Find a sideways swing",
+          "zh": "查横向回摆",
+          "ja": "左右の揺り戻しを調べる"
+        },
+        "body": {
+          "en": "A landmark and target that reverse together suggest a camera check. Track another landmark across the frame. Shared sliding suggests pan, and opposite vertical drift can suggest roll. Test a constant horizon and a single continuous turn. If only one small object streaks and stops, examine its orbital phase per frame and the time compression. Follow its arc beyond the turn if visible. Never add an artificial loop to hide a timing jump.",
+          "zh": "目标和地标一起折返时，先查摄影机。再跟踪画面对侧的另一个地标。同向滑移要查水平摇镜，竖向反向漂移要查滚转。试拍固定地平线、只做一次连续转向的版本。若只有一个小物体飞快横过后停住，检查每帧轨道相位和时间压缩。若能看见转弯后的弧线，继续跟拍。别用虚构绕圈掩盖时间跳变。",
+          "ja": "目印と被写体が同時に反転したらカメラを点検し、画面の反対側の目印も追います。同じ方向に滑るならパン、上下逆方向に動くならロールを疑います。水平を保って連続した旋回を一度だけ試します。小さな物体だけが横切って止まる場合は、フレームごとの軌道位相と時間圧縮を調べます。旋回後の弧が見える場合は先まで追い、不自然な一周を足して時間の飛びを隠さないようにします。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Reject the false fix",
+          "zh": "排除看似平滑的误修",
+          "ja": "滑らかに見えるだけの修正を避ける"
+        },
+        "body": {
+          "en": "Compare the original and retimed paths at 1× with identical framing. A clean pass shows an approach, a readable foreground crossing and a departure without an unintended stop. If orbit or simulation time is fixed, adjust the camera or extend the edit with approval. For an obstacle run, keep the chase side stable and test the escape gap before adding particles.",
+          "zh": "相同构图下原速比较原轨迹和新节奏。要能看出接近、前景穿越和离开，不能意外停住。轨道或模拟时钟固定时，改摄影机，或经确认延长剪辑。穿越障碍物时保持后方跟拍方向，先看得清躲避的缺口再加粒子。",
+          "ja": "同じ構図で元の軌道と時間配分を変えた版を等速比較します。接近、手前を横切る瞬間、離脱が読み取れ、意図せず止まらないことを確かめます。軌道やシミュレーションの時刻が固定ならカメラを変えるか、承認を得て尺を延ばします。障害物を抜ける場面では後方からの追跡方向を保ち、粒子を足す前に抜け道が見えるか確認します。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "secondary-motion",
+    "kind": "recipe",
+    "type": "technique",
+    "title": {
+      "en": "Give tips and long trails different timing",
+      "zh": "把细须飘动和长尾转向分开调",
+      "ja": "細い毛先と長い尾で動きのタイミングを変える"
+    },
+    "summary": {
+      "en": "Tune the span and tempo of small strands separately. Let a long trailing form carry the history of the turn, then check where its pull peaks relative to the head.",
+      "zh": "分开调整细丝的摆幅和节奏。让长尾保留转弯前的运动惯性，再检查它何时相对头部摆到最远。",
+      "ja": "細い繊維の振れ幅とテンポを別々に調整します。長い尾には旋回前の動きを残し、先頭部に対する振れが最大になる時点を確認します。"
+    },
+    "categories": [
+      "animation",
+      "simulation",
+      "quality-control"
+    ],
+    "tags": [
+      "secondary motion",
+      "follow through",
+      "tip lag",
+      "filament",
+      "惯性",
+      "细须",
+      "尾巴",
+      "滞后",
+      "彗尾",
+      "二次動作"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "motion-trace",
+      "production-motion",
+      "vegetation-motion",
+      "video-review"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Separate the causes",
+          "zh": "拆开摆动来源",
+          "ja": "揺れの原因を切り分ける"
+        },
+        "body": {
+          "en": "Choose a close silhouette, a steady passage and the sharpest turn. Render matching takes with the camera locked, the base motion alone, and all motion together. Track a tip against its root in each take. If rotation or scale changes, first express both points in a body-fixed plane using a second attachment mark as an axis and a unit length. Skip views where that axis collapses.",
+          "zh": "选近景剪影、匀速段和最急转弯。分别试拍固定摄影机、只保留主体运动和全部运动的版本。逐版跟踪尖端相对根部的轨迹。主体旋转或缩放时，先以根部为原点，另一附着标记确定方向和单位长度，把两点变换到随主体运动的平面。两标记投影重合时跳过。",
+          "ja": "近景のシルエット、一定速度の区間、最も急な旋回を選びます。カメラ固定、本体の動きのみ、すべての動きありで同じ区間を撮り、付け根から見た先端を追跡します。回転や拡縮がある場合、別の取付点で軸と単位長を決め、本体に固定した平面に両点を変換します。画面上で軸がつぶれる角度は除きます。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Keep short strands alive",
+          "zh": "让短须始终能看出轻飘",
+          "ja": "短い繊維に小さな動きを残す"
+        },
+        "body": {
+          "en": "Pin each root to the surface. Increase flex toward the tip and stagger nearby phases. Try one pass with only the amplitude reduced and another with only the period extended. Compare the relative span, time between alternating extrema and silhouette at 1×. If the tip freezes on screen, restore some span while retaining the slower period. Check the full pass for sudden folds and tips piercing the surface.",
+          "zh": "根部固定在表面，向尖端逐渐增大弯曲量，相邻细丝错开相位。一版只减小幅度，一版只延长周期。比较相对跨度、相邻峰谷的时间间隔和原速剪影。若画面里尖端像静止了，保留慢节奏并适当恢复摆幅。全程检查是否突然翻折或穿入表面。",
+          "ja": "付け根を表面に固定し、先端ほど曲がりやすくして、隣り合う繊維の位相をずらします。振幅だけを小さくした版と周期だけを長くした版を比べます。相対的な振れ幅、隣接する山と谷の時間差、等速のシルエットを確認します。静止して見えたら遅い周期を保ち、振幅を少し戻します。全編で急な折れや表面へのめり込みを確認します。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Let the trail finish the turn",
+          "zh": "让尾端稍后完成转弯",
+          "ja": "尾の先を遅らせて曲げる"
+        },
+        "body": {
+          "en": "For an attached flexible tail, record the root path and tangent. Drive successive controls from increasingly delayed samples, then constrain segment lengths. In a sharp turn the tip should briefly continue in the old direction before following. Compare the frame of the head turn with the frame of maximum lateral departure. Settle on the new tangent without a repeated side-to-side swing. For a free plume, instead keep the emission and particle motion in world space.",
+          "zh": "柔性连接的长尾可记录根部轨迹和切线。沿尾部越靠后，驱动控制点的采样越早，再约束分段长度。急转弯时尾端短暂沿旧方向前进，随后才跟上。比较头部转向帧和尾端横向偏离最大帧。沿新切线稳定下来，避免左右反复摆动。自由喷流则在世界空间计算发射和粒子运动。",
+          "ja": "本体につながる柔軟な尾では、付け根の軌跡と接線を記録します。先端に近い制御点ほど過去のサンプルを使い、各区間の長さを保ちます。急旋回では尾の先が一瞬元の方向に進んでから追いつきます。頭が向きを変えるフレームと尾の横ずれが最大になるフレームを比べます。左右に振れ続けず、新しい接線方向に落ち着かせます。独立した噴流では放出と粒子運動をワールド空間で計算します。"
+        }
+      }
+    ]
+  }
+]

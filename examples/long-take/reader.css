@@ -1,0 +1,34 @@
+:root{background:#f6f5f0;color:#22272b;font:16px/1.7 system-ui,sans-serif;--ink:#9e351f;--rule:#dcd9ce}
+*{box-sizing:border-box}
+body{width:min(890px,91%);margin:0 auto 4rem;overflow-wrap:anywhere}
+header,footer{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;padding:1rem 0;border-bottom:1px solid var(--rule)}
+header{justify-content:space-between}
+header b{font-weight:650;letter-spacing:-.03em}
+a{color:var(--ink);text-underline-offset:.22em}
+nav,.shortcuts{display:flex;flex-wrap:wrap;gap:.65rem 1.2rem;align-items:center}
+nav a{text-decoration:none}
+a[aria-current=true]{font-weight:bold}
+a:hover,summary:hover,a[aria-current=true]{text-decoration:underline}
+:is(a,summary):focus-visible{outline:3px solid #3b808a;outline-offset:3px}
+h1{font:normal clamp(2rem,6vw,3.6rem)/1.16 Georgia,"Songti SC","Yu Mincho",serif;margin:2.6rem 0 .5rem}
+main>p{font-size:1.12rem}
+.shortcuts{margin:1.25rem 0 2rem}
+.demo{display:inline-block;background:#202528;color:#fff3e4;border-radius:.25rem;padding:.6rem 1rem;font:600 .92rem/1.6 monospace;text-decoration:none}
+aside{font-size:.92rem;color:#54585b}
+pre{background:#25292d;color:#fff6de;padding:1.1rem;white-space:pre-wrap;font:14px/1.6 ui-monospace,monospace;border-radius:.2rem}
+.chapters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr));gap:.1rem 1rem}
+.chapters a{padding:.45rem 0;border-bottom:1px solid var(--rule);color:inherit}
+section b,.chapters b,small{color:var(--ink);font:500 .88rem ui-monospace,monospace;margin-right:.8rem}
+section,details{scroll-margin:1rem}
+section{margin:2.4rem 0}
+h2{margin:0;padding:0 0 .5rem;border-bottom:1px solid #75746f;font-size:1.28rem}
+details{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;padding:.88rem .4rem;line-height:1.5}
+summary::marker{color:var(--ink)}
+details[open]{background:white}
+details[open] summary{color:var(--ink);font-weight:650}
+article{padding:0 1.35rem 1.35rem}
+article nav{border-top:1px solid var(--rule);padding-top:1rem;font-size:.9rem}
+h3{font-size:1rem;margin:1.6rem 0 .3rem}
+p{margin:.35rem 0 .95rem}
+@media(max-width:540px){header{gap:.4rem}article{padding:0 .85rem 1rem}body{font-size:15px}.shortcuts{gap:.75rem}}

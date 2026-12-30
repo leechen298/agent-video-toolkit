@@ -1,0 +1,67 @@
+[
+  {
+    "id": "packet-guard-test",
+    "kind": "benchmark",
+    "type": "round-trip-test",
+    "title": {
+      "en": "B pictures and AAC preroll across a color patch",
+      "zh": "局部换色、B 帧重排与 AAC 预滚测试",
+      "ja": "部分的な色変更と B ピクチャ、AAC プリロールの検証"
+    },
+    "summary": {
+      "en": "24 pictures outside a 12-frame color change and all 72 AAC packets matched. Omitting the patch, changing the tone and declaring an empty edit all failed as intended.",
+      "zh": "局部换色 12 帧，区间外 24 帧和全部 72 个 AAC 包保持一致。未声明替换、换音调和申报却没改动均被正确拒绝。",
+      "ja": "12 フレームの色変更の外側 24 フレームと AAC 全 72 パケットが一致しました。範囲指定の漏れ、音の変更、指定区間の変更なしをいずれも検出しました。"
+    },
+    "categories": [
+      "quality-control",
+      "post-production",
+      "audio"
+    ],
+    "tags": [
+      "AAC",
+      "B-frame",
+      "SHA-256",
+      "preroll",
+      "保护区间",
+      "预滚",
+      "プリロール"
+    ],
+    "evidence": "local",
+    "links": [],
+    "related": [
+      "packet-guard"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Repeat the local run",
+          "zh": "复现实测",
+          "ja": "ローカルで再現"
+        },
+        "body": {
+          "en": "macOS 26.7.3 arm64, Python 3.14.7, FFmpeg and FFprobe 9.1. Use the included demo. It makes three 128 × 96 clips at 24 fps with libx264, fixed groups of 12, two B pictures between anchors where possible, and a mono 48 kHz AAC test tone.",
+          "zh": "macOS 26.7.3 arm64、Python 3.14.7、FFmpeg 与 FFprobe 9.1。运行随附示例，生成三条 128 × 96、24 帧/秒的短片。libx264 固定每 12 帧一组，参考帧之间尽可能放两个 B 帧。声音为 48 kHz 单声道 AAC 测试音。",
+          "ja": "macOS 26.7.3 arm64、Python 3.14.7、FFmpeg と FFprobe 9.1 で付属デモを実行しました。128 × 96、24 fps の動画を 3 本生成します。libx264 で 12 フレームごとの固定グループとし、可能な箇所では参照フレーム間に B ピクチャを 2 枚入れます。音声は 48 kHz モノラル AAC のテスト音です。"
+        },
+        "code": "python3 -B tools/packet-guard/demo.py"
+      },
+      {
+        "heading": {
+          "en": "Observed results and limits",
+          "zh": "实测结果与边界",
+          "ja": "観測結果と限界"
+        },
+        "body": {
+          "en": "The changed rectangle affected 12 of 36 display frames. One AAC packet had negative PTS. A switch from 880 Hz to 660 Hz was caught at audio packet 0. Omitting the allowed range failed at display frame 12. Comparing the original with itself under the patch rule also failed. This measured packet inspection only. HEVC, actual splicing, decoded pictures, listening and player behavior remain untested here.",
+          "zh": "矩形换色使 36 帧中的 12 帧包内容改变。一个 AAC 包的 PTS 为负。880 Hz 换成 660 Hz 在音频第 0 包被检出。漏报允许范围在显示帧 12 被检出。声明替换却用原片和自身比较也被拒绝。本次仅检验数据包，未测 HEVC、真实拼接、解码画面、听感及播放器表现。",
+          "ja": "矩形の色変更で表示 36 フレームのうち 12 フレームのパケットが変わりました。AAC の 1 パケットで PTS が負でした。880 Hz から 660 Hz への変更を音声パケット 0 で検出しました。許可範囲を省いた場合は表示フレーム 12 で失敗し、差し替えを指定して元動画同士を比較した場合も失敗しました。今回はパケット照合だけを測定しました。HEVC、実際の接合、復号画像、聴感、プレーヤーの動作は未検証です。"
+        }
+      }
+    ],
+    "version": "1.0.0",
+    "date": "2026-12-30",
+    "verdict": "pass",
+    "entry": "tools/packet-guard/demo.py"
+  }
+]

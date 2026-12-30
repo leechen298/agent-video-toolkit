@@ -122,7 +122,7 @@ Read the [CLI guide](guides/cli.md) for a Python client and the [export schema](
 
 | Goal | Start here | What to check |
 | --- | --- | --- |
-| Plan and review a sequence | [13 production chapters](production-guide/README.md) | Trace a two-shot handoff through 144 frames and 288,000 audio samples |
+| Plan and review a sequence | [14 production chapters](production-guide/README.md) | Trace a two-shot handoff through 144 frames and 288,000 audio samples |
 | Make a short film or a series | [Project starter](guides/project-starter.md) · [Project guide](templates/video-project/README.md) · [Recovery](templates/video-project/FORMAT.md) | Add shots, share originals and verify a release in isolation |
 | Research a tool or resource | [Catalog](catalog/) · [18 stages](schemas/categories.json) | Source, version, access terms, platform and what to try |
 | Reproduce a technique | [Recipes](recipes/) | Inputs, fixed conditions and the smallest useful comparison |
@@ -147,6 +147,10 @@ Only set up the dependencies needed for your task. Each tool includes a programm
 | [Frame comparison](tools/frame-compare/README.md) | Review changes inside target and protected areas in paired PNGs | Python and FFmpeg |
 | [Model audition](tools/model-audition/README.md) | Render three distances, gray and side lighting, plus an optional orbit | Blender with Cycles |
 | [Occlusion and contact](tools/contact-check/README.md) | Check depth order, visible IDs and measured contact gaps from a CSV | Python |
+| [Screen motion](tools/motion-trace/README.md) | Check reversals, anchor motion and size changes | Python |
+| [Cloud continuity](tools/cloud-continuity/README.md) | Check abrupt and gradual luma shifts in matched regions | Python |
+| [Render from approved frames](tools/pilot-plan/README.md) | Map gaps, continuous runs and audio samples across trial reels | Python |
+| [Protected packets](tools/packet-guard/README.md) | Verify untouched picture packets and the entire AAC track | Python, FFprobe |
 | [EXR check](tools/exr-check/) | Check image layers, channels and numerical values | Python, OpenEXR and NumPy |
 | [Media packager](tools/media-packager/README.md) | Share one picture track across languages | Python, FFmpeg and FFprobe |
 | [Video QC](tools/video-qc/README.md) | Compare picture packets, timing and decoding | Python, FFmpeg and FFprobe |

@@ -1,0 +1,155 @@
+[
+  {
+    "id": "nasa-cgi-moon-kit",
+    "kind": "catalog",
+    "type": "dataset",
+    "title": {
+      "en": "NASA CGI Moon Kit",
+      "zh": "NASA 月球三维制图素材",
+      "ja": "NASA CGI Moon Kit（月面マップ）"
+    },
+    "summary": {
+      "en": "Pair a color map from LROC with elevation from LOLA. The two height encodings use different reference radii.",
+      "zh": "配对 LROC 月面色彩图和 LOLA 高程图。两种位深编码的高程基准半径不同。",
+      "ja": "LROC の月面カラー画像と LOLA の標高を組み合わせます。標高の符号化によって基準半径が異なります。"
+    },
+    "categories": [
+      "environments",
+      "materials",
+      "3d-modeling",
+      "rendering"
+    ],
+    "tags": [
+      "Moon",
+      "LRO",
+      "LOLA",
+      "LROC",
+      "displacement",
+      "月球",
+      "月面",
+      "坑缘",
+      "クレーター"
+    ],
+    "evidence": "official",
+    "links": [
+      {
+        "label": "NASA SVS · CGI Moon Kit",
+        "url": "https://science.nasa.gov/svs/cgi-moon-kit/"
+      },
+      {
+        "label": "NASA media guidelines",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      }
+    ],
+    "related": [
+      "planet-lighting",
+      "space-ephemeris",
+      "geo-mola-megdr"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Decode the radius before displacement",
+          "zh": "先解码半径，再置换",
+          "ja": "変位の前に半径を復元する"
+        },
+        "body": {
+          "en": "NASA SVS, Ernie Wright. For the 0°-centered maps, read height as data. Float TIFF pixels give km relative to 1737.4 km. Unsigned TIFF pixels give half meters relative to 1,727,400 m. In meters, a float value of 0 and an unsigned value of 20,000 should both produce 1,737,400. Check the exact file metadata before applying these formulas.",
+          "zh": "NASA SVS，制作者 Ernie Wright。以 0° 经线居中的高程图按数据读取。浮点 TIFF 为相对 1737.4 公里的公里数。无符号 TIFF 以 1,727,400 米为基准，每级 0.5 米。浮点值 0 与无符号值 20,000 都应得到 1,737,400 米。使用公式前核对所选文件的元数据。",
+          "ja": "NASA SVS、制作 Ernie Wright。経度 0° 中心の標高は数値として読みます。浮動小数点 TIFF は半径 1737.4 km からの差を km で、符号なし TIFF は半径 1,727,400 m からの差を 0.5 m 刻みで表します。前者の 0 と後者の 20,000 は共に 1,737,400 m です。使用ファイルの仕様を先に確認します。"
+        },
+        "code": "radius_m = 1737400 + 1000 * height_km\nradius_m = 1727400 + 0.5 * height_uint16"
+      },
+      {
+        "heading": {
+          "en": "Small lighting test and credits",
+          "zh": "小样与署名",
+          "ja": "照明テストとクレジット"
+        },
+        "body": {
+          "en": "Start with a low resolution pair in a renderer that preserves height precision. Follow one crater as the light moves. For the 2025 color map, distinguish linear EXR from sRGB TIFF. Inspect polar fill separately. Credit the visualization, LROC and LOLA teams as requested and review each asset before sharing.",
+          "zh": "先用保留高程精度的渲染器加载低分辨率配对图。移动光源，跟踪同一撞击坑。2025 年色彩图要区分线性 EXR 与 sRGB TIFF。极区填补处单查。按来源说明标注可视化、LROC 与 LOLA 团队，分享前逐项核权。",
+          "ja": "標高精度を保てるレンダラーで低解像度の組を使い、光源を動かして同じクレーターを追います。2025 年版カラーのリニア EXR と sRGB TIFF を区別し、極域の補完も確認します。配布元に従い可視化、LROC、LOLA 各チームを明記し、共有前に素材ごとに条件を確認します。"
+        }
+      }
+    ],
+    "license": "NASA media guidelines · check individual credits",
+    "platforms": [],
+    "cost": "free"
+  },
+  {
+    "id": "usgs-mercury-dem",
+    "kind": "catalog",
+    "type": "dataset",
+    "title": {
+      "en": "MESSENGER global elevation of Mercury",
+      "zh": "信使号水星全球高程",
+      "ja": "MESSENGER 水星全球標高"
+    },
+    "summary": {
+      "en": "Use the USGS 665 m grid to light a crater on Mercury. Treat imagery and height as separate inputs.",
+      "zh": "用 USGS 的 665 米格网重现水星坑壁受光。分开处理影像与高程。",
+      "ja": "USGS の 665 m 格子で水星のクレーター壁を照らします。画像と標高を別々に扱います。"
+    },
+    "categories": [
+      "environments",
+      "materials",
+      "3d-modeling",
+      "rendering"
+    ],
+    "tags": [
+      "Mercury",
+      "USGS",
+      "MDIS",
+      "GeoTIFF",
+      "水星",
+      "信使号",
+      "測高"
+    ],
+    "evidence": "official",
+    "links": [
+      {
+        "label": "USGS · MESSENGER DEM V02",
+        "url": "https://astrogeology.usgs.gov/search/map/mercury_messenger_global_dem_665m"
+      },
+      {
+        "label": "USGS · MDIS Global Color Mosaic",
+        "url": "https://astrogeology.usgs.gov/search/map/mercury_messenger_mdis_global_color_mosaic_665m"
+      }
+    ],
+    "related": [
+      "planet-lighting",
+      "nasa-cgi-moon-kit",
+      "terrain-relief"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Match two products by coordinates",
+          "zh": "按坐标对齐两份产品",
+          "ja": "座標で二つの製品を合わせる"
+        },
+        "body": {
+          "en": "USGS Astrogeology and collaborators derived the V02 global elevation model from MESSENGER MDIS observations at 64 pixels per degree. The linked color mosaic is a separate product. Use a raster reader to check longitude, latitude convention, zero level, units, missing values and channel order before resampling either grid.",
+          "zh": "USGS 天体地质科学中心及合作者基于信使号 MDIS 观测制作 V02 全球高程，每度 64 像素。另附的彩色镶嵌图是独立产品。重采样前用栅格工具核对经度、纬度定义、零面、单位、缺失值和通道顺序。",
+          "ja": "USGS Astrogeology ほかが MESSENGER MDIS 観測から作成した V02 全球標高モデルは 1 度あたり 64 画素です。リンク先のカラーモザイクは別製品です。再サンプリングの前にラスター読み取りソフトで経度、緯度の定義、基準面、単位、欠損値、バンド順を確認します。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Try a crop in neutral gray",
+          "zh": "先试灰模局部",
+          "ja": "一部をグレーで検証する"
+        },
+        "body": {
+          "en": "Find the same rim on both maps. Light a gray displaced patch from both sides, then add color. Fixed shadows in the color pass can fight the new light. The nominal spacing sets no guarantee of fine detail. Cite the product authors and record both editions and usage terms with the working copy.",
+          "zh": "在两图找同一坑缘。用灰模置换局部，从两侧分别打光，再加底色。底色里已有的阴影可能与新光冲突。标称间距不保证能还原细小结构。请标注产品作者，在工作副本记录两份产品各自的版本和使用条件。",
+          "ja": "両方で同じ縁を特定します。変位させたグレーの面を両側から別々に照らし、後で色を加えます。色に焼き付いた影が新しい光と矛盾する場合があります。公称間隔だけで細部は保証されません。製品の著者を明記し、両方の版と利用条件を作業用コピーに記録します。"
+        }
+      }
+    ],
+    "license": "check individual metadata",
+    "platforms": [],
+    "cost": "free"
+  }
+]

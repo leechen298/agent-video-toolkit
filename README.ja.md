@@ -122,7 +122,7 @@ python3 avt export
 
 | 目的 | 入口 | 確認できること |
 | --- | --- | --- |
-| 一連の動作を設計し、確認する | [全 13 章の制作ガイド](production-guide/README.ja.md) | カードを手渡す 2 ショットで 144 フレームと 288,000 サンプルをそろえる |
+| 一連の動作を設計し、確認する | [全 14 章の制作ガイド](production-guide/README.ja.md) | カードを手渡す 2 ショットで 144 フレームと 288,000 サンプルをそろえる |
 | 短編やシリーズを作る | [プロジェクトの作成](guides/project-starter.ja.md) · [使い方](templates/video-project/README.ja.md) · [復元手順](templates/video-project/FORMAT.ja.md) | カットを追加し、素材を共有して別の場所で確定版を検証する |
 | ツールや素材を探す | [カタログ](catalog/) · [18 の制作分類](schemas/categories.json) | 出所、版、利用条件、動作環境、最初の試し方 |
 | 手法を再現する | [制作手順](recipes/) | 入力、固定する条件、最小限の比較 |
@@ -147,6 +147,10 @@ python3 -B templates/new_project.py ../MyFilm
 | [同一フレームの比較](tools/frame-compare/README.ja.md) | 2 組の PNG で修正対象と保護範囲の変化を検査 | Python、FFmpeg |
 | [モデルのテスト撮影](tools/model-audition/README.ja.md) | 3 距離で元の材質、グレー、側光を比較し、必要なら周回も撮影 | Blender、Cycles |
 | [遮蔽と接触の検査](tools/contact-check/README.ja.md) | CSV で深度、可視 ID、接触面の間隔を照合 | Python |
+| [画面上の軌跡と反転](tools/motion-trace/README.ja.md) | 基準点に対する動き、反転、見かけの大きさの変化を調べる | Python |
+| [雲の連続性](tools/cloud-continuity/README.ja.md) | 同じ領域の輝度の急変と緩やかな変化を比較する | Python |
+| [試写の再利用と追加レンダー](tools/pilot-plan/README.ja.md) | 試写リールにまたがる不足区間、連続区間、音声サンプル境界を求める | Python |
+| [差し替え範囲外のパケット](tools/packet-guard/README.ja.md) | 保護区間の映像パケットと AAC 音声全体を照合する | Python、FFprobe |
 | [EXR 検査](tools/exr-check/README.ja.md) | レイヤー、チャンネル、画素値を確認する | Python、OpenEXR、NumPy |
 | [多言語パッケージ化](tools/media-packager/README.ja.md) | 1 本の映像を複数言語で共用する | Python、FFmpeg、FFprobe |
 | [映像の品質検査](tools/video-qc/README.ja.md) | 映像パケット、時刻、デコード結果を比較する | Python、FFmpeg、FFprobe |

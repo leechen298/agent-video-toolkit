@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Stroke flow · Agent Video Toolkit</title>
+<style>
+*{box-sizing:border-box}
+:root{background:#131519;color:#ede9df;font:16px/1.55 system-ui,sans-serif;--accent:#ffa18b;--muted:#b9bbc2;--line:#3c3e42;--mono:ui-monospace,Menlo,Consolas,monospace}
+body{margin:0}
+main{width:min(1050px,92%);margin:0 auto;padding:22px 0 36px}
+header,.transport,.row{display:flex;gap:14px;align-items:center}
+header{justify-content:space-between}
+.kicker,.counter,output,.index{font:13px var(--mono);font-variant-numeric:tabular-nums}
+.kicker{letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+h1{font:normal clamp(28px,3.6vw,42px)/1.23 Georgia,"Songti SC","Yu Mincho",serif;letter-spacing:.015em;margin:18px 0}
+button,select{cursor:pointer;color:inherit;background:none;border:1px solid var(--line);border-radius:5px;padding:8px 14px;font:inherit;font-size:14px;min-height:40px}
+select{background:#20242a}
+button:hover,select:hover{border-color:#eee9de}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+canvas{display:block;width:100%;height:auto;background:#050608;box-shadow:0 0 0 1px #292c30}
+.transport{padding:18px 0;gap:10px}
+#play{background:#f0ede4;color:#191917;border-color:transparent;font-weight:600;min-width:92px}
+#play:hover{background:#ffb39f}
+#time{accent-color:var(--accent);flex:1;width:100%;min-width:48px;cursor:pointer;margin:0 5px;height:28px}
+output{display:inline-block;min-width:6ch;text-align:right}
+.counter{color:var(--muted);white-space:nowrap}
+.phases{display:grid;grid-template-columns:2fr 4fr 2fr 3fr;gap:5px}
+.phases button{text-align:left;display:flex;flex-direction:column;padding:9px 10px;border:0;border-radius:0;border-top:3px solid var(--line);gap:5px}
+.phases button:hover,.phases button[aria-pressed=true]{background:#24262b;border-top-color:var(--accent)}
+.index{color:var(--muted);font-size:12px}
+.phases button[aria-pressed=true] .index,#phase{color:var(--accent)}
+.row{align-items:baseline;gap:18px;margin-top:18px;padding-top:15px;border-top:1px solid var(--line)}
+p{margin:0}
+#phase{font-size:16px;min-width:135px}
+#note{font-size:15px;min-height:3.1em}
+#hint{margin-top:15px;color:var(--muted);font-size:13px}
+@media(max-width:650px){
+ main{padding-top:14px}.kicker{font-size:10px;letter-spacing:.08em}
+ .transport{display:grid;grid-template-columns:auto auto 1fr auto;gap:8px;padding:10px 0 16px}
+ #time{grid-column:1/-1;grid-row:1;margin:0}.counter{grid-column:4}
+ .phases{grid-template-columns:1fr 1fr;gap:7px}.phases button{padding:8px}
+ .row{display:block;margin-top:12px}#phase{display:block;margin-bottom:6px}h1{margin:14px 0}button,select{font-size:13px;padding-inline:10px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="kicker">Agent Video Toolkit</div>
+<select id="language" aria-label="Language"><option value="en">English</option><option value="zh">简体中文</option><option value="ja">日本語</option></select>
+</header>
+<h1 id="title">Ink along a letterform</h1>
+<canvas id="stage" width="1920" height="768" role="img" aria-label="WAVE"></canvas>
+<div class="transport">
+<button id="play" type="button">Play</button>
+<button id="rewind" type="button">Reset</button>
+<input id="time" type="range" min="0" max="11" value="4" step="0.01" aria-label="Time in seconds">
+<div class="counter"><output id="clock" for="time" aria-live="off">4.00</output> / 11.00 s</div>
+</div>
+<div class="phases">
+<button type="button" data-time="1"><span class="index">00 – 02 s</span><span></span></button>
+<button type="button" data-time="4"><span class="index">02 – 06 s</span><span></span></button>
+<button type="button" data-time="7"><span class="index">06 – 08 s</span><span></span></button>
+<button type="button" data-time="9.8"><span class="index">08 – 11 s</span><span></span></button>
+</div>
+<div class="row"><strong id="phase"></strong><p id="note"></p></div>
+<p id="hint"></p>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const messages = {
+  en: {
+    title: 'Ink along a letterform', language: 'Language', play: 'Play', pause: 'Pause', rewind: 'Reset',
+    time: 'Time in seconds', artwork: 'WAVE drawn with angular strokes',
+    phases: ['Ivory hold', 'Ink travels', 'Red hold', 'Pull inward'],
+    notes: [
+      'Read the four letters before they move. Compare the wide downstrokes and thin returns.',
+      'Watch the lower point of V. The advancing edge fills the tip and turns up the next stroke. Thin strands stay connected to the red.',
+      'Check the pointed joins and crossbars for white slivers. The whole word rests for two seconds.',
+      'The middle draws inward first. Two fine strands follow the outer edges, stretch and disappear last.'
+    ],
+    hint: 'Select a phase to pause on a sample. Space plays or pauses. On the time slider use arrows for 0.01 s steps, Home for the start and End for the finish.'
+  },
+  zh: {
+    title: '沿笔画流动的墨色', language: '语言', play: '播放', pause: '暂停', rewind: '回到开头',
+    time: '时间，单位秒', artwork: '由锐角笔画绘制的 WAVE',
+    phases: ['暖白停留', '沿字上色', '满红停留', '向内收丝'],
+    notes: [
+      '先留出读完四个字母的时间。比较向下的粗笔画与向上的细笔画。',
+      '看 V 的下尖角。红色漫到尖端，再转向上行。前缘的几根细丝始终与红色相连。',
+      '看尖角和横杠的交界是否残留白缝。整行满红后停留两秒。',
+      '中部先向内收，外缘拖出两根逐渐拉细的丝，最后消失。'
+    ],
+    hint: '点选阶段可停在示例画面。按空格播放或暂停。聚焦时间滑块后，方向键每次移动 0.01 秒，Home 回到开头，End 到达结尾。'
+  },
+  ja: {
+    title: '文字の線を伝うインク', language: '言語', play: '再生', pause: '一時停止', rewind: '先頭へ',
+    time: '時間（秒）', artwork: '鋭角の線で描かれた WAVE',
+    phases: ['白で静止', 'インクの進行', '赤で静止', '引き寄せる'],
+    notes: [
+      '動き出す前に 4 文字を読む時間を取ります。下りの太い線と上りの細い線を見比べます。',
+      'V の下の角に注目します。赤いインクが先端まで満ちてから次の線を上り、細い糸は赤い部分とつながったままです。',
+      '鋭角や横線の継ぎ目に白い隙間が残らないか確認します。全体が赤くなった状態で 2 秒間静止します。',
+      '中央から先に引き寄せられ、外縁から伸びた 2 本の細い糸が最後に消えます。'
+    ],
+    hint: '区間を選ぶと見本の位置で停止します。スペースで再生と一時停止を切り替えます。スライダー上では矢印キーで 0.01 秒ずつ移動し、Home で先頭、End で末尾に移動できます。'
+  }
+};
+
+const ctx = $('stage').getContext('2d');
+ctx.scale($('stage').width / 1200, $('stage').height / 480);
+const clamp = v => Math.max(0, Math.min(1, v));
+const smooth = v => {const t=clamp(v); return t*t*(3-2*t);};
+const mix = (a,b,t) => a + (b-a)*t;
+const lerp = (a,b,t) => [mix(a[0],b[0],t), mix(a[1],b[1],t)];
+function gradient(x,y,dx,dy,stops) {
+  const g = ctx.createLinearGradient(x,y,dx,dy);
+  for (const [offset,color] of stops) g.addColorStop(offset,color);
+  return g;
+}
+const backdrop = ctx.createRadialGradient(556,208,0,580,252,635);
+backdrop.addColorStop(0,'#161820');
+backdrop.addColorStop(.6,'#0a0c10');
+backdrop.addColorStop(1,'#040507');
+const ivory = gradient(0,145,0,340,[[0,'#fff5dc'],[.38,'#f5ebd6'],[.67,'#e7d5bf'],[1,'#c4a489']]);
+const ink = gradient(0,145,0,342,[[0,'#e55038'],[.3,'#ba1b1b'],[.7,'#89121b'],[1,'#d13121']]);
+
+// A cross-section explicitly spans both sides of the stroke, including its miter.
+function ribbon(rows, start=0, end=1) {
+  const sections = rows.map(([a,b,c,d])=>({left:[a,b],right:[c,d],mid:[(a+c)/2,(b+d)/2]}));
+  let length=0;
+  for (let i=0;i<sections.length;i++) {
+    const s=sections[i];
+    if (i) length+=Math.hypot(s.mid[0]-sections[i-1].mid[0],s.mid[1]-sections[i-1].mid[1]);
+    s.distance=length;
+  }
+  return {sections,length,start,end};
+}
+const strokes = [
+  ribbon([[144,150,197,150],[159,158,193,158],[229,333,237,265],[273,220,284,149],
+          [318,333,327,265],[403,158,388,158],[416,150,382,150]]),
+  ribbon([[415,330,451,330],[431,322,444,322],[508,146,504,199],[593,322,560,322],[606,330,549,330]]),
+  ribbon([[461,257,454,268],[548,257,555,268]],.25,.53),
+  ribbon([[625,150,682,150],[641,158,675,158],[711,334,716,282],[788,158,774,158],[801,150,767,150]]),
+  ribbon([[1036,150,1025,165],[843,150,876,165],[843,330,876,315],[1039,330,1027,315]]),
+  ribbon([[875,231,875,244],[980,231,980,244],[988,226,988,249]],.5,.72)
+];
+function polygon(points, fill, border) {
+  ctx.beginPath();
+  ctx.moveTo(...points[0]);
+  for(let i=1;i<points.length;i++)ctx.lineTo(...points[i]);
+  ctx.closePath();
+  if(fill){ctx.fillStyle=fill;ctx.fill();}
+  if(border){ctx.strokeStyle=border;ctx.lineWidth=1;ctx.lineJoin='round';ctx.stroke();}
+}
+function outline(s) {
+  return s.sections.map(t=>t.left).concat(s.sections.map(t=>t.right).reverse());
+}
+function at(s,distance,width) {
+  const n=s.sections;
+  let i=1;
+  while(i<n.length-1 && distance>n[i].distance)i++;
+  const a=n[i-1], b=n[i];
+  const fraction=clamp((distance-a.distance)/(b.distance-a.distance));
+  return lerp(lerp(a.left,b.left,fraction),lerp(a.right,b.right,fraction),width);
+}
+function filament(points, width, color) {
+  const edge=[];
+  for(let i=0;i<points.length;i++){
+    const a=points[Math.max(i-1,0)],b=points[Math.min(i+1,points.length-1)];
+    const dx=b[0]-a[0],dy=b[1]-a[1];
+    const scale=width*(1-i/(points.length-1))/(Math.hypot(dx,dy)||1);
+    edge.push([-dy*scale,dx*scale]);
+  }
+  const bound=k=>points.map(([x,y],i)=>[x+k*edge[i][0],y+k*edge[i][1]]);
+  polygon(bound(1).concat(bound(-1).reverse()),color);
+}
+function wetStroke(s, progress, seed) {
+  const p=clamp((progress-s.start)/(s.end-s.start));
+  if(p<=0)return;
+  if(p===1){polygon(outline(s),ink);return;}
+  const travel=s.length*p;
+  const window=smooth(travel/18)*smooth((s.length-travel)/22);
+  const phase=seed*1.91+travel*.081;
+  const head=u=>travel+window*(4.6*Math.sin(u*5+phase*.28)+2.2*Math.sin(u*13+phase)
+      +1.05*Math.sin(u*29-phase)+.43*Math.cos(u*59+phase)-2);
+  // One closed contour prevents pale antialias seams at a fully wet miter.
+  const front=[];
+  for(let j=0;j<=96;j++) front.push(at(s,head(j/96),j/96));
+  const left=s.sections.filter(k=>k.distance<head(0)).map(k=>k.left);
+  const right=s.sections.filter(k=>k.distance<head(1)).map(k=>k.right).reverse();
+  polygon([...left,...front,...right],ink);
+  ctx.save();
+  polygon(outline(s));
+  ctx.clip();
+  for(let j=0;j<6;j++){
+    const u0=.1+.15*j+.035*Math.sin(phase+j);
+    const reach=window*(12+9*(1+Math.cos(phase*.57+3*j)));
+    const points=[];
+    for(let k=0;k<=24;k++){
+      const t=k/24;
+      const u=clamp(u0+.061*t*Math.sin(phase+7*t+j));
+      points.push(at(s,head(u0)-6+reach*t,u));
+    }
+    filament(points,1.36*window,j%2?'#ca4029cc':'#df533cd9');
+  }
+  ctx.restore();
+}
+// The shape depends only on time, including the two strands trailing the outer letters.
+function contract(t) {
+  const q=clamp((t-8)/3);
+  if(q===1)return;
+  const progress=smooth(q/.84);
+  const end=smooth((q-.66)/.34);
+  const stretch=Math.sin(Math.PI*progress);
+  function pull([x,y]){
+    const u=(x-600)/460,v=(y-240)/95;
+    const lag=(.06+.14*Math.abs(u))*Math.abs(v);
+    const a=smooth(q/(.71+lag)),b=smooth(q/(.51+lag));
+    const ripple=stretch*(Math.sin(12*u+5*q+v)*7+Math.cos(25*u+q*8)*3);
+    return [600+(x-600)*(1-a)+v*stretch*17,240+(y-240)*(1-b)-u*stretch*27+ripple];
+  }
+  const hot=gradient(0,150,0,330,[[0,'#e55038'],[.32,'#ba1b1b'],[.50,'#ec4831'],[.8,'#89121b'],[1,'#d13121']]);
+  const flow=smooth(q/.42);
+  if(q>.03){
+    // Two long strokes taper from the core. The free ends arrive last.
+    for(const dir of [-1,1]){
+      const points=[];
+      const span=(425-72*flow)*(1-smooth((q-.21)/.79));
+      const height=(86+38*stretch)*(1-end);
+      for(let k=0;k<=90;k++){
+        const v=k/90;
+        points.push([600+dir*span*v,
+          240+dir*height*v*(.57+.36*Math.sin(v*6-3*q)+.13*Math.cos(v*12+q))]);
+      }
+      ctx.globalAlpha=smooth((q-.03)/.24)*(1-end);
+      filament(points,1.4+4*stretch,'#b21a1a');
+      filament(points,.5+1.1*stretch,'#ff8b6c');
+      ctx.globalAlpha=1;
+    }
+  }
+  ctx.save();
+  ctx.globalAlpha=1-smooth((q-.44)/.41);
+  for(const s of strokes){
+    const rows=outline(s), pts=[];
+    for(let i=0;i<rows.length;i++){
+      const a=rows[i],b=rows[(i+1)%rows.length];
+      const count=Math.ceil(Math.hypot(a[0]-b[0],a[1]-b[1])/6);
+      for(let j=0;j<count;j++)pts.push(pull(lerp(a,b,j/count)));
+    }
+    polygon(pts,ink);
+    ctx.globalAlpha*=flow;
+    polygon(pts,hot);
+    ctx.globalAlpha=1-smooth((q-.44)/.41);
+  }
+  ctx.restore();
+  if(flow>0){
+    // Thin ribbons overlap as the letter contours merge.
+    const amount=smooth((q-.08)/.36)*(1-smooth((q-.74)/.24));
+    const span=(1-smooth((q-.19)/.74))*355;
+    for(let n=0;n<7;n++){
+      const line=[];
+      for(let j=0;j<=88;j++){
+        const x=2*j/88-1;
+        const y=240+(span/355)*(Math.sin(x*4+q*8+n*.4)*9+(n-3)*2.6-x*stretch*33);
+        line.push([600+x*span*(1-.033*n),y]);
+      }
+      ctx.globalAlpha=amount;
+      filament(line,6-n*.5,n%2?'#a1161f':'#dd321d');
+      filament(line,.9,'#ff8a56');
+    }
+    ctx.globalAlpha=1;
+  }
+}
+function paint(seconds) {
+  ctx.fillStyle=backdrop;
+  ctx.fillRect(0,0,1200,480);
+  if(seconds>8){
+    contract(seconds);
+    return;
+  }
+  const progress=clamp((seconds-2)/4);
+  ctx.save();
+  ctx.shadowBlur=10;
+  ctx.shadowColor='#0009';
+  ctx.shadowOffsetY=4;
+  for(const s of strokes)polygon(outline(s),progress===1?ink:ivory);
+  ctx.restore();
+  for(const s of strokes)polygon(outline(s),progress===1?ink:ivory);
+  if(progress>0 && progress<1)strokes.forEach((s,i)=>wetStroke(s,progress,i));
+}
+
+const buttons=[...document.querySelectorAll('[data-time]')];
+const duration=11;
+let position=4;
+let playing=false;
+let startedAt=0;
+let request=0;
+let shownPhase=-1;
+let language;
+function display(seconds) {
+  position=Math.max(0,Math.min(duration,seconds));
+  $('time').value=position.toFixed(2);
+  $('clock').value=position.toFixed(2);
+  const phase=position<2?0:position<6?1:position<8?2:3;
+  if(phase!==shownPhase){
+    $('phase').textContent=language.phases[phase];
+    $('note').textContent=language.notes[phase];
+    buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===phase)));
+    shownPhase=phase;
+  }
+  paint(position);
+}
+function pause(){
+  playing=false;
+  cancelAnimationFrame(request);
+  $('play').textContent=language.play;
+}
+function tick(now){
+  display((now-startedAt)/1000);
+  if(position>=duration)pause();
+  else request=requestAnimationFrame(tick);
+}
+function toggle(){
+  if(playing){pause();return;}
+  if(position>=duration)display(0);
+  startedAt=performance.now()-position*1000;
+  playing=true;
+  $('play').textContent=language.pause;
+  request=requestAnimationFrame(tick);
+}
+function selectLanguage(code){
+  language=messages[code];
+  $('language').value=code;
+  document.documentElement.lang=code==='zh'?'zh-Hans':code;
+  document.title=language.title+' · Agent Video Toolkit';
+  $('language').setAttribute('aria-label',language.language);
+  $('time').setAttribute('aria-label',language.time);
+  $('stage').setAttribute('aria-label',language.artwork);
+  $('title').textContent=language.title;
+  $('play').textContent=playing?language.pause:language.play;
+  $('rewind').textContent=language.rewind;
+  $('hint').textContent=language.hint;
+  buttons.forEach((b,i)=>b.lastElementChild.textContent=language.phases[i]);
+  shownPhase=-1;
+  display(position);
+}
+$('language').addEventListener('change',e=>selectLanguage(e.currentTarget.value));
+$('play').addEventListener('click',toggle);
+$('rewind').addEventListener('click',()=>{pause();display(0);});
+$('time').addEventListener('input',e=>{pause();display(Number(e.currentTarget.value));});
+buttons.forEach(b=>b.addEventListener('click',()=>{pause();display(Number(b.dataset.time));}));
+document.addEventListener('keydown',e=>{
+  if(e.code==='Space' && !e.repeat && !e.altKey && !e.metaKey && !e.ctrlKey &&
+     !['BUTTON','SELECT'].includes(e.target.tagName)){
+    e.preventDefault();
+    toggle();
+  }
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
+const initial=new URLSearchParams(location.search).get('lang');
+selectLanguage(['en','zh','ja'].includes(initial)?initial:'en');
+</script>
+</body>
+</html>

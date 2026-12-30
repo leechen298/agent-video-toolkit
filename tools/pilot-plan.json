@@ -1,0 +1,93 @@
+[
+  {
+    "id": "pilot-plan",
+    "kind": "tool",
+    "type": "quality-control",
+    "title": {
+      "en": "Plan a render from sparse approvals",
+      "zh": "按已认可的试拍帧安排补拍",
+      "ja": "承認済みテストフレームから残りのレンダーを計画"
+    },
+    "summary": {
+      "en": "Find gaps, isolated frames and continuous previews across test reels. Map each run to local frames and exact audio sample boundaries.",
+      "zh": "从几卷试拍里找出缺口、孤立帧和可连续播放的区间。列出对应的卷内帧号和音频样本边界。",
+      "ja": "複数のテスト素材から不足区間、単独フレーム、連続再生区間を特定し、素材内の番号と正確な音声サンプル境界を示します。"
+    },
+    "categories": [
+      "pipeline",
+      "rendering",
+      "quality-control",
+      "audio"
+    ],
+    "tags": [
+      "partial render",
+      "preview",
+      "interleave",
+      "sample clock",
+      "rational fps",
+      "试拍",
+      "缺帧",
+      "分卷",
+      "补拍",
+      "抽帧",
+      "音频样本",
+      "レンダー",
+      "不足フレーム",
+      "連続再生"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "production-clock",
+      "production-render",
+      "protect-keyframes"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Run a small selection",
+          "zh": "用小样例试跑",
+          "ja": "小さな例を試す"
+        },
+        "body": {
+          "en": "Run in the toolkit root with Python 3.10+ and its standard library. The two input reels contain six approved frames. Only display frames 4 through 7 are consecutive. Review 0 and 11 as stills. Append --json for structured output.",
+          "zh": "在工具库根目录使用 Python 3.10 以上与标准库运行。两卷共认可六帧，只有放映帧 4 至 7 连续。第 0、11 帧应单独看。追加 --json 输出结构化结果。",
+          "ja": "ツールキットのルートで Python 3.10 以上と標準ライブラリを使います。2 本の素材で採用した 6 枚のうち、編集上で連続するのは 4～7 フレームだけです。0 と 11 は静止画で確認します。--json を付けると構造化した結果を表示します。"
+        },
+        "code": "python3 -B tools/pilot-plan/pilot_plan.py tools/pilot-plan/example.json"
+      },
+      {
+        "heading": {
+          "en": "Register approved pairs",
+          "zh": "登记认可的对应关系",
+          "ja": "採用した対応を登録"
+        },
+        "body": {
+          "en": "Copy the example. Use zero-based half-open intervals, fps as [numerator, denominator] and pairs [destination, local] per reel. Duplicate destinations, repeated local frames, invalid ranges, and conflicting edit or method IDs are rejected.",
+          "zh": "复制示例。区间从 0 起算，含起点不含终点。fps 用 [分子, 分母]，每卷按 [放映帧号, 卷内帧号] 配对。重复放映帧、同一卷内重复使用同一帧、超界、剪辑版或方法标识冲突都会被拒绝。",
+          "ja": "例をコピーし、区間は 0 起点で始点を含み終点を除きます。fps は [分子, 分母]、各素材の対応は [編集上の番号, 素材内の番号] です。編集先の重複、同じ素材内のフレームの二重使用、範囲外、編集版や方法の識別子の不一致は拒否します。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Verify before reuse",
+          "zh": "复用前另行复核",
+          "ja": "再利用前に確認"
+        },
+        "body": {
+          "en": "Read only the selection. Timings assume a shared audio and picture origin. Success can include missing frames. Verify source hashes, approvals, playback and sync separately. The planner never dispatches work or deletes files.",
+          "zh": "只读取入选清单。时间计算假设音画共用零点。计划算出后仍可能有缺帧。原件摘要、是否获准、实播与同步另核。工具不会派发任务或删除文件。",
+          "ja": "採用リストだけを読み、映像と音声の原点を共通として計算します。計算成功でも不足フレームが残る場合があります。原本のハッシュ、承認状況、再生と同期は別途確認します。ジョブ投入やファイル削除は行いません。"
+        }
+      }
+    ],
+    "version": "1.0.0",
+    "entry": "tools/pilot-plan/pilot_plan.py",
+    "command": "python3 -B tools/pilot-plan/pilot_plan.py tools/pilot-plan/example.json --json",
+    "license": "Apache-2.0",
+    "platforms": [
+      "macOS"
+    ],
+    "cost": "free"
+  }
+]

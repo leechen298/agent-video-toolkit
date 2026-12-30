@@ -1,0 +1,76 @@
+[
+  {
+    "id": "pilot-plan-test",
+    "kind": "benchmark",
+    "type": "test",
+    "title": {
+      "en": "A continuous preview across two sparse reels",
+      "zh": "两卷稀疏试拍中的连续预览测试",
+      "ja": "間引いた 2 本のテスト素材をまたぐ連続区間の検証"
+    },
+    "summary": {
+      "en": "Six of twelve frames were missing. Four consecutive frames crossed the reel boundary and two isolated frames stayed separate. All 255 nonempty selections in a second eight-frame test produced exact coverage.",
+      "zh": "十二帧中缺六帧。四帧跨卷连续，两帧独立。另一组八帧测试穷举 255 种非空选择，已选与待补区间都能恰好覆盖全段。",
+      "ja": "12 フレーム中 6 フレームが不足し、素材をまたぐ連続 4 枚と単独 2 枚を分離できました。別の 8 フレームの試験でも空集合を除く全 255 通りで採用分と不足分が全区間を過不足なく覆いました。"
+    },
+    "categories": [
+      "pipeline",
+      "rendering",
+      "quality-control",
+      "audio"
+    ],
+    "tags": [
+      "partial render",
+      "preview",
+      "interleave",
+      "sample clock",
+      "rational fps",
+      "试拍",
+      "缺帧",
+      "分卷",
+      "补拍",
+      "抽帧",
+      "音频样本",
+      "レンダー",
+      "不足フレーム",
+      "連続再生"
+    ],
+    "evidence": "local",
+    "links": [],
+    "related": [
+      "pilot-plan"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Measured setup",
+          "zh": "实测条件",
+          "ja": "検証条件"
+        },
+        "body": {
+          "en": "macOS 26.7.3 arm64, Python 3.14.7. The synthetic selection uses [0,12), 30000/1001 fps and 48000 Hz. The preview [4,8) reads alpha [1,3) then beta [0,2) and uses samples [6406,12813). Missing spans are [1,4) and [8,11).",
+          "zh": "macOS 26.7.3 arm64、Python 3.14.7。合成清单使用 [0,12)、30000/1001 帧/秒与 48000 Hz。预览 [4,8) 依次读 alpha [1,3)、beta [0,2)，对应样本 [6406,12813)。待补 [1,4) 与 [8,11)。",
+          "ja": "macOS 26.7.3 arm64、Python 3.14.7。合成リストは [0,12)、30000/1001 fps、48000 Hz です。プレビュー [4,8) は alpha [1,3)、beta [0,2) の順で、サンプル位置は [6406,12813) です。不足区間は [1,4) と [8,11) です。"
+        },
+        "code": "python3 -B tools/pilot-plan/pilot_plan.py tools/pilot-plan/example.json --json"
+      },
+      {
+        "heading": {
+          "en": "Rejected inputs and scope",
+          "zh": "拒绝歧义输入与测试范围",
+          "ja": "曖昧な入力の拒否と検証範囲"
+        },
+        "body": {
+          "en": "Seven tests passed. They included duplicate destinations, reused source frames, mismatched methods, a half-sample tie and a nonzero origin. The checks used JSON only. No media, render time or editorial judgment was tested.",
+          "zh": "七项测试通过，包含重复目标帧、重复引用源帧、方法不符、半个样本的取整及非零起点。仅核 JSON 计划，未测媒体、渲染时间或艺术效果。",
+          "ja": "7 件のテストが成功しました。編集先の重複、素材フレームの二重指定、方法の不一致、半サンプルの丸め、ゼロ以外の開始位置を含みます。JSON の計画のみを検証し、メディア、レンダー時間、演出効果は検証していません。"
+        },
+        "code": "python3 -B -m unittest discover -s tests -p test_pilot_plan.py"
+      }
+    ],
+    "version": "1.0.0",
+    "verdict": "pass",
+    "date": "2026-12-30",
+    "entry": "tools/pilot-plan/example.json"
+  }
+]

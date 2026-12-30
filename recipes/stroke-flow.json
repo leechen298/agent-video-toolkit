@@ -1,0 +1,95 @@
+[
+  {
+    "id": "stroke-flow",
+    "kind": "recipe",
+    "type": "technique",
+    "title": {
+      "en": "Ink along a letterform",
+      "zh": "沿笔画流动的墨色",
+      "ja": "文字の線を伝うインク"
+    },
+    "summary": {
+      "en": "Send a full-width liquid edge through sharp corners, let the title rest twice, then draw it together with two trailing threads. Scrub an original, silent example offline.",
+      "zh": "让有黏性的墨色铺满笔画、走过尖角。片名有两次阅读停留，收拢时留两根拖丝。可离线拖动时间轴查看原创无声示例。",
+      "ja": "線幅いっぱいの粘りのあるインクを鋭角まで行き渡らせます。文字を読む時間を 2 回取り、最後は 2 本の糸を引いて収束させます。オリジナルの無音例をオフラインで好きな位置から確認できます。"
+    },
+    "categories": [
+      "2d-animation",
+      "animation",
+      "vfx",
+      "compositing"
+    ],
+    "tags": [
+      "title design",
+      "typography",
+      "ink",
+      "arc length",
+      "lettering",
+      "片头",
+      "标题",
+      "字效",
+      "黏稠",
+      "拉丝",
+      "タイポグラフィ",
+      "オープニング"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "protect-keyframes",
+      "production-clock",
+      "frame-compare"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Scrub the title from a local copy",
+          "zh": "在本机拖动时间轴",
+          "ja": "ローカルで再生位置を動かす"
+        },
+        "body": {
+          "en": "Open examples/stroke-flow/index.html in a browser with JavaScript enabled. The hand-drawn WAVE mark starts paused at 4 s. Select a phase or drag the time slider. Look for a filled point at the bottom of V and an unbroken return. The example uses the browser canvas and contains no footage, audio, external fonts or tracking.",
+          "zh": "用启用 JavaScript 的浏览器打开 examples/stroke-flow/index.html。原创 WAVE 字形起初暂停在第 4 秒。点选阶段或拖动时间滑块，观察 V 的下尖角是否填满、转向上行时是否连贯。示例用浏览器画布绘制，无影片素材、声音、外部字体或行为跟踪。",
+          "ja": "JavaScript が有効なブラウザーで examples/stroke-flow/index.html を開きます。手描きの WAVE は 4 秒の位置で一時停止しています。区間を選ぶかスライダーを動かし、V の下の角まで色が入り、そのまま上に続くかを見ます。ブラウザーの Canvas を使い、映像素材、音声、外部フォント、行動追跡は含みません。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Measure the path through the corner",
+          "zh": "按路径长度分配时间",
+          "ja": "角を通る経路の長さで時間を配分する"
+        },
+        "body": {
+          "en": "Pair the edges of each stroke at the start, every bend and the end. Keep the order consistent so the ribbon never twists. Put the outer tip and inner corner in the same pair. Accumulate distances between pair midpoints. Advance at a constant fraction of that length per second. For a branch, set its start near the moment ink reaches the junction.",
+          "zh": "在每笔的起点、每个转折和终点，成对标出两侧边界点。顺序保持一致，避免笔画扭结。外尖和内角放在同一对里。沿各对中点累加距离，每秒推进该笔总长的固定比例。分支要等主笔的墨色快到交界处时再启动。",
+          "ja": "線の始点、各折れ点、終点で両縁の点を対にします。帯がねじれないよう左右の順番を保ち、外側の先端と内側の角を同じ対に入れます。各対の中点の間の距離を累積し、毎秒その線の全長の一定割合を進めます。枝分かれはインクが分岐点に届く頃に始めます。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Make the wet edge cling",
+          "zh": "让前缘有黏性",
+          "ja": "縁に粘りを出す"
+        },
+        "body": {
+          "en": "Fill one closed contour up to a gently uneven front across the whole width. Start fine tapered threads behind that front, clip them inside the lettering and shorten them at the ends. Compare the tip, middle and edge at delivery size. If the corner has a white seam, inspect the shared cross-section and the order of its edges before adding blur.",
+          "zh": "让起伏柔和的前缘横跨整个笔画宽度，已上色部分用一个闭合轮廓填充。细丝从前缘后方长出，逐渐收尖，限制在字形内部，接近笔画末端时缩短。按交付尺寸检查尖角、笔画中部和边缘。若尖角有白缝，先查转角共用截面及两侧点序，再考虑模糊。",
+          "ja": "線幅全体にわたる前縁に緩いうねりを作り、そこまでを一つの閉じた輪郭で塗ります。前縁の少し後ろから細い糸を伸ばし、文字の内側に収め、線の終端で短くします。納品サイズで先端、中央、縁を確認します。角に白い筋が残る場合は、ぼかす前に共有断面と左右の点の順序を点検します。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Protect the reading holds",
+          "zh": "给两次阅读留时间",
+          "ja": "読み取れる静止時間を確保する"
+        },
+        "body": {
+          "en": "This study holds ivory for 0–2 s, fills during 2–6 s, holds red for 6–8 s and contracts during 8–11 s. Pull the center first and let the two diagonal threads finish last. Use one time value for every layer so seeking gives the same pose. Adjust the holds for reading speed. This is a stylized 2D effect with manually designed strokes. It does not simulate fluid dynamics or shape arbitrary text.",
+          "zh": "示例在 0–2 秒保持暖白，2–6 秒上色，6–8 秒保持满红，8–11 秒收拢。中部先收，两根对角细丝最后离场。所有图层共用同一时刻，往返拖动时能复现相同姿态。按阅读速度调整停留时间。这是手工设计笔画的二维风格化效果，不做流体力学模拟，也不能自动排任意文字。",
+          "ja": "作例は 0–2 秒で白を保ち、2–6 秒で着色し、6–8 秒で赤を保ち、8–11 秒で収縮します。中央を先に引き寄せ、対角の 2 本の糸を最後に消します。全層で同じ時刻を使うと、前後に移動しても同じ形を再現できます。読む速さに合わせて静止時間を調整します。手作業で線を設計した 2D 表現で、流体力学のシミュレーションや任意の文字の組版には対応しません。"
+        }
+      }
+    ],
+    "entry": "examples/stroke-flow/index.html"
+  }
+]

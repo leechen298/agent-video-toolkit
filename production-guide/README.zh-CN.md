@@ -64,6 +64,21 @@ python3 -B tools/asset-ledger/asset_ledger.py examples/production/ledger.json --
 | 11 | `production-qc` | 文件检查和实际播放记录 |
 | 12 | `production-archive` | 恢复成功的镜头和复核过的保留清单 |
 | 13 | `production-report` | 可复现的实测结果、可公开的输入和适用范围 |
+| 14 | `long-take` | 跟踪运动，定位接缝，保护原声 |
+
+## 长镜头制作与返修
+
+在库根目录按指南试跑四项短测，或离线打开[沿笔画流动的墨色](../examples/stroke-flow/index.html)。练习采用合成数据。
+
+```sh
+python3 avt show long-take --lang zh
+```
+
+单独分享本章时，在完成语言复核的仓库根目录用 Python 3.11 或更高版本运行[导出示例](../examples/long-take/export.py)。选一个未占用的 ZIP 文件名。解压后打开 `zh.html`。包内有三语读本、四个工具及其测试和片头示例，外部数据只给出处。发送前检查包内内容。
+
+```sh
+python3 -B examples/long-take/export.py long-take-kit.zip
+```
 
 ## 让 Agent 读取指南
 

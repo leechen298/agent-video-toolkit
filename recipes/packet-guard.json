@@ -1,0 +1,162 @@
+[
+  {
+    "id": "patch-gop",
+    "kind": "recipe",
+    "type": "delivery-workflow",
+    "title": {
+      "en": "Replace a short span of a long take",
+      "zh": "长镜头局部重印与接点保护",
+      "ja": "長回しの一部を差し替えてつなぎ目を守る"
+    },
+    "summary": {
+      "en": "Separate the creative edit from the compression boundary. Keep a measured overlap on each side and prove what survived the splice.",
+      "zh": "把创作修改区与编码切口分开。两侧留出可核对的余量，确认接片后哪些内容保持原样。",
+      "ja": "演出上の修正範囲と圧縮映像の切り替え位置を分け、前後に比較区間を残して、接合後の保護範囲を検証します。"
+    },
+    "categories": [
+      "post-production",
+      "quality-control",
+      "pipeline"
+    ],
+    "tags": [
+      "closed GOP",
+      "B-frame",
+      "conform",
+      "keyframe",
+      "stream copy",
+      "补拍",
+      "重印",
+      "无重编码",
+      "封闭 GOP",
+      "接片",
+      "長回し",
+      "部分修正"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "packet-guard",
+      "protect-keyframes",
+      "video-qc",
+      "frame-compare",
+      "cue-remap"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Draw two different ranges",
+          "zh": "画出两种范围",
+          "ja": "二つの範囲を決める"
+        },
+        "body": {
+          "en": "Suppose a reflection needs repair on frames 16–19. Keep the intended visual change at [16,20). With confirmed independent groups starting at 12 and 24, a possible re-encode span is [12,24). Keep [12,16) and [20,24) as visual handles. Archive the old file and record its digest, rate, time base, encoder settings and edit list.",
+          "zh": "例如反光只需修第 16 至 19 帧，画面修改范围记作 [16,20)。如果确认第 12、24 帧各自开启独立图像组，重编码可选 [12,24)。保留 [12,16) 与 [20,24) 作为视觉对照余量。保留原文件并记录摘要、帧率、时基、编码设置和编辑列表。",
+          "ja": "反射の修正が 16～19 フレームだけなら、映像の修正範囲は [16,20) です。12 と 24 で独立した画像グループが始まると確認できた場合、再エンコード区間は [12,24) にできます。[12,16) と [20,24) は目視比較用の余白として残します。元ファイル、ハッシュ、フレームレート、タイムベース、エンコーダー設定、編集リストを保存します。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Make both ends independently decodable",
+          "zh": "核对前后参考关系",
+          "ja": "前後の参照関係を確認"
+        },
+        "body": {
+          "en": "Read packet PTS in display order and DTS in decode order. Confirm closed references in the encoder log or bitstream. If you cannot prove independence, widen to verified boundaries or return to the intraframe master. Preserve the original time origin and copy the audio once, including priming and padding. Concatenating clips with separately encoded sound may shift the picture or insert a click.",
+          "zh": "按显示顺序读 PTS，按解码顺序读 DTS。从编码日志或码流确认预测依赖封闭。无法确认时扩大至已核边界，或回到帧内编码母版。保留原时间原点，音频整轨复制一次，保留预滚和尾部填充信息。把各自重新编码音频的分段直接拼起来，可能使画面偏移或接点发出爆音。",
+          "ja": "表示順の PTS と復号順の DTS を確認し、エンコーダーのログやビットストリームで予測参照が閉じていることを調べます。確認できなければ検証済みの境界まで広げるか、フレーム内圧縮のマスターに戻ります。元の時刻原点を保ち、音声は先頭の準備サンプルと末尾のパディング情報ごと一度だけコピーします。音声を区間別に再エンコードしてつなぐと、映像のずれやクリック音が生じることがあります。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Check bytes, images and playback",
+          "zh": "核对包、图像与播放",
+          "ja": "パケット、画像、再生を確認"
+        },
+        "body": {
+          "en": "Run the guard per compatible export. Diff decoded handles and the first protected neighbors at 11 and 24. A changed packet inside the patch may be a compression artifact, so also inspect the intended reflection. Decode the whole export, play both joins at 1× with sound and check a seek into each side. If anything drifts, retain the last known good cut and locate the first divergent packet.",
+          "zh": "逐版检查符合工具条件的成片。对照解码后的余量画面和保护区紧邻的第 11、24 帧。段内包变更也可能来自压缩，仍需目检预期的反光修改。整片解码，再以原速带声播放两个接点并从两侧跳转。若有漂移，保留上一份确认可用的剪辑，定位第一个异常包。",
+          "ja": "対応する書き出しごとに検証します。余白部分と、隣接する保護対象の 11、24 フレームを復号して比較します。区間内のパケット変更は圧縮による場合もあるため、狙った反射の修正も目視します。全編をデコードし、両方のつなぎ目を音声付きの等速で再生して前後からシークします。ずれがあれば最後に確認できた版を残し、最初に異なるパケットを特定します。"
+        },
+        "code": "python3 -B tools/packet-guard/packet_guard.py before.mp4 after.mp4 --patch 12:24 --json"
+      }
+    ]
+  },
+  {
+    "id": "cue-remap",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Find the action behind a late sound note",
+      "zh": "从观众标帧找回音效对应的动作",
+      "ja": "指摘フレームから効果音に対応する動作をたどる"
+    },
+    "summary": {
+      "en": "Map the old action and sound to the new cut before moving either. The viewer may have paused after the event.",
+      "zh": "先将旧版动作与声音映射到新版，再判断要改哪一边。观众按暂停时动作可能已经结束。",
+      "ja": "元の動作と音を新版に対応付けてから修正箇所を決めます。視聴者が一時停止したときには動作が終わっている場合があります。"
+    },
+    "categories": [
+      "audio",
+      "post-production",
+      "quality-control"
+    ],
+    "tags": [
+      "sync",
+      "cue sheet",
+      "timecode",
+      "sample clock",
+      "声画同步",
+      "音效",
+      "音画错位",
+      "换版",
+      "フレーム対応",
+      "効果音"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "production-clock",
+      "production-sound",
+      "video-review",
+      "patch-gop"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Mark three moments in both versions",
+          "zh": "两版各记三个时点",
+          "ja": "両方の版に 3 点ずつ印を付ける"
+        },
+        "body": {
+          "en": "For a pass through drifting dust, mark entry, peak occlusion and exit on the picture. Mark the attack, accent and decay on isolated effects and then on the final mix. Keep the review frame separately. Check what the viewer could see and hear immediately before the pause. A quiet gap, a lost foreground layer and a delayed accent call for different fixes.",
+          "zh": "以穿过扬尘为例，画面标入尘、遮挡最强、出尘，先在独立音效轨再在总混标起音、重音、衰减。把审片暂停帧另记一列。回看暂停前一小段的画面和声音。静音缺口、前景层丢失、重音偏迟需要分别处理。",
+          "ja": "舞う砂を通過する例なら、映像に進入、遮蔽のピーク、通過後の 3 点を記録します。効果音単体、次に最終ミックスで立ち上がり、アクセント、減衰を記録します。指摘の停止フレームは別欄に残します。停止直前を見聞きして、無音、前景レイヤーの欠落、アクセントの遅れを切り分けます。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Use a local time map",
+          "zh": "按局部时钟换算",
+          "ja": "区間ごとの時刻対応を使う"
+        },
+        "body": {
+          "en": "At 24 fps a 2 s insert before an otherwise unchanged passage adds 48 frames. Old frame 120 maps to 168. A note at 177 falls 9 frames later. For 48 kHz audio with the same zero origin that gap is 18,000 samples. After a speed ramp use the actual source-to-output map and rational timestamps. Round once to the destination sample clock. Preserve intentional sound lead or lag.",
+          "zh": "以 24 帧/秒为例，在没变速的段落前加 2 秒，局部增加 48 帧。旧第 120 帧对应新第 168 帧。若暂停在第 177 帧，已经晚了 9 帧。48 kHz 音频与画面共用零点时，相差 18,000 个样本。若有变速，查真实源帧到输出帧的映射并用分数时间戳，到目标采样时钟才取整。保留有意设计的声音提前或滞后。",
+          "ja": "24 fps で等速区間の前に 2 秒挿入すると、この区間では 48 フレーム増えます。旧版の 120 は新版の 168 に対応します。指摘が 177 なら 9 フレーム後です。原点が共通の 48 kHz 音声では 18,000 サンプルの差です。速度変化があれば実際の素材と出力の対応表を使い、時刻を分数で扱います。丸めは出力のサンプル位置で一度だけ行い、演出上の先行音や遅延を残します。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Try the smallest repair",
+          "zh": "先试最小修改",
+          "ja": "最小限の修正を試す"
+        },
+        "body": {
+          "en": "If the accent is intact but the camera misses the dust, test a narrow visual adjustment with the mix locked. If the entire soundtrack shifts at a join, inspect the audio start timestamp, edit list and skip samples before nudging an individual cue. Replay entry through exit on each language version at normal speed.",
+          "zh": "若重音仍在，但镜头没有穿到尘层，锁住总混，只试改局部视觉效果。若接片后整轨偏移，先看音频起始时间戳、编辑列表和跳过样本数，再决定是否移动单个音效。每种语言都从进入到穿出带声原速复放。",
+          "ja": "アクセントが合っていてカメラが砂の層を外れている場合、ミックスを固定して映像だけを局所的に修正します。接合後に音声全体がずれた場合、個別の音を動かす前に、音声開始時刻、編集リスト、スキップするサンプル数を確認します。言語版ごとに進入から通過後まで音声付きで等速再生します。"
+        }
+      }
+    ]
+  }
+]

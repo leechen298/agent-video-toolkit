@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "edit": "pass-2",
+  "method": "light-3",
+  "clip": [0, 12],
+  "fps": [30000, 1001],
+  "sample_rate": 48000,
+  "reels": [
+    {
+      "id": "alpha",
+      "edit": "pass-2",
+      "method": "light-3",
+      "frames": 3,
+      "approved": [[0, 0], [4, 1], [5, 2]]
+    },
+    {
+      "id": "beta",
+      "edit": "pass-2",
+      "method": "light-3",
+      "frames": 3,
+      "approved": [[6, 0], [7, 1], [11, 2]]
+    }
+  ]
+}

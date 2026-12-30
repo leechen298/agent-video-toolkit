@@ -1,0 +1,127 @@
+[
+  {
+    "id": "long-take",
+    "kind": "guide",
+    "type": "guide",
+    "title": {
+      "en": "14 · Repair a continuous shot",
+      "zh": "14 · 长镜头制作与返修",
+      "ja": "14 · 長回しの制作と修正"
+    },
+    "summary": {
+      "en": "A camera follows a moving object through a particle bank. Start with the symptom, isolate one cause and keep a record that a second editor can replay.",
+      "zh": "跟拍一个穿过粒子层的物体。从观感出发，一次排查一个原因，留下下一位剪辑师能重放的证据。",
+      "ja": "移動する物体を追って粒子の層を通過します。見え方から一因ずつ切り分け、別の編集者が再生できる記録を残します。"
+    },
+    "categories": [
+      "animation",
+      "cinematography",
+      "simulation",
+      "rendering",
+      "post-production",
+      "quality-control",
+      "pipeline"
+    ],
+    "tags": [
+      "continuous shot",
+      "long take",
+      "troubleshooting",
+      "一镜到底",
+      "经验",
+      "返修",
+      "长镜头",
+      "長回し",
+      "修正"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "flyby-pace",
+      "secondary-motion",
+      "motion-trace",
+      "cloud-approach",
+      "cloud-continuity",
+      "surface-handoff",
+      "particle-crossing",
+      "planet-lighting",
+      "shutter-handoff",
+      "stroke-flow",
+      "title-localization",
+      "pilot-interleave",
+      "pilot-plan",
+      "render-throughput",
+      "patch-gop",
+      "packet-guard",
+      "cue-remap",
+      "playback-diagnosis",
+      "storage-recovery",
+      "production-report"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Start with four moments",
+          "zh": "先找四个时刻",
+          "ja": "四つの時点を決める"
+        },
+        "body": {
+          "en": "Mark the approach, first contact, far edge and clear exit on the version the viewer saw. Save its frame rate, frame origin, crop and sound mix. Match each event to the working cut. At normal speed with sound off, can a viewer tell when the object has left the layer and the camera is still inside?",
+          "zh": "在观众所看的版本标出接近、初触、穿过远缘和完全离开。记帧率、帧号起点、裁切和混音版本，逐项对应工作剪。静音原速看，观众能否看出主体已经飞出，镜头还在粒子层里？",
+          "ja": "視聴版で接近、初接触、奥の縁の通過、完全な離脱を記録します。フレームレート、開始番号、トリミング、音声の版を控え、編集版の各動作に対応付けます。等速の無音再生で、物体が抜けた後もカメラは粒子の中だと分かりますか。"
+        }
+      },
+      {
+        "heading": {
+          "en": "The view jerks or the tail barely moves",
+          "zh": "镜头回摆，或者尾端几乎不动",
+          "ja": "画面が揺れる、尾がほとんど動かない"
+        },
+        "body": {
+          "en": "Use flyby-pace for apparent size and secondary-motion for tip lag. Track a distant mark, root and tip. The motion-trace example has motion shared with an anchor, a gap and then a real relative reversal. Decide which motion the shot needs before damping it.",
+          "zh": "用 flyby-pace 看视直径，用 secondary-motion 看末端滞后。分别跟踪远处标记、根部和尖端。motion-trace 示例先有和参照点共有的运动，断帧后出现相对折返。先分清该保留哪种动作，再调幅度与频率。",
+          "ja": "flyby-pace で見かけの大きさ、secondary-motion で先端の遅れを確認します。遠景の目印、根元、先端を追います。motion-trace の例では基準点と共通の動きがあり、欠測の後に相対的な反転が生じます。残す動作を決めてから振幅と周期を調整します。"
+        },
+        "code": "python3 -B tools/motion-trace/trace.py tools/motion-trace/example.csv --fps 24"
+      },
+      {
+        "heading": {
+          "en": "The layer looks flat or appears late",
+          "zh": "贴图感强，或者靠近才突然显现",
+          "ja": "平面的に見える、近づいて急に現れる"
+        },
+        "body": {
+          "en": "Compare cloud-approach for coverage, surface-handoff for relief, particle-crossing for depth and planet-lighting for a disappearing rim. Turn off motion blur for diagnosis and restore it for playback. Check both sides of any render boundary with shutter-handoff. In cloud-continuity compare one tracked patch to a clear control.",
+          "zh": "覆盖范围看 cloud-approach，地形看 surface-handoff，粒子遮挡看 particle-crossing，亮边消失看 planet-lighting。暂关运动模糊找原因，复播时恢复。跨段按 shutter-handoff 对齐快门。用 cloud-continuity 分别检查跟踪区域和无云对照区。",
+          "ja": "被覆は cloud-approach、起伏は surface-handoff、粒子の遮蔽は particle-crossing、光る輪郭の消失は planet-lighting を参照します。診断中だけモーションブラーを外し、再生時に戻します。接続部は shutter-handoff で露光を合わせます。cloud-continuity で追跡領域と雲のない対照領域を別々に調べます。"
+        },
+        "code": "python3 -B tools/cloud-continuity/check.py --demo"
+      },
+      {
+        "heading": {
+          "en": "Test a smaller change first",
+          "zh": "先做能验证问题的最小片段",
+          "ja": "検証に必要な短い区間から試す"
+        },
+        "body": {
+          "en": "For titles, scrub stroke-flow through a corner and both holds, then check translation size in title-localization. For a render, use pilot-interleave with pilot-plan. Verify the longest continuous run and fill its gaps only after the setup is accepted. Check render-throughput before increasing concurrency.",
+          "zh": "片头先拖动 stroke-flow 看转角和两次停留，再按 title-localization 试译文大小。试拍按 pilot-interleave 结合 pilot-plan 找出最长连续区间，方案通过后再补缺口。提高并发前先看 render-throughput。",
+          "ja": "題字は stroke-flow を送って角と二度の静止を確認し、title-localization で訳文の大きさを試します。試写では pilot-interleave と pilot-plan で最長の連続区間を見つけ、設定を承認してから欠けた部分を補います。並列数を増やす前に render-throughput を確認します。"
+        },
+        "code": "python3 -B tools/pilot-plan/pilot_plan.py tools/pilot-plan/example.json --json"
+      },
+      {
+        "heading": {
+          "en": "A patch passed but the action sounds wrong",
+          "zh": "局部替换通过，听起来仍不对",
+          "ja": "修正の検査を通っても音に違和感がある"
+        },
+        "body": {
+          "en": "Use patch-gop to distinguish intended change from codec dependencies. The packet-guard demo needs FFmpeg and FFprobe. It checks protected bytes and clocks. Listen across each event with cue-remap. For stalls use playback-diagnosis. Record the chosen cut, rejected alternative and reason, remaining doubt, next small test and recovery inputs from storage-recovery.",
+          "zh": "按 patch-gop 区分想改的帧和编码牵连的范围。packet-guard 示例需要 FFmpeg 和 FFprobe，检查受保护的包内容和时钟。按 cue-remap 听每个动作的声点，卡顿看 playback-diagnosis。交接时写明选用版、弃案及原因、存疑点、下一项小试和 storage-recovery 列出的恢复输入。",
+          "ja": "patch-gop で意図した変更と符号化の依存範囲を分けます。packet-guard の例には FFmpeg と FFprobe が必要です。保護するパケット内容と時刻を照合し、cue-remap で各動作の音を聞きます。停止は playback-diagnosis を参照します。採用版、見送った案と理由、疑問点、次の試験、storage-recovery で整理した復元用の入力を引き継ぎます。"
+        },
+        "code": "python3 -B tools/packet-guard/demo.py"
+      }
+    ]
+  }
+]

@@ -64,6 +64,21 @@ python3 -B tools/asset-ledger/asset_ledger.py examples/production/ledger.json --
 | 11 | `production-qc` | ファイル検査と実際の再生記録 |
 | 12 | `production-archive` | 復元したカットと確認済みの保管リスト |
 | 13 | `production-report` | 再現可能な結果、公開できる入力データ、適用範囲 |
+| 14 | `long-take` | 動きを追跡し、つなぎ目の原因を調べ、元の音声を保護する |
+
+## 長回しの制作と修正
+
+リポジトリのルートで四つの短い検査を試すか、[題字のデモ](../examples/stroke-flow/index.html)をオフラインで開きます。練習用の入力は合成データです。
+
+```sh
+python3 avt show long-take --lang ja
+```
+
+この章だけを共有するには、翻訳確認済みのリポジトリ直下で Python 3.11 以上を使い、[書き出し例](../examples/long-take/export.py)を実行します。未使用の ZIP 名を指定し、展開後に `ja.html` を開きます。3 言語の解説、四つのツールとテスト、題字の例を収録します。外部データは参照先だけを示します。共有前に内容を確認してください。
+
+```sh
+python3 -B examples/long-take/export.py long-take-kit.zip
+```
 
 ## エージェントからガイドを読む
 

@@ -1,0 +1,87 @@
+[
+  {
+    "id": "motion-trace",
+    "kind": "tool",
+    "type": "quality-control",
+    "title": {
+      "en": "Screen motion from tracked points",
+      "zh": "画面轨迹与折返检查",
+      "ja": "追跡点で見る画面の動きと反転"
+    },
+    "summary": {
+      "en": "Use pixel tracks to locate sideways reversals, sudden changes of apparent size and motion relative to a moving anchor. Gaps split the analysis.",
+      "zh": "从像素坐标找出横向折返、画面占比突变和相对参照点的摆动。缺帧处分段计算。",
+      "ja": "ピクセル座標から横方向の反転、見かけの大きさの急変、動く基準点に対する揺れを探します。欠測の前後を分けて計算します。"
+    },
+    "categories": [
+      "cinematography",
+      "animation",
+      "quality-control"
+    ],
+    "tags": [
+      "CSV",
+      "Python",
+      "screen space",
+      "motion tracking",
+      "漂移",
+      "摄影机摇摆",
+      "跟踪点",
+      "转向",
+      "画面の揺れ"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "video-review",
+      "frame-compare",
+      "production-motion"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Measure one point and an anchor",
+          "zh": "跟踪目标和参照点",
+          "ja": "対象と基準点を測る"
+        },
+        "body": {
+          "en": "Use Python 3.10+ and a UTF-8 CSV with frame,x,y. Add ref_x,ref_y for an anchor and size for a projected length in pixels. Use the same frame grid and crop. The command takes coordinates as input. Try the synthetic example from the toolkit root.",
+          "zh": "使用 Python 3.10 及以上版本和含 frame,x,y 的 UTF-8 CSV。参照点用 ref_x,ref_y，投影长度用 size，单位为像素。保持同一帧序和裁切。命令只读取坐标。可在工具库根目录试跑合成示例。",
+          "ja": "Python 3.10 以降と、frame,x,y を含む UTF-8 CSV を使います。基準点には ref_x,ref_y、投影した長さには size を追加します。単位はピクセルです。時間軸と切り抜きをそろえます。入力は座標データです。ツールキットのルートで合成例を実行できます。"
+        },
+        "code": "python3 -B tools/motion-trace/trace.py tools/motion-trace/example.csv --fps 24 --json"
+      },
+      {
+        "heading": {
+          "en": "Locate the step",
+          "zh": "找到变化发生在哪一步",
+          "ja": "変化した位置を探す"
+        },
+        "body": {
+          "en": "The first segment reverses on screen while motion relative to the anchor stays steady. In the second segment the relative track reverses twice. Read peak_end as the frame ending the fastest step. A gap starts a new run. Never fill a gap by renumbering sparse samples.",
+          "zh": "第一段目标在画面上折返，相对参照点的运动却很平稳。第二段相对轨迹折返两次。peak_end 是最快那一步的结束帧。缺帧后另起一段，不能把间隔抽样重编号成连续帧。",
+          "ja": "前半は画面上で反転しますが、基準点から見た動きは一定です。後半は相対軌跡が 2 回反転します。peak_end は最速区間の終端フレームです。欠測後は別区間になります。間引いたサンプルに連番を振り直さないでください。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Keep the interpretation narrow",
+          "zh": "判断边界",
+          "ja": "判断できる範囲"
+        },
+        "body": {
+          "en": "Subtracting an anchor removes shared translation. Roll, zoom, depth and tracking errors can still cause apparent motion. Review at final speed. Output goes to stdout. Exit 0 means a report was produced. Invalid data or no adjacent pair returns 2.",
+          "zh": "减去参照点能消除共同平移。滚转、变焦、深度差和跟踪误差仍会造成表观运动。按成片速度复看。结果输出至标准输出，退出码 0 表示生成报告，数据无效或没有相邻两帧时返回 2。",
+          "ja": "基準点を引くと共通の平行移動は消えますが、ロール、ズーム、奥行きの差、追跡誤差は残ります。完成時の速度で確認します。結果は標準出力に表示されます。レポート生成時は終了コード 0、不正なデータや連続する 2 フレームがない場合は 2 を返します。"
+        }
+      }
+    ],
+    "version": "1.0.0",
+    "license": "Apache-2.0",
+    "cost": "free",
+    "platforms": [
+      "macOS"
+    ],
+    "entry": "tools/motion-trace/trace.py",
+    "command": "python3 -B tools/motion-trace/trace.py --help"
+  }
+]

@@ -1,0 +1,101 @@
+[
+  {
+    "id": "cloud-continuity",
+    "kind": "tool",
+    "type": "quality-control",
+    "title": {
+      "en": "Cloud continuity",
+      "zh": "云层连续性检查",
+      "ja": "雲の連続性チェック"
+    },
+    "summary": {
+      "en": "Find sudden jumps and slower fades in the mean luma of a tracked region. Compare two versions and their signed difference on the same frame clock.",
+      "zh": "用同一区域的逐帧亮度均值，定位突然跳变和缓慢淡入淡出。按相同帧号比较原版、修改版和两版的差值。",
+      "ja": "追跡した領域の輝度平均から、急な変化と緩やかなフェードを探します。修正前後と両者の差を同じフレーム番号で比較します。"
+    },
+    "categories": [
+      "quality-control",
+      "compositing",
+      "environments",
+      "rendering"
+    ],
+    "tags": [
+      "clouds",
+      "LOD",
+      "luma",
+      "step",
+      "ramp",
+      "CSV",
+      "visibility",
+      "云层",
+      "突现",
+      "淡入",
+      "时序",
+      "亮度",
+      "雲",
+      "ちらつき",
+      "フェード"
+    ],
+    "evidence": "research",
+    "links": [
+      {
+        "label": "Python · csv",
+        "url": "https://docs.python.org/3/library/csv.html"
+      }
+    ],
+    "related": [
+      "cloud-approach",
+      "cloud-depth",
+      "frame-compare",
+      "video-review"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Run the paired sample",
+          "zh": "试用成对样本",
+          "ja": "サンプルを実行する"
+        },
+        "body": {
+          "en": "Use Python 3.10+ from the toolkit root. The demo reads a synthetic CSV with 17 frames. The script uses the standard library and writes to stdout. Exit 0 includes reports with alerts. Bad input returns 2.",
+          "zh": "在工具库根目录使用 Python 3.10 或更高版本。示例读入含 17 帧的合成 CSV。脚本只用标准库并写入标准输出。退出码 0 包括有提醒的报告，输入错误返回 2。",
+          "ja": "ツールキットのルートで Python 3.10 以降を使います。デモでは 17 フレームの合成 CSV を読みます。標準ライブラリのみで標準出力に書き出します。警告があっても集計完了なら終了コードは 0、入力エラーは 2 です。"
+        },
+        "code": "python3 -B tools/cloud-continuity/check.py --demo --json"
+      },
+      {
+        "heading": {
+          "en": "Measure the same area",
+          "zh": "跟踪同一区域",
+          "ja": "同じ領域を測る"
+        },
+        "body": {
+          "en": "Project the same points at cloud height into both versions. Use the points visible for the entire interval. Export a UTF-8 CSV with header frame,before,after and paired 8-bit luma code means in [0,255]. Use consecutive nonnegative integers for frame numbers. Supply at least 9 samples for the default window. Prepare tracking and decoding separately.",
+          "zh": "在两版画面中分别投影云层高度上的同一批点，选用全程可见的点。导出 UTF-8 CSV，表头为 frame,before,after，后两列填 [0,255] 内的 8 位亮度码值均值。帧号用连续非负整数。默认窗口至少需要 9 个样本。跟踪和解码需另行完成。",
+          "ja": "両版で雲の高さにある同じ点を投影し、区間全体で見える点を使います。UTF-8 の CSV に frame,before,after というヘッダーを付け、後の 2 列には [0,255] の範囲で 8 ビット輝度信号の平均値を記入します。フレーム番号は 0 以上の連番とし、既定の窓では 9 点以上を用意します。追跡とデコードは別途行います。"
+        },
+        "code": "python3 -B tools/cloud-continuity/check.py tools/cloud-continuity/demo.csv --window 8 --step 4 --ramp 6"
+      },
+      {
+        "heading": {
+          "en": "Read the flags in context",
+          "zh": "对照原画解读标记",
+          "ja": "映像と照らし合わせる"
+        },
+        "body": {
+          "en": "By default a change of 4 codes in one interval counts as a step. A sustained change of at least 6 across 8 intervals can qualify as a ramp if individual changes stay small and mostly move in one direction. Overlapping windows can mark the same event. Calibrate against a repeat render. Replay both versions and compare nearby clear sky or ground. A mean can hide drifting detail and shared exposure changes can cancel in the difference.",
+          "zh": "默认相邻两帧变化达到 4 个码值就计为突变。8 个间隔内累计净变化达到 6，且每步较小、方向大致一致时，才可能计为渐变。重叠窗口可能标出同一次变化。先用复渲校准，再回看两版和附近晴空或地面。均值可能掩盖细节漂移，两版共有的曝光变化可能在差值中抵消。",
+          "ja": "既定では 1 区間で 4 階調以上変わると急変に数えます。8 区間の始点と終点で 6 階調以上の差があり、各変化が小さくおおむね同じ方向なら緩やかな変化の候補になります。重複する窓が同じ変化を示すこともあります。再レンダリングで基準を調整し、両版と近くの晴れ間や地面を再生して比べます。平均値では細部のずれを見落とす場合があり、共通の露出変化は差分で消えることがあります。"
+        }
+      }
+    ],
+    "version": "1.0.0",
+    "license": "Apache-2.0",
+    "cost": "free",
+    "platforms": [
+      "macOS"
+    ],
+    "entry": "tools/cloud-continuity/check.py",
+    "command": "python3 -B tools/cloud-continuity/check.py --demo --json"
+  }
+]

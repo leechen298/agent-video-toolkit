@@ -1,0 +1,567 @@
+[
+  {
+    "id": "planet-lighting",
+    "kind": "recipe",
+    "type": "technique",
+    "title": {
+      "en": "Keep the crescent lit during a flyby",
+      "zh": "行星飞掠时，别让亮边突然熄灭",
+      "ja": "フライバイで欠け際の光を保つ"
+    },
+    "summary": {
+      "en": "Separate the apparent diameter used for framing from the geometry used for illumination. Check crater relief in motion.",
+      "zh": "把构图所用的视直径和受光计算所用的位置分开。运动中检查坑缘高差。",
+      "ja": "構図用の見かけの直径と照明計算に使う位置を分け、動きの中でクレーターの起伏を確認します。"
+    },
+    "categories": [
+      "cinematography",
+      "rendering",
+      "materials",
+      "environments"
+    ],
+    "tags": [
+      "flyby",
+      "phase angle",
+      "terminator",
+      "shutter",
+      "crescent",
+      "水星",
+      "月球",
+      "晨昏线",
+      "亮度跳变",
+      "运动模糊",
+      "月面",
+      "明暗境界"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "usgs-mercury-dem",
+      "nasa-cgi-moon-kit",
+      "space-ephemeris",
+      "space-stars",
+      "surface-handoff",
+      "motion-trace"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Do one scale test",
+          "zh": "先做一次等比试验",
+          "ja": "相似変換を試す"
+        },
+        "body": {
+          "en": "For a subject resized by a factor k, move its vertices and camera about the same tracked anchor A, keeping focal length and orientation. For k = 2, the distance from the camera to each point also doubles and projection stays fixed. Recheck clipping, focus, surface shadows, parallax and contact with other bodies. Do not scale the whole sky.",
+          "zh": "主体放大 k 倍时，取同一跟踪点 A，把模型顶点和相机绕 A 等比移位，焦距和朝向保持不变。k = 2 时相机到各点的距离也翻倍，主体投影不变。复查裁切、对焦、表面阴影、视差及与其他天体的接触。天空保持原尺度。",
+          "ja": "被写体を k 倍するときは追跡点 A を共通の基準に頂点とカメラを相似変換し、焦点距離と向きを固定します。k = 2 なら各点までの距離も 2 倍になり、投影が保たれます。クリッピング、ピント、影、視差、他天体との接触を再確認し、空は元の尺度に保ちます。"
+        },
+        "code": "P_new = A + k * (P - A)\nC_new = A + k * (C - A)"
+      },
+      {
+        "heading": {
+          "en": "Locate a disappearing point of light",
+          "zh": "定位远处亮点消失的原因",
+          "ja": "遠景の光点が消える原因を調べる"
+        },
+        "body": {
+          "en": "Plot the projected radius, angle between directions to observer and light at the body, light distance and integrated disk brightness. An artificial distance fitted to screen size can pass close to a light source. Keep a separate reference pose for illumination in a staged shot. If orbital accuracy is required, preserve the physical pose and change the lens or edit instead. Check the luminous fraction of a pixel during entry.",
+          "zh": "画出投影半径、天体处观察方向与光源方向的夹角、光源距离和整颗星的亮度总和。按画面大小虚拟出的距离可能让天体擦过光源。戏剧镜头可单独保留受光参考姿态。若要求轨道精确，应保持物理位置，调整镜头或剪辑。入画时还要看亮边在像素里的覆盖率。",
+          "ja": "投影半径、天体から見た観測者と光源のなす角、光源までの距離、円盤全体の輝度の合計を記録します。画面サイズから逆算した仮の距離では光源に接近し過ぎることがあります。演出用なら照明用の基準姿勢を分離します。軌道を正確に示す場合は実位置を維持し、レンズや編集を調整します。入画時の光る縁の画素被覆率も確認します。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Preserve the rim in motion",
+          "zh": "横移时留住坑缘",
+          "ja": "横移動中も縁を読めるようにする"
+        },
+        "body": {
+          "en": "Compare a still, a moving gray render and the final grade at identical exposure centers. Estimate smear from feature travel between shutter endpoints. If only a fast background loses relief, try a narrower centered exposure on that layer and inspect moving occlusions against the original foreground. Reject doubled edges, strobing or inconsistent shadows.",
+          "zh": "同一曝光中心对照静帧、运动灰模和最终调色。量特征点在快门两端的位移来估算拖影。若只有快速横移的背景丢失起伏，可尝试只收窄该层快门且中心不动，与原前景一起复查运动遮挡。若有双边、频闪或阴影错位则退回。",
+          "ja": "露光中心をそろえて静止画、グレーの動画、最終グレードを比べます。シャッター両端の特徴点の移動量から流れ幅を見積もります。速い背景だけで起伏が消えるなら、その層だけ露光中心を固定して時間を短くし、元の前景との遮蔽を確認します。二重の輪郭、ちらつき、影のずれがあれば戻します。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "shutter-handoff",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Join two renders inside one camera move",
+      "zh": "两段分别渲染，接成一次运镜",
+      "ja": "別々のレンダーを一続きのカメラ移動につなぐ"
+    },
+    "summary": {
+      "en": "Match the projected subject, scenery and shutter samples on both sides of a handoff, even across a change of renderer.",
+      "zh": "即使两端渲染器不同，也要对齐主体投影、背景运动和快门采样。",
+      "ja": "レンダラーが変わる場合も被写体の投影、背景の動き、シャッター内のサンプルを両側で合わせます。"
+    },
+    "categories": [
+      "cinematography",
+      "rendering",
+      "compositing",
+      "quality-control"
+    ],
+    "tags": [
+      "continuity",
+      "subframe",
+      "optical flow",
+      "parallax",
+      "跨段接片",
+      "长镜头",
+      "快门分相",
+      "受け渡し"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "motion-trace",
+      "frame-compare",
+      "production-clock",
+      "cloud-approach",
+      "planet-lighting"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Send a common reference",
+          "zh": "交一份公共参照",
+          "ja": "共通の基準を渡す"
+        },
+        "body": {
+          "en": "Render a short overlap in both systems. Include a pose before the boundary, the last frame, the next frame and a later pose. Exchange world origin, axes, units, lens and sensor fit, crop, tracked point, lighting time, color transform and shutter offsets with weights. Confirm the same camera ray hits the same landmark in both renders.",
+          "zh": "两端重叠渲染一小段，包含边界前一帧、末帧、下一帧和稍后的姿态。交接世界原点、轴向、单位、镜头与传感器适配、裁切、跟踪点、光照时间、色彩变换和带权重的快门偏移。确认同一条相机射线落在同一地标。",
+          "ja": "両方で短い重複区間をレンダーします。境界手前、最終、次、少し後の姿勢を含めます。原点、軸、単位、レンズ、センサーの合わせ方、クロップ、追跡点、光の時刻、色変換、シャッターの時差と重みを共有し、同じ視線が同じ目印に当たるか確かめます。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Three displacements",
+          "zh": "看连续三步",
+          "ja": "三つの移動量を比べる"
+        },
+        "body": {
+          "en": "For the cut between frames n and n+1, measure the three successive motion vectors from n−1 to n+2. Compare direction and magnitude for the foreground contour and several background points separately. Track a high percentile as well as the median. A locked subject can conceal a sliding horizon. Ignore newly revealed pixels and mark weak tracks unknown.",
+          "zh": "接点在 n 和 n+1 之间时，从 n−1 到 n+2 量三步运动向量。分别看前景轮廓和多个背景点的方向与幅度，同时看中位数与高分位。主体锁住时地平线仍可能滑动。排除新露出的区域，低置信度点标为未知。",
+          "ja": "n と n+1 のつなぎでは n−1 から n+2 までの三つの変位ベクトルを測ります。前景輪郭と複数の背景点に分け、方向と大きさの中央値と上位分位を見ます。被写体が固定されても地平線が滑ることがあります。新たに露出した画素は除外し、不確かな追跡点は不明とします。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Remove the overlap exactly once",
+          "zh": "重叠画面只去一次",
+          "ja": "重複を一度だけ除く"
+        },
+        "body": {
+          "en": "Choose an exclusive out point and the matching inclusive in point. Check each exposure sample, especially when one side exports only center time. Play the join at speed with sound, then step through near and far edges. If the pose matches but a white edge flashes, isolate depth, foreground alpha convention, haze and tone mapping before moving the camera.",
+          "zh": "明确前段不含的结束点和后段包含的起点。逐一核对曝光采样，尤其注意只导出中心时刻的一端。先原速带声看，再逐帧看远近边缘。若机位吻合但边缘闪白，先分查深度、前景透明度预乘方式、薄雾和色调映射。",
+          "ja": "前半の含まない終点と後半の含む始点を決めます。片側が中心時刻しか出さない場合は特に、露光内の各サンプルを確認します。音付き等速の後に前後景の縁をコマ送りします。姿勢が合っても白く光る場合は深度、乗算済みアルファの扱い、霞、トーンマッピングを切り分けます。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "pilot-interleave",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Reuse approved sample frames in a final render",
+      "zh": "把通过检查的试拍帧用于正式渲染",
+      "ja": "検証した試写フレームを本番に再利用する"
+    },
+    "summary": {
+      "en": "Mix sparse checks with continuous action, then render just the missing frames when the inputs and quality match.",
+      "zh": "离散抽查和连续动作分开安排。输入与质量一致时，只补剩下的帧。",
+      "ja": "点検用の飛び飛びのコマと連続動作を分け、入力と品質が一致する場合だけ残りをレンダーします。"
+    },
+    "categories": [
+      "rendering",
+      "pipeline",
+      "quality-control"
+    ],
+    "tags": [
+      "sparse pilot",
+      "resume",
+      "frame map",
+      "断点续拍",
+      "分卷",
+      "补帧",
+      "試写",
+      "再開"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "pilot-plan",
+      "exr-check",
+      "packet-guard",
+      "protect-keyframes",
+      "render-throughput",
+      "storage-recovery"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Make two lists before rendering",
+          "zh": "先分清抽样和连拍",
+          "ja": "二つのリストを先に作る"
+        },
+        "body": {
+          "en": "In a synthetic range [0,12), sample 0 and 11 for endpoints and 4–7 for motion. A preview file ordered 0,4,5,6,7,11 contains only four consecutive frames in the middle. Scrub the isolated samples. Only play 4–7 at speed with the matching audio slice. Never diagnose a jump across the sample gaps.",
+          "zh": "假设完整区间为 [0,12)，首尾抽 0 和 11，动作连拍 4–7。按 0、4、5、6、7、11 写出的试卷只有中间四帧连续。离散样本逐帧看，原速时只播 4–7 并取对应声音。避开抽样间隙判断跳帧。",
+          "ja": "例として [0,12) の両端 0 と 11 を抽出し、4–7 を連続撮影します。0、4、5、6、7、11 の試写素材で連続するのは中央の 4 コマです。端は静止画で見て、音付き等速は 4–7 のみを使います。抽出の空白をコマ飛びと誤認しないようにします。"
+        },
+        "code": "pilot = [0, 4, 5, 6, 7, 11]\nspan = range(12)\nassert len(set(pilot)) == len(pilot) and set(pilot) <= set(span)\nremaining = sorted(set(span) - set(pilot))\nassert sorted(pilot + remaining) == list(span)"
+      },
+      {
+        "heading": {
+          "en": "Match the render identity",
+          "zh": "核对试拍能否留用",
+          "ja": "レンダー条件を照合する"
+        },
+        "body": {
+          "en": "Keep one row per output frame with source time, shutter samples, simulation state, camera, scene, tool versions, seeds, color settings and output digests. Compare these with the planned final render. Lower quality previews, changed inputs and temporal filters without their neighbors require new work. A simulation may need to advance through the skipped frames.",
+          "zh": "每个输出帧记录源时刻、快门采样、模拟状态、机位、场景、工具版本、随机种子、色彩设置和输出摘要。逐项和正式方案比。低规格预览、输入改变或时域滤镜缺相邻帧时要重做受影响部分。模拟可能仍要经过跳过的帧推进状态。",
+          "ja": "出力コマごとに元の時刻、露光サンプル、シミュレーション状態、カメラ、シーン、ツールの版、乱数種、色設定、出力のダイジェストを記録し、本番条件と照合します。低品質の仮映像、入力変更、時間フィルターの前後不足は該当部分をやり直します。シミュレーションでは飛ばしたコマも計算が必要な場合があります。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Merge by destination frame",
+          "zh": "按放映帧号归并",
+          "ja": "上映順で統合する"
+        },
+        "body": {
+          "en": "Separate foreground, composite, assembled master and delivery receipts. A complete foreground can resume at compositing. Verify every source digest, uniqueness, expected coverage and decoded order. Interleave independently decodable frames or images. Predictive codecs need a valid decode boundary and a fresh decode check. Keep the sample receipts after assembly.",
+          "zh": "分别保存前景、合成、母版和交付记录。前景已完整时从合成继续。核对每份源摘要、唯一性、覆盖范围和解码顺序。交错归并只用于可独立解码的帧或图像。帧间预测编码还需检查解码边界并重新解码验证。合卷后保留试拍凭据。",
+          "ja": "前景、合成、マスター、納品の記録を分けます。前景が揃えば合成から再開します。各素材のダイジェスト、重複、範囲、復号後の順序を確認します。交互の組み込みは独立して復号できるフレームか画像に限ります。フレーム間予測では復号境界と再デコードの確認が必要です。試写の記録は統合後も残します。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "render-throughput",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Find where a render is waiting",
+      "zh": "定位渲染到底在等什么",
+      "ja": "レンダーの待ち時間を切り分ける"
+    },
+    "summary": {
+      "en": "Distinguish queue delay, device contention, first-frame setup, repeated crashes and ordinary frame cost before changing concurrency.",
+      "zh": "区分排队、设备争用、首帧准备、崩溃重试与常规单帧成本，再决定是否提高并发。",
+      "ja": "並列度を上げる前に、キュー、デバイス競合、初回準備、クラッシュの再試行、通常の処理時間を分けます。"
+    },
+    "categories": [
+      "rendering",
+      "pipeline",
+      "quality-control"
+    ],
+    "tags": [
+      "GPU",
+      "Blender",
+      "Metal",
+      "cold start",
+      "throughput",
+      "显卡",
+      "队列",
+      "崩溃",
+      "首帧",
+      "排队",
+      "初回起動"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "render-queue",
+      "cycles-metal",
+      "blender",
+      "pilot-interleave",
+      "exr-check",
+      "production-report"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Measure six events per batch",
+          "zh": "每批记六个时点",
+          "ja": "バッチごとに六つの時点を測る"
+        },
+        "body": {
+          "en": "Use a monotonic clock for submit, queue admission, device acquisition, first verified frame, last verified frame and close. Record each attempt and exit reason. A slow first frame followed by fast frames can reflect scene upload or compilation. Timings alone cannot identify the cause or prove a speedup. Compare cold and warm starts on the same frames.",
+          "zh": "以单调时钟记录提交、获队列席位、取得设备、首帧验完、末帧验完和关闭。逐次记录尝试和退出原因。首帧慢、后续快可能与场景上传或编译有关。单凭耗时无法确定原因或证明加速。用同一批帧比较冷、热启动。",
+          "ja": "単調時計で投入、キュー通過、デバイス取得、最初と最後のコマの検証完了、終了を記録します。試行と終了理由を残します。最初だけ遅い要因には転送やコンパイルがあります。時間だけでは原因や高速化は確定できません。同じコマで初回と再実行を比べます。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Draw the wait chain",
+          "zh": "画出谁在等谁",
+          "ja": "待ち関係を図にする"
+        },
+        "body": {
+          "en": "List the owner and waiter for each slot, device lock and output. A queued job holding a device lock can stall another renderer. Where both controls are necessary, agree on one acquisition order across all workers, bound the wait and release on exit. Do not hold the device through an unrelated queue wait. Observe a live job without breaking its lock.",
+          "zh": "逐一写出席位、设备锁和输出的持有者与等待者。排队者提前占设备锁，会挡住另一套渲染器。两道限制都必要时，各执行者统一获取顺序，等待设上限，退出就释放。排无关队列时让出设备。观察在跑作业时保留原锁。",
+          "ja": "席、デバイスロック、出力ごとに所有者と待機者を書きます。キュー待ちでデバイスを占有すると別のレンダラーが止まります。両方必要なら全員で取得順をそろえ、待ち時間に上限を設け、終了時に解放します。別のキュー待ちでデバイスを占有せず、稼働中のロックは解除しません。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Compare useful throughput",
+          "zh": "比较有效吞吐",
+          "ja": "実効処理量で比べる"
+        },
+        "body": {
+          "en": "Try adjacent compatible frames in one invocation on an isolated copy. Then compare one and two workers at the same quality. Count unique accepted frames per wall minute across all workers, peak memory, temporary storage and longest wait. For a patch build, compare it with two runs of the old version including depth and alpha. Bound retries and stop a repeat failure at the same frame. Keep the original runtime for pinned work.",
+          "zh": "先在独立副本里把兼容的相邻帧合在一次启动中。再以相同质量比较单路与双路。统计所有作业每分钟通过的独立帧、内存和临时盘峰值及最长等待。测试补丁版时，拿旧版两次运行的差异作基准，连深度与透明度一起比。限制重试次数，同帧反复失败就停下诊断。旧任务保留原运行环境。",
+          "ja": "隔離したコピーで条件がそろう隣接コマを一度に処理し、同品質で 1 並列と 2 並列を比較します。全体の実時間 1 分あたりの重複しない合格コマ数、メモリと一時領域の最大値、最長待ち時間を記録します。修正版は旧版を 2 回走らせた差を基準に深度とアルファも比較します。再試行に上限を設け、同一コマで失敗が続けば原因を調べます。固定済みの作業には旧環境を残します。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "storage-recovery",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Retire intermediates without losing the rebuild",
+      "zh": "收掉中间件，保住重建能力",
+      "ja": "再現性を保ちながら中間素材を整理する"
+    },
+    "summary": {
+      "en": "Distinguish files needed for playback, exact restoration and a new render. Measure space actually returned after a batch.",
+      "zh": "分清放映、逐字节恢复和重新渲染各自所需的文件。每批记录真正回收的空间。",
+      "ja": "上映、バイト単位の復元、再レンダーの必要ファイルを分け、バッチごとに実際の空き容量を確認します。"
+    },
+    "categories": [
+      "pipeline",
+      "post-production",
+      "quality-control"
+    ],
+    "tags": [
+      "archive",
+      "APFS",
+      "disk space",
+      "remux",
+      "recovery",
+      "磁盘",
+      "回收",
+      "占用",
+      "恢复",
+      "云端",
+      "復元",
+      "容量"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "asset-ledger",
+      "production-archive",
+      "production-dependencies",
+      "packet-guard",
+      "pilot-interleave",
+      "series-recovery"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Choose the recovery goal",
+          "zh": "先定恢复目标",
+          "ja": "復元の目的を決める"
+        },
+        "body": {
+          "en": "List what the current player, editor, verifier and next render will open. Trace older dependencies through those lists. Protect original models, recordings, procedural seeds, methods, accepted outputs and unique work. A matching hash does not tell you which pathname another shot still opens. Treat absent records, remote-only inputs and incomplete prints as unresolved.",
+          "zh": "分别列出当前播放器、剪辑、检查器和下次渲染要读的路径，向前追溯跨版本依赖。保护原始模型、录音、随机种子、方法、已采用成果和唯一稿件。摘要相同也要核对其他镜头实际读哪个路径。凭据缺失、仅在远端或压片未齐时，先标待核。",
+          "ja": "上映、編集、検査、次回レンダーで開くパスを分けて旧版の依存先まで追います。モデル、録音、乱数種、手順、採用版、唯一の成果を守ります。同じハッシュでも他カットが読むパスは別に確認します。記録の欠落、リモートのみ、出力途中のものは保留します。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Prove the proposed restore",
+          "zh": "实际还原一次",
+          "ja": "復元を試す"
+        },
+        "body": {
+          "en": "Try one closed segment in a new folder. If recovering from a finished movie, keep stream configuration, packet order, time bases, offsets and container metadata. Verify the rebuilt size and whole-file digest before promising exact recovery. Matching packets can still leave a different container. For rerenders, declare the allowed visual error and test a moving boundary. Never infer recovery from an empty cache or a green status alone.",
+          "zh": "在新目录试还原一段已封卷的影片。若从成片拆回，留存流配置、包序、时基、偏移和封装元数据。整文件长度和摘要吻合后才称为精确恢复。数据包相同，容器字节仍可能不同。重渲染时说明可接受的画面误差，实测一个运动接点。缓存为空或状态为绿色都不足以证明可以恢复。",
+          "ja": "新しい場所で確定済みの一部分を復元します。完成動画から戻す場合はストリーム設定、パケット順、タイムベース、オフセット、コンテナ情報を保存します。パケットが一致しても容器のバイト列は異なる場合があります。完全復元にはファイル全体の長さとダイジェストを照合します。再レンダーは許容差を決め、動きのある境界で試します。空のキャッシュや完了表示だけで復元可能とは判断しません。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Measure a small authorized batch",
+          "zh": "小批核算，逐项复查",
+          "ja": "許可を得た小単位で確認する"
+        },
+        "body": {
+          "en": "Plan for overlapping jobs and staging on the same volume. Before an authorized removal, close your own readers and writers, verify file identity again and check open handles. A hard link, copy-on-write clone, snapshot or unlinked open file can keep blocks allocated. Record device, file ID, logical bytes and free space before and after. Separate simultaneous writes, recheck open identities and reopen the retained edit. Keep an unresolved item on the next handoff. Upload and removal each need permission.",
+          "zh": "按同一卷上所有任务及中转的并发峰值留空间。获准清理后，先正常关闭自己的读写进程，复核文件身份与打开者。硬链接、写时复制克隆、快照、删后仍打开的文件都可能继续占块。记录设备号、文件号、逻辑长度和前后可用量。并发写入另计，复查打开者并重开保留版。未解决项写进交接。上传与移除各自需要授权。",
+          "ja": "同一ボリュームの並行処理と一時置き場を合算して余裕を見ます。削除の許可後、自分の読み書きを正常終了し、対象の同一性と使用中のハンドルを再確認します。ハードリンク、コピーオンライト、スナップショット、削除後も開いたファイルで領域が残る場合があります。デバイス、ファイル ID、論理サイズ、前後の空き容量を記録します。同時書き込みを分け、使用中の ID と残した編集版を再確認します。未解決分は引き継ぎます。アップロードと削除には個別の許可が必要です。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "playback-diagnosis",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Separate playback stalls from missing pictures",
+      "zh": "播放器停了一下，还是成片真的掉帧？",
+      "ja": "再生の停止と映像の欠落を切り分ける"
+    },
+    "summary": {
+      "en": "Follow a suspect frame through packet timing, decoded pictures and a real player. Preserve both the first run and the quiet repeat.",
+      "zh": "把疑点依次放到包时钟、解码画面和真实播放器里检查。保留首次播放与安静复播两份记录。",
+      "ja": "疑わしいコマをパケット時刻、復号画像、実際のプレーヤーで確認します。初回と低負荷での再試行を両方残します。"
+    },
+    "categories": [
+      "quality-control",
+      "post-production",
+      "audio"
+    ],
+    "tags": [
+      "PTS",
+      "DTS",
+      "playback",
+      "AVPlayer",
+      "seek",
+      "原速",
+      "卡顿",
+      "掉帧",
+      "强光",
+      "再生",
+      "コマ落ち"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "video-review",
+      "video-qc",
+      "packet-guard",
+      "frame-compare",
+      "production-qc"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Describe the suspect interval",
+          "zh": "先描述疑点",
+          "ja": "区間を特定する"
+        },
+        "body": {
+          "en": "Record edition, frame rate, zero-based displayed frame and desired event. A player readout can denote a requested seek time. Confirm presented PTS and inspect neighboring frames. Resolve a boundary with frame numbers before switching languages or comparing cuts. Label sustained bright intervals and choose a quiet poster. Start paused.",
+          "zh": "记录版本、帧率、从零起算的显示帧和预期事件。播放器读数可能只是请求跳转的位置。核实实际呈现的 PTS 和相邻帧。切语言或对照版本前先确定边界。标记持续强光区，海报选平静画面，默认暂停。",
+          "ja": "版、フレームレート、0 始まりの表示フレーム、意図した出来事を記録します。プレーヤーの表示がシーク要求時刻の場合もあります。実際の表示 PTS と前後のコマを確認し、言語や版の切り替え前に境界を決めます。強い光が続く区間を示し、穏やかなポスターで一時停止して開きます。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Run independent checks",
+          "zh": "分三层检查",
+          "ja": "三段階で確認する"
+        },
+        "body": {
+          "en": "Check stream time bases, reordered pictures and preroll. Decode through the end and examine repeated images in context. A dark hold or a surface leaving frame may defeat feature tracking. At normal speed log media time and monotonic host time separately, including startup, waiting and end events. State whether the player was muted or hidden. A muted run cannot validate the mix.",
+          "zh": "核对流时基、画面重排与预滚。完整解码，结合上下文检查重复画面。暗场停留或地表移出画幅时，特征跟踪可能失效。原速播放分别记录媒体时钟和主机单调时钟，保留启动、等待和结束事件。注明是否静音、是否显示。静音播放不能验听混音。",
+          "ja": "ストリームのタイムベース、表示順の入れ替え、プリロールを調べます。最後まで復号し、同じ画像が続く箇所を前後と照合します。暗い静止や地形の画面外への移動で追跡が途切れることがあります。等速再生ではメディア時刻とホストの単調時刻を分け、開始、待機、終了を記録します。消音と非表示を明記します。消音ではミックスを確認できません。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Reproduce before reprinting",
+          "zh": "复现后再决定要不要重出",
+          "ja": "再出力の前に再現する"
+        },
+        "body": {
+          "en": "Repeat the complete selected edition with competing readers closed normally. A one-off stall at a different host load is inconclusive. For the same fault at the same PTS, compare the source, encoded neighborhood and a second decoder. Keep runs separate. Never splice two incomplete passes into a full playback claim.",
+          "zh": "正常关闭竞争读取后，把所选版本完整复播一次。不同负载下偶发卡顿只能记为未定。若同一 PTS 稳定复现，对照源帧、压片前后画面及第二个解码器。各次记录分开，两次不完整的播放不能合报为一次全程通过。",
+          "ja": "競合する読み込みを正常に閉じてから選択版を通して再生します。負荷が異なるときの単発の停止は未確定とします。同じ PTS で再現したら元の画像、圧縮後の前後のコマ、別のデコーダーを比較します。記録を分け、二回の部分再生を一回の通し再生として扱いません。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "title-localization",
+    "kind": "recipe",
+    "type": "workflow",
+    "title": {
+      "en": "Keep the title still while translations breathe",
+      "zh": "主标稳定，译文轻动",
+      "ja": "主題字を固定し訳文だけを揺らす"
+    },
+    "summary": {
+      "en": "Separate the lettering, chapter, quotation, translation and background. Reuse one master across language versions and cover crops.",
+      "zh": "把片名、章号、题句、译文和背景分层。同一主版适配多语与封面裁切。",
+      "ja": "題名、章番号、引用、訳文、背景を分け、一つのマスターから言語版と表紙の各比率を作ります。"
+    },
+    "categories": [
+      "2d-animation",
+      "compositing",
+      "post-production",
+      "quality-control"
+    ],
+    "tags": [
+      "titles",
+      "typography",
+      "subtitles",
+      "safe area",
+      "片头",
+      "副标题",
+      "字幕",
+      "封面",
+      "抖动",
+      "題字",
+      "ローカライズ"
+    ],
+    "evidence": "research",
+    "links": [],
+    "related": [
+      "stroke-flow",
+      "production-sound",
+      "multilingual-mp4",
+      "frame-compare",
+      "protect-keyframes"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Define a textless master precisely",
+          "zh": "先写清版保留什么",
+          "ja": "文字なし版に残すものを定義する"
+        },
+        "body": {
+          "en": "For each delivery list the logos, chapter, source language, translation and labels that remain. Save exact Unicode text, reading order, credit and font rights privately. Check accents, punctuation and fallback glyphs after rasterization. Flag provisional translations. Keep the main plate and per-language masks on a common clock.",
+          "zh": "逐版列明片名、章号、原文、译文、画内标注的去留。在项目里保存准确的 Unicode 文本、阅读顺序、署名和字体权利。栅格化后检查重音、标点和回退字形。标注暂译。主版和各语言遮罩共用一个时钟。",
+          "ja": "版ごとに題名、章番号、原文、訳文、画面内のラベルの有無を明記します。Unicode 原文、読み順、クレジット、フォントの権利を制作側で保管し、描画後にアクセント、句読点、代替字形を確認します。仮訳を区別し、主画面と言語別マスクの時刻を合わせます。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Protect the reading hold",
+          "zh": "给阅读留时间",
+          "ja": "読む間を確保する"
+        },
+        "body": {
+          "en": "Keep the title and original line fixed. For subtle film weave, move only the translation mask using a smooth, seeded offset. Inspect the smallest strokes after downscaling. End the translation before the title collapses. During holds keep the live background moving. If a hold grows, update picture and cue maps and audition the transition without stretching the music by default.",
+          "zh": "固定主标和原文。需要轻微旧电影感时，用有固定种子的平滑偏移只移动译文遮罩。缩小后检查最细笔画。主标收拢前让译文先退。停留时保留背景运动。延长停留要更新画面与声音事件映射，先试听过渡，避免默认拉伸音乐。",
+          "ja": "題名と原文は固定し、フィルムの揺れは固定シードの滑らかな変位で訳文マスクだけに加えます。縮小後の細い線を確認します。題名が縮む前に訳文を退場させ、静止中も背景は動かします。間を延ばしたら映像と音の対応を更新し、音楽の一律引き伸ばしを避けてつなぎを試聴します。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Check the smallest crop",
+          "zh": "先查最窄裁切",
+          "ja": "最も狭いトリミングを確認する"
+        },
+        "body": {
+          "en": "Derive every crop window from the delivery brief. The intersection is the common safe region. If the focal subject and title cannot both fit, compose another layout. Preview at thumbnail size with interface overlays. Save source art, title layer, crop rectangles, export instructions, file list and rights separately from the posting archive.",
+          "zh": "按交付要求列出所有裁切框。它们的交集是共同安全区。如果主体和标题不能同时放下，就重新排版。带上界面遮挡按缩略图尺寸复看。原图、标题层、裁切坐标、导出方法、文件表和授权记录要与投放压缩包分开留。",
+          "ja": "納品要件からすべての切り抜き枠を作り、重なる部分を共通のセーフエリアとします。被写体と題名が同時に収まらなければ別レイアウトを用意します。UI の重なりを含めサムネイルサイズで確認します。元絵、題字レイヤー、切り抜き座標、書き出し手順、ファイル一覧、権利記録を配信用アーカイブと分けて残します。"
+        }
+      }
+    ]
+  }
+]

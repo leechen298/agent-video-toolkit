@@ -64,6 +64,21 @@ In the offline site, open the production guides and start at `production-start`.
 | 11 | `production-qc` | File checks and actual playback observations |
 | 12 | `production-archive` | A restored shot and a reviewed retention list |
 | 13 | `production-report` | A reproducible result with cleared inputs and limits |
+| 14 | `long-take` | Trace motion, isolate a visual seam and protect the original sound |
+
+## Repair a continuous shot
+
+Run the four short checks from the repository root or open the [lettering demo](../examples/stroke-flow/index.html) offline. The practice inputs are synthetic.
+
+```sh
+python3 avt show long-take --lang en
+```
+
+To share this chapter by itself, run the [export example](../examples/long-take/export.py) from a reviewed checkout with Python 3.11+. Choose a new ZIP name. Extract it and open `index.html`. It includes three languages, four tools with tests and the lettering demo. External data stays at the source. Inspect the package before sharing.
+
+```sh
+python3 -B examples/long-take/export.py long-take-kit.zip
+```
 
 ## Use the guide with an agent
 

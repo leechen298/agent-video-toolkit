@@ -1,0 +1,66 @@
+[
+  {
+    "id": "cloud-continuity-test",
+    "kind": "benchmark",
+    "type": "test",
+    "title": {
+      "en": "A gradual rise and a one-frame drop",
+      "zh": "一次缓升和一次单帧下降",
+      "ja": "緩やかな上昇と 1 フレームの低下"
+    },
+    "summary": {
+      "en": "A synthetic track raised one step alert and three overlapping ramp windows. The flat comparison raised none.",
+      "zh": "合成数据触发一次突变提醒和三个重叠的渐变窗口。恒定对照组无提醒。",
+      "ja": "合成データで急変が 1 回、緩やかな変化が重複する 3 区間で検出されました。一定値の比較対象には警告がありませんでした。"
+    },
+    "categories": [
+      "quality-control",
+      "compositing"
+    ],
+    "tags": [
+      "clouds",
+      "luma",
+      "CSV",
+      "雲",
+      "云层",
+      "合成样本",
+      "渐变",
+      "突变"
+    ],
+    "evidence": "local",
+    "links": [],
+    "related": [
+      "cloud-continuity"
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Reproduce the measurement",
+          "zh": "复现测量",
+          "ja": "測定を再現する"
+        },
+        "body": {
+          "en": "Ran version 1.0.0 on macOS 26.7.3 arm64 with Python 3.14.7. The fixture pairs 17 consecutive means with a constant 98. Defaults are an 8-interval window, a 4-code step threshold and a 6-code ramp threshold.",
+          "zh": "在 macOS 26.7.3 arm64 上用 Python 3.14.7 运行工具 1.0.0。样本将连续 17 帧的均值与恒定值 98 配对。默认窗口含 8 个间隔，突变阈值为 4 个码值，渐变阈值为 6 个码值。",
+          "ja": "macOS 26.7.3 arm64 と Python 3.14.7 でツール 1.0.0 を実行しました。サンプルは連続 17 フレームの平均値と一定値 98 の組です。既定の窓は 8 区間、急変のしきい値は 4 階調、緩やかな変化のしきい値は 6 階調です。"
+        },
+        "code": "python3 -B tools/cloud-continuity/check.py --demo --json"
+      },
+      {
+        "heading": {
+          "en": "Three windows and their limits",
+          "zh": "三个窗口的含义和判断边界",
+          "ja": "三つの区間の意味と検証範囲"
+        },
+        "body": {
+          "en": "The strongest rise was +8 from 0 to 8. Windows starting at 0, 1 and 2 captured that same rise. The step was −8 from 11 to 12. The after-minus-before series reversed both signs. Seven tests passed, including rejection of skipped frames, non-finite means and invalid thresholds. Only synthetic numbers were tested. No footage was tracked, rendered or evaluated.",
+          "zh": "最明显的一次上升是从 0 到 8 帧增加 8 个码值。分别从 0、1 和 2 开始的窗口都测到这一次上升。从 11 到 12 帧突降 8 个码值。后者减前者的差值序列中，两项符号都相反。7 项测试通过，含拒绝跳帧、非有限均值和无效阈值。仅测试了合成数值，未跟踪、渲染或评价影片。",
+          "ja": "最大の上昇はフレーム 0 から 8 の +8 でした。0、1、2 から始まる窓が同じ上昇を捉えました。11 から 12 の急変は −8 でした。修正後から修正前を引いた系列では両方の符号が反転しました。フレームの欠落、有限でない平均値、不正なしきい値の拒否を含む 7 件のテストに合格しました。検証対象は合成した数値のみで、映像の追跡、レンダリング、評価は行っていません。"
+        },
+        "code": "python3 -B -m unittest discover -s tests -p 'test_cloud_continuity.py'"
+      }
+    ],
+    "date": "2026-12-30",
+    "verdict": "pass"
+  }
+]
